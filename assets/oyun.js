@@ -41,9 +41,9 @@
   var ZORLAR = { "uni-zor": "uni", "yks-zor": "yks" };
   function zorMu(id) { return !!ZORLAR[id]; }
   O.konular.push({ id: "uni-zor", ad: "Zorlandıklarım", grup: "uni", gizli: true });
-  // 🔁 Üniversite Konu Tekrarı: seçilen chapter'lardan / bütün chapter'lardan karma 10 soru (YKS'deki gibi)
+  // 🔁 Üniversite Konu Tekrarı: seçilen bölümlerden / bütün bölümlerden karma 10 soru (YKS'deki gibi)
   O.konular.push({ id: "uni-tekrar", ad: "Konu Tekrarı", grup: "uni", gizli: true });
-  O.konular.push({ id: "uni-tumtekrar", ad: "Tüm chapter'ların tekrarı", grup: "uni", gizli: true });
+  O.konular.push({ id: "uni-tumtekrar", ad: "Tüm bölümlerin tekrarı", grup: "uni", gizli: true });
   function yksMi(id) { return /^yks-/.test(id || "") || id === "dy-yks"; }
 
   // 🇬🇧 İngilizce kelimeler (data/ingilizce.js): her seviyede 50'şer kelimelik gruplar; her grup bir konu ("en-a1-1" …).
@@ -278,7 +278,7 @@
     var no = bolumNo(id);
     if (no) {
       var b = BOLUMLER.filter(function (x) { return x.no === no; })[0] || { no: no, ad: "" };
-      return { id: id, bolum: true, ad: "Chapter " + no + " · " + b.ad, kisaAd: "Chapter " + no, ders: b.ders, sayi: O.bolumSoruSayisi || 5 };
+      return { id: id, bolum: true, ad: "Bölüm " + no + " · " + b.ad, kisaAd: "Bölüm " + no, ders: b.ders, sayi: O.bolumSoruSayisi || 5 };
     }
     var k = bul(O.konular, id) || {};
     return { id: id, bolum: false, yks: k.grup === "yks", en: k.grup === "en" || !!DILLER[k.grup], dil: DILLER[k.grup] ? k.grup : null, ad: k.ad || "", kisaAd: k.ad || "", ders: k.ders, sonuc: k.sonuc, sayi: O.soruSayisi };
@@ -404,7 +404,7 @@
   }
   function soruKonusu(q) {
     for (var k in O.sorular) if (O.sorular[k].indexOf(q) >= 0) { var b = bul(O.konular, k); return b ? b.ad : k; }
-    if (q.b && q.b !== "yks") return "Chapter " + String(q.b).split(".")[0] + " (" + q.b + ")";
+    if (q.b && q.b !== "yks") return "Bölüm " + String(q.b).split(".")[0] + " (" + q.b + ")";
     if (q.k) { var y = bul(O.konular, q.k); if (y) return y.ad; }
     return "";
   }
@@ -461,7 +461,7 @@
   var TEKRAR = "yks-tekrar", TUM_TEKRAR = "yks-tumtekrar", TEKRAR_EN_AZ = 3, TEKRAR_EN_COK = 5;
   function tekrarMi(id) { return TEKRARLAR.hasOwnProperty(id || ""); }
   function tumTekrarMi(id) { return /-tumtekrar$/.test(id || ""); }
-  // Konu Testi'ndeki konular: YKS'de açık konular, Üniversite'de sorusu olan chapter'lar ("bolum-2" …)
+  // Konu Testi'ndeki konular: YKS'de açık konular, Üniversite'de sorusu olan bölümler ("bolum-2" …)
   function konuIdleri(p) {
     if (p === "uni") return BOLUMLER.map(function (b) { return "bolum-" + b.no; }).filter(function (id) { return havuz(id).length; });
     return O.konular.filter(function (k) { return k.grup === "yks" && !k.gizli; }).map(function (k) { return k.id; });
@@ -694,10 +694,10 @@
       '<button type="button" class="btn big hazirlik-btn" data-konu="' + HAZIRLIK + '">Teste başla →</button>';
     baglan("#oyun-hazirlik", "[data-konu]", function (b) { seviyeSor(b.getAttribute("data-konu")); });
 
-    // 📝 Konu Testi: Thomas'ın chapter'ları (sorusu olmayanlar "Yakında"); en altta bütün chapter'ların tekrarı
+    // 📝 Konu Testi: Thomas'ın bölümleri (sorusu olmayanlar "Yakında"); en altta bütün bölümlerin tekrarı
     var uniKonular = konuIdleri("uni");
     $("uni-konular").innerHTML = BOLUMLER.map(function (b) {
-      var id = "bolum-" + b.no, hk = havuz(id), ust = "Chapter " + b.no + (b.en ? " · " + b.en : "");
+      var id = "bolum-" + b.no, hk = havuz(id), ust = "Bölüm " + b.no;
       if (!hk.length) return '<button type="button" class="sec s1 yakinda" disabled><small>' + ust + "</small><strong>" + b.ad + '</strong><span class="skor">Yakında</span></button>';
       return '<button type="button" class="sec s1" data-konu="' + id + '"><small>' + ust + "</small><strong>" + b.ad + "</strong>" +
         '<span class="skor">Puan: ' + cozulenSayi(hk, kayit) + " / " + hk.length + "</span>" +
@@ -706,8 +706,8 @@
       var hepsi = [], c = cevaplar(kayit);
       uniKonular.forEach(function (id) { hepsi = hepsi.concat(havuz(id)); });
       var kalan = hepsi.filter(function (q) { return !cozulduMu(q, c); }).length;
-      return '<button type="button" class="sec s1 tum-tekrar" data-konu="uni-tumtekrar"><small>🔁 Konu tekrarı · ' + uniKonular.length + " chapter</small>" +
-        "<strong>Yukarıdaki chapter'ların hepsinden karışık 10 soru</strong>" +
+      return '<button type="button" class="sec s1 tum-tekrar" data-konu="uni-tumtekrar"><small>🔁 Konu tekrarı · ' + uniKonular.length + " bölüm</small>" +
+        "<strong>Yukarıdaki bölümlerin hepsinden karışık 10 soru</strong>" +
         '<span class="skor">' + (kalan ? "Çözmediğin: " + kalan + " / " + hepsi.length : "✓ Hepsini çözdün") + bonusRozet(kayit, "uni-tumtekrar") + "</span></button>";
     })() : "");
     baglan("#uni-konular", "[data-konu]", function (b) {
@@ -718,9 +718,9 @@
     // ⚡ Doğru / Yanlış
     var dyN = (DY && DY.soruSayisi) || 5;
     $("oyun-dy").innerHTML = BOLUMLER.filter(function (b) { return havuz("dy-" + b.no).length; }).map(function (b) {
-      return '<button type="button" class="sec s3" data-dy="dy-' + b.no + '"><small>Chapter ' + b.no + "</small><strong>" + b.ad + "</strong>" +
+      return '<button type="button" class="sec s3" data-dy="dy-' + b.no + '"><small>Bölüm ' + b.no + "</small><strong>" + b.ad + "</strong>" +
         dyDurum("dy-" + b.no, kayit) + enIyiYazi(rek["dy-" + b.no], dyN) + "</button>";
-    }).join("") + (havuz("dy-tum").length ? '<button type="button" class="sec s3" data-dy="dy-tum"><small>Hepsi</small><strong>Tüm chapter\'lar</strong>' +
+    }).join("") + (havuz("dy-tum").length ? '<button type="button" class="sec s3" data-dy="dy-tum"><small>Hepsi</small><strong>Tüm bölümler</strong>' +
       dyDurum("dy-tum", kayit) + enIyiYazi(rek["dy-tum"], dyN) + "</button>" : "");
     baglan("#oyun-dy", "[data-dy]", function (b) { dyBasla(b.getAttribute("data-dy")); });
 
@@ -842,7 +842,7 @@
   function seviyeSor(id) {
     var t = testBilgi(id);
     seviyeHedef = id;
-    var tur = t.dil ? DILLER[t.dil].ikon + " " + DILLER[t.dil].ad + " · 📝 Kelime Testi" : t.en ? "🇬🇧 İngilizce · " + (/-ez$/.test(id) ? "🔄 Eş / Zıt Anlam" : /-bd$/.test(id) ? "🧩 Boşluk Doldurma" : /-ty$/.test(id) ? "🔁 Ters Yön" : /-yz$/.test(id) ? "✍️ Yazarak Hatırla" : "📝 Kelime Testi") : id === "uni-zor" ? "🎓 Üniversite · 📌 Zorlandıklarım" : id === "yks-zor" ? "📘 YKS · 📌 Zorlandıklarım" : id === TEKRAR ? "📘 YKS · 🔁 Konu Tekrarı" : id === TUM_TEKRAR ? "📘 YKS · 🔁 Tüm konular" : id === "uni-tekrar" ? "🎓 Üniversite · 🔁 Konu Tekrarı" : id === "uni-tumtekrar" ? "🎓 Üniversite · 🔁 Tüm chapter'lar" : t.yks ? "📘 YKS · 📝 Konu Testi" : t.bolum ? "🎓 Üniversite · 📝 " + (O.bolumBaslik || "Konu Testi") : id === HAZIRLIK ? "🧭 Calculus'a Hazır mısın?" : "🎯 Konu Turları";
+    var tur = t.dil ? DILLER[t.dil].ikon + " " + DILLER[t.dil].ad + " · 📝 Kelime Testi" : t.en ? "🇬🇧 İngilizce · " + (/-ez$/.test(id) ? "🔄 Eş / Zıt Anlam" : /-bd$/.test(id) ? "🧩 Boşluk Doldurma" : /-ty$/.test(id) ? "🔁 Ters Yön" : /-yz$/.test(id) ? "✍️ Yazarak Hatırla" : "📝 Kelime Testi") : id === "uni-zor" ? "🎓 Üniversite · 📌 Zorlandıklarım" : id === "yks-zor" ? "📘 YKS · 📌 Zorlandıklarım" : id === TEKRAR ? "📘 YKS · 🔁 Konu Tekrarı" : id === TUM_TEKRAR ? "📘 YKS · 🔁 Tüm konular" : id === "uni-tekrar" ? "🎓 Üniversite · 🔁 Konu Tekrarı" : id === "uni-tumtekrar" ? "🎓 Üniversite · 🔁 Tüm bölümler" : t.yks ? "📘 YKS · 📝 Konu Testi" : t.bolum ? "🎓 Üniversite · 📝 " + (O.bolumBaslik || "Konu Testi") : id === HAZIRLIK ? "🧭 Calculus'a Hazır mısın?" : "🎯 Konu Turları";
     $("seviye-tur").textContent = tur;
     $("seviye-baslik").textContent = t.bolum ? t.ad : (id === HAZIRLIK ? "Precalculus hazırlık testi" : t.ad);
     // Tekrar testlerinde "çözdüklerim de gelsin" seçeneği pencerede sorulur
@@ -1099,7 +1099,7 @@
     dy.id = id; dy.liste = karistir(liste); dy.i = 0; dy.puan = 0; dy.seri = 0; dy.enSeri = 0; dy.kacan = [];
     var d = dyId(id);
     var b = BOLUMLER.filter(function (x) { return String(x.no) === d; })[0];
-    $("dy-ad").textContent = "⚡ " + (d === "yks" ? "YKS · Temel Kavramlar" : d === "tum" ? "Tüm chapter'lar" : "Chapter " + d);
+    $("dy-ad").textContent = "⚡ " + (d === "yks" ? "YKS · Temel Kavramlar" : d === "tum" ? "Tüm bölümler" : "Bölüm " + d);
     $("dy-sn").textContent = (DY && DY.sure) || 5;
     dyCiz();
     goster("dy-soru");
@@ -1169,11 +1169,11 @@
     yaz(kayit);
     var d = dyId(dy.id), so = (DY && DY.sonuc) || {};
     var b = BOLUMLER.filter(function (x) { return String(x.no) === d; })[0];
-    $("oyun-sonuc-baslik").textContent = "⚡ " + (d === "yks" ? "YKS · Temel Kavramlar" : d === "tum" ? "Tüm chapter'lar" : "Chapter " + d + (b ? " · " + b.ad : ""));
+    $("oyun-sonuc-baslik").textContent = "⚡ " + (d === "yks" ? "YKS · Temel Kavramlar" : d === "tum" ? "Tüm bölümler" : "Bölüm " + d + (b ? " · " + b.ad : ""));
     $("oyun-sonuc-puan").textContent = p;
     $("oyun-sonuc-toplam").textContent = n;
     var mesaj = p === n ? so.tam : p >= n * 0.8 ? so.iyi : p >= n * 0.6 ? so.orta : so.zayif;
-    if (d === "tum" || d === "yks") mesaj = mesaj.replace(/ ?Şimdi.*$| ?sonra Konu Testi'ne geç\.| ?Konu Testi'ne geçmeden önce chapter'ın derslerine dön\./, "");
+    if (d === "tum" || d === "yks") mesaj = mesaj.replace(/ ?Şimdi.*$| ?sonra Konu Testi'ne geç\.| ?Konu Testi'ne geçmeden önce bölümün derslerine dön\./, "");
     $("oyun-sonuc-mesaj").textContent = mesaj;
     $("oyun-rekor").textContent = "🔥 En uzun seri: " + dy.enSeri + (yeniRekor && eski != null ? " · Yeni rekor! (Önceki en iyi: " + eski + ")" : "");
     var liste = $("oyun-kacan");
@@ -1199,7 +1199,7 @@
     $("oyun-tekrar").setAttribute("data-hedef", dy.id);
     $("oyun-konu-degis").textContent = "Geri dön";
     $("oyun-ders-link").hidden = !(b && b.ders);
-    if (b && b.ders) { $("oyun-ders-link").href = b.ders; $("oyun-ders-link").textContent = "Chapter'ın derslerine dön"; }
+    if (b && b.ders) { $("oyun-ders-link").href = b.ders; $("oyun-ders-link").textContent = "Bölümün derslerine dön"; }
     $("dy-bar").style.width = "100%";
     goster("oyun-sonuc");
   }
@@ -1305,7 +1305,7 @@
     }
     $("oyun-ders-link").hidden = !konuBilgi.ders && (konuBilgi.bolum || konuBilgi.yks || konuBilgi.en);
     $("oyun-ders-link").href = konuBilgi.ders || "ders.html?liste=calc1";
-    $("oyun-ders-link").textContent = konuBilgi.bolum ? "Chapter'ın derslerine dön" : "Konu anlatımını izle";
+    $("oyun-ders-link").textContent = konuBilgi.bolum ? "Bölümün derslerine dön" : "Konu anlatımını izle";
     $("oyun-tekrar").textContent = konuBilgi.bolum ? "Yeni sorularla tekrar dene" : konuBilgi.en ? "Yeni kelimelerle test" : zorMu(durum.konu) ? "Kalan sorularla devam et" : "Tekrar oyna";
     $("oyun-tekrar").hidden = zorMu(durum.konu) && !havuz(durum.konu).length;
     $("oyun-bar-dolu").style.width = "100%";
@@ -1411,7 +1411,7 @@
     });
     tekrarModuUygula();
   }
-  function tekrarAd(p) { return p === "uni" ? "chapter" : "konu"; }
+  function tekrarAd(p) { return p === "uni" ? "bölüm" : "konu"; }
   function tekrarSec_(id) {
     var p = secimModu, s = tekrarSecim(p), i = s.k.indexOf(id);
     if (i >= 0) s.k.splice(i, 1);

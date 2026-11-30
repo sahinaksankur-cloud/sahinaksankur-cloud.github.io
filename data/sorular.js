@@ -25,7 +25,7 @@ window.KK_OYUN = {
   ],
   soruSayisi: 10,
 
-  // 📝 Konu Testi (Üniversite): Thomas'ın chapter'ları. Her chapter testi, b alanı o chapter'a ait sorulardan
+  // 📝 Konu Testi (Üniversite): Thomas'ın bölümleri. Her chapter testi, b alanı o chapter'a ait sorulardan
   // (mümkünse her alt bölümden birer tane) bolumSoruSayisi soru seçer. Sorusu olmayan chapter kartta "Yakında" görünür.
   // ad: Türkçe ad (kartta büyük), en: Thomas'taki İngilizce başlık (kartta küçük).
   bolumBaslik: "Konu Testi",
@@ -49,10 +49,10 @@ window.KK_OYUN = {
     { no: 16, ad: "Vektör Alanlarında İntegral", en: "Integrals and Vector Fields", aciklama: "Eğrisel integraller, vektör alanları, Green, Stokes ve Diverjans teoremleri." }
   ],
   bolumSonuc: {
-    tam: "Hepsini doğru bildin! Bu chapter'ın temel kavramları yerinde.",
+    tam: "Hepsini doğru bildin! Bu bölümün temel kavramları yerinde.",
     iyi: "Temelin sağlam. Kaçırdığın soruların cevapları aşağıda; yeni sorularla bir kez daha dene.",
-    orta: "Bazı temel kavramlarda eksiğin var. Kaçırdığın sorulara ve chapter'ın derslerine göz at, sonra yeniden dene.",
-    zayif: "Bu chapter'ın temel kavramlarını tekrar etmen gerekiyor. Dersleri izle, sonra yeniden dene."
+    orta: "Bazı temel kavramlarda eksiğin var. Kaçırdığın sorulara ve bölümün derslerine göz at, sonra yeniden dene.",
+    zayif: "Bu bölümün temel kavramlarını tekrar etmen gerekiyor. Dersleri izle, sonra yeniden dene."
   },
 
   // Seviyeler: her soru için verilen süre (saniye). Sorular aynıdır, süre değişir.

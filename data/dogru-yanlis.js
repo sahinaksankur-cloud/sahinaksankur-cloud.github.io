@@ -11,7 +11,7 @@ window.KK_DY = {
     tam: "Temel bilgilerin tam! Şimdi 📝 Konu Testi'yle devam et.",
     iyi: "Temel bilgilerin büyük ölçüde yerinde. Kaçırdığına bak, sonra Konu Testi'ne geç.",
     orta: "Bazı temel bilgilerde eksik var. Kaçırdıklarını tekrar et ve yeniden dene.",
-    zayif: "Temel bilgileri tekrar etmen gerekiyor. Konu Testi'ne geçmeden önce chapter'ın derslerine dön."
+    zayif: "Temel bilgileri tekrar etmen gerekiyor. Konu Testi'ne geçmeden önce bölümün derslerine dön."
   },
   ifadeler: [
       { b: "1.1", s: "f(x) = x² çift fonksiyondur.", d: true },
