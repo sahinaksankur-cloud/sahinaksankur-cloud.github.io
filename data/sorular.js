@@ -597,6 +597,71 @@ window.KK_OYUN = {
       { b: "1.3", s: "Grafikteki eğri hangi fonksiyonun grafiğidir?",
         g: {x: [0, 7], y: [-2, 2], p: [{f: "Math.sin(x)", a: 0, b: 6.9, n: 150}]},
         c: ["y = sin x", "y = cos x", "y = tan x"], a: "x = 0'da 0'dan başlıyor, en büyük değeri 1, en küçük değeri −1: sinüs. (Kosinüs 1'den başlar.)" }
+    ],
+    // Bölüm 3 · Türev (Thomas Ch 3) ek sorular. Temel kavramlar, tek adım. Konu Testi'nde Bölüm 3 kartına gelir.
+    turevBolum3: [
+      // 3.1 Teğet doğrular ve bir noktadaki türev
+      { b: "3.1", s: "Teğet doğrunun eğimi hangi değişim hızını verir?", c: ["Anlık değişim hızını", "Ortalama değişim hızını", "Fonksiyonun değerini"], a: "Teğetin eğimi f′(a): o andaki (anlık) değişim hızı. Kesenin eğimi ise bir aralıktaki ortalama değişimdir." },
+      { b: "3.1", s: "f(x) = x<sup>2</sup> için [1, 3] aralığındaki ortalama değişim hızı kaçtır?", c: ["4", "8", "2"], a: "[f(3) − f(1)]/(3 − 1) = (9 − 1)/2 = 4." },
+      { b: "3.1", s: "Türevin tanımındaki [f(a + h) − f(a)]/h oranı hangi doğrunun eğimidir?", c: ["Kesen doğrunun", "Teğet doğrunun", "Normal doğrunun"], a: "a ve a + h noktalarından geçen kesenin eğimi. h → 0 iken limiti teğetin eğimidir." },
+      { b: "3.1", s: "f(2) = 5 ve f′(2) = 3 ise x = 2'deki teğet doğrunun denklemi nedir?", c: ["y = 3x − 1", "y = 3x + 5", "y = 5x − 7"], a: "y − 5 = 3(x − 2) → y = 3x − 1. Teğet (2, 5)'ten geçer, eğimi 3." },
+      { b: "3.1", s: "Grafikte P noktasındaki teğet doğrunun eğimi kaçtır?",
+        g: {x: [0, 5], y: [-1, 5], p: [{f: "x*x/4", a: 0, b: 4.4}], ek: [{f: "x - 1", a: 0, b: 5}], dolu: [[2, 1]], yazi: [[2, 1, "P"]]},
+        c: ["1", "2", "1/2"], a: "Turuncu teğet (1, 0), (2, 1) ve (3, 2)'den geçiyor: 1 birim sağa, 1 birim yukarı. Eğim 1." },
+      { b: "3.1", s: "Teğeti yatay olan bir noktada türev kaçtır?", c: ["0", "1", "Tanımsız"], a: "Yatay doğrunun eğimi 0'dır." },
+      { b: "3.1", s: "y = 1/x eğrisinin x = 1'deki teğetinin eğimi kaçtır?", c: ["−1", "1", "0"], a: "(1/x)′ = −1/x<sup>2</sup>; x = 1'de −1. Eğri azalan olduğu için eğim negatif." },
+      // 3.2 Fonksiyon olarak türev
+      { b: "3.2", s: "f(x) = x<sup>2</sup> için [f(x + h) − f(x)]/h ifadesi sadeleşince ne olur?", c: ["2x + h", "2x", "x + h"], a: "(x<sup>2</sup> + 2xh + h<sup>2</sup> − x<sup>2</sup>)/h = 2x + h. h → 0 iken f′(x) = 2x." },
+      { b: "3.2", s: "Bir aralıkta f′(x) &lt; 0 ise f için ne söylenir?", c: ["Azalandır", "Artandır", "Negatiftir"], a: "Türev negatif: teğetler aşağı iniyor, f azalıyor. f'in kendisi pozitif de olabilir." },
+      { b: "3.2", s: "y = f(x) için dy/dx, f′(x) ve y′ gösterimleri için hangisi doğrudur?", c: ["Üçü de aynı türevi gösterir", "Üçü farklı şeylerdir", "Sadece f′(x) türevdir"], a: "Hepsi aynı türevin gösterimleri: dy/dx Leibniz, f′ ve y′ Lagrange gösterimi." },
+      { b: "3.2", s: "f(x) = |x − 2| hangi noktada türevlenemez?", c: ["x = 2", "x = 0", "x = −2"], a: "|x| grafiğinin köşesi 2 birim sağa kaymış: köşe x = 2'de. Köşede türev yok." },
+      { b: "3.2", s: "Hangi durumda f, x = a'da türevlenemez?", c: ["Grafikte köşe varsa", "Teğet yataysa", "f(a) = 0 ise"], a: "Köşe, sivri uç, dikey teğet ya da süreksizlik varsa türev yok. Yatay teğette türev 0'dır." },
+      { b: "3.2", s: "f(x) = ∛x eğrisinin x = 0'daki teğeti nasıldır?", c: ["Dikey", "Yatay", "Yok, köşe var"], a: "f′(x) = 1/(3∛(x<sup>2</sup>)), x → 0 iken sonsuza gider: teğet dikey (x = 0). Türev x = 0'da yok." },
+      // 3.3 Türev kuralları
+      { b: "3.3", s: "d/dx (x<sup>2</sup> + x<sup>3</sup>) = ?", c: ["2x + 3x<sup>2</sup>", "5x<sup>4</sup>", "x<sup>2</sup> + 3x"], a: "Toplamın türevi, türevlerin toplamıdır: 2x + 3x<sup>2</sup>." },
+      { b: "3.3", s: "d/dx (x<sup>4</sup>/4) = ?", c: ["x<sup>3</sup>", "x<sup>4</sup>", "x<sup>3</sup>/4"], a: "Sabit çarpan dışarıda kalır: (1/4) · 4x<sup>3</sup> = x<sup>3</sup>." },
+      { b: "3.3", s: "d/dx (1/x<sup>3</sup>) = ?", c: ["−3/x<sup>4</sup>", "−3/x<sup>2</sup>", "1/(3x<sup>2</sup>)"], a: "1/x<sup>3</sup> = x<sup>−3</sup>; türevi −3x<sup>−4</sup> = −3/x<sup>4</sup>." },
+      { b: "3.3", s: "Çarpım kuralı: (uv)′ = ?", c: ["u′v + uv′", "u′v′", "u′v − uv′"], a: "Çarpımın türevi, türevlerin çarpımı değildir: u′v + uv′." },
+      { b: "3.3", s: "d/dx [(x + 1)(x − 1)] = ?", c: ["2x", "1", "2x − 1"], a: "Çarpım kuralı: 1 · (x − 1) + (x + 1) · 1 = 2x. Ya da önce aç: x<sup>2</sup> − 1." },
+      { b: "3.3", s: "y = x<sup>3</sup> ise üçüncü türev y‴ = ?", c: ["6", "6x", "0"], a: "y′ = 3x<sup>2</sup>, y″ = 6x, y‴ = 6." },
+      { b: "3.3", s: "f(x) = x<sup>3</sup> − 3x eğrisinin teğeti hangi x değerlerinde yataydır?", c: ["x = 1 ve x = −1", "x = 0", "x = 3"], a: "f′(x) = 3x<sup>2</sup> − 3 = 0 → x<sup>2</sup> = 1 → x = ±1." },
+      { b: "3.3", s: "d/dx (π<sup>2</sup>) = ?", c: ["0", "2π", "π<sup>2</sup>"], a: "π<sup>2</sup> bir sabittir (yaklaşık 9,87); sabitin türevi 0." },
+      // 3.4 Değişim hızı olarak türev
+      { b: "3.4", s: "Konum s(t) = t<sup>3</sup> − 6t ise t = 1'deki hız kaçtır?", c: ["−3", "−5", "3"], a: "v(t) = s′(t) = 3t<sup>2</sup> − 6; v(1) = −3. (−5, konumdur: s(1).)" },
+      { b: "3.4", s: "Hız fonksiyonunun türevi nedir?", c: ["İvme", "Konum", "Sürat"], a: "v = s′, a = v′ = s″." },
+      { b: "3.4", s: "Konum s(t) = 5t<sup>2</sup> ise ivme kaçtır?", c: ["10", "10t", "5"], a: "v(t) = 10t, a(t) = 10. İvme sabit." },
+      { b: "3.4", s: "Hız v(t) &lt; 0 ise cisim için ne söylenir?", c: ["Geri yönde gidiyor", "Yavaşlıyor", "Duruyor"], a: "Hızın işareti yönü gösterir: negatif hız, s'nin azaldığı yönde hareket." },
+      { b: "3.4", s: "Hız v ise sürat nedir?", c: ["|v|", "v<sup>2</sup>", "−v"], a: "Sürat, hızın büyüklüğüdür; yönü göstermez, hiçbir zaman negatif olmaz." },
+      { b: "3.4", s: "Yukarı atılan bir taş en yüksek noktadayken hızı kaçtır?", c: ["0", "En büyük", "Negatif"], a: "Taş yükselmeyi bırakıp düşmeye geçer: o anda v = 0." },
+      { b: "3.4", s: "C(x), x tane ürünün maliyeti ise C′(x) neyi verir?", c: ["Marjinal maliyeti", "Ortalama maliyeti", "Toplam maliyeti"], a: "C′(x), bir ürün daha üretmenin yaklaşık maliyetidir: marjinal maliyet." },
+      // 3.5 Trigonometrik fonksiyonların türevleri
+      { b: "3.5", s: "d/dx (csc x) = ?", c: ["−csc x · cot x", "csc x · cot x", "−csc<sup>2</sup> x"], a: "csc x = 1/sin x. Bölüm kuralıyla: −cos x/sin<sup>2</sup>x = −csc x · cot x." },
+      { b: "3.5", s: "d/dx (x + cos x) = ?", c: ["1 − sin x", "1 + sin x", "x − sin x"], a: "(x)′ = 1, (cos x)′ = −sin x." },
+      { b: "3.5", s: "d/dx (x · cos x) = ?", c: ["cos x − x · sin x", "−sin x", "cos x + x · sin x"], a: "Çarpım kuralı: 1 · cos x + x · (−sin x)." },
+      { b: "3.5", s: "d/dx (3 sin x − 2 cos x) = ?", c: ["3 cos x + 2 sin x", "3 cos x − 2 sin x", "−3 cos x + 2 sin x"], a: "3 cos x − 2 · (−sin x) = 3 cos x + 2 sin x." },
+      { b: "3.5", s: "y = sin x eğrisinin x = 0'daki teğetinin eğimi kaçtır?", c: ["1", "0", "−1"], a: "(sin x)′ = cos x; cos 0 = 1." },
+      // 3.6 Zincir kuralı
+      { b: "3.6", s: "Zincir kuralı: [f(g(x))]′ = ?", c: ["f′(g(x)) · g′(x)", "f′(x) · g′(x)", "f′(g′(x))"], a: "Dışın türevi (içi aynen bırakarak) çarpı içerinin türevi." },
+      { b: "3.6", s: "d/dx (3x + 2)<sup>4</sup> = ?", c: ["12(3x + 2)<sup>3</sup>", "4(3x + 2)<sup>3</sup>", "12x(3x + 2)<sup>3</sup>"], a: "4(3x + 2)<sup>3</sup> · 3. İçerinin türevi 3'ü unutma." },
+      { b: "3.6", s: "d/dx sin(x<sup>2</sup>) = ?", c: ["2x · cos(x<sup>2</sup>)", "cos(x<sup>2</sup>)", "2x · cos x"], a: "Dış sin, iç x<sup>2</sup>: cos(x<sup>2</sup>) · 2x." },
+      { b: "3.6", s: "d/dx (cos x)<sup>3</sup> = ?", c: ["−3cos<sup>2</sup>x · sin x", "3cos<sup>2</sup>x", "−3sin<sup>2</sup>x"], a: "3(cos x)<sup>2</sup> · (cos x)′ = 3cos<sup>2</sup>x · (−sin x)." },
+      { b: "3.6", s: "d/dx √(3x + 1) = ?", c: ["3 / (2√(3x + 1))", "1 / (2√(3x + 1))", "3 / √(3x + 1)"], a: "1/(2√(3x + 1)) · 3. İçerinin türevi 3." },
+      { b: "3.6", s: "d/dx [1/(x<sup>2</sup> + 1)] = ?", c: ["−2x / (x<sup>2</sup> + 1)<sup>2</sup>", "−1 / (x<sup>2</sup> + 1)<sup>2</sup>", "2x / (x<sup>2</sup> + 1)<sup>2</sup>"], a: "(x<sup>2</sup> + 1)<sup>−1</sup> → −(x<sup>2</sup> + 1)<sup>−2</sup> · 2x." },
+      { b: "3.6", s: "f(2) = 3, f′(2) = 5 ve g(x) = [f(x)]<sup>2</sup> ise g′(2) = ?", c: ["30", "10", "25"], a: "g′(x) = 2f(x) · f′(x); g′(2) = 2 · 3 · 5 = 30." },
+      // 3.7 Kapalı türev
+      { b: "3.7", s: "Kapalı türevde y<sup>2</sup> ifadesinin x'e göre türevi nedir?", c: ["2y · dy/dx", "2y", "2x"], a: "y, x'in fonksiyonu: zincir kuralı. (y<sup>2</sup>)′ = 2y · y′." },
+      { b: "3.7", s: "xy = 6 ise dy/dx = ?", c: ["−y/x", "−x/y", "y/x"], a: "Çarpım kuralı: y + x · y′ = 0 → y′ = −y/x." },
+      { b: "3.7", s: "d/dx (x<sup>3/2</sup>) = ?", c: ["(3/2)x<sup>1/2</sup>", "(3/2)x<sup>5/2</sup>", "(2/3)x<sup>1/2</sup>"], a: "Kuvvet kuralı kesirli üslerde de geçerli: (3/2)x<sup>3/2 − 1</sup>." },
+      { b: "3.7", s: "x<sup>2</sup> + y<sup>2</sup> = 25 çemberinin (0, 5) noktasındaki teğeti nasıldır?", c: ["Yatay", "Dikey", "Eğimi 1"], a: "dy/dx = −x/y = −0/5 = 0: yatay. Çemberin en üst noktası." },
+      // 3.8 Bağlantılı hızlar
+      { b: "3.8", s: "Bağlantılı hız problemlerinde türev hangi değişkene göre alınır?", c: ["Zamana (t)", "x'e", "Yarıçapa"], a: "Bütün büyüklükler zamanla değişir; hızlar d/dt ile bağlanır." },
+      { b: "3.8", s: "Bir küpün kenarı 1 cm/s hızla uzuyor. Kenar 2 cm iken hacmin artma hızı kaçtır?", c: ["12 cm³/s", "8 cm³/s", "6 cm³/s"], a: "V = a<sup>3</sup> → dV/dt = 3a<sup>2</sup> · da/dt = 3 · 4 · 1 = 12." },
+      { b: "3.8", s: "Bir karenin kenarı 3 cm/s hızla uzuyor. Kenar 5 cm iken alanın artma hızı kaçtır?", c: ["30 cm²/s", "15 cm²/s", "10 cm²/s"], a: "A = a<sup>2</sup> → dA/dt = 2a · da/dt = 2 · 5 · 3 = 30." },
+      // 3.9 Lineerleştirme ve diferansiyeller
+      { b: "3.9", s: "f'in x = a'daki lineerleştirmesi L(x) = ?", c: ["f(a) + f′(a)(x − a)", "f(a) + f′(x)(x − a)", "f′(a)(x − a)"], a: "L(x), x = a'daki teğet doğrudur: a'nın yakınında f(x) ≈ L(x)." },
+      { b: "3.9", s: "f(x) = x<sup>2</sup> için x = 3'teki lineerleştirme L(x) = ?", c: ["6x − 9", "6x + 9", "2x + 3"], a: "f(3) = 9, f′(3) = 6: L(x) = 9 + 6(x − 3) = 6x − 9." },
+      { b: "3.9", s: "y = x<sup>3</sup> ise diferansiyel dy = ?", c: ["3x<sup>2</sup> dx", "3x<sup>2</sup>", "x<sup>3</sup> dx"], a: "dy = f′(x) dx = 3x<sup>2</sup> dx." },
+      { b: "3.9", s: "x, 0'a yakınken sin x için lineerleştirme hangisidir?", c: ["sin x ≈ x", "sin x ≈ 1", "sin x ≈ 0"], a: "sin 0 = 0, (sin x)′ = cos 0 = 1: L(x) = 0 + 1 · x = x." }
     ]
   }
 };
