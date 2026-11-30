@@ -25,23 +25,34 @@ window.KK_OYUN = {
   ],
   soruSayisi: 10,
 
-  // "Sınava Hazır mısın?" chapter testleri: her test, b alanı o chapter'a ait sorulardan
-  // (mümkünse her alt bölümden bir tane) rastgele bolumSoruSayisi soru seçer.
-  bolumBaslik: "Sınava Hazır mısın?",
-  bolumSoruSayisi: 5,
+  // 📝 Konu Testi (Üniversite): Thomas'ın chapter'ları. Her chapter testi, b alanı o chapter'a ait sorulardan
+  // (mümkünse her alt bölümden birer tane) bolumSoruSayisi soru seçer. Sorusu olmayan chapter kartta "Yakında" görünür.
+  // ad: Türkçe ad (kartta büyük), en: Thomas'taki İngilizce başlık (kartta küçük).
+  bolumBaslik: "Konu Testi",
+  bolumSoruSayisi: 10,
   bolumler: [
-    { no: 1, ad: "Fonksiyonlar", aciklama: "Fonksiyonlar ve grafikleri, bileşke ve kaydırma, trigonometrik fonksiyonlar.", ders: "ders.html?liste=calc1#v=bIExBypymfg" },
-    { no: 2, ad: "Limit ve Süreklilik", aciklama: "Değişim hızı, limit kuralları, tek taraflı limitler, süreklilik, sonsuzda limit.", ders: "ders.html?liste=calc1#v=HnSsg_0mgXs" },
-    { no: 3, ad: "Türev", aciklama: "Teğet ve türev, türev kuralları, trigonometrik türevler, zincir kuralı, kapalı türev, bağlantılı hızlar, lineerleştirme.", ders: "ders.html?liste=calc1#v=mUD3cNYDzQI" },
-    { no: 4, ad: "Türevin Uygulamaları", aciklama: "Ekstremumlar, Ortalama Değer Teoremi, monotonluk, konkavlık, optimizasyon, Newton yöntemi, antitürev.", ders: "ders.html?liste=calc1#v=WCEK5zGndVs" },
-    { no: 5, ad: "İntegral", aciklama: "Sonlu toplamlar, sigma, belirli integral, Temel Teorem, değişken değiştirme, eğriler arası alan.", ders: "ders.html?liste=calc1#v=kwstzBwV40Y" },
-    { no: 6, ad: "Belirli İntegralin Uygulamaları", aciklama: "Hacim (disk, pul, kabuk), yay uzunluğu, dönel yüzey alanı, iş, kütle merkezi." }
+    { no: 1, ad: "Fonksiyonlar", en: "Functions", aciklama: "Fonksiyonlar ve grafikleri, bileşke ve kaydırma, trigonometrik fonksiyonlar.", ders: "ders.html?liste=calc1#v=bIExBypymfg" },
+    { no: 2, ad: "Limit ve Süreklilik", en: "Limits and Continuity", aciklama: "Değişim hızı, limit kuralları, tek taraflı limitler, süreklilik, sonsuzda limit.", ders: "ders.html?liste=calc1#v=HnSsg_0mgXs" },
+    { no: 3, ad: "Türev", en: "Derivatives", aciklama: "Teğet ve türev, türev kuralları, trigonometrik türevler, zincir kuralı, kapalı türev, bağlantılı hızlar, lineerleştirme.", ders: "ders.html?liste=calc1#v=mUD3cNYDzQI" },
+    { no: 4, ad: "Türevin Uygulamaları", en: "Applications of Derivatives", aciklama: "Ekstremumlar, Ortalama Değer Teoremi, monotonluk, konkavlık, optimizasyon, Newton yöntemi, antitürev.", ders: "ders.html?liste=calc1#v=WCEK5zGndVs" },
+    { no: 5, ad: "İntegral", en: "Integrals", aciklama: "Sonlu toplamlar, sigma, belirli integral, Temel Teorem, değişken değiştirme, eğriler arası alan.", ders: "ders.html?liste=calc1#v=kwstzBwV40Y" },
+    { no: 6, ad: "Belirli İntegralin Uygulamaları", en: "Applications of Definite Integrals", aciklama: "Hacim (disk, pul, kabuk), yay uzunluğu, dönel yüzey alanı, iş, kütle merkezi." },
+    { no: 7, ad: "Transandantal Fonksiyonlar", en: "Transcendental Functions", aciklama: "Ters fonksiyonlar, ln ve eˣ, üstel büyüme, ters trigonometrik fonksiyonlar, L'Hôpital kuralı, hiperbolik fonksiyonlar." },
+    { no: 8, ad: "İntegral Teknikleri", en: "Techniques of Integration", aciklama: "Kısmi integrasyon, trigonometrik integraller, trigonometrik dönüşüm, basit kesirler, genelleştirilmiş integraller." },
+    { no: 9, ad: "Birinci Mertebeden Diferansiyel Denklemler", en: "First-Order Differential Equations", aciklama: "Çözümler, eğim alanları, birinci mertebeden lineer denklemler, uygulamalar." },
+    { no: 10, ad: "Diziler ve Seriler", en: "Infinite Sequences and Series", aciklama: "Diziler, seriler, yakınsaklık testleri, kuvvet serileri, Taylor serileri." },
+    { no: 11, ad: "Parametrik Denklemler ve Kutupsal Koordinatlar", en: "Parametric Equations and Polar Coordinates", aciklama: "Parametrik eğriler, kutupsal koordinatlar, kutupsal alan ve uzunluk, konikler." },
+    { no: 12, ad: "Vektörler ve Uzay Geometrisi", en: "Vectors and the Geometry of Space", aciklama: "Uzayda koordinatlar, vektörler, iç ve dış çarpım, doğrular ve düzlemler, yüzeyler." },
+    { no: 13, ad: "Vektör Değerli Fonksiyonlar", en: "Vector-Valued Functions and Motion in Space", aciklama: "Uzayda eğriler, türev ve integral, yay uzunluğu, eğrilik, uzayda hareket." },
+    { no: 14, ad: "Kısmi Türevler", en: "Partial Derivatives", aciklama: "Çok değişkenli fonksiyonlar, limit ve süreklilik, kısmi türev, zincir kuralı, gradyan, ekstremumlar, Lagrange çarpanları." },
+    { no: 15, ad: "Katlı İntegraller", en: "Multiple Integrals", aciklama: "İki ve üç katlı integraller, kutupsal, silindirik ve küresel koordinatlar, değişken değiştirme." },
+    { no: 16, ad: "Vektör Alanlarında İntegral", en: "Integrals and Vector Fields", aciklama: "Eğrisel integraller, vektör alanları, Green, Stokes ve Diverjans teoremleri." }
   ],
   bolumSonuc: {
-    tam: "Sınava hazırsın! Bu chapter'a hakimsin; bir sonraki chapter'a geçebilirsin.",
-    iyi: "Sınava neredeyse hazırsın. Kaçırdığın soruya göz at, sonra yeni sorularla bir kez daha dene.",
-    orta: "Henüz tam hazır değilsin. Kaçırdığın soruları ve ilgili dersleri tekrar et, sonra testi yeniden çöz.",
-    zayif: "Bu chapter'ı tekrar etmen gerekiyor. Dersleri yeniden izle, sonra testi tekrar çöz."
+    tam: "Hepsini doğru bildin! Bu chapter'ın temel kavramları yerinde.",
+    iyi: "Temelin sağlam. Kaçırdığın soruların cevapları aşağıda; yeni sorularla bir kez daha dene.",
+    orta: "Bazı temel kavramlarda eksiğin var. Kaçırdığın sorulara ve chapter'ın derslerine göz at, sonra yeniden dene.",
+    zayif: "Bu chapter'ın temel kavramlarını tekrar etmen gerekiyor. Dersleri izle, sonra yeniden dene."
   },
 
   // Seviyeler: her soru için verilen süre (saniye). Sorular aynıdır, süre değişir.

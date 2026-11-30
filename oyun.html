@@ -49,8 +49,8 @@
       <div id="panel-uni" role="tabpanel" aria-labelledby="sekme-uni">
       <div class="dil-secici alt-secici" id="uni-secici" role="group" aria-label="Test türü">
         <button type="button" data-alt="uni-hazirlik" aria-pressed="false">🧭 Hazırlık</button>
-        <button type="button" data-alt="uni-bolum" aria-pressed="false">📝 Sınava Hazır</button>
-        <button type="button" data-alt="uni-konu" aria-pressed="false">🎯 Konu Turları</button>
+        <button type="button" data-alt="uni-konu" aria-pressed="false">📝 Konu Testi</button>
+        <button type="button" data-alt="uni-tekrar" aria-pressed="false">🔁 Konu Tekrarı</button>
         <button type="button" data-alt="uni-dy" aria-pressed="false">⚡ Doğru / Yanlış</button>
         <button type="button" data-alt="uni-zor" aria-pressed="false">📌 Zorlandıklarım<span class="alt-sayi" data-zor-sayi="uni-zor"></span></button>
       </div>
@@ -61,14 +61,10 @@
         <div class="giris-kart" id="oyun-hazirlik"></div>
       </section>
 
-      <section class="serit" data-bolum="uni-bolum">
-        <div class="tur t1"><h2 id="oyun-bolum-baslik">📝 Sınava Hazır mısın?</h2><p>Bir chapter'a çalıştın mı? Sınava hazır olup olmadığını gör. Sorular sadece o chapter'dan gelir.</p><span class="ozellik">5 soru · chapter testi</span></div>
-        <div class="secenekler" id="oyun-bolumler"></div>
-      </section>
-
-      <section class="serit" data-bolum="uni-konu">
-        <div class="tur t2"><h2>🎯 Konu Turları</h2><p>Bir konuyu baştan sona tekrar et, puanını yükselt.</p><span class="ozellik">10 soru · tekrar</span></div>
-        <div class="secenekler" id="oyun-konular"></div>
+      <section class="serit" data-bolum="uni-konu uni-tekrar">
+        <div class="tur t1" id="uni-konu-tur"><h2>📝 Konu Testi</h2><p>Bir chapter seç, o chapter'ın en temel kavramlarından 10 soru gelsin. Önce hiç görmediğin sorular, sonra çözemediklerin gelir.</p><span class="ozellik">10 soru · Thomas sırası</span></div>
+        <div class="tur t2" id="uni-tekrar-tur" hidden><h2>🔁 Konu Tekrarı</h2><p>İstediğin 3–5 chapter'ın kartına dokunarak seç, onlardan karışık 10 soru gelsin. En alttaki kart bütün chapter'lardan karışık sorar.</p><span class="ozellik">10 soru · karma</span></div>
+        <div class="secenekler konu-kartlar" id="uni-konular"></div>
       </section>
 
       <section class="serit" data-bolum="uni-dy">
@@ -77,6 +73,15 @@
       </section>
 
       <p class="oyun-toplam" id="oyun-toplam"></p>
+      <div class="tekrar-cubuk" id="uni-tekrar-cubuk" hidden>
+        <div class="tekrar-cubuk-ic">
+          <p class="tekrar-not" id="uni-tekrar-not" aria-live="polite"></p>
+          <div class="tekrar-cubuk-dugmeler">
+            <button type="button" class="btn" id="uni-tekrar-vazgec">Vazgeç</button>
+            <button type="button" class="btn primary" id="uni-tekrar-basla" disabled>Tekrara başla →</button>
+          </div>
+        </div>
+      </div>
       </div>
 
       <div id="panel-yks" role="tabpanel" aria-labelledby="sekme-yks" hidden>
@@ -90,7 +95,7 @@
       <section class="serit" data-bolum="yks-konu yks-tekrar">
         <div class="tur t1" id="yks-konu-tur"><h2>📝 Konu Testi</h2><p>Bir konuyu seç, o konudan 10 soru gelsin. Önce hiç görmediğin sorular, sonra çözemediklerin gelir.</p><span class="ozellik">10 soru · TYT</span></div>
         <div class="tur t2" id="yks-tekrar-tur" hidden><h2>🔁 Konu Tekrarı</h2><p>İstediğin 3–5 konunun kartına dokunarak seç, onlardan karışık 10 soru gelsin. En alttaki kart bütün konulardan karışık sorar.</p><span class="ozellik">10 soru · karma</span></div>
-        <div class="secenekler" id="yks-konular"></div>
+        <div class="secenekler konu-kartlar" id="yks-konular"></div>
       </section>
 
       <section class="serit" data-bolum="yks-dy">
@@ -99,11 +104,11 @@
       </section>
 
       <p class="oyun-toplam" id="yks-toplam"></p>
-      <div class="tekrar-cubuk" id="tekrar-cubuk" hidden>
+      <div class="tekrar-cubuk" id="yks-tekrar-cubuk" hidden>
         <div class="tekrar-cubuk-ic">
           <p class="tekrar-not" id="yks-tekrar-not" aria-live="polite"></p>
           <div class="tekrar-cubuk-dugmeler">
-            <button type="button" class="btn" id="tekrar-vazgec">Vazgeç</button>
+            <button type="button" class="btn" id="yks-tekrar-vazgec">Vazgeç</button>
             <button type="button" class="btn primary" id="yks-tekrar-basla" disabled>Tekrara başla →</button>
           </div>
         </div>
@@ -233,7 +238,7 @@
         <p class="ipucu" id="oyun-ipucu" hidden></p>
         <p class="davet-satir" id="oyun-davet" hidden><span>Kuzey Kampüs büyüyor 🌱 Bir arkadaşını davet et, Canlı Yarışma'da birlikte yarışın.</span> <button type="button" class="davet-paylas" data-paylas="https://kuzeykampuscalculus.com/canli.html" data-paylas-metin="Kuzey Kampüs'te her gün Canlı Yarışma var. Gel, birlikte yarışalım!">📤 Paylaş</button><button type="button" class="davet-kapat" id="oyun-davet-kapat" aria-label="Kapat" title="Kapat">✕</button></p>
         <div class="oyun-dugmeler">
-          <button class="btn primary big" id="oyun-test-gec" type="button" hidden>📝 5 Soruya geç</button>
+          <button class="btn primary big" id="oyun-test-gec" type="button" hidden>📝 Konu Testine geç</button>
           <button class="btn primary big" id="oyun-tekrar" type="button">Tekrar oyna</button>
           <button class="btn big" id="oyun-konu-degis" type="button">Konu değiştir</button>
           <a class="btn big" id="oyun-ders-link" href="ders.html?liste=calc1">Konu anlatımını izle</a>
