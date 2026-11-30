@@ -1179,6 +1179,41 @@ window.KK_OYUN = {
       { b: "2.6", s: "Grafiğe göre lim<sub>x→1</sub> log₁₀ x = ?",
         g: {"x": [0, 10], "y": [-2, 1.5], "p": [{"f": "Math.log10(x)", "a": 0.02, "b": 10, "n": 150}], "dolu": [[1, 0]]},
         c: ["0", "1", "10"], a: "log₁₀ x sürekli; log₁₀ 1 = 0 (grafik x eksenini 1'de keser)." }
+    ],
+    // Bölüm 2 · Limitin var olma şartı: sağ ve sol limitler, parçalı ve mutlak değerli hâlleri
+    limitSart: [
+      { b: "2.4", s: "lim<sub>x→a</sub> f(x)'in var olması için hangisi gerekli ve yeterlidir?",
+        c: ["Sağdan ve soldan limitler var ve eşit", "f(a) tanımlı olmalı", "Sadece soldan limit var olmalı"], a: "İki taraflı limit = sağdan ve soldan limitler aynı sayıya gidiyor. f(a)'nın tanımlı olması gerekmez." },
+      { b: "2.4", s: "lim<sub>x→a<sup>−</sup></sub> f(x) = 3 ve lim<sub>x→a<sup>+</sup></sub> f(x) = 3 ise lim<sub>x→a</sub> f(x) = ?",
+        c: ["3", "Limit yok", "6"], a: "İki yan da 3'e gidiyor: limit 3." },
+      { b: "2.4", s: "lim<sub>x→a<sup>−</sup></sub> f(x) = 2 ve lim<sub>x→a<sup>+</sup></sub> f(x) = 5 ise lim<sub>x→a</sub> f(x) = ?",
+        c: ["Limit yok", "2", "7/2"], a: "Sağ ve sol farklı: limit yok. Ortalamaları alınmaz." },
+      { b: "2.4", s: "Sağdan ve soldan limitler 4, f(a) = 7 ise lim<sub>x→a</sub> f(x) = ?",
+        c: ["4", "7", "Limit yok"], a: "Limit, f(a)'ya bakmaz: 4. (Bu durumda f, a'da süreksizdir: kaldırılabilir.)" },
+      { b: "2.4", s: "Sağdan limit var ama soldan limit yoksa lim<sub>x→a</sub> f(x) için ne söylenir?",
+        c: ["Yoktur", "Sağdan limite eşittir", "0'dır"], a: "İki taraflı limit için iki yanın da var ve eşit olması gerekir. (Tanım kümesinin uç noktası hariç.)" },
+      { b: "2.4", s: "lim<sub>x→a</sub> f(x) = L ise lim<sub>x→a<sup>+</sup></sub> f(x) için ne söylenir?",
+        c: ["L'ye eşittir", "Olmayabilir", "f(a)'ya eşittir"], a: "Limit varsa iki yan da aynı L'ye gider." },
+      { b: "2.4", s: "f(a) tanımsız ama sağdan ve soldan limitler 1 ise lim<sub>x→a</sub> f(x) = ?",
+        c: ["1", "Limit yok", "0"], a: "f(a)'nın tanımsız olması limiti engellemez: iki yan 1 → limit 1 (delik)." },
+      { b: "2.4", s: "<span class=\"parcali\"><span>f(x) =</span><span class=\"sus\">{</span><span class=\"satirlar\"><span>x + k,</span><span>x &lt; 2</span><span>3x,</span><span>x ≥ 2</span></span></span> fonksiyonunun x = 2'de limiti varsa k = ?",
+        c: ["4", "6", "2"], a: "Soldan 2 + k, sağdan 6: eşit olmalı. 2 + k = 6 → k = 4." },
+      { b: "2.4", s: "<span class=\"parcali\"><span>f(x) =</span><span class=\"sus\">{</span><span class=\"satirlar\"><span>kx,</span><span>x &lt; 1</span><span>x<sup>2</sup> + 2,</span><span>x ≥ 1</span></span></span> fonksiyonunun x = 1'de limiti varsa k = ?",
+        c: ["3", "1", "2"], a: "Soldan k · 1 = k, sağdan 1 + 2 = 3: k = 3." },
+      { b: "2.4", s: "<span class=\"parcali\"><span>f(x) =</span><span class=\"sus\">{</span><span class=\"satirlar\"><span>x<sup>2</sup>,</span><span>x &lt; 0</span><span>x + 1,</span><span>x ≥ 0</span></span></span> ise lim<sub>x→0</sub> f(x) = ?",
+        c: ["Limit yok", "0", "1"], a: "Soldan 0<sup>2</sup> = 0, sağdan 0 + 1 = 1: farklı." },
+      { b: "2.4", s: "<span class=\"parcali\"><span>f(x) =</span><span class=\"sus\">{</span><span class=\"satirlar\"><span>2x + 1,</span><span>x &lt; 1</span><span>x + 2,</span><span>x &gt; 1</span></span></span> ise lim<sub>x→1</sub> f(x) = ?",
+        c: ["3", "Limit yok", "2"], a: "Soldan 2 + 1 = 3, sağdan 1 + 2 = 3: limit 3. f(1) tanımsız olsa da limit var." },
+      { b: "2.4", s: "lim<sub>x→2</sub> |x − 2| / (x − 2) var mıdır?",
+        c: ["Hayır: sağdan 1, soldan −1", "Evet: 1", "Evet: 0"], a: "x &gt; 2'de |x − 2| = x − 2 (oran 1), x &lt; 2'de −(x − 2) (oran −1). Yanlar farklı." },
+      { b: "2.4", s: "lim<sub>x→0</sub> (x + |x|) = ?",
+        c: ["0", "Limit yok", "2"], a: "Sağdan x + x = 2x → 0, soldan x − x = 0 → 0. İki yan 0: limit 0." },
+      { b: "2.4", s: "lim<sub>x→0<sup>−</sup></sub> (x + |x|) / x = ?",
+        c: ["0", "2", "Limit yok"], a: "x &lt; 0: |x| = −x, pay x − x = 0. 0/x = 0." },
+      { b: "2.4", s: "lim<sub>x→0</sub> (x + |x|) / x = ?",
+        c: ["Limit yok", "2", "0"], a: "Sağdan (x + x)/x = 2, soldan 0/x = 0: farklı." },
+      { b: "2.4", s: "f(x) = |x − 1| / (x − 1) için x = 1'de sağdan ve soldan limitler eşit midir?",
+        c: ["Hayır: 1 ve −1", "Evet: ikisi de 1", "Evet: ikisi de 0"], a: "Sağda pay = payda (oran 1), solda pay = −payda (oran −1). Bu yüzden lim<sub>x→1</sub> yok." }
     ]
   }
 };
