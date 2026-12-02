@@ -555,17 +555,27 @@
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(tamam, function () { window.prompt("Linki kopyala:", url); });
       else window.prompt("Linki kopyala:", url);
     });
-    // 👁 Ana sayfanın altındaki küçük sayaç (etiketsiz): GoatCounter'dan toplam ziyaretçi (tekil varsa o, yoksa görüntüleme).
-    // GoatCounter ayarlarında "Allow adding visitor counts on your website" açık olmalı; alınamazsa hiç görünmez.
+    // 👁 Ana sayfanın altındaki küçük sayaç: GoatCounter'dan "Bugün X · Toplam Y" (tekil varsa o, yoksa görüntüleme).
+    // Gün GoatCounter'a göre UTC'dir (Türkiye saatiyle 03.00–03.00); herkese açık sayaç saat kabul etmiyor (02.12.2026 kararı).
+    // GoatCounter ayarlarında "Allow adding visitor counts on your website" açık olmalı; toplam alınamazsa hiç görünmez.
     var sayac = document.querySelector("[data-sayac]");
     if (sayac && window.fetch) {
-      fetch("https://kuzeykampus.goatcounter.com/counter/TOTAL.json", { cache: "no-store" })
-        .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
-        .then(function (d) {
-          var say = function (v) { return parseInt(String(v == null ? "" : v).replace(/[^\d]/g, ""), 10) || 0; };
-          var n = say(d.count_unique) || say(d.count);   // tekil sayı yoksa ya da 0 gelirse toplam görüntüleme
-          if (!n) return;
-          sayac.querySelector("span").textContent = n.toLocaleString("tr-TR");
+      var gc = "https://kuzeykampus.goatcounter.com/counter/TOTAL.json";
+      var al = function (u) {
+        return fetch(u, { cache: "no-store" })
+          .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
+          .then(function (d) {
+            var say = function (v) { return parseInt(String(v == null ? "" : v).replace(/[^\d]/g, ""), 10) || 0; };
+            return say(d.count_unique) || say(d.count);   // tekil sayı yoksa ya da 0 gelirse toplam görüntüleme
+          });
+      };
+      var bugun = new Date().toISOString().slice(0, 10);   // UTC tarihi
+      Promise.all([al(gc), al(gc + "?start=" + bugun).catch(function () { return null; })])
+        .then(function (s) {
+          var toplam = s[0], gun = s[1];
+          if (!toplam) return;
+          var f = function (n) { return n.toLocaleString("tr-TR"); };
+          sayac.querySelector("span").textContent = (gun != null ? "Bugün " + f(gun) + " · " : "") + "Toplam " + f(toplam);
           sayac.hidden = false;
         }).catch(function () {});
     }
