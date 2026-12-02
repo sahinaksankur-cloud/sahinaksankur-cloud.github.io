@@ -963,3 +963,19 @@ body.calisiyor .canli-hatirlat { display: none !important; }
 .alt-sayi { display: inline-block; margin-left: 6px; min-width: 20px; padding: 0 6px; border-radius: 10px; background: #d9822b; color: #fff; font-size: 0.78rem; line-height: 20px; text-align: center; }
 .alt-sayi[hidden] { display: none; }
 .zor-yer[hidden], .serit[hidden] { display: none; }
+
+/* ⭐ Ana sayfa karşılaması (app.js → karsila): kısacık yıldızlar + 3 sn'lik küçük yazı; ekranı kaplamaz, tıklamayı engellemez */
+.karsila-yildizlar { position: fixed; inset: 0; z-index: 55; pointer-events: none; overflow: hidden; }
+.karsila-yildizlar span { position: absolute; color: #f5c542; opacity: 0; animation: karsila-yildiz 1.3s ease-out forwards; text-shadow: 0 0 8px rgba(245, 197, 66, 0.6); }
+@keyframes karsila-yildiz {
+  0% { opacity: 0; transform: translate(0, 20px) scale(0.4) rotate(0deg); }
+  30% { opacity: 1; transform: translate(calc(var(--dx) * 0.4), -10px) scale(1.1) rotate(40deg); }
+  100% { opacity: 0; transform: translate(var(--dx), -70px) scale(0.7) rotate(120deg); }
+}
+.karsila-yazi { position: fixed; left: 50%; top: 84px; z-index: 56; pointer-events: none; max-width: calc(100% - 32px); width: max-content;
+  background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 999px; padding: 10px 18px;
+  font-weight: 600; font-size: 0.95rem; text-align: center; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  opacity: 0; transform: translate(-50%, -8px); transition: opacity 0.4s ease, transform 0.4s ease; }
+.karsila-yazi.gorun { opacity: 1; transform: translate(-50%, 0); }
+@media (max-width: 600px) { .karsila-yazi { border-radius: 14px; font-size: 0.9rem; } }
+@media (prefers-reduced-motion: reduce) { .karsila-yazi { transition: none; } }

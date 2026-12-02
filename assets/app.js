@@ -555,10 +555,59 @@
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(tamam, function () { window.prompt("Linki kopyala:", url); });
       else window.prompt("Linki kopyala:", url);
     });
+    var sayac = document.querySelector("[data-sayac]");
+    // ⭐ Karşılama (sadece ana sayfa, [data-sayac] olan sayfa): kısacık yıldızlar + 3 sn'lik küçük yazı, sonra kaybolur.
+    // Aynı cihazda günde bir kez (kk-karsilama → gun). Bugünkü ya da toplam sayı 100'ün katındaysa yazı tebrik olur
+    // (her eşik cihazda bir kez: kk-karsilama → esik). Ekranı kaplamaz, tıklamayı engellemez; "hareketi azalt" açıksa yıldız yok.
+    var karsilandi = false;
+    var karsila = function (gun, toplam) {
+      if (karsilandi) return;
+      karsilandi = true;
+      var k = {};
+      try { k = JSON.parse(localStorage.getItem("kk-karsilama") || "{}") || {}; } catch (e) {}
+      var d = new Date();
+      var bugunYerel = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+      var f = function (n) { return n.toLocaleString("tr-TR"); };
+      var metin = null, esik = null;
+      if (gun && gun % 100 === 0) { esik = "g" + bugunYerel + ":" + gun; metin = "🎉 Bugün " + f(gun) + " kişiye ulaştık! Ders çalışmak için harika bir yerdesin."; }
+      else if (toplam && toplam % 100 === 0) { esik = "t" + toplam; metin = "🎉 Toplam " + f(toplam) + ". ziyaretçiye ulaştık! Ders çalışmak için harika bir yerdesin."; }
+      if (esik && k.esik === esik) metin = null;
+      if (!metin && k.gun !== bugunYerel) metin = "⭐ Ders çalışmak için harika bir yere geldin!";
+      if (!metin) return;
+      k.gun = bugunYerel;
+      if (esik) k.esik = esik;
+      try { localStorage.setItem("kk-karsilama", JSON.stringify(k)); } catch (e) {}
+      var azHareket = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (!azHareket) {
+        var kat = document.createElement("div");
+        kat.className = "karsila-yildizlar";
+        kat.setAttribute("aria-hidden", "true");
+        for (var i = 0; i < 18; i++) {
+          var y = document.createElement("span");
+          y.textContent = i % 3 ? "✦" : "⭐";
+          y.style.left = (5 + Math.random() * 90) + "%";
+          y.style.top = (20 + Math.random() * 50) + "%";
+          y.style.fontSize = (12 + Math.random() * 16) + "px";
+          y.style.animationDelay = (Math.random() * 0.35) + "s";
+          y.style.setProperty("--dx", (Math.random() * 80 - 40) + "px");
+          kat.appendChild(y);
+        }
+        document.body.appendChild(kat);
+        setTimeout(function () { kat.remove(); }, 1800);
+      }
+      var yazi = document.createElement("div");
+      yazi.className = "karsila-yazi";
+      yazi.setAttribute("role", "status");
+      yazi.textContent = metin;
+      document.body.appendChild(yazi);
+      setTimeout(function () { yazi.classList.add("gorun"); }, azHareket ? 0 : 500);
+      setTimeout(function () { yazi.classList.remove("gorun"); }, (azHareket ? 0 : 500) + 3000);
+      setTimeout(function () { yazi.remove(); }, (azHareket ? 0 : 500) + 3600);
+    };
+    if (sayac) setTimeout(function () { karsila(null, null); }, 2500);   // sayı geç gelirse karşılama beklemesin
     // 👁 Ana sayfanın altındaki küçük sayaç: GoatCounter'dan "Bugün X · Toplam Y" (tekil varsa o, yoksa görüntüleme).
     // Gün GoatCounter'a göre UTC'dir (Türkiye saatiyle 03.00–03.00); herkese açık sayaç saat kabul etmiyor (02.12.2026 kararı).
     // GoatCounter ayarlarında "Allow adding visitor counts on your website" açık olmalı; toplam alınamazsa hiç görünmez.
-    var sayac = document.querySelector("[data-sayac]");
     if (sayac && window.fetch) {
       var gc = "https://kuzeykampus.goatcounter.com/counter/TOTAL.json";
       var al = function (u) {
@@ -573,12 +622,13 @@
       Promise.all([al(gc), al(gc + "?start=" + bugun).catch(function () { return null; })])
         .then(function (s) {
           var toplam = s[0], gun = s[1];
+          karsila(gun, toplam);
           if (!toplam) return;
           var f = function (n) { return n.toLocaleString("tr-TR"); };
           sayac.querySelector("span").textContent = (gun != null ? "Bugün " + f(gun) + " · " : "") + "Toplam " + f(toplam);
           sayac.hidden = false;
-        }).catch(function () {});
-    }
+        }).catch(function () { karsila(null, null); });
+    } else if (sayac) karsila(null, null);
     // 💡 Biliyor muydun?: [data-ipucu] olan yere sitedeki bir özelliği tanıtan kısa satır (her açılışta rastgele, açılır pencere değil).
     // "sakla": o sayfada gösterilmez (öğrenci zaten oradadır; adı böyle başlayan sayfalar, "tam": sadece tam o sayfa). oyun.js test sonucunda KK_IPUCU.ciz() ile yeniler.
     var IPUCLARI = [
