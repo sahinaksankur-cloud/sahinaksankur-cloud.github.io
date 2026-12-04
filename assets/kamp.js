@@ -3,7 +3,7 @@
 // "Kendi saatinde çalış": 30 / 40 / 50 dk ders; 10 dk mola, iki kısa moladan sonra bir kez 20 dk uzun mola.
 // Mola bitince okul zili + tarayıcının sesiyle "Kuzey Kampüs. Molanız bitti…" (ses dosyası yok, Web Audio + speechSynthesis).
 // Ders sırasında ekran açılırsa "Ekranını kapat, çalışman bitmedi" uyarısı (Page Visibility).
-// Arka plan sesleri (su, yağmur, hafif müzik) Web Audio ile üretilir.
+// Arka plan sesleri (su, yağmur, kuşlar, hafif müzik) Web Audio ile üretilir.
 // Rapor ve ayarlar sadece bu cihazda: localStorage → kk-kamp-v1 { gun: { "2026-11-25": saniye }, hedef: [...], ayar, aktif }.
 // 🔥 Derse Isınma: seçilen konudan 5 soru (data/*.js ve oyun.js sayfa açıldıktan sonra yüklenir; puan Testler'e işlenir).
 (function () {
@@ -145,7 +145,7 @@
     if (navigator.vibrate) { try { navigator.vibrate([500, 250, 500, 250, 500]); } catch (e) { /* yok */ } }
   }
 
-  // Arka plan sesleri (bilgisayar / tablet): su, yağmur, hafif müzik
+  // Arka plan sesleri (bilgisayar / tablet): su, yağmur, kuşlar, hafif müzik
   var arka = null;
   function gurultu(c, tur) {
     var n = c.sampleRate * 4, buf = c.createBuffer(1, n, c.sampleRate), d = buf.getChannelData(0), son = 0, b = [0, 0, 0];
@@ -229,6 +229,33 @@
         i++;
       };
       cal(); zaman.push(setInterval(cal, 8000));
+    } else if (ayar.arka === "kus") {
+      // Kuş sesleri (04.12.2026, kullanıcı isteği): hafif rüzgâr + ara ara cıvıltılar. Üç tür: "cik cik" dizisi, uzun ıslık,
+      // hızlı ötüş; her biri farklı yerden (sağ/sol). Kayıt yok, Web Audio ile üretilir.
+      var r = gurultu(c, "pembe"), rlp = c.createBiquadFilter(), rg = c.createGain();
+      rlp.type = "lowpass"; rlp.frequency.value = 700; rg.gain.value = 0.25;
+      r.connect(rlp); rlp.connect(rg); rg.connect(g); r.start(); kaynak.push(r);
+      var civilti = function () {
+        var t = c.currentTime + Math.random() * 0.3, tur = Math.floor(Math.random() * 3);
+        var n = tur === 0 ? 2 + Math.floor(Math.random() * 4) : tur === 1 ? 1 : 3 + Math.floor(Math.random() * 5);
+        var pan = c.createStereoPanner ? c.createStereoPanner() : null;
+        if (pan) { pan.pan.value = Math.random() * 1.6 - 0.8; pan.connect(g); }
+        var hedef = pan || g, taban = 2600 + Math.random() * 1800;
+        for (var k = 0; k < n; k++) {
+          var o = c.createOscillator(), og = c.createGain(), v = c.createOscillator(), vg = c.createGain();
+          var b = t + k * (tur === 2 ? 0.07 : 0.16), d = tur === 1 ? 0.45 : (tur === 2 ? 0.05 : 0.1);
+          o.type = "sine";
+          if (tur === 1) {  // ıslık: yükselip alçalan
+            o.frequency.setValueAtTime(taban * 0.8, b); o.frequency.linearRampToValueAtTime(taban * 1.25, b + d * 0.4); o.frequency.linearRampToValueAtTime(taban * 0.7, b + d);
+          } else {           // cik: yukarıdan aşağı hızlı kayış
+            o.frequency.setValueAtTime(taban * 1.3, b); o.frequency.exponentialRampToValueAtTime(taban * 0.75, b + d);
+          }
+          v.frequency.value = tur === 1 ? 7 : 45; vg.gain.value = taban * (tur === 1 ? 0.03 : 0.06); v.connect(vg); vg.connect(o.frequency);
+          og.gain.setValueAtTime(0.0001, b); og.gain.exponentialRampToValueAtTime(0.12, b + 0.01); og.gain.exponentialRampToValueAtTime(0.0001, b + d);
+          o.connect(og); og.connect(hedef); o.start(b); o.stop(b + d + 0.02); v.start(b); v.stop(b + d + 0.02);
+        }
+      };
+      civilti(); zaman.push(setInterval(function () { if (Math.random() < 0.55) civilti(); }, 1400));
     }
     arka = { g: g, kaynak: kaynak, zaman: zaman };
   }
@@ -448,19 +475,22 @@
     setTimeout(function () { $("calis-kart").classList.remove("haber"); }, 4000);
   }
 
-  // ---- Ders sırasında ekran açılırsa ----
-  var gizlendi = 0;
+  // ---- Ders sırasında sayfadan çıkılırsa ----
+  // Kullanıcı kararı (04.12.2026): öğrenci ders sırasında siteden başka yere tıklar ya da başka sekmeye/uygulamaya geçerse
+  // yazı ANINDA çıkar (sayfaya döndüğünde zaten ekranda). Yazı açıkken sayfada herhangi bir yere dokunması onu kapatır.
+  function perdeGoster() {
+    if (!kayit.aktif || !dersteMi() || !$("ekran-perde").hidden) return;
+    var h = hal();
+    $("ekran-metin").textContent = "Bu dersin bitmesine yaklaşık " + K.dkYaz(h.kalan) + " var. Telefonunu kenara koy, kitabına dön. Molan geldiğinde zil çalacak.";
+    $("ekran-perde").hidden = false;
+  }
   document.addEventListener("visibilitychange", function () {
-    if (document.visibilityState === "hidden") { gizlendi = Date.now(); return; }
-    var once = gizlendi; gizlendi = 0;
-    if (!kayit.aktif) return;
-    ciz();
-    if (once && Date.now() - once > 1500 && dersteMi()) {
-      var h = hal();
-      $("ekran-metin").textContent = "Bu dersin bitmesine yaklaşık " + K.dkYaz(h.kalan) + " var. Telefonunu kenara koy, kitabına dön. Molan geldiğinde zil çalacak.";
-      $("ekran-perde").hidden = false;
-    }
+    if (document.visibilityState === "hidden") { perdeGoster(); return; }
+    if (kayit.aktif) ciz();
   });
+  window.addEventListener("blur", perdeGoster);
+  // Kapatma: düğme ya da sayfada herhangi bir yere dokunma (yakalama aşamasında; dokunulan şeyin kendi işi engellenmez)
+  document.addEventListener("pointerdown", function () { $("ekran-perde").hidden = true; }, true);
   $("ekran-tamam").addEventListener("click", function () { $("ekran-perde").hidden = true; });
 
   // ---- Kamp kartları ----
