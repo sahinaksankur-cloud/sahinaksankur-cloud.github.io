@@ -233,7 +233,7 @@
       // Kuş sesleri (04.12.2026, kullanıcı isteği): hafif rüzgâr + ara ara cıvıltılar. Üç tür: "cik cik" dizisi, uzun ıslık,
       // hızlı ötüş; her biri farklı yerden (sağ/sol). Kayıt yok, Web Audio ile üretilir.
       var r = gurultu(c, "pembe"), rlp = c.createBiquadFilter(), rg = c.createGain();
-      rlp.type = "lowpass"; rlp.frequency.value = 700; rg.gain.value = 0.25;
+      rlp.type = "lowpass"; rlp.frequency.value = 700; rg.gain.value = 0.4;
       r.connect(rlp); rlp.connect(rg); rg.connect(g); r.start(); kaynak.push(r);
       var civilti = function () {
         var t = c.currentTime + Math.random() * 0.3, tur = Math.floor(Math.random() * 3);
@@ -251,7 +251,7 @@
             o.frequency.setValueAtTime(taban * 1.3, b); o.frequency.exponentialRampToValueAtTime(taban * 0.75, b + d);
           }
           v.frequency.value = tur === 1 ? 7 : 45; vg.gain.value = taban * (tur === 1 ? 0.03 : 0.06); v.connect(vg); vg.connect(o.frequency);
-          og.gain.setValueAtTime(0.0001, b); og.gain.exponentialRampToValueAtTime(0.12, b + 0.01); og.gain.exponentialRampToValueAtTime(0.0001, b + d);
+          og.gain.setValueAtTime(0.0001, b); og.gain.exponentialRampToValueAtTime(0.28, b + 0.01); og.gain.exponentialRampToValueAtTime(0.0001, b + d);
           o.connect(og); og.connect(hedef); o.start(b); o.stop(b + d + 0.02); v.start(b); v.stop(b + d + 0.02);
         }
       };
