@@ -87,6 +87,8 @@
       var A = window.AudioContext || window.webkitAudioContext;
       if (!A) return null;
       try { ctx = new A(); } catch (e) { return null; }
+      // iPhone/iPad: sessiz anahtarı açıkken de çalsın (Safari 16.4+; yoksa geçilir)
+      try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) { /* yok */ }
     }
     if (ctx.state === "suspended") ctx.resume();
     return ctx;
@@ -155,7 +157,8 @@
     var src = c.createBufferSource(); src.buffer = buf; src.loop = true;
     return src;
   }
-  function arkaSiddet() { var v = (ayar.ses || 0) / 100; return v * v * 0.9; }
+  // Ses yüksekliği: %50 ≈ 0.35 (eskisi v² · 0.9 → %50'de 0.22, laptopta duyulmuyordu; 04.12.2026)
+  function arkaSiddet() { var v = (ayar.ses || 0) / 100; return Math.pow(v, 1.5); }
   function arkaDurdur() {
     if (!arka) return;
     arka.zaman.forEach(clearInterval);
@@ -167,7 +170,7 @@
   function pad(c, hedef, frekanslar, sure) {
     var t = c.currentTime;
     frekanslar.forEach(function (f, i) {
-      [["sine", 1, 0.05], ["triangle", 1.003, 0.018]].forEach(function (p) {
+      [["sine", 1, 0.09], ["triangle", 1.003, 0.03]].forEach(function (p) {
         var o = c.createOscillator(), g = c.createGain();
         o.type = p[0]; o.frequency.value = f * p[1];
         g.gain.setValueAtTime(0.0001, t);
@@ -181,7 +184,7 @@
   function nota(c, hedef, f, bas) {
     var o = c.createOscillator(), g = c.createGain(), t = c.currentTime + bas;
     o.type = "sine"; o.frequency.value = f;
-    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.035, t + 0.08); g.gain.exponentialRampToValueAtTime(0.0001, t + 3);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.08, t + 0.08); g.gain.exponentialRampToValueAtTime(0.0001, t + 3);
     o.connect(g); g.connect(hedef); o.start(t); o.stop(t + 3.1);
   }
   function arkaBaslat() {
@@ -216,8 +219,9 @@
       }, 90));
     } else if (ayar.arka === "muzik") {
       // Hafif müzik: yumuşak akorlar (Cmaj7 – Am7 – Fmaj7 – G6) ve ara ara tek notalar
-      var lpm = c.createBiquadFilter(); lpm.type = "lowpass"; lpm.frequency.value = 1600; lpm.connect(g);
-      var akorlar = [[130.81, 164.81, 196, 246.94], [110, 130.81, 164.81, 196], [87.31, 110, 130.81, 164.81], [98, 123.47, 146.83, 164.81]];
+      // Akorlar bir oktav yukarıda (262–494 Hz): laptop/telefon hoparlörü 200 Hz altını neredeyse vermiyor (04.12.2026)
+      var lpm = c.createBiquadFilter(); lpm.type = "lowpass"; lpm.frequency.value = 2600; lpm.connect(g);
+      var akorlar = [[261.63, 329.63, 392, 493.88], [220, 261.63, 329.63, 392], [174.61, 220, 261.63, 329.63], [196, 246.94, 293.66, 329.63]];
       var notalar = [523.25, 587.33, 659.25, 783.99, 880], i = 0;
       var cal = function () {
         pad(c, lpm, akorlar[i % 4], 9);
