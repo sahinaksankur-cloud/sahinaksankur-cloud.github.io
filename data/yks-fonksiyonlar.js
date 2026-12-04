@@ -10,8 +10,9 @@
   Y.sorular = Y.sorular || {}; Y.dogruYanlis = Y.dogruYanlis || [];
 
   var konular = [
-    { id: "yks-fonk-1", ad: "Fonksiyonlara Giriş", ust: "Fonksiyonlar · 1.1", sinav: "AYT", sinif: 10, baslik: "Fonksiyonlar", kitap: "lise/fonksiyonlar/1.1" }
-    // Bölüm 2–5 soruları yazılınca buraya eklenir (yks-fonk-2 … yks-fonk-5).
+    { id: "yks-fonk-1", ad: "Fonksiyonlara Giriş", ust: "Fonksiyonlar · 1.1", sinav: "AYT", sinif: 10, baslik: "Fonksiyonlar", kitap: "lise/fonksiyonlar/1.1" },
+    { id: "yks-fonk-2", ad: "Fonksiyonlarda Temel Özellikler", ust: "Fonksiyonlar · 1.2", sinav: "AYT", sinif: 10, kitap: "lise/fonksiyonlar/1.2" }
+    // Bölüm 3–5 soruları yazılınca buraya eklenir (yks-fonk-2 … yks-fonk-5).
   ];
 
   var sorular = {
@@ -61,6 +62,28 @@
         g: { x: [-2, 4], y: [-1, 4], p: [{ f: "x+2", a: -1, b: 1 }, { f: "x", a: 1, b: 3 }], bos: [[1, 3]], dolu: [[-1, 1], [1, 1], [3, 3]] } },
       { ders: "1.1.4", s: "Grafiği verilen f fonksiyonu için f(a) = 2 eşitliğini sağlayan kaç farklı a değeri vardır?", c: ["2", "1", "0"], a: "y = 2 doğrusu grafiği x = −2 ve x = 2'de keser.",
         g: { x: [-3, 3], y: [-3, 4], p: [{ f: "x*x-2", a: -2.4, b: 2.4 }] } }
+    ],
+
+    "yks-fonk-2": [
+      // ── 1.2.1 Fonksiyonlarda Değer Bulma ──
+      { ders: "1.2.1", s: "f(x) = 2x + 5 olduğuna göre f(x − 1) hangisidir?", c: ["2x + 3", "2x + 4", "x + 4"], a: "Kutuya x − 1 yazılır: 2(x − 1) + 5 = 2x − 2 + 5 = 2x + 3" },
+      { ders: "1.2.1", s: "f(x) = x² − 3x olduğuna göre f(−1) kaçtır?", c: ["4", "−2", "2"], a: "Bütün kutulara −1, parantezle: (−1)² − 3 · (−1) = 1 + 3 = 4" },
+      { ders: "1.2.1", s: "f(a) = b eşitliğinde a'ya ne ad verilir?", c: ["Ön görüntü", "Görüntü", "Değer kümesi"], a: "Makineye giren a ön görüntü, çıkan b görüntüdür." },
+      { ders: "1.2.1", s: "f(x) = 3x − 4 olduğuna göre 11'in ön görüntüsü kaçtır?", c: ["5", "29", "7"], a: "3x − 4 = 11 ⇒ 3x = 15 ⇒ x = 5. Yani f(5) = 11." },
+      { ders: "1.2.1", s: "f(x + 1) = 4x − 3 olduğuna göre f(3) kaçtır?", c: ["5", "9", "1"], a: "Ön görüntüler eşit: x + 1 = 3 ⇒ x = 2. f(3) = 4 · 2 − 3 = 5" },
+      { ders: "1.2.1", s: "f(2x) = 6x + 1 olduğuna göre f(8) kaçtır?", c: ["25", "49", "13"], a: "Ön görüntüler eşit: 2x = 8 ⇒ x = 4. f(8) = 6 · 4 + 1 = 25" },
+      { ders: "1.2.1", s: "f(2 − x) = x + 6 olduğuna göre f(5) kaçtır?", c: ["3", "11", "9"], a: "Ön görüntüler eşit: 2 − x = 5 ⇒ x = −3. f(5) = −3 + 6 = 3" },
+      { ders: "1.2.1", s: "f(x + 2) = 2x + 1 olduğuna göre f(x) hangisidir?", c: ["2x − 3", "2x + 5", "2x − 1"], a: "x + 2 = t ⇒ x = t − 2. f(t) = 2(t − 2) + 1 = 2t − 3, yani f(x) = 2x − 3" },
+
+      // ── 1.2.2 Tanım ve Görüntü Kümesi Bulma ──
+      { ders: "1.2.2", s: "f(x) = x³ − 2x + 7 fonksiyonunun tanım kümesi hangisidir?", c: ["ℝ", "ℝ − {0}", "[0, +∞)"], a: "Polinom fonksiyon: payda ya da kök yok, x yerine her sayı yazılabilir." },
+      { ders: "1.2.2", s: "f(x) = (x + 3)/(x − 5) fonksiyonunun tanım kümesi hangisidir?", c: ["ℝ − {5}", "ℝ − {−3}", "ℝ − {−3, 5}"], a: "Payda sıfır olamaz: x − 5 ≠ 0 ⇒ x ≠ 5. Payın sıfır olması sorun değildir." },
+      { ders: "1.2.2", s: "f(x) = √(x − 4) fonksiyonunun tanım kümesi hangisidir?", c: ["[4, +∞)", "(4, +∞)", "ℝ − {4}"], a: "Kökün içi negatif olamaz: x − 4 ≥ 0 ⇒ x ≥ 4 (4 dahil, √0 = 0)." },
+      { ders: "1.2.2", s: "f(x) = ∛(x − 1) fonksiyonunun tanım kümesi hangisidir?", c: ["ℝ", "[1, +∞)", "ℝ − {1}"], a: "Küp kökün içi negatif olabilir; x yerine her sayı yazılabilir." },
+      { ders: "1.2.2", s: "A = {0, 1, 2, 3} ve f : A → ℝ, f(x) = 2x − 1 olduğuna göre f(A) hangisidir?", c: ["{−1, 1, 3, 5}", "{1, 3, 5}", "{0, 1, 2, 3}"], a: "Elemanlar tek tek kutuya konur: −1, 1, 3, 5." },
+      { ders: "1.2.2", s: "f(x) = x² + 1 fonksiyonunun görüntü kümesi hangisidir?", c: ["[1, +∞)", "ℝ", "(1, +∞)"], a: "x² ≥ 0 ⇒ x² + 1 ≥ 1. En küçük sonuç x = 0 için 1'dir." },
+      { ders: "1.2.2", s: "f(x) = √(x − 2) + 3 fonksiyonunun görüntü kümesi hangisidir?", c: ["[3, +∞)", "[2, +∞)", "(3, +∞)"], a: "√(x − 2) ≥ 0 ⇒ √(x − 2) + 3 ≥ 3. En küçük sonuç x = 2 için 3'tür." },
+      { ders: "1.2.2", s: "f(x) = 7 sabit fonksiyonunun görüntü kümesi hangisidir?", c: ["{7}", "ℝ", "[7, +∞)"], a: "Sabit fonksiyondan hep aynı sonuç çıkar: görüntü kümesi {7}." }
     ]
   };
 
@@ -87,6 +110,19 @@
       ["1.1.4", "Grafikte boş nokta (○) grafiğe dahildir.", false, "Boş nokta dahil değildir; dolu nokta (●) dahildir."],
       ["1.1.4", "Bir çember fonksiyon grafiği değildir.", true],
       ["1.1.4", "Düşey doğru testinde y eksenine paralel doğrular çizilir.", true]
+    ],
+
+    "yks-fonk-2": [
+      ["1.2.1", "f(x) = x² − 3x kuralındaki bütün x'lerin yerine aynı girdi yazılır.", true],
+      ["1.2.1", "f(a) = b eşitliğinde b'ye ön görüntü denir.", false, "a ön görüntü, b görüntüdür."],
+      ["1.2.1", "f(x) = x² ise f(−3) = −9'dur.", false, "Negatif girdi parantezle yazılır: (−3)² = 9"],
+      ["1.2.1", "f(x + 3) = 2x verildiğinde f(5)'i bulmak için önce x + 3 = 5 yazılır.", true],
+      ["1.2.1", "f(x) = 4x + 1 ise f(x + 1) = 4x + 2'dir.", false, "f(x + 1) = 4(x + 1) + 1 = 4x + 5"],
+      ["1.2.2", "Polinom fonksiyonların tanım kümesi ℝ'dir.", true],
+      ["1.2.2", "f(x) = 1/x fonksiyonunun tanım kümesinde 0 vardır.", false, "Payda sıfır olamaz; tanım kümesi ℝ − {0}."],
+      ["1.2.2", "Küp kökün içi negatif olabilir.", true],
+      ["1.2.2", "f(x) = 3x + 1 fonksiyonunun görüntü kümesi ℝ'dir.", true],
+      ["1.2.2", "f(x) = x² − 2 fonksiyonunun görüntü kümesi [0, +∞)'dur.", false, "x² ≥ 0 ⇒ x² − 2 ≥ −2; görüntü kümesi [−2, +∞)."]
     ]
   };
 

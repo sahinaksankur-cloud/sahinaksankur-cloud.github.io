@@ -21,7 +21,7 @@ window.KK_KITAPLAR = {
               { no: "1.1.3", ad: "Tanım, Değer ve Görüntü Kümeleri" },
               { no: "1.1.4", ad: "Grafikten Fonksiyon Belirleme" }
             ] },
-            { no: "1.2", ad: "Fonksiyonlarda Temel Özellikler", testler: 2, dersler: [
+            { no: "1.2", ad: "Fonksiyonlarda Temel Özellikler", testler: 2, hizliTest: "yks-fonk-2", dersler: [
               { no: "1.2.1", ad: "Fonksiyonlarda Değer Bulma" },
               { no: "1.2.2", ad: "Tanım ve Görüntü Kümesi Bulma" }
             ] },
