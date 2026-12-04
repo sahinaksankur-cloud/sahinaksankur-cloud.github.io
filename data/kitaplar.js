@@ -53,7 +53,6 @@ window.KK_KITAPLAR = {
         }
       ]
     },
-    { id: "yks", ad: "YKS", ikon: "📘", kitaplar: [] },
     {
       id: "universite", ad: "Üniversite (Calculus)", kisa: "Üniversite", ikon: "🎓",
       kitaplar: [

@@ -1,5 +1,5 @@
 // 📘 Kitaplar sayfası (kitaplar.html). Veri: data/kitaplar.js (window.KK_KITAPLAR).
-// Raf sekmeleri (Lise · YKS · Üniversite) → kitap → bölüm → ders akordiyonu.
+// Raf sekmeleri (Lise · Üniversite; YKS rafı 04.12.2026 kullanıcı kararıyla kaldırıldı, eski #yks linki Lise'yi açar) → kitap → bölüm → ders akordiyonu.
 // Ders açılınca konu anlatımı PDF'i (app.js → KK_renderPdf); altında "Şimdi ne yapmak istersin?":
 // ✏️ Çalışma Soruları · ⚡ Hızlı Test · 🎥 Video · Sonraki ders. Bölümün sonunda tarama testleri.
 // Linkler: kitaplar.html#lise, #lise/fonksiyonlar/1.1.1 (ders), #lise/fonksiyonlar/1.1/test (bölüm testleri).
@@ -22,7 +22,6 @@
   function tire(no) { return no.replace(/\./g, "-"); }
 
   var YAKINDA = {
-    yks: "YKS kitapları hazırlanıyor. Şimdilik YKS sorularını <a href=\"oyun.html#yks\">Hızlı Test</a> sayfasında çözebilirsin.",
     universite: "Calculus kitabı hazırlanıyor. Şimdilik Calculus derslerine <a href=\"dersler.html\">Dersler</a> sayfasından ulaşabilirsin."
   };
 
