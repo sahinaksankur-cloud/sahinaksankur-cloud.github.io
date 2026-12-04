@@ -145,6 +145,8 @@
     });
   }
 
+  window.KK_renderPdf = renderPdf; // Kitaplar sayfası da kullanır (assets/kitaplar.js)
+
   function loadVideos() {
     var sources = [];
     if (CFG.sheetCsvUrl) sources.push(CFG.sheetCsvUrl);
