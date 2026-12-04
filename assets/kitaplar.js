@@ -22,7 +22,7 @@
   function tire(no) { return no.replace(/\./g, "-"); }
 
   var YAKINDA = {
-    yks: "YKS kitapları hazırlanıyor. Şimdilik YKS sorularını <a href=\"oyun.html#yks\">Testler</a> sayfasında çözebilirsin.",
+    yks: "YKS kitapları hazırlanıyor. Şimdilik YKS sorularını <a href=\"oyun.html#yks\">Hızlı Test</a> sayfasında çözebilirsin.",
     universite: "Calculus kitabı hazırlanıyor. Şimdilik Calculus derslerine <a href=\"dersler.html\">Dersler</a> sayfasından ulaşabilirsin."
   };
 
@@ -310,7 +310,8 @@
             : d >= n - 2 ? "İyi gidiyorsun. Kaçırdığın soruların konusuna anlatımdan bir kez daha bak."
             : "Konu anlatımına bir kez daha dön; sonra hızlı testi yeniden çöz.") +
           '</p><div class="oyun-dugmeler"><button type="button" class="btn primary" data-yeniden>🔁 Yeni 5 soru</button>' +
-          '<a class="btn" href="oyun.html#' + esc(ders.konu) + '">📝 Testler\'de bu bölümün testi</a></div>';
+          '<a class="btn" href="oyun.html#' + esc(ders.konu) + '">⚡ Hızlı Test sayfasında bu bölüm</a></div>' +
+          '<p class="kitap-not">Bu sorular Hızlı Test sayfasında da var; puanın ortak. Orada da önce görmediğin ve çözemediğin sorular gelir.</p>';
         son.hidden = false;
         son.querySelector("[data-yeniden]").addEventListener("click", function () { hizliTest(alan, kitap, ders); });
         kart.scrollIntoView({ block: "nearest" });

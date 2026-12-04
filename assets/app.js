@@ -636,12 +636,12 @@
     var IPUCLARI = [
       { m: 'Her gün sabah, öğle ve akşam <a href="kamp.html">🏕 Ders Çalışma Kampları</a> var: başka öğrencilerle aynı saatte ders çalış, molada zil çalsın.', sakla: "kamp", tam: true },
       { m: 'İngilizce\'de <a href="oyun.html#en-bolume-ozel">🎓 Bölüme Özel İngilizce</a> var: Calculus, Ekonomi, İşletme, Mühendislik, Psikoloji ve Siyaset Bilimi terimleri.' },
-      { m: 'Her gün <a href="canli.html">🔴 Canlı Yarışma</a> var: herkes aynı anda aynı soruları çözer. Saatleri Testler\'deki kırmızı şeritte.', sakla: "canli" },
-      { m: 'Testlerde kaçırdığın Calculus ve YKS soruları <a href="oyun.html#yks-zor">📌 Zorlandıklarım</a> destesinde toplanır; doğru yapınca desteden çıkar.' },
+      { m: 'Her gün <a href="canli.html">🔴 Canlı Yarışma</a> var: herkes aynı anda aynı soruları çözer. Saatleri Hızlı Test sayfasındaki kırmızı şeritte.', sakla: "canli" },
+      { m: 'Hızlı Test\'te kaçırdığın Calculus ve YKS soruları <a href="oyun.html#yks-zor">📌 Zorlandıklarım</a> destesinde toplanır; doğru yapınca desteden çıkar.' },
       { m: 'İngilizce\'de kaçırdığın kelimeler <a href="oyun.html#ingilizce">📌 Zorlandıklarım</a> destesinde toplanır; doğru yapınca desteden çıkar.' },
       { m: 'İngilizce kelimeleri <a href="oyun.html#ingilizce">✍️ klavyeyle yazarak</a> da çalışabilirsin; her grupta Boşluk, Ters yön ve Eş / Zıt testleri de var.' },
-      { m: 'Testler\'de <a href="oyun.html#almanca">🇩🇪 Almanca</a>, <a href="oyun.html#fransizca">🇫🇷 Fransızca</a> ve <a href="oyun.html#japonca">🇯🇵 Japonca</a> da var: Testler\'deki 🌍 Diller sekmesinden dilini seç. Kelimeleri sesiyle birlikte ezberle.' },
-      { m: 'Testler\'de <a href="oyun.html#yks">📘 YKS</a> sekmesi var: Temel Kavramlar\'ın bütün konuları, 🔁 Konu Tekrarı ve ⚡ Doğru / Yanlış.' },
+      { m: 'Hızlı Test\'te <a href="oyun.html#almanca">🇩🇪 Almanca</a>, <a href="oyun.html#fransizca">🇫🇷 Fransızca</a> ve <a href="oyun.html#japonca">🇯🇵 Japonca</a> da var: Hızlı Test\'teki 🌍 Diller sekmesinden dilini seç. Kelimeleri sesiyle birlikte ezberle.' },
+      { m: 'Hızlı Test\'te <a href="oyun.html#yks">📘 YKS</a> sekmesi var: Temel Kavramlar\'ın bütün konuları, 🔁 Konu Tekrarı ve ✅ Doğru / Yanlış.' },
       { m: 'Okulunun vize–final sınavını <a href="kampus.html">🏛 Kampüsün İçinden</a>\'den gönderebilirsin; okuluna özel hazırlık birlikte büyüyor.', sakla: "kampus" },
       { m: '🚩 Bir soruda hata görürsen cevaptan sonra çıkan "Hata bildir"e dokun; e-postan kendiliğinden hazırlanır.' },
       { m: 'Calculus derslerinin <a href="dersler.html">📚 videoları ve PDF notları</a> bir arada; her dersin notu videonun yanında.', sakla: "ders" }

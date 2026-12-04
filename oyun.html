@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Testler – Kuzey Kampüs</title>
+  <title>Hızlı Test – Kuzey Kampüs</title>
   <meta name="description" content="Calculus, YKS ve İngilizce kelime testleri. Kısa turlarla kendini dene, kelime kartlarıyla ezberle. Kayıt gerekmez.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=202612041052">
+  <link rel="stylesheet" href="assets/style.css?v=202612041107">
 </head>
 <body>
   <header class="topbar">
@@ -17,7 +17,7 @@
       <nav class="nav">
         <a href="dersler.html">Dersler</a>
         <a href="kitaplar.html">Kitaplar</a>
-        <a href="oyun.html" class="active">Testler</a>
+        <a href="oyun.html" class="active"><span class="nav-uzun3">Hızlı Test</span><span class="nav-kisa3">Test</span></a>
         <a href="kampus.html"><span class="nav-uzun">Kampüsün İçinden</span><span class="nav-kisa">Kampüs</span></a>
         <a href="makaleler.html">Makaleler</a>
         <a href="iletisim.html"><span class="nav-uzun2">Birebir Ders</span><span class="nav-kisa2">Birebir</span></a>
@@ -29,7 +29,7 @@
   <main class="wrap oyun">
     <section id="oyun-giris">
       <div class="hero oyun-hero">
-        <h1 id="oyun-ad">Testler</h1>
+        <h1 id="oyun-ad">Hızlı Test</h1>
         <p>Kendini test et. Kayıt yok, puanların sadece bu cihazda tutulur. <button type="button" class="kural-ac" data-kural-ac>ℹ️ Puanlar nasıl işler?</button></p>
       </div>
 
@@ -50,9 +50,9 @@
       <div id="panel-uni" role="tabpanel" aria-labelledby="sekme-uni">
       <div class="dil-secici alt-secici" id="uni-secici" role="group" aria-label="Test türü">
         <button type="button" data-alt="uni-hazirlik" aria-pressed="false">🧭 Hazırlık</button>
-        <button type="button" data-alt="uni-konu" aria-pressed="false">📝 Konu Testi</button>
+        <button type="button" data-alt="uni-konu" aria-pressed="false">⚡ Hızlı Test</button>
         <button type="button" data-alt="uni-tekrar" aria-pressed="false">🔁 Konu Tekrarı</button>
-        <button type="button" data-alt="uni-dy" aria-pressed="false">⚡ Doğru / Yanlış</button>
+        <button type="button" data-alt="uni-dy" aria-pressed="false">✅ Doğru / Yanlış</button>
         <button type="button" data-alt="uni-zor" aria-pressed="false">📌 Zorlandıklarım<span class="alt-sayi" data-zor-sayi="uni-zor"></span></button>
       </div>
       <div id="uni-zor" class="zor-yer" data-bolum="uni-zor" hidden></div>
@@ -63,13 +63,13 @@
       </section>
 
       <section class="serit" data-bolum="uni-konu uni-tekrar">
-        <div class="tur t1" id="uni-konu-tur"><h2>📝 Konu Testi</h2><p>Bir bölüm seç, o bölümün en temel kavramlarından 10 soru gelsin. Önce hiç görmediğin sorular, sonra çözemediklerin gelir.</p><span class="ozellik">10 soru · Thomas sırası</span></div>
+        <div class="tur t1" id="uni-konu-tur"><h2>⚡ Hızlı Test</h2><p>Bir bölüm seç, o bölümün en temel kavramlarından 10 soru gelsin. Önce hiç görmediğin sorular, sonra çözemediklerin gelir.</p><span class="ozellik">10 soru · Thomas sırası</span></div>
         <div class="tur t2" id="uni-tekrar-tur" hidden><h2>🔁 Konu Tekrarı</h2><p>İstediğin 3–5 bölümün kartına dokunarak seç, onlardan karışık 10 soru gelsin. En alttaki kart bütün bölümlerden karışık sorar.</p><span class="ozellik">10 soru · karma</span></div>
         <div class="secenekler konu-kartlar" id="uni-konular"></div>
       </section>
 
       <section class="serit" data-bolum="uni-dy">
-        <div class="tur t3"><h2>⚡ Doğru / Yanlış</h2><p>Temel bilgilerin yerinde mi? Düşünmeden bilmen gerekenler.</p><span class="ozellik">Her turda 5 ifade · her biri 5 sn</span></div>
+        <div class="tur t3"><h2>✅ Doğru / Yanlış</h2><p>Temel bilgilerin yerinde mi? Düşünmeden bilmen gerekenler.</p><span class="ozellik">Her turda 5 ifade · her biri 5 sn</span></div>
         <div class="secenekler" id="oyun-dy"></div>
       </section>
 
@@ -87,20 +87,20 @@
 
       <div id="panel-yks" role="tabpanel" aria-labelledby="sekme-yks" hidden>
       <div class="dil-secici alt-secici" id="yks-secici" role="group" aria-label="Test türü">
-        <button type="button" data-alt="yks-konu" aria-pressed="false">📝 Konu Testi</button>
+        <button type="button" data-alt="yks-konu" aria-pressed="false">⚡ Hızlı Test</button>
         <button type="button" data-alt="yks-tekrar" aria-pressed="false">🔁 Konu Tekrarı</button>
-        <button type="button" data-alt="yks-dy" aria-pressed="false">⚡ Doğru / Yanlış</button>
+        <button type="button" data-alt="yks-dy" aria-pressed="false">✅ Doğru / Yanlış</button>
         <button type="button" data-alt="yks-zor" aria-pressed="false">📌 Zorlandıklarım<span class="alt-sayi" data-zor-sayi="yks-zor"></span></button>
       </div>
       <div id="yks-zor" class="zor-yer" data-bolum="yks-zor" hidden></div>
       <section class="serit" data-bolum="yks-konu yks-tekrar">
-        <div class="tur t1" id="yks-konu-tur"><h2>📝 Konu Testi</h2><p>Bir konuyu seç, o konudan 10 soru gelsin. Önce hiç görmediğin sorular, sonra çözemediklerin gelir.</p><span class="ozellik">10 soru · TYT</span></div>
+        <div class="tur t1" id="yks-konu-tur"><h2>⚡ Hızlı Test</h2><p>Bir konuyu seç, o konudan 10 soru gelsin. Önce hiç görmediğin sorular, sonra çözemediklerin gelir.</p><span class="ozellik">10 soru · TYT</span></div>
         <div class="tur t2" id="yks-tekrar-tur" hidden><h2>🔁 Konu Tekrarı</h2><p>İstediğin 3–5 konunun kartına dokunarak seç, onlardan karışık 10 soru gelsin. En alttaki kart bütün konulardan karışık sorar.</p><span class="ozellik">10 soru · karma</span></div>
         <div class="secenekler konu-kartlar" id="yks-konular"></div>
       </section>
 
       <section class="serit" data-bolum="yks-dy">
-        <div class="tur t3"><h2>⚡ Doğru / Yanlış</h2><p>Kurallar ve sık yapılan hatalar. Düşünmeden bilmen gerekenler.</p><span class="ozellik">Her turda 5 ifade · her biri 5 sn</span></div>
+        <div class="tur t3"><h2>✅ Doğru / Yanlış</h2><p>Kurallar ve sık yapılan hatalar. Düşünmeden bilmen gerekenler.</p><span class="ozellik">Her turda 5 ifade · her biri 5 sn</span></div>
         <div class="secenekler" id="yks-dy"></div>
       </section>
 
@@ -239,7 +239,7 @@
         <p class="ipucu" id="oyun-ipucu" hidden></p>
         <p class="davet-satir" id="oyun-davet" hidden><span>Kuzey Kampüs büyüyor 🌱 Bir arkadaşını davet et, Canlı Yarışma'da birlikte yarışın.</span> <button type="button" class="davet-paylas" data-paylas="https://kuzeykampuscalculus.com/canli.html" data-paylas-metin="Kuzey Kampüs'te her gün Canlı Yarışma var. Gel, birlikte yarışalım!">📤 Paylaş</button><button type="button" class="davet-kapat" id="oyun-davet-kapat" aria-label="Kapat" title="Kapat">✕</button></p>
         <div class="oyun-dugmeler">
-          <button class="btn primary big" id="oyun-test-gec" type="button" hidden>📝 Konu Testine geç</button>
+          <button class="btn primary big" id="oyun-test-gec" type="button" hidden>⚡ Hızlı Test'e geç</button>
           <button class="btn primary big" id="oyun-tekrar" type="button">Tekrar oyna</button>
           <button class="btn big" id="oyun-konu-degis" type="button">Konu değiştir</button>
           <a class="btn big" id="oyun-ders-link" href="ders.html?liste=calc1">Konu anlatımını izle</a>
@@ -258,15 +258,15 @@
     </div>
   </footer>
 
-  <script src="assets/config.js?v=202612041052"></script>
-  <script src="assets/app.js?v=202612041052"></script>
-  <script src="data/sorular.js?v=202612041052"></script>
-  <script src="data/dogru-yanlis.js?v=202612041052"></script>
-  <script src="data/yks-sorular.js?v=202612041052"></script>
-  <script src="data/yks-fonksiyonlar.js?v=202612041052"></script>
-  <script src="data/ingilizce.js?v=202612041052"></script>
-  <script src="assets/oyun.js?v=202612041052"></script>
-  <script src="assets/canli-takvim.js?v=202612041052"></script>
+  <script src="assets/config.js?v=202612041107"></script>
+  <script src="assets/app.js?v=202612041107"></script>
+  <script src="data/sorular.js?v=202612041107"></script>
+  <script src="data/dogru-yanlis.js?v=202612041107"></script>
+  <script src="data/yks-sorular.js?v=202612041107"></script>
+  <script src="data/yks-fonksiyonlar.js?v=202612041107"></script>
+  <script src="data/ingilizce.js?v=202612041107"></script>
+  <script src="assets/oyun.js?v=202612041107"></script>
+  <script src="assets/canli-takvim.js?v=202612041107"></script>
   <!-- Ziyaretçi sayımı: GoatCounter (çerezsiz, kişisel veri yok; yerelde saymaz) -->
   <script data-goatcounter="https://kuzeykampus.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>

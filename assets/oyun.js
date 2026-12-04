@@ -917,7 +917,7 @@
         "10 soruluk testlerde hepsini doğru yaparsan: " + bonusYazi() + ".",
         "Hız bonusu: soru başına ortalama kaç saniye erken bitirdiysen o kadar puan (12 saniyelik soruyu 9 saniyede çözersen +3).",
         "Bonus, o turda en az bir yeni puan aldıysan eklenir. Bir konunun bütün sorularını çözdüysen kutlama yapılır ama bonus eklenmez.",
-        "⚡ Doğru / Yanlış'ta ve 📌 Zorlandıklarım'da bonus yok."
+        "✅ Doğru / Yanlış'ta ve 📌 Zorlandıklarım'da bonus yok."
       ]) +
       b("⏱ Süre ve seviye", [
         "Seviye sadece süreyi değiştirir, sorular aynıdır: " + sureler + ". Grafikli sorularda " + ek + " saniye ek süre var.",
@@ -930,7 +930,7 @@
         "Hepsini çözünce çözdüğün sorular yine gelir ama artık puan getirmez."
       ]) +
       b("⚡ Puan getirmeyenler", [
-        "⚡ Doğru / Yanlış turları ve 📇 kelime kartları puan getirmez; hızlı tekrar ve ezber içindir. Doğru / Yanlış'ta en iyi skorun kaydedilir; kaçırdığın ifadeler sonraki turda önce gelir.",
+        "✅ Doğru / Yanlış turları ve 📇 kelime kartları puan getirmez; hızlı tekrar ve ezber içindir. Doğru / Yanlış'ta en iyi skorun kaydedilir; kaçırdığın ifadeler sonraki turda önce gelir.",
         "🔴 Canlı Yarışma'da gördüğün sorular, süre bitince normal puanına işlenir (orada bonus yok)."
       ]) +
       b("📱 Kayıt", [
@@ -1099,7 +1099,7 @@
     dy.id = id; dy.liste = karistir(liste); dy.i = 0; dy.puan = 0; dy.seri = 0; dy.enSeri = 0; dy.kacan = [];
     var d = dyId(id);
     var b = BOLUMLER.filter(function (x) { return String(x.no) === d; })[0];
-    $("dy-ad").textContent = "⚡ " + (d === "yks" ? "YKS · Temel Kavramlar" : d === "tum" ? "Tüm bölümler" : "Bölüm " + d);
+    $("dy-ad").textContent = "✅ " + (d === "yks" ? "YKS · Temel Kavramlar" : d === "tum" ? "Tüm bölümler" : "Bölüm " + d);
     $("dy-sn").textContent = (DY && DY.sure) || 5;
     dyCiz();
     goster("dy-soru");
@@ -1169,11 +1169,11 @@
     yaz(kayit);
     var d = dyId(dy.id), so = (DY && DY.sonuc) || {};
     var b = BOLUMLER.filter(function (x) { return String(x.no) === d; })[0];
-    $("oyun-sonuc-baslik").textContent = "⚡ " + (d === "yks" ? "YKS · Temel Kavramlar" : d === "tum" ? "Tüm bölümler" : "Bölüm " + d + (b ? " · " + b.ad : ""));
+    $("oyun-sonuc-baslik").textContent = "✅ " + (d === "yks" ? "YKS · Temel Kavramlar" : d === "tum" ? "Tüm bölümler" : "Bölüm " + d + (b ? " · " + b.ad : ""));
     $("oyun-sonuc-puan").textContent = p;
     $("oyun-sonuc-toplam").textContent = n;
     var mesaj = p === n ? so.tam : p >= n * 0.8 ? so.iyi : p >= n * 0.6 ? so.orta : so.zayif;
-    if (d === "tum" || d === "yks") mesaj = mesaj.replace(/ ?Şimdi.*$| ?sonra Konu Testi'ne geç\.| ?Konu Testi'ne geçmeden önce bölümün derslerine dön\./, "");
+    if (d === "tum" || d === "yks") mesaj = mesaj.replace(/ ?Şimdi.*$| ?sonra Hızlı Test'e geç\.| ?Hızlı Test'e geçmeden önce bölümün derslerine dön\./, "");
     $("oyun-sonuc-mesaj").textContent = mesaj;
     $("oyun-rekor").textContent = "🔥 En uzun seri: " + dy.enSeri + (yeniRekor && eski != null ? " · Yeni rekor! (Önceki en iyi: " + eski + ")" : "");
     var liste = $("oyun-kacan");
@@ -1183,17 +1183,17 @@
           '<p class="c"><strong>' + (k.q.d ? "Doğru" : "Yanlış") + ".</strong>" +
           (!k.q.d && k.q.n ? " Doğrusu: " + k.q.n : "") +
           (k.neden === "sure" ? ' <span class="etiket">süre doldu</span>' : "") + "</p>" +
-          '<p class="hata-satir">' + hataLink(k.q, $("dy-ad").textContent.replace(/^⚡ /, "Doğru / Yanlış · ")) + "</p></div>";
+          '<p class="hata-satir">' + hataLink(k.q, $("dy-ad").textContent.replace(/^✅ /, "Doğru / Yanlış · ")) + "</p></div>";
       }).join("");
       liste.hidden = false;
     } else { liste.hidden = true; }
     $("oyun-test-gec").hidden = d === "tum" || d === "yks";
-    $("oyun-test-gec").textContent = "📝 Konu Testine geç";
-    $("oyun-tekrar-not").innerHTML = "⚡ Doğru / Yanlış turları toplam puanına eklenmez; hızlı tekrar içindir. En iyi skorun ve serin kaydedilir." + (dy.kacan.length ? " Kaçırdığın " + dy.kacan.length + " ifade sonraki turda önce gelecek." : "");
+    $("oyun-test-gec").textContent = "⚡ Hızlı Test'e geç";
+    $("oyun-tekrar-not").innerHTML = "✅ Doğru / Yanlış turları toplam puanına eklenmez; hızlı tekrar içindir. En iyi skorun ve serin kaydedilir." + (dy.kacan.length ? " Kaçırdığın " + dy.kacan.length + " ifade sonraki turda önce gelecek." : "");
     $("oyun-tekrar-not").hidden = false;
     $("oyun-tekrar").classList.add("primary");
     $("oyun-test-gec").setAttribute("data-hedef", "bolum-" + d);
-    $("oyun-tekrar").textContent = "⚡ Yeni ifadelerle tekrar";
+    $("oyun-tekrar").textContent = "✅ Yeni ifadelerle tekrar";
     $("oyun-tekrar").hidden = false;
     $("oyun-tekrar").classList.toggle("primary", d === "tum" || d === "yks");
     $("oyun-tekrar").setAttribute("data-hedef", dy.id);

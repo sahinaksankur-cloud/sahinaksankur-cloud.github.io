@@ -1049,3 +1049,7 @@ body.calisiyor .canli-hatirlat { display: none !important; }
 .hizli-sonraki { justify-self: start; }
 .hizli-sonuc { display: grid; gap: 8px; }
 .hizli-sonuc p { margin: 0; }
+
+/* Menü: "Hızlı Test" dar ekranda "Test" */
+.nav-kisa3 { display: none; }
+@media (max-width: 359px) { .nav-uzun3 { display: none; } .nav-kisa3 { display: inline; } }

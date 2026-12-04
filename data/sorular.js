@@ -4,7 +4,7 @@
 
 window.KK_OYUN = {
   // Oyunun adı: sayfa başlığında görünür. Değiştirmek için sadece burayı düzenleyin.
-  ad: "Testler",
+  ad: "Hızlı Test",
 
   // Konular: yeni bir konu (ör. lise, ortaokul) eklemek için buraya bir satır ve aşağıda aynı id ile bir soru listesi ekleyin.
   konular: [
@@ -28,7 +28,7 @@ window.KK_OYUN = {
   // 📝 Konu Testi (Üniversite): Thomas'ın bölümleri. Her chapter testi, b alanı o chapter'a ait sorulardan
   // (mümkünse her alt bölümden birer tane) bolumSoruSayisi soru seçer. Sorusu olmayan chapter kartta "Yakında" görünür.
   // ad: Türkçe ad (kartta büyük), en: Thomas'taki İngilizce başlık (kartta küçük).
-  bolumBaslik: "Konu Testi",
+  bolumBaslik: "Hızlı Test",
   bolumSoruSayisi: 10,
   bolumler: [
     { no: 1, ad: "Fonksiyonlar", en: "Functions", aciklama: "Fonksiyonlar ve grafikleri, bileşke ve kaydırma, trigonometrik fonksiyonlar.", ders: "ders.html?liste=calc1#v=bIExBypymfg" },
