@@ -1038,3 +1038,14 @@ body.calisiyor .canli-hatirlat { display: none !important; }
 @media (max-width: 600px) { .nav-uzun2 { display: none; } .nav-kisa2 { display: inline; } }
 @media (max-width: 420px) { .nav { gap: 6px; font-size: 0.84rem; } }
 @media (max-width: 370px) { .nav { gap: 3px; } }
+/* ⚡ Hızlı Test (Kitaplar → ders) */
+.hizli-kart { padding: 18px; }
+.hizli-ust { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; color: var(--muted); font-size: 0.9rem; }
+.hizli-ust strong { color: var(--text); }
+.hizli-soru { display: grid; gap: 14px; }
+.hizli-soru .oyun-metin { font-size: clamp(1.1rem, 4vw, 1.35rem); }
+.hizli-dy { display: block; font-size: 0.8rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+.hizli-dy-secenek { grid-template-columns: 1fr 1fr; }
+.hizli-sonraki { justify-self: start; }
+.hizli-sonuc { display: grid; gap: 8px; }
+.hizli-sonuc p { margin: 0; }

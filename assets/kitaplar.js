@@ -72,7 +72,9 @@
       kitap.bolumler.length + " bölüm · " + dersSay + " ders · " + testSay + " tarama testi</span></summary>" +
       (kitap.aciklama ? '<p class="kitap-aciklama">' + esc(kitap.aciklama) + "</p>" : "");
     var tum = [];  // sıralı ders listesi ("Sonraki ders" için)
-    kitap.bolumler.forEach(function (b) { b.dersler.forEach(function (ders) { tum.push(ders); }); });
+    kitap.bolumler.forEach(function (b) {
+      b.dersler.forEach(function (ders) { if (b.hizliTest && kitap.hizliDosya) ders.konu = b.hizliTest; tum.push(ders); });
+    });
 
     kitap.bolumler.forEach(function (b, bi) {
       var bd = document.createElement("details");
@@ -121,10 +123,12 @@
         window.KK_renderPdf(alan.firstChild, url, '<div class="pdf-loading">PDF açılamadı. Sayfayı yenilemeyi dene.</div>');
         sonra.innerHTML = sonraCiz(tur);
       } else if (tur === "test") {
-        alan.innerHTML = ders.test
-          ? '<div class="kitap-kutu"><p>Bu dersin hızlı testi Testler sayfasında: doğru/yanlış ve 3 şıklı kısa sorular.</p><a class="btn primary" href="' + esc(ders.test) + '">⚡ Hızlı teste git</a></div>'
-          : '<div class="kitap-kutu"><strong>⚡ Hızlı test yakında</strong><p>Bu dersin doğru/yanlış ve 3 şıklı kısa soruları hazırlanıyor. O zamana kadar çalışma sorularını çözebilirsin.</p></div>';
         sonra.innerHTML = sonraCiz(tur);
+        if (!ders.konu) {
+          alan.innerHTML = '<div class="kitap-kutu"><strong>⚡ Hızlı test yakında</strong><p>Bu dersin doğru/yanlış ve 3 şıklı kısa soruları hazırlanıyor. O zamana kadar çalışma sorularını çözebilirsin.</p></div>';
+        } else {
+          hizliTest(alan, kitap, ders);
+        }
       } else if (tur === "video") {
         alan.innerHTML = ders.video
           ? '<div class="kitap-kutu"><p>Bu dersin videosu YouTube kanalımızda.</p><a class="btn primary" href="' + esc(ders.video) + '" target="_blank" rel="noopener">🎥 Videoyu izle</a></div>'
@@ -138,7 +142,7 @@
       var h = '<p class="kders-sonra-baslik">' + baslik + '</p><div class="kders-secenekler">';
       ["anlatim", "calisma", "test", "video"].forEach(function (t) {
         if (t === tur) return;
-        var yakinda = (t === "test" && !ders.test) || (t === "video" && !ders.video);
+        var yakinda = (t === "test" && !ders.konu) || (t === "video" && !ders.video);
         var ad = t === "anlatim" ? "Konu anlatımına dön" : t === "calisma" ? "Çalışma sorularını çöz" : t === "test" ? "Hızlı test çöz" : "Videoyu izle";
         h += '<button type="button" class="kders-secenek' + (yakinda ? " yakinda" : "") + '" data-git="' + t + '">' +
           '<span class="ikon">' + SEC[t].ikon + "</span><span>" + ad + (yakinda ? "<small>yakında</small>" : "") + "</span></button>";
@@ -208,6 +212,114 @@
       history.replaceState(null, "", "#" + d.getAttribute("data-yol"));
     });
     return d;
+  }
+
+  // ---------- ⚡ Hızlı Test ----------
+  // Testler'in kodu (assets/oyun.js → KK_ARAC) ve soru dosyaları sadece ilk Hızlı Test açılınca yüklenir.
+  // Turda o dersten 5 soru: 3 tane 3 şıklı + 2 Doğru/Yanlış (yoksa hepsi şıklı). Sıra Testler'deki gibi:
+  // önce hiç görülmemiş, sonra kaçırılmış, en son çözülmüş sorular. Cevaplar Testler'in puanına işlenir (kk-oyun-v1).
+  var HIZLI_SAYI = 5, HIZLI_DY = 2;
+  var yuklenen = {};
+  function betik(dosya) {
+    if (yuklenen[dosya]) return yuklenen[dosya];
+    var v = /\?v=[^"'&]*/.exec((document.querySelector('script[src*="assets/kitaplar.js"]') || {}).src || "");
+    yuklenen[dosya] = new Promise(function (ok, hata) {
+      var sc = document.createElement("script");
+      sc.src = dosya + (v ? v[0] : ""); sc.onload = ok;
+      sc.onerror = function () { delete yuklenen[dosya]; hata(); };
+      document.body.appendChild(sc);
+    });
+    return yuklenen[dosya];
+  }
+  function oyunYukle(kitap) {
+    // Sıra önemli: soru dosyaları oyun.js'ten önce (oyun.js açılırken onları okur).
+    return betik("data/sorular.js").then(function () { return betik(kitap.hizliDosya); })
+      .then(function () { return betik("assets/oyun.js"); })
+      .then(function () { if (!window.KK_ARAC || !window.KK_OYUN) throw new Error("yok"); });
+  }
+  function karistir(a) {
+    a = a.slice();
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function hizliSec(ders) {
+    var A = window.KK_ARAC, O = window.KK_OYUN, Y = window.KK_YKS || {};
+    var c = (A.oku().cevap) || {};
+    var durum = function (q) { var x = c[A.anahtar(q)]; return !x ? 0 : x[0] === 0 ? 1 : 2; };  // 0 yeni, 1 kaçırılmış, 2 çözülmüş
+    var sirala = function (l) { return karistir(l).sort(function (a, b) { return durum(a) - durum(b); }); };
+    var mc = sirala((O.sorular[ders.konu] || []).filter(function (q) { return q.ders === ders.no; }));
+    var dy = sirala((Y.dogruYanlis || []).filter(function (q) { return q.k === ders.konu && q.ders === ders.no; }))
+      .map(function (q) { return { s: q.s, c: q.d ? ["Doğru", "Yanlış"] : ["Yanlış", "Doğru"], a: q.n || "", dy: true, k: q.k }; });
+    var nDy = Math.min(HIZLI_DY, dy.length), nMc = Math.min(HIZLI_SAYI - nDy, mc.length);
+    nDy = Math.min(dy.length, HIZLI_SAYI - nMc);
+    return karistir(mc.slice(0, nMc).concat(dy.slice(0, nDy)));
+  }
+  function hizliTest(alan, kitap, ders) {
+    alan.innerHTML = '<div class="kitap-kutu"><p>⚡ Sorular yükleniyor…</p></div>';
+    oyunYukle(kitap).then(function () {
+      var A = window.KK_ARAC, tur = { sorular: hizliSec(ders), i: 0, dogru: 0 };
+      if (!tur.sorular.length) {
+        alan.innerHTML = '<div class="kitap-kutu"><strong>⚡ Hızlı test yakında</strong><p>Bu dersin soruları hazırlanıyor.</p></div>';
+        return;
+      }
+      alan.innerHTML = '<div class="oyun-kart hizli-kart">' +
+        '<div class="hizli-ust"><strong>⚡ Hızlı Test · ' + esc(ders.no) + '</strong><span class="hizli-sira"></span></div>' +
+        '<div class="hizli-soru"><p class="oyun-metin"></p><div class="oyun-secenekler"></div>' +
+        '<p class="oyun-aciklama" hidden></p><button type="button" class="btn primary hizli-sonraki" hidden></button></div>' +
+        '<div class="hizli-sonuc" hidden></div></div>';
+      var kart = alan.firstChild, $ = function (s) { return kart.querySelector(s); };
+      function ciz() {
+        var q = tur.sorular[tur.i];
+        $(".hizli-sira").textContent = (tur.i + 1) + " / " + tur.sorular.length;
+        $(".oyun-metin").innerHTML = (q.dy ? '<span class="hizli-dy">Doğru mu, yanlış mı?</span>' : "") + A.soruHtml(q);
+        var sira = q.dy ? (q.c[0] === "Doğru" ? [0, 1] : [1, 0]) : karistir(q.c.map(function (m, i) { return i; }));
+        $(".oyun-secenekler").className = "oyun-secenekler" + (q.dy ? " hizli-dy-secenek" : "");
+        $(".oyun-secenekler").innerHTML = sira.map(function (i) {
+          return '<button type="button" class="oyun-secenek" data-i="' + i + '">' + A.bicim(q.c[i]) + "</button>";
+        }).join("");
+        $(".oyun-aciklama").hidden = true; $(".hizli-sonraki").hidden = true;
+      }
+      $(".oyun-secenekler").addEventListener("click", function (e) {
+        var b = e.target.closest("[data-i]");
+        if (!b || b.disabled) return;
+        var q = tur.sorular[tur.i], dogru = b.getAttribute("data-i") === "0";
+        Array.prototype.forEach.call(this.querySelectorAll("button"), function (x) {
+          x.disabled = true;
+          if (x.getAttribute("data-i") === "0") x.classList.add("dogru");
+        });
+        if (!dogru) b.classList.add("yanlis");
+        A.cal(dogru ? "dogru" : "yanlis");
+        A.cevapYaz(q, dogru);
+        if (dogru) tur.dogru++;
+        var ac = $(".oyun-aciklama");
+        ac.className = "oyun-aciklama " + (dogru ? "iyi" : "kotu");
+        ac.innerHTML = (dogru ? "✓ Doğru! " : "✗ Doğrusu: " + A.bicim(q.c[0]) + ". ") + (q.a ? A.bicim(q.a) : "") + " " + A.hataLink(q, "Hızlı Test " + ders.no);
+        ac.hidden = false;
+        var s = $(".hizli-sonraki");
+        s.textContent = tur.i + 1 < tur.sorular.length ? "Sonraki soru →" : "Sonucu gör →";
+        s.hidden = false;
+      });
+      $(".hizli-sonraki").addEventListener("click", function () {
+        tur.i++;
+        if (tur.i < tur.sorular.length) { ciz(); kart.scrollIntoView({ block: "nearest" }); return; }
+        var n = tur.sorular.length, d = tur.dogru;
+        $(".hizli-soru").hidden = true;
+        var son = $(".hizli-sonuc");
+        son.innerHTML = '<p class="oyun-sonuc-puan"><strong>' + d + "</strong> / " + n + "</p><p>" +
+          (d === n ? "Harika! Bu dersi anlamışsın. Çalışma sorularıyla pekiştir ya da sonraki derse geç."
+            : d >= n - 2 ? "İyi gidiyorsun. Kaçırdığın soruların konusuna anlatımdan bir kez daha bak."
+            : "Konu anlatımına bir kez daha dön; sonra hızlı testi yeniden çöz.") +
+          '</p><div class="oyun-dugmeler"><button type="button" class="btn primary" data-yeniden>🔁 Yeni 5 soru</button>' +
+          '<a class="btn" href="oyun.html#' + esc(ders.konu) + '">📝 Testler\'de bu bölümün testi</a></div>';
+        son.hidden = false;
+        son.querySelector("[data-yeniden]").addEventListener("click", function () { hizliTest(alan, kitap, ders); });
+        kart.scrollIntoView({ block: "nearest" });
+      });
+      A.sesBaglam();
+      ciz();
+    }).catch(function () {
+      alan.innerHTML = '<div class="kitap-kutu"><strong>Sorular yüklenemedi.</strong><p>Sayfayı yenileyip yeniden dene.</p></div>';
+    });
   }
 
   // Aynı anda tek ders açık kalsın (PDF görüntüleyici tek).

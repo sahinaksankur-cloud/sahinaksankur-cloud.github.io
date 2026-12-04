@@ -1,9 +1,11 @@
 // 📘 Kitaplar sayfasının veri dosyası (kitaplar.html, assets/kitaplar.js).
 // Yeni kitap = bu dosyaya ekleme; sayfa koduna dokunulmaz.
-// PDF'ler ayrı depoda: sahinaksankur-cloud/kitap → https://kuzeykampuscalculus.com/kitap/
+// PDF'ler bu depoda: kitap/ → https://kuzeykampuscalculus.com/kitap/
 // Dosya adları kendiliğinden çıkar: <taban><klasor>/<ders no, noktalar tire>-anlatim.pdf | -calisma.pdf,
 // bölüm testi: <klasor>/<bölüm no>-test-<n>.pdf  (ör. lise/fonksiyonlar/1-1-1-anlatim.pdf, 1-1-test-2.pdf)
-// Ders alanları: video = YouTube linki (boşsa "yakında"), test = Testler'deki hızlı test linki (boşsa "yakında").
+// Ders alanları: video = YouTube linki (boşsa "yakında").
+// ⚡ Hızlı Test: kitapta hizliDosya (soru dosyası), bölümde hizliTest (Testler'deki konu id); sorular dersin no'suyla (ders alanı) seçilir.
+// Bölümde hizliTest yoksa o bölümün derslerinde Hızlı Test "yakında" görünür.
 window.KK_KITAPLAR = {
   taban: "/kitap/",
   raflar: [
@@ -11,9 +13,9 @@ window.KK_KITAPLAR = {
       id: "lise", ad: "Lise", ikon: "🏫",
       kitaplar: [
         {
-          id: "fonksiyonlar", ad: "Fonksiyonlar", klasor: "lise/fonksiyonlar",
+          id: "fonksiyonlar", ad: "Fonksiyonlar", klasor: "lise/fonksiyonlar", hizliDosya: "data/yks-fonksiyonlar.js",
           bolumler: [
-            { no: "1.1", ad: "Fonksiyonlara Giriş", testler: 2, dersler: [
+            { no: "1.1", ad: "Fonksiyonlara Giriş", testler: 2, hizliTest: "yks-fonk-1", dersler: [
               { no: "1.1.1", ad: "Fonksiyon Kavramı ve Tanımı" },
               { no: "1.1.2", ad: "Fonksiyon Olma Şartları" },
               { no: "1.1.3", ad: "Tanım, Değer ve Görüntü Kümeleri" },
