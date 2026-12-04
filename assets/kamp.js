@@ -288,12 +288,12 @@
 
   // ---- Başlatma / bitirme ----
   function kisiselBasla() {
-    sesKilidiAc();
+    sesKilidiAc(); bildirimIzni();
     kayit.aktif = { tur: "kisisel", sure: ayar.sure, faz: "ders", fazBas: simdi(), dersNo: 1, kisa: 0, toplam: 0, bas: simdi() };
     yaz(); haberVerildi = false; ekranGoster(); arkaBaslat();
   }
   function kampaKatil(anahtar) {
-    sesKilidiAc();
+    sesKilidiAc(); bildirimIzni();
     kayit.aktif = { tur: "kamp", kamp: anahtar, katil: simdi() };
     yaz(); ekranGoster(); arkaBaslat();
   }
@@ -477,12 +477,66 @@
 
   // ---- Ders sırasında sayfadan çıkılırsa ----
   // Kullanıcı kararı (04.12.2026): öğrenci ders sırasında siteden başka yere tıklar ya da başka sekmeye/uygulamaya geçerse
-  // yazı ANINDA çıkar (sayfaya döndüğünde zaten ekranda). Yazı açıkken sayfada herhangi bir yere dokunması onu kapatır.
+  // sayfadaki yazı ANINDA çıkar (sayfaya döndüğünde zaten ekranda); açıkken sayfada herhangi bir yere dokunması onu kapatır.
+  // Ayrıca (izin verdiyse) ekranın köşesinde birkaç saniyelik bildirim: "📖 Ders çalışıyorum" / "🎥 Ders videosu izliyorum".
+  // Düğmeye basınca bildirim kapanır, öğrenci bulunduğu yerde kalır (video durmaz); cevap verdiyse sayfadaki yazı da kapanır.
+  // "Video izliyorum" → o ders bitene kadar ne bildirim ne yazı. Düğmeler Chrome/Edge'de; Safari'de bildirim düğmesiz
+  // (tıklayınca kapanır); iPhone'da site ana ekrana eklenmediyse bildirim yok, yalnız yazı. Bildirim sessiz (video bölünmesin).
+  function dersAnahtar() {
+    var a = kayit.aktif, h = hal();
+    if (!a || !h || h.faz !== "ders") return "";
+    return a.tur === "kisisel" ? "k" + a.fazBas : "b" + h.blok.bas;
+  }
+  function sessizMi() { return !!kayit.aktif && kayit.aktif.sessiz === dersAnahtar() && kayit.aktif.sessiz !== ""; }
   function perdeGoster() {
-    if (!kayit.aktif || !dersteMi() || !$("ekran-perde").hidden) return;
+    if (!kayit.aktif || !dersteMi() || sessizMi() || !$("ekran-perde").hidden || izinSoruluyor) return;
     var h = hal();
     $("ekran-metin").textContent = "Bu dersin bitmesine yaklaşık " + K.dkYaz(h.kalan) + " var. Telefonunu kenara koy, kitabına dön. Molan geldiğinde zil çalacak.";
     $("ekran-perde").hidden = false;
+    bildirimGoster(h);
+  }
+  var swKayit = null, izinSoruluyor = false, sonBildirim = 0;
+  var bildirimVar = "Notification" in window;
+  if (bildirimVar && "serviceWorker" in navigator) {
+    navigator.serviceWorker.register("kamp-sw.js", { scope: "./kamp-bildirim/" }).then(function (r) { swKayit = r; }).catch(function () { /* yoksa düğmesiz */ });
+    navigator.serviceWorker.addEventListener("message", function (e) {
+      if (!e.data || e.data.tur !== "kamp-bildirim") return;
+      bildirimCevap(e.data.cevap);
+    });
+    if (navigator.serviceWorker.startMessages) navigator.serviceWorker.startMessages();
+  }
+  function bildirimIzni() {
+    if (!bildirimVar || Notification.permission !== "default") return;
+    izinSoruluyor = true;
+    try {
+      var p = Notification.requestPermission(function () { izinSoruluyor = false; });
+      if (p && p.then) p.then(function () { izinSoruluyor = false; }, function () { izinSoruluyor = false; });
+    } catch (e) { izinSoruluyor = false; }
+    setTimeout(function () { izinSoruluyor = false; }, 15000);
+  }
+  function bildirimCevap(cevap) {
+    if (!kayit.aktif) return;
+    if (cevap === "video") { kayit.aktif.sessiz = dersAnahtar(); yaz(); }
+    $("ekran-perde").hidden = true;
+  }
+  function bildirimGoster(h) {
+    if (!bildirimVar || Notification.permission !== "granted" || Date.now() - sonBildirim < 20000) return;
+    sonBildirim = Date.now();
+    var baslik = "📖 Dersin sürüyor", govde = "Bu dersin bitmesine yaklaşık " + K.dkYaz(h.kalan) + " var.";
+    var ayar2 = { body: govde, tag: "kamp-ders", silent: true, renotify: false };
+    var kapat = function (getir) { setTimeout(function () { getir().then(function (l) { l.forEach(function (n) { n.close(); }); }).catch(function () {}); }, 8000); };
+    if (swKayit && swKayit.showNotification) {
+      ayar2.actions = [{ action: "ders", title: "📖 Ders çalışıyorum" }, { action: "video", title: "🎥 Ders videosu izliyorum" }];
+      swKayit.showNotification(baslik, ayar2).then(function () {
+        kapat(function () { return swKayit.getNotifications({ tag: "kamp-ders" }); });
+      }).catch(function () { /* gösterilemedi */ });
+    } else {
+      try {
+        var n = new Notification(baslik, ayar2);
+        n.onclick = function () { n.close(); bildirimCevap("tik"); };
+        setTimeout(function () { n.close(); }, 8000);
+      } catch (e) { /* yok */ }
+    }
   }
   document.addEventListener("visibilitychange", function () {
     if (document.visibilityState === "hidden") { perdeGoster(); return; }
