@@ -25,7 +25,7 @@ window.KK_KITAPLAR = {
               { no: "1.2.1", ad: "Fonksiyonlarda Değer Bulma" },
               { no: "1.2.2", ad: "Tanım ve Görüntü Kümesi Bulma" }
             ] },
-            { no: "1.3", ad: "Fonksiyon Türleri", testler: 3, dersler: [
+            { no: "1.3", ad: "Fonksiyon Türleri", testler: 3, hizliTest: "yks-fonk-3", dersler: [
               { no: "1.3.1", ad: "Birebir Fonksiyon" },
               { no: "1.3.2", ad: "Örten ve İçine Fonksiyon" },
               { no: "1.3.3", ad: "Birim Fonksiyon" },
@@ -35,7 +35,7 @@ window.KK_KITAPLAR = {
               { no: "1.3.7", ad: "Mutlak Değer Fonksiyonu" },
               { no: "1.3.8", ad: "Tek ve Çift Fonksiyonlar" }
             ] },
-            { no: "1.4", ad: "Fonksiyonlarda İşlemler", testler: 2, dersler: [
+            { no: "1.4", ad: "Fonksiyonlarda İşlemler", testler: 2, hizliTest: "yks-fonk-4", dersler: [
               { no: "1.4.1", ad: "Fonksiyonlarda Dört İşlem" },
               { no: "1.4.2", ad: "Bileşke Fonksiyon" },
               { no: "1.4.3", ad: "Ters Fonksiyon" }
