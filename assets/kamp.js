@@ -170,7 +170,7 @@
   function pad(c, hedef, frekanslar, sure) {
     var t = c.currentTime;
     frekanslar.forEach(function (f, i) {
-      [["sine", 1, 0.09], ["triangle", 1.003, 0.03]].forEach(function (p) {
+      [["sine", 1, 0.2], ["triangle", 1.003, 0.065]].forEach(function (p) {
         var o = c.createOscillator(), g = c.createGain();
         o.type = p[0]; o.frequency.value = f * p[1];
         g.gain.setValueAtTime(0.0001, t);
@@ -184,7 +184,7 @@
   function nota(c, hedef, f, bas) {
     var o = c.createOscillator(), g = c.createGain(), t = c.currentTime + bas;
     o.type = "sine"; o.frequency.value = f;
-    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.08, t + 0.08); g.gain.exponentialRampToValueAtTime(0.0001, t + 3);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.16, t + 0.08); g.gain.exponentialRampToValueAtTime(0.0001, t + 3);
     o.connect(g); g.connect(hedef); o.start(t); o.stop(t + 3.1);
   }
   function arkaBaslat() {
@@ -219,7 +219,7 @@
       }, 90));
     } else if (ayar.arka === "muzik") {
       // Hafif müzik: yumuşak akorlar (Cmaj7 – Am7 – Fmaj7 – G6) ve ara ara tek notalar
-      // Akorlar bir oktav yukarıda (262–494 Hz): laptop/telefon hoparlörü 200 Hz altını neredeyse vermiyor (04.12.2026)
+      // Su/yağmurla aynı seviye (≈ −21 dBFS, %50). Akorlar bir oktav yukarıda (262–494 Hz): laptop/telefon hoparlörü 200 Hz altını neredeyse vermiyor (04.12.2026)
       var lpm = c.createBiquadFilter(); lpm.type = "lowpass"; lpm.frequency.value = 2600; lpm.connect(g);
       var akorlar = [[261.63, 329.63, 392, 493.88], [220, 261.63, 329.63, 392], [174.61, 220, 261.63, 329.63], [196, 246.94, 293.66, 329.63]];
       var notalar = [523.25, 587.33, 659.25, 783.99, 880], i = 0;
