@@ -10,10 +10,10 @@
   Y.sorular = Y.sorular || {}; Y.dogruYanlis = Y.dogruYanlis || [];
 
   var konular = [
-    { id: "yks-fonk-1", ad: "Fonksiyonlara Giriş", ust: "📘 Kitaptan · 1.1", sinav: "AYT", sinif: 10, baslik: "Fonksiyonlar", kitap: "lise/fonksiyonlar/1.1" },
-    { id: "yks-fonk-2", ad: "Fonksiyonlarda Temel Özellikler", ust: "📘 Kitaptan · 1.2", sinav: "AYT", sinif: 10, kitap: "lise/fonksiyonlar/1.2" },
-    { id: "yks-fonk-3", ad: "Fonksiyon Türleri", ust: "📘 Kitaptan · 1.3", sinav: "AYT", sinif: 10, kitap: "lise/fonksiyonlar/1.3" },
-    { id: "yks-fonk-4", ad: "Fonksiyonlarda İşlemler", ust: "📘 Kitaptan · 1.4", sinav: "AYT", sinif: 10, kitap: "lise/fonksiyonlar/1.4" }
+    { id: "yks-fonk-1", ad: "Fonksiyonlara Giriş", ust: "📘 Kitaptan · 1.1", sinav: "AYT", sinif: 10, baslik: "Fonksiyonlar", kitap: "ayt/fonksiyonlar/1.1" },
+    { id: "yks-fonk-2", ad: "Fonksiyonlarda Temel Özellikler", ust: "📘 Kitaptan · 1.2", sinav: "AYT", sinif: 10, kitap: "ayt/fonksiyonlar/1.2" },
+    { id: "yks-fonk-3", ad: "Fonksiyon Türleri", ust: "📘 Kitaptan · 1.3", sinav: "AYT", sinif: 10, kitap: "ayt/fonksiyonlar/1.3" },
+    { id: "yks-fonk-4", ad: "Fonksiyonlarda İşlemler", ust: "📘 Kitaptan · 1.4", sinav: "AYT", sinif: 10, kitap: "ayt/fonksiyonlar/1.4" }
     // Bölüm 5 soruları yazılınca buraya eklenir (yks-fonk-5).
   ];
 

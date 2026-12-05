@@ -1,8 +1,8 @@
 // 📘 Kitaplar sayfası (kitaplar.html). Veri: data/kitaplar.js (window.KK_KITAPLAR).
-// Raf sekmeleri (Lise · Üniversite; YKS rafı 04.12.2026 kullanıcı kararıyla kaldırıldı, eski #yks linki Lise'yi açar) → kitap → bölüm → ders akordiyonu.
+// Raf sekmeleri (TYT · AYT · Üniversite; 05.12.2026 kullanıcı: Lise rafı TYT (Sayılar) ve AYT (Fonksiyonlar) diye ikiye ayrıldı; eski #lise ve #yks linkleri AYT'yi açar) → kitap → bölüm → ders akordiyonu.
 // Ders açılınca konu anlatımı PDF'i (app.js → KK_renderPdf); altında "Şimdi ne yapmak istersin?":
 // ✏️ Çalışma Soruları · ⚡ Hızlı Test · 🎥 Video · Sonraki ders. Bölümün sonunda tarama testleri.
-// Linkler: kitaplar.html#lise, #lise/fonksiyonlar/1.1.1 (ders), #lise/fonksiyonlar/1.1/test (bölüm testleri).
+// Linkler: kitaplar.html#tyt, #tyt/sayilar/1.1.1 (ders), #ayt/fonksiyonlar/1.1/test (bölüm testleri).
 // Cihazda sadece son açılan raf hatırlanır (localStorage "kk-kitap-v1").
 (function () {
   "use strict";
@@ -330,7 +330,7 @@
     raflar.querySelectorAll("details.kders[open]").forEach(function (x) { if (x !== acik) x.open = false; });
   }
 
-  // Yol: "lise/fonksiyonlar/1.1.1" ya da "lise/fonksiyonlar/1.1/test"
+  // Yol: "ayt/fonksiyonlar/1.1.1" ya da "tyt/sayilar/1.1/test"
   function ac(yol) {
     var p = yol.split("/");
     rafSec(p[0], false);
@@ -348,7 +348,7 @@
   raflar.addEventListener("contextmenu", function (e) { if (e.target.closest(".kitap-pdf")) e.preventDefault(); });
 
   // ---------- Açılış ----------
-  var h = decodeURIComponent(location.hash.slice(1));
+  var h = decodeURIComponent(location.hash.slice(1)).replace(/^(lise|yks)(?=\/|$)/, "ayt");  // eski linkler
   var rafVar = function (id) { return V.raflar.some(function (r) { return r.id === id; }); };
   if (h && rafVar(h.split("/")[0])) {
     if (h.indexOf("/") < 0 || !ac(h)) rafSec(h.split("/")[0], false);

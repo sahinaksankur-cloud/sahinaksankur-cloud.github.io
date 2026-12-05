@@ -10,7 +10,42 @@ window.KK_KITAPLAR = {
   taban: "/kitap/",
   raflar: [
     {
-      id: "lise", ad: "Lise", ikon: "🏫",
+      id: "tyt", ad: "TYT · Temel Matematik", kisa: "TYT", ikon: "📗",
+      kitaplar: [
+        {
+          id: "sayilar", ad: "Sayılar", klasor: "lise/sayilar",
+          bolumler: [
+            { no: "1.1", ad: "Rakamlar", testler: 1, dersler: [
+              { no: "1.1.1", ad: "Rakamlar" }
+            ] },
+            { no: "1.2", ad: "Doğal Sayılar", testler: 1, dersler: [
+              { no: "1.2.1", ad: "Doğal Sayılar" }
+            ] },
+            { no: "1.3", ad: "Tam Sayılar", testler: 1, dersler: [
+              { no: "1.3.1", ad: "Tam Sayılar ve Sayı Doğrusu" },
+              { no: "1.3.2", ad: "Tam Sayılarda Dört İşlem" }
+            ] },
+            { no: "1.4", ad: "Rasyonel Sayılar", testler: 2, dersler: [
+              { no: "1.4.1", ad: "Kesir Nedir?" },
+              { no: "1.4.2", ad: "Kesir Türleri ve Karşılaştırma" },
+              { no: "1.4.3", ad: "Kesirlerde Dört İşlem" }
+            ] },
+            { no: "1.5", ad: "Ondalık Sayılar", testler: 2, dersler: [
+              { no: "1.5.1", ad: "Ondalık Sayılar Nedir?" },
+              { no: "1.5.2", ad: "Ondalık Sayılarda Dört İşlem" },
+              { no: "1.5.3", ad: "Devirli Ondalık Sayılar" }
+            ] },
+            { no: "1.6", ad: "Reel Sayılar", testler: 2, dersler: [
+              { no: "1.6.1", ad: "İrrasyonel Sayılar" },
+              { no: "1.6.2", ad: "Reel Sayılar" },
+              { no: "1.6.3", ad: "Tanımsız İfadeler" }
+            ] }
+          ]
+        }
+      ]
+    },
+    {
+      id: "ayt", ad: "AYT · İleri Matematik", kisa: "AYT", ikon: "📘",
       kitaplar: [
         {
           id: "fonksiyonlar", ad: "Fonksiyonlar", klasor: "lise/fonksiyonlar", hizliDosya: "data/yks-fonksiyonlar.js",
