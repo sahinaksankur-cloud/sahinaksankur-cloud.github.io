@@ -4,7 +4,7 @@
 // Dosya adları kendiliğinden çıkar: <taban><klasor>/<ders no, noktalar tire>-anlatim.pdf | -calisma.pdf,
 // bölüm testi: <klasor>/<bölüm no>-test-<n>.pdf  (ör. lise/fonksiyonlar/1-1-1-anlatim.pdf, 1-1-test-2.pdf)
 // Ders alanları: video = YouTube linki (boşsa "yakında"); calisma: false = dersin çalışma soruları yok ("yakında").
-// ⚡ Hızlı Test: kitapta hizliDosya (soru dosyası), bölümde hizliTest (Testler'deki konu id); sorular dersin no'suyla (ders alanı) seçilir.
+// ⚡ Hızlı Test: kitapta hizliDosya (soru dosyası), bölümde hizliTest (Testler'deki konu id ya da birkaç konu id dizisi); sorular dersin no'suyla (ders alanı) seçilir.
 // Bölümde hizliTest yoksa o bölümün derslerinde Hızlı Test "yakında" görünür.
 window.KK_KITAPLAR = {
   taban: "/kitap/",
@@ -13,29 +13,29 @@ window.KK_KITAPLAR = {
       id: "tyt", ad: "TYT · Temel Matematik", kisa: "TYT", ikon: "📗",
       kitaplar: [
         {
-          id: "sayilar", ad: "Sayılar", klasor: "lise/sayilar",
+          id: "sayilar", ad: "Sayılar", klasor: "lise/sayilar", hizliDosya: "data/yks-sorular.js",
           bolumler: [
-            { no: "1.1", ad: "Rakamlar", testler: 1, dersler: [
+            { no: "1.1", ad: "Rakamlar", testler: 1, hizliTest: "yks-rakam", dersler: [
               { no: "1.1.1", ad: "Rakamlar" }
             ] },
-            { no: "1.2", ad: "Doğal Sayılar", testler: 1, dersler: [
+            { no: "1.2", ad: "Doğal Sayılar", testler: 1, hizliTest: "yks-dogal", dersler: [
               { no: "1.2.1", ad: "Doğal Sayılar" }
             ] },
-            { no: "1.3", ad: "Tam Sayılar", testler: 1, dersler: [
+            { no: "1.3", ad: "Tam Sayılar", testler: 1, hizliTest: "yks-tam", dersler: [
               { no: "1.3.1", ad: "Tam Sayılar ve Sayı Doğrusu" },
               { no: "1.3.2", ad: "Tam Sayılarda Dört İşlem" }
             ] },
-            { no: "1.4", ad: "Rasyonel Sayılar", testler: 2, dersler: [
+            { no: "1.4", ad: "Rasyonel Sayılar", testler: 2, hizliTest: ["yks-rasyonel", "yks-kesir"], dersler: [
               { no: "1.4.1", ad: "Kesir Nedir?" },
               { no: "1.4.2", ad: "Kesir Türleri ve Karşılaştırma" },
               { no: "1.4.3", ad: "Kesirlerde Dört İşlem" }
             ] },
-            { no: "1.5", ad: "Ondalık Sayılar", testler: 2, dersler: [
+            { no: "1.5", ad: "Ondalık Sayılar", testler: 2, hizliTest: "yks-ondalik", dersler: [
               { no: "1.5.1", ad: "Ondalık Sayılar Nedir?" },
               { no: "1.5.2", ad: "Ondalık Sayılarda Dört İşlem" },
               { no: "1.5.3", ad: "Devirli Ondalık Sayılar" }
             ] },
-            { no: "1.6", ad: "Reel Sayılar", testler: 2, dersler: [
+            { no: "1.6", ad: "Reel Sayılar", testler: 2, hizliTest: ["yks-irrasyonel", "yks-reel", "yks-tanimsiz"], dersler: [
               { no: "1.6.1", ad: "İrrasyonel Sayılar" },
               { no: "1.6.2", ad: "Reel Sayılar" },
               { no: "1.6.3", ad: "Tanımsız İfadeler" }

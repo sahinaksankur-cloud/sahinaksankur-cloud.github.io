@@ -235,7 +235,9 @@
   }
   function oyunYukle(kitap) {
     // Sıra önemli: soru dosyaları oyun.js'ten önce (oyun.js açılırken onları okur).
-    return betik("data/sorular.js").then(function () { return betik(kitap.hizliDosya); })
+    // yks-sorular.js her zaman önce (KK_YKS'yi kurar); kitabın kendi dosyası (ör. yks-fonksiyonlar.js) ona ekler — oyun.html ile aynı sıra.
+    return betik("data/sorular.js").then(function () { return betik("data/yks-sorular.js"); })
+      .then(function () { return kitap.hizliDosya === "data/yks-sorular.js" ? null : betik(kitap.hizliDosya); })
       .then(function () { return betik("assets/oyun.js"); })
       .then(function () { if (!window.KK_ARAC || !window.KK_OYUN) throw new Error("yok"); });
   }
@@ -249,8 +251,9 @@
     var c = (A.oku().cevap) || {};
     var durum = function (q) { var x = c[A.anahtar(q)]; return !x ? 0 : x[0] === 0 ? 1 : 2; };  // 0 yeni, 1 kaçırılmış, 2 çözülmüş
     var sirala = function (l) { return karistir(l).sort(function (a, b) { return durum(a) - durum(b); }); };
-    var mc = sirala((O.sorular[ders.konu] || []).filter(function (q) { return q.ders === ders.no; }));
-    var dy = sirala((Y.dogruYanlis || []).filter(function (q) { return q.k === ders.konu && q.ders === ders.no; }))
+    var konular = [].concat(ders.konu);  // bölümde bir konu ya da birkaç konu (ör. 1.6: irrasyonel, reel, tanımsız)
+    var mc = sirala(konular.reduce(function (t, k) { return t.concat(O.sorular[k] || []); }, []).filter(function (q) { return q.ders === ders.no; }));
+    var dy = sirala((Y.dogruYanlis || []).filter(function (q) { return konular.indexOf(q.k) >= 0 && q.ders === ders.no; }))
       .map(function (q) { return { s: q.s, c: q.d ? ["Doğru", "Yanlış"] : ["Yanlış", "Doğru"], a: q.n || "", dy: true, k: q.k }; });
     var nDy = Math.min(HIZLI_DY, dy.length), nMc = Math.min(HIZLI_SAYI - nDy, mc.length);
     nDy = Math.min(dy.length, HIZLI_SAYI - nMc);
@@ -312,7 +315,7 @@
             : d >= n - 2 ? "İyi gidiyorsun. Kaçırdığın soruların konusuna anlatımdan bir kez daha bak."
             : "Konu anlatımına bir kez daha dön; sonra hızlı testi yeniden çöz.") +
           '</p><div class="oyun-dugmeler"><button type="button" class="btn primary" data-yeniden>🔁 Yeni 5 soru</button>' +
-          '<a class="btn" href="oyun.html#' + esc(ders.konu) + '">⚡ Hızlı Test sayfasında bu bölüm</a></div>' +
+          '<a class="btn" href="oyun.html#' + esc([].concat(ders.konu)[0]) + '">⚡ Hızlı Test sayfasında bu bölüm</a></div>' +
           '<p class="kitap-not">Bu sorular Hızlı Test sayfasında da var; puanın ortak. Orada da önce görmediğin ve çözemediğin sorular gelir.</p>';
         son.hidden = false;
         son.querySelector("[data-yeniden]").addEventListener("click", function () { hizliTest(alan, kitap, ders); });
