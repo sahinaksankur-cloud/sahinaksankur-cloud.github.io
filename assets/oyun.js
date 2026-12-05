@@ -564,6 +564,15 @@
   var SESLER = {
     // Saat tıkırtısı: kısa, tok bir "tik" (her saniyede bir)
     tik: function (c) { ton(c, 1500, 0, 0.05, "square", 0.08); ton(c, 900, 0, 0.08, "sine", 0.15); },
+    // Şık seçme: ufak, yumuşak bir "tık" (fare tıkı gibi)
+    secim: function (c) {
+      var n = Math.floor(c.sampleRate * 0.025), buf = c.createBuffer(1, n, c.sampleRate), d = buf.getChannelData(0);
+      for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 4);
+      var src = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(), t0 = c.currentTime;
+      src.buffer = buf; f.type = "bandpass"; f.frequency.value = 2500; f.Q.value = 1.5; g.gain.value = 0.9;
+      src.connect(f); f.connect(g); g.connect(c.destination); src.start(t0);
+      ton(c, 1800, 0, 0.03, "sine", 0.06);
+    },
     // Sayfa çevirme: süzgeçten geçen kısa bir hışırtı
     sayfa: function (c) {
       var n = Math.floor(c.sampleRate * 0.35), buf = c.createBuffer(1, n, c.sampleRate), d = buf.getChannelData(0);

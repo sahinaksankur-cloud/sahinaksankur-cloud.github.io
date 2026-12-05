@@ -241,6 +241,7 @@
     if (!aktif || YAYIN || ekran.faz !== "soru") return;
     var y = aktif.y, o = kayitAl(y), i = ekran.i;
     if (o.r.s[i] != null) return;               // ilk dokunuş geçerli
+    A.cal("secim");
     o.r.s[i] = j; o.r.g[i] = 1;
     kayitYaz(y, o);
     if (!y.deneme) seriGuncelle();
@@ -519,6 +520,7 @@
     if (pratik.secilen !== undefined) return;
     var q = pratik.p.adim[pratik.i].q;
     pratik.secilen = j;
+    if (j != null) A.cal("secim");
     if (j === 0) pratik.dogru++; else pratik.kacan.push({ q: q, sure: j == null });
     A.cevapYaz(q, j === 0);
     if (j != null) isaretle(j);
