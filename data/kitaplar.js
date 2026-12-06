@@ -145,6 +145,29 @@ window.KK_KITAPLAR = {
               { no: "3.6.2", ad: "Kökleri Verilen Denklemi Kurma" }
             ] }
           ]
+        },
+        {
+          id: "parabol", ad: "Parabol", klasor: "lise/parabol",
+          bolumler: [
+            { no: "4.1", ad: "Parabol Nedir?", testler: 2, dersler: [
+              { no: "4.1.1", ad: "y = ax² Grafikleri" },
+              { no: "4.1.2", ad: "Parabolde Öteleme" },
+              { no: "4.1.3", ad: "Tepe Noktası ve Tam Kareye Tamamlama" }
+            ] },
+            { no: "4.2", ad: "Parabolün Grafiği", testler: 2, dersler: [
+              { no: "4.2.1", ad: "Eksenleri Kestiği Noktalar" },
+              { no: "4.2.2", ad: "Grafik Çizme ve Okuma" }
+            ] },
+            { no: "4.3", ad: "Parabolün Denklemini Yazma", testler: 1, dersler: [
+              { no: "4.3.1", ad: "Parabolün Denklemini Yazma" }
+            ] },
+            { no: "4.4", ad: "Parabol ve Doğru", testler: 1, dersler: [
+              { no: "4.4.1", ad: "Parabol ile Doğrunun Durumu" }
+            ] },
+            { no: "4.5", ad: "En Büyük ve En Küçük Değer", testler: 1, dersler: [
+              { no: "4.5.1", ad: "En Büyük ve En Küçük Değer Problemleri" }
+            ] }
+          ]
         }
       ]
     },
