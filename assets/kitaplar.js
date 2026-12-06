@@ -1,5 +1,5 @@
 // 📘 Kitaplar sayfası (kitaplar.html). Veri: data/kitaplar.js (window.KK_KITAPLAR).
-// Raf sekmeleri (TYT · AYT · Üniversite; 05.12.2026 kullanıcı: Lise rafı TYT (Sayılar) ve AYT (Fonksiyonlar) diye ikiye ayrıldı; eski #lise ve #yks linkleri AYT'yi açar) → kitap → bölüm → ders akordiyonu.
+// Üst sekmeler Lise · Üniversite (06.12.2026); Lise'nin altında alt sekmeler TYT · AYT. Raf sekmeleri ( 05.12.2026 kullanıcı: Lise rafı TYT (Sayılar) ve AYT (Fonksiyonlar) diye ikiye ayrıldı; eski #lise ve #yks linkleri AYT'yi açar) → kitap → bölüm → ders akordiyonu.
 // Ders açılınca konu anlatımı PDF'i (app.js → KK_renderPdf); altında "Şimdi ne yapmak istersin?":
 // ✏️ Çalışma Soruları · ⚡ Hızlı Test · 🎥 Video · Sonraki ders. Bölümün sonunda tarama testleri.
 // Linkler: kitaplar.html#tyt, #tyt/sayilar/1.1.1 (ders), #ayt/fonksiyonlar/1.1/test (bölüm testleri).
@@ -25,21 +25,48 @@
     universite: "Calculus kitabı hazırlanıyor. Şimdilik Calculus derslerine <a href=\"dersler.html\">Dersler</a> sayfasından ulaşabilirsin."
   };
 
-  // ---------- Sekmeler ve raflar ----------
+  // ---------- Üst sekmeler (Lise · Üniversite), alt sekmeler (TYT · AYT) ve raflar ----------
+  var USTLER = V.ustler || {};
+  function ustId(raf) { return raf.ust || raf.id; }
+  var ustSira = [];
+  V.raflar.forEach(function (raf) { if (ustSira.indexOf(ustId(raf)) < 0) ustSira.push(ustId(raf)); });
+
+  ustSira.forEach(function (u) {
+    var ilk = V.raflar.filter(function (r) { return ustId(r) === u; })[0];
+    var bilgi = USTLER[u] || { ad: ilk.kisa || ilk.ad, ikon: ilk.ikon };
+    var b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("role", "tab");
+    b.id = "ust-" + u;
+    b.innerHTML = bilgi.ikon + " " + esc(bilgi.ad);
+    b.addEventListener("click", function () {
+      var son = (kayitOku().alt || {})[u];
+      rafSec(son && rafVar(son) && ustId(rafBul(son)) === u ? son : ilk.id, true);
+    });
+    sekmeler.appendChild(b);
+  });
+
+  var altSekmeler = document.createElement("div");
+  altSekmeler.className = "sekmeler alt-sekmeler";
+  altSekmeler.setAttribute("role", "tablist");
+  altSekmeler.setAttribute("aria-label", "Lise kitapları");
+  sekmeler.parentNode.insertBefore(altSekmeler, raflar);
+
   V.raflar.forEach(function (raf, i) {
     var b = document.createElement("button");
     b.type = "button";
     b.setAttribute("role", "tab");
     b.id = "sekme-" + raf.id;
     b.setAttribute("aria-controls", "raf-" + raf.id);
+    b.setAttribute("data-ust", ustId(raf));
     b.innerHTML = raf.ikon + " " + (raf.kisa ? '<span class="nav-uzun">' + esc(raf.ad) + '</span><span class="nav-kisa">' + esc(raf.kisa) + "</span>" : esc(raf.ad));
     b.addEventListener("click", function () { rafSec(raf.id, true); });
-    sekmeler.appendChild(b);
+    if (raf.ust) altSekmeler.appendChild(b);
 
     var p = document.createElement("div");
     p.id = "raf-" + raf.id;
     p.setAttribute("role", "tabpanel");
-    p.setAttribute("aria-labelledby", b.id);
+    p.setAttribute("aria-labelledby", raf.ust ? b.id : "ust-" + raf.id);
     p.hidden = true;
     if (!raf.kitaplar.length) {
       p.innerHTML = '<div class="kitap-yakinda"><strong>Yakında</strong><p>' + (YAKINDA[raf.id] || "Bu bölümün kitapları hazırlanıyor.") + "</p></div>";
@@ -49,18 +76,28 @@
     raflar.appendChild(p);
   });
 
+  function rafBul(id) { return V.raflar.filter(function (r) { return r.id === id; })[0]; }
+  function rafVar(id) { return !!rafBul(id); }
+
   function rafSec(id, kaydet) {
+    var u = ustId(rafBul(id));
+    ustSira.forEach(function (x) { document.getElementById("ust-" + x).setAttribute("aria-selected", x === u ? "true" : "false"); });
+    var altVar = false;
     V.raflar.forEach(function (raf) {
-      document.getElementById("sekme-" + raf.id).setAttribute("aria-selected", raf.id === id ? "true" : "false");
+      var sb = document.getElementById("sekme-" + raf.id);  // üst sekmesi kendisi olan rafın alt sekmesi yok
+      if (sb) { sb.setAttribute("aria-selected", raf.id === id ? "true" : "false"); sb.hidden = ustId(raf) !== u; }
+      if (raf.ust && raf.ust === u) altVar = true;
       document.getElementById("raf-" + raf.id).hidden = raf.id !== id;
     });
+    altSekmeler.hidden = !altVar;
     if (kaydet) {
-      var k = kayitOku(); k.raf = id; kayitYaz(k);
+      var k = kayitOku(); k.raf = id;
+      if (rafBul(id).ust) { k.alt = k.alt || {}; k.alt[u] = id; }
+      kayitYaz(k);
       history.replaceState(null, "", "#" + id);
     }
   }
 
-  // ---------- Kitap → bölüm → ders ----------
   function kitapCiz(raf, kitap) {
     var dersSay = 0, testSay = 0;
     kitap.bolumler.forEach(function (b) { dersSay += b.dersler.length; testSay += b.testler || 0; });
@@ -352,7 +389,6 @@
 
   // ---------- Açılış ----------
   var h = decodeURIComponent(location.hash.slice(1)).replace(/^(lise|yks)(?=\/|$)/, "ayt");  // eski linkler
-  var rafVar = function (id) { return V.raflar.some(function (r) { return r.id === id; }); };
   if (h && rafVar(h.split("/")[0])) {
     if (h.indexOf("/") < 0 || !ac(h)) rafSec(h.split("/")[0], false);
   } else {

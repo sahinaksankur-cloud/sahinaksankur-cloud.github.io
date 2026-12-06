@@ -6,11 +6,13 @@
 // Ders alanları: video = YouTube linki (boşsa "yakında"); calisma: false = dersin çalışma soruları yok ("yakında").
 // ⚡ Hızlı Test: kitapta hizliDosya (soru dosyası), bölümde hizliTest (Testler'deki konu id ya da birkaç konu id dizisi); sorular dersin no'suyla (ders alanı) seçilir.
 // Bölümde hizliTest yoksa o bölümün derslerinde Hızlı Test "yakında" görünür.
+// ust: üst sekme (06.12.2026: üstte Lise · Üniversite; Lise'nin altında TYT · AYT alt sekmeleri). ust yoksa raf kendi başına üst sekmedir.
 window.KK_KITAPLAR = {
   taban: "/kitap/",
+  ustler: { lise: { ad: "Lise", ikon: "🏫" } },
   raflar: [
     {
-      id: "tyt", ad: "TYT · Temel Matematik", kisa: "TYT", ikon: "📗",
+      id: "tyt", ust: "lise", ad: "TYT · Temel Matematik", kisa: "TYT", ikon: "📗",
       kitaplar: [
         {
           id: "sayilar", ad: "Sayılar", klasor: "lise/sayilar", hizliDosya: "data/yks-sorular.js",
@@ -45,7 +47,7 @@ window.KK_KITAPLAR = {
       ]
     },
     {
-      id: "ayt", ad: "AYT · İleri Matematik", kisa: "AYT", ikon: "📘",
+      id: "ayt", ust: "lise", ad: "AYT · İleri Matematik", kisa: "AYT", ikon: "📘",
       kitaplar: [
         {
           id: "fonksiyonlar", ad: "Fonksiyonlar", klasor: "lise/fonksiyonlar", hizliDosya: "data/yks-fonksiyonlar.js",

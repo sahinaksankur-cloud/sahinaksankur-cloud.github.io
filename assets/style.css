@@ -1053,3 +1053,8 @@ body.calisiyor .canli-hatirlat { display: none !important; }
 /* Menü: "Hızlı Test" dar ekranda "Test" */
 .nav-kisa3 { display: none; }
 @media (max-width: 359px) { .nav-uzun3 { display: none; } .nav-kisa3 { display: inline; } }
+/* Kitaplar: Lise altındaki TYT · AYT alt sekmeleri (06.12.2026) */
+.kitaplar .alt-sekmeler { margin-top: -12px; border-bottom: 0; gap: 6px; }
+.kitaplar .alt-sekmeler button { font-size: 0.95rem; padding: 6px 14px; border: 1px solid var(--border); border-radius: 999px; margin: 0; }
+.kitaplar .alt-sekmeler button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #111; }
+.kitaplar .alt-sekmeler[hidden], .kitaplar .alt-sekmeler button[hidden] { display: none; }
