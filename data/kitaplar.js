@@ -43,6 +43,30 @@ window.KK_KITAPLAR = {
               { no: "1.6.3", ad: "Tanımsız İfadeler" }
             ] }
           ]
+        },
+        {
+          id: "temel-kavramlar", ad: "Temel Kavramlar", klasor: "lise/temel-kavramlar", hizliDosya: "data/yks-sorular.js",
+          bolumler: [
+            { no: "2.1", ad: "Tek ve Çift Sayılar", testler: 1, hizliTest: "yks-tekcift", dersler: [
+              { no: "2.1.1", ad: "Tek ve Çift Sayılar" }
+            ] },
+            { no: "2.2", ad: "Pozitif ve Negatif Sayılar", testler: 1, dersler: [
+              { no: "2.2.1", ad: "Pozitif ve Negatif Sayılar" }
+            ] },
+            { no: "2.3", ad: "İşlem Yeteneği", testler: 1, hizliTest: "yks-islem", dersler: [
+              { no: "2.3.1", ad: "İşlem Yeteneği" }
+            ] },
+            { no: "2.4", ad: "Ardışık Sayılar", testler: 2, hizliTest: "yks-ardisik", dersler: [
+              { no: "2.4.1", ad: "Ardışık Sayılar ve Terim Sayısı" },
+              { no: "2.4.2", ad: "Ardışık Sayıların Toplamı" }
+            ] },
+            { no: "2.5", ad: "Asal Sayılar", testler: 1, hizliTest: "yks-asal", dersler: [
+              { no: "2.5.1", ad: "Asal Sayılar" }
+            ] },
+            { no: "2.6", ad: "Faktöriyel", testler: 1, hizliTest: "yks-faktoriyel", dersler: [
+              { no: "2.6.1", ad: "Faktöriyel" }
+            ] }
+          ]
         }
       ]
     },
