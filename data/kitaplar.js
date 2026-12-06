@@ -87,6 +87,64 @@ window.KK_KITAPLAR = {
               { no: "1.5.7", ad: "Grafikte Ters Fonksiyon ve Bileşke" }
             ] }
           ]
+        },
+        {
+          id: "polinomlar", ad: "Polinomlar", klasor: "lise/polinomlar", hizliDosya: "data/yks-polinomlar.js",
+          bolumler: [
+            { no: "2.1", ad: "Polinom Kavramı", testler: 2, hizliTest: "yks-polinom-1", dersler: [
+              { no: "2.1.1", ad: "Polinom Nedir?" },
+              { no: "2.1.2", ad: "Polinom Bir Fonksiyondur" },
+              { no: "2.1.3", ad: "Polinomda Değer Bulma" }
+            ] },
+            { no: "2.2", ad: "Sabit Terim ve Katsayılar Toplamı", testler: 2, hizliTest: "yks-polinom-2", dersler: [
+              { no: "2.2.1", ad: "Sabit Terim" },
+              { no: "2.2.2", ad: "Katsayılar Toplamı" },
+              { no: "2.2.3", ad: "Çift ve Tek Dereceli Terimlerin Katsayıları Toplamı" }
+            ] },
+            { no: "2.3", ad: "Polinom Eşitliği", testler: 1, hizliTest: "yks-polinom-3", dersler: [
+              { no: "2.3.1", ad: "Polinom Eşitliği" }
+            ] },
+            { no: "2.4", ad: "Polinomlarda İşlemler", testler: 2, hizliTest: "yks-polinom-4", dersler: [
+              { no: "2.4.1", ad: "Toplama, Çıkarma ve Çarpma" },
+              { no: "2.4.2", ad: "Polinomlarda Bölme" },
+              { no: "2.4.3", ad: "Bölme Eşitliği" }
+            ] },
+            { no: "2.5", ad: "Kalan Teoremi", testler: 2, hizliTest: "yks-polinom-5", dersler: [
+              { no: "2.5.1", ad: "Birinci Dereceden İfadelerle Bölmede Kalan" },
+              { no: "2.5.2", ad: "P(ax + b) Polinomunun Bölümünden Kalan" },
+              { no: "2.5.3", ad: "Yüksek Dereceden İfadelerle Bölmede Kalan" }
+            ] },
+            { no: "2.6", ad: "Çarpanlar ve Kökler", testler: 2, hizliTest: "yks-polinom-6", dersler: [
+              { no: "2.6.1", ad: "Çarpan Teoremi ve Kökler" },
+              { no: "2.6.2", ad: "Kökler ile Katsayılar Arasındaki İlişki" }
+            ] }
+          ]
+        },
+        {
+          id: "ikinci-derece", ad: "İkinci Dereceden Denklemler", klasor: "lise/ikinci-derece", hizliDosya: "data/yks-ikinci-derece.js",
+          bolumler: [
+            { no: "3.1", ad: "Denklem Nedir?", testler: 2, hizliTest: "yks-ikinci-1", dersler: [
+              { no: "3.1.1", ad: "Denklem, Özdeşlik ve Fonksiyon" },
+              { no: "3.1.2", ad: "Çarpımı Sıfır Olan Denklemler" }
+            ] },
+            { no: "3.2", ad: "Çözüm Yolları", testler: 2, hizliTest: "yks-ikinci-2", dersler: [
+              { no: "3.2.1", ad: "Çarpanlara Ayırarak Çözme" },
+              { no: "3.2.2", ad: "Tam Kareye Tamamlama ve Kök Formülü" }
+            ] },
+            { no: "3.3", ad: "Diskriminant", testler: 1, hizliTest: "yks-ikinci-3", dersler: [
+              { no: "3.3.1", ad: "Diskriminant" }
+            ] },
+            { no: "3.4", ad: "Değişken Değiştirme", testler: 1, hizliTest: "yks-ikinci-4", dersler: [
+              { no: "3.4.1", ad: "Değişken Değiştirme" }
+            ] },
+            { no: "3.5", ad: "Karmaşık Sayılar", testler: 1, hizliTest: "yks-ikinci-5", dersler: [
+              { no: "3.5.1", ad: "Karmaşık Sayılar" }
+            ] },
+            { no: "3.6", ad: "Kökler ile Katsayılar", testler: 2, hizliTest: "yks-ikinci-6", dersler: [
+              { no: "3.6.1", ad: "Kökler Toplamı ve Çarpımı" },
+              { no: "3.6.2", ad: "Kökleri Verilen Denklemi Kurma" }
+            ] }
+          ]
         }
       ]
     },
