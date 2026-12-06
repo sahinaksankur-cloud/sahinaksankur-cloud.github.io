@@ -1128,3 +1128,8 @@ body.calisiyor .canli-hatirlat { display: none !important; }
 .foto-var[data-foto="sinav"] { background-image: url("foto/sinav.jpg"); }
 .foto-var[data-foto="uni"] { background-image: url("foto/uni.jpg"); }
 .foto-kredi { font-size: 0.8rem; opacity: 0.7; }
+/* Kitaplar: kitaplar kapalı gelir, tıklanınca bölümleri açılır (06.12.2026) */
+.kitap > summary::after { content: ""; margin-left: auto; align-self: center; width: 10px; height: 10px; border-right: 2.5px solid var(--muted); border-bottom: 2.5px solid var(--muted); transform: rotate(45deg); transition: transform .2s; }
+.kitap:not([open]) > summary::after { transform: rotate(-45deg); }
+.kitap:not([open]) > summary { border-bottom: 0; }
+.kitap > summary:hover .kitap-ad { color: var(--accent); }

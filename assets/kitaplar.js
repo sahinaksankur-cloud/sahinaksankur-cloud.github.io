@@ -103,7 +103,12 @@
     kitap.bolumler.forEach(function (b) { dersSay += b.dersler.length; testSay += b.testler || 0; });
     var d = document.createElement("details");
     d.className = "kitap";
-    d.open = true;
+    // 06.12.2026 kullanıcı: ilk girişte sadece kitap adları alt alta; tıklanan kitabın bölümleri açılır, öbürleri kapanır.
+    d.setAttribute("data-yol", raf.id + "/" + kitap.id);
+    d.addEventListener("toggle", function () {
+      if (!d.open) return;
+      raflar.querySelectorAll("details.kitap[open]").forEach(function (x) { if (x !== d) x.open = false; });
+    });
     d.innerHTML = '<summary><span class="kitap-ad">' + esc(kitap.ad) + '</span><span class="kitap-bilgi">' +
       kitap.bolumler.length + " bölüm · " + dersSay + " ders" + (testSay ? " · " + testSay + " tarama testi" : "") + "</span></summary>" +
       (kitap.aciklama ? '<p class="kitap-aciklama">' + esc(kitap.aciklama) + "</p>" : "");
@@ -376,6 +381,9 @@
     rafSec(p[0], false);
     var el = raflar.querySelector('details[data-yol="' + yol.replace(/"/g, "") + '"]');
     if (!el) return false;
+    var kd = raflar.querySelector('details.kitap[data-yol="' + p.slice(0, 2).join("/") + '"]');
+    if (kd) kd.open = true;
+    if (p.length < 3) { setTimeout(function () { el.scrollIntoView({ block: "start" }); }, 300); return true; }
     var bolumYol = p.length > 3 ? p.slice(0, 3).join("/") : p.slice(0, 2).join("/") + "/" + p[2].split(".").slice(0, 2).join(".");
     var bd = raflar.querySelector('details.kbolum[data-yol="' + bolumYol + '"]');
     if (bd) bd.open = true;
