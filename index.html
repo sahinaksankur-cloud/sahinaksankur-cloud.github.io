@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=202612062021">
+  <link rel="stylesheet" href="assets/style.css?v=202612062030">
 </head>
 <body>
   <header class="topbar">
@@ -29,25 +29,24 @@
   <main class="wrap">
     <section class="karsilama">
       <div class="karsilama-metin">
-        <h1>Matematiği ezberlemeden,<br>anlayarak öğren.</h1>
-        <p>Lisede okuyan, sınava hazırlanan ve üniversitede okuyan öğrenciler için matematik: konu anlatımları, kitaplar, testler ve her gün canlı yarışmalar. Ücretsiz, kayıt yok.</p>
-        <p class="kitle-durum" data-kitle-durum hidden></p>
+        <h1 data-karsilama-baslik>Matematiği ezberlemeden,<br>anlayarak öğren.</h1>
+        <p data-karsilama-metin>Lisede okuyan, sınava hazırlanan ve üniversitede okuyan öğrenciler için matematik: konu anlatımları, kitaplar, testler ve her gün canlı yarışmalar. Ücretsiz, kayıt yok.</p>
       </div>
       <div class="karsilama-foto foto-yer foto-var" data-foto="karsilama" aria-hidden="true"><span>📚✏️🎓</span></div>
     </section>
 
     <section class="kitle-sec" data-kitle-sec aria-label="Sana özel sayfa">
-      <h2>Sen hangisisin?</h2>
+      <h2 data-kitle-soru>Sen hangisisin?</h2>
       <div class="kitle-kartlar">
-        <button type="button" class="kitle-kart" data-kitle="lise">
+        <button type="button" class="kitle-kart" aria-pressed="false" data-kitle="lise">
           <span class="kitle-foto foto-yer foto-var" data-foto="lise"><span>🏫</span></span>
           <span class="kitle-yazi"><strong>Lisede okuyorum</strong><small>Okul derslerine destek: konu konu anlatım, kitaplar, kısa testler.</small></span>
         </button>
-        <button type="button" class="kitle-kart" data-kitle="sinav">
+        <button type="button" class="kitle-kart" aria-pressed="false" data-kitle="sinav">
           <span class="kitle-foto foto-yer foto-var" data-foto="sinav"><span>🎯</span></span>
           <span class="kitle-yazi"><strong>Sınava hazırlanıyorum</strong><small>TYT ve AYT konuları, testler ve her gün yarışma.</small></span>
         </button>
-        <button type="button" class="kitle-kart" data-kitle="uni">
+        <button type="button" class="kitle-kart" aria-pressed="false" data-kitle="uni">
           <span class="kitle-foto foto-yer foto-var" data-foto="uni"><span>🎓</span></span>
           <span class="kitle-yazi"><strong>Üniversitede okuyorum</strong><small>Calculus 1–2, vize–final hazırlığı, okuluna özel köşe.</small></span>
         </button>
@@ -127,11 +126,11 @@
     </div>
   </footer>
 
-  <script src="assets/config.js?v=202612062021"></script>
-  <script src="assets/app.js?v=202612062021"></script>
-  <script src="assets/canli-takvim.js?v=202612062021"></script>
-  <script src="assets/ana-kitle.js?v=202612062021"></script>
-  <script src="assets/kamp-takvim.js?v=202612062021"></script>
+  <script src="assets/config.js?v=202612062030"></script>
+  <script src="assets/app.js?v=202612062030"></script>
+  <script src="assets/canli-takvim.js?v=202612062030"></script>
+  <script src="assets/ana-kitle.js?v=202612062030"></script>
+  <script src="assets/kamp-takvim.js?v=202612062030"></script>
   <!-- Ziyaretçi sayımı: GoatCounter (çerezsiz, kişisel veri yok; yerelde saymaz) -->
   <script data-goatcounter="https://kuzeykampus.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>

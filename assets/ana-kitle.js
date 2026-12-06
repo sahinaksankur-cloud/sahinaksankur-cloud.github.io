@@ -5,7 +5,9 @@
   var DEPO = "kk-kitle-v1";
   var KITLE = {
     lise: {
-      ad: "🏫 Lise", baslik: "Lisede okuyan öğrenciler için",
+      ad: "🏫 Lise", baslik: "Buradan başla",
+      hero: "Lisede okuyan öğrenciler için matematik.",
+      metin: "Okul derslerine destek: konu konu anlatım, kitaplar ve kısa testler. Ücretsiz, kayıt yok.",
       baglar: [
         ["📗", "TYT Kitapları", "Sayılar ve temel konular, ders ders", "kitaplar.html#tyt"],
         ["📘", "AYT Kitapları", "Fonksiyonlar, Polinomlar, Parabol ve fazlası", "kitaplar.html#ayt"],
@@ -15,7 +17,9 @@
       ]
     },
     sinav: {
-      ad: "🎯 Sınava hazırlık", baslik: "Sınava hazırlanan öğrenciler için",
+      ad: "🎯 Sınava hazırlık", baslik: "Buradan başla",
+      hero: "Sınava hazırlanan öğrenciler için matematik.",
+      metin: "TYT ve AYT konuları, kitaplar, testler ve her gün canlı yarışma. Ücretsiz, kayıt yok.",
       baglar: [
         ["📝", "Sınava Hazır mısın?", "TYT–AYT konu testleri", "oyun.html#yks"],
         ["📗", "TYT Kitapları", "Temel matematik, ders ders", "kitaplar.html#tyt"],
@@ -25,7 +29,9 @@
       ]
     },
     uni: {
-      ad: "🎓 Üniversite", baslik: "Üniversitede okuyan öğrenciler için",
+      ad: "🎓 Üniversite", baslik: "Buradan başla",
+      hero: "Üniversitede okuyan öğrenciler için matematik.",
+      metin: "Calculus 1–2 konu anlatımı, kitap, vize–final hazırlığı ve okuluna özel köşe. Ücretsiz, kayıt yok.",
       baglar: [
         ["🎥", "Calculus 1", "Limit, türev, integral: konu anlatımı", "ders.html?liste=calc1"],
         ["🎥", "Calculus 2", "İntegral teknikleri, seriler", "ders.html?liste=calc2"],
@@ -36,26 +42,32 @@
     }
   };
   var $ = function (s) { return document.querySelector(s); };
-  var sec = $("[data-kitle-sec]"), senin = $("[data-senin-icin]"), durum = $("[data-kitle-durum]");
+  var sec = $("[data-kitle-sec]"), senin = $("[data-senin-icin]");
   var kutu = $(".ana-bolumler");
-  if (!sec || !senin || !kutu) return;
+  var hBaslik = $("[data-karsilama-baslik]"), hMetin = $("[data-karsilama-metin]"), hFoto = $(".karsilama-foto"), soru = $("[data-kitle-soru]");
+  if (!sec || !senin || !kutu || !hBaslik) return;
   var ilkSira = Array.prototype.slice.call(kutu.children);
+  var ilkBaslik = hBaslik.innerHTML, ilkMetin = hMetin.innerHTML;
 
   function oku() { try { return localStorage.getItem(DEPO) || ""; } catch (e) { return ""; } }
   function yaz(k) { try { if (k) localStorage.setItem(DEPO, k); else localStorage.removeItem(DEPO); } catch (e) {} }
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
+  // 06.12.2026 kullanıcı: seçince büyük resim ve başlık o kitleninki olur; üç kart hep aynı boyutta görünür,
+  // seçilen çerçeveli; başka karta dokunmak seçimi değiştirir.
   function goster(k) {
     var K = KITLE[k];
     document.body.setAttribute("data-kitle", K ? k : "");
-    sec.hidden = !!K;
     senin.hidden = !K;
-    durum.hidden = !K;
+    hBaslik.innerHTML = K ? esc(K.hero) : ilkBaslik;
+    hMetin.innerHTML = K ? esc(K.metin) : ilkMetin;
+    if (hFoto) hFoto.setAttribute("data-foto", K ? k : "karsilama");
+    if (soru) soru.innerHTML = K ? 'Sen hangisisin? <small>Değiştirmek için başka karta dokun.</small>' : "Sen hangisisin?";
+    sec.querySelectorAll("[data-kitle]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-kitle") === k ? "true" : "false"); });
     if (!K) {
       ilkSira.forEach(function (e) { kutu.appendChild(e); });
       return;
     }
-    durum.innerHTML = "Sayfa senin için düzenlendi: <strong>" + esc(K.ad) + "</strong> · <button type=\"button\" class=\"kitle-degistir\">değiştir</button>";
     $("[data-senin-baslik]").textContent = K.baslik;
     $("[data-senin-baglar]").innerHTML = K.baglar.map(function (b) {
       return '<a class="senin-bag" href="' + b[3] + '"><span class="senin-ikon">' + b[0] + '</span><span><strong>' + esc(b[1]) +
@@ -70,15 +82,11 @@
   sec.addEventListener("click", function (e) {
     var b = e.target.closest("[data-kitle]");
     if (!b) return;
-    yaz(b.getAttribute("data-kitle"));
-    goster(b.getAttribute("data-kitle"));
-    senin.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  });
-  durum.addEventListener("click", function (e) {
-    if (!e.target.closest(".kitle-degistir")) return;
-    yaz("");
-    goster("");
-    sec.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    var k = b.getAttribute("data-kitle");
+    var ilk = !oku();
+    yaz(k);
+    goster(k);
+    if (ilk) senin.scrollIntoView({ behavior: "smooth", block: "nearest" });
   });
   goster(oku());
 })();

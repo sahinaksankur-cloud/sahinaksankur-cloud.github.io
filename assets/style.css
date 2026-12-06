@@ -1133,3 +1133,20 @@ body.calisiyor .canli-hatirlat { display: none !important; }
 .kitap:not([open]) > summary::after { transform: rotate(-45deg); }
 .kitap:not([open]) > summary { border-bottom: 0; }
 .kitap > summary:hover .kitap-ad { color: var(--accent); }
+/* Seçili kitle kartı (06.12.2026 kullanıcı: üç kart hep aynı boyutta, seçilen çerçeveli; değiştirmek kolay olsun) */
+.kitle-kart { position: relative; }
+.kitle-kart[aria-pressed="true"] { border-color: var(--text); outline: 4px solid var(--text); outline-offset: 3px; }
+.kitle-kart[aria-pressed="true"]::after {
+  content: "✓ Seçtiğin"; position: absolute; top: 10px; right: 10px; padding: 4px 10px; border-radius: 999px;
+  background: var(--text); color: var(--bg); font-size: 0.82rem; font-weight: 700;
+}
+body[data-kitle="lise"] .kitle-kart[aria-pressed="false"],
+body[data-kitle="sinav"] .kitle-kart[aria-pressed="false"],
+body[data-kitle="uni"] .kitle-kart[aria-pressed="false"] { opacity: 0.8; }
+.kitle-kart[aria-pressed="false"]:hover { opacity: 1; }
+.kitle-sec h2 small { font-size: 0.9rem; font-weight: 400; color: var(--muted); margin-left: 8px; }
+.karsilama-foto { transition: background-image .3s; }
+@media (max-width: 760px) {
+  .kitle-kart[aria-pressed="true"]::after { top: 6px; left: 6px; right: auto; font-size: 0.7rem; padding: 2px 7px; }
+  .kitle-sec h2 small { display: block; margin: 4px 0 0; }
+}
