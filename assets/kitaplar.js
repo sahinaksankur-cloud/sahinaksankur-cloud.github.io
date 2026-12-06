@@ -219,7 +219,7 @@
         });
         goster("anlatim");
       }
-      history.replaceState(null, "", "#" + d.getAttribute("data-yol"));
+      history.replaceState(null, "", "#" + d.getAttribute("data-yol").split("/")[0]);
     });
     return d;
   }
@@ -253,7 +253,7 @@
         x.addEventListener("click", function () { goster(+x.getAttribute("data-n")); });
       });
       goster(1);
-      history.replaceState(null, "", "#" + d.getAttribute("data-yol"));
+      history.replaceState(null, "", "#" + d.getAttribute("data-yol").split("/")[0]);
     });
     return d;
   }
@@ -394,6 +394,12 @@
 
   // PDF üzerinde sağ tık menüsü yok (kitap sadece sitede okunur).
   raflar.addEventListener("contextmenu", function (e) { if (e.target.closest(".kitap-pdf")) e.preventDefault(); });
+
+  // Geri tuşuyla dönülünce tarayıcı sayfayı açık haliyle getirebilir: kitapları yine kapat
+  // (06.12.2026 kullanıcı: Kitaplar'a her girişte sadece kitap adları alt alta görünür).
+  window.addEventListener("pageshow", function (e) {
+    if (e.persisted) raflar.querySelectorAll("details.kitap[open]").forEach(function (x) { x.open = false; });
+  });
 
   // ---------- Açılış ----------
   var h = decodeURIComponent(location.hash.slice(1)).replace(/^(lise|yks)(?=\/|$)/, "ayt");  // eski linkler
