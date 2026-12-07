@@ -52,7 +52,7 @@
   var ZOR = "en-zor";
   var EN_TUR = { i: "isim", f: "fiil", s: "sıfat", z: "zarf", b: "bağlaç" };
   function enMi(id) { return /^en-/.test(id || ""); }
-  // Diğer diller (İngilizce'nin altındaki dil listesi; sıra listede bu sırayla): 📇 Kartlar, 📝 Test, 🔁 Ters yön, 📌 Zorlandıklarım
+  // Diğer diller (İngilizce'nin altındaki dil listesi; sıra listede bu sırayla): 📇 Kartlar, 📝 Test, 🧩 Boşluk (Almanca, Fransızca), 🔁 Ters yön, 📌 Zorlandıklarım
   var DILLER = {
     de: { ad: "Almanca", ikon: "🇩🇪", dosya: "data/almanca.js", veri: "KK_DE", ses: "de-DE", renk: "de-r1", bicim: "cumle" },
     fr: { ad: "Fransızca", ikon: "🇫🇷", dosya: "data/fransizca.js", veri: "KK_FR", ses: "fr-FR", renk: "fr-r1", bicim: "cumle" },
@@ -185,6 +185,9 @@
       : function (r) { return { w: r[0], tur: r[1], t: r[2], o: r[3], ot: r[4] }; };
     D.seviyeler = veri.seviyeler || [];
     var tg = function (t) { return t === "b" ? "z" : t; };
+    // Artikelsiz kelime ve kelimeyi cümlede bulan düzenli ifade (ü, é gibi harfler kelimenin parçası sayılır)
+    var yalin = function (w) { return w.replace(/^(?:(?:der|die|das|le|la|les)\s+|l['’])/i, ""); };
+    var kelimeRe = function (w, g) { return new RegExp("(^|[^\\p{L}\\p{N}_])(" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")(?![\\p{L}\\p{N}_])", "iu" + (g || "")); };
     var tyGorulenD = {}, dilAdSi = D.ad + "sı";   // Almancası, Fransızcası, Japoncası
     var kelimeHtml = function (y) { return '<span lang="' + lang + '">' + y.w + "</span>" + (y.kana ? " <small>" + y.kana + "</small>" : ""); };
     O.konular.push({ id: kod + "-zor", ad: D.ad + " · Zorlandıklarım", grup: kod, zor: true });
@@ -212,6 +215,28 @@
               (x.o ? '<span class="en-ornek"><em lang="' + lang + '">' + x.o + "</em> " + x.ot + "</span>" : "")
           };
         });
+        // 🧩 Boşluk doldurma ("de-a1-1-bd"; sadece örnek cümlesi olan dillerde): cümlede kelimenin yeri boş, altında Türkçesi.
+        // Boşluğa artikelsiz kelime gelir (der/die/das, le/la/les/l' cümlede kalır); sadece kelimenin cümlede aynen geçtiği cümleler.
+        if (D.bicim === "cumle") {
+          var bdListe = liste.filter(function (x) { return kelimeRe(yalin(x.w)).test(x.o); });
+          if (bdListe.length >= 5) {
+            O.konular.push({ id: gid + "-bd", ad: D.ad + " " + sv.ad.split(" · ")[0] + " · " + gn + ". Grup · Boşluk Doldurma", seviye: sv.id, no: gn, grup: kod, bd: true });
+            O.sorular[gid + "-bd"] = bdListe.map(function (x) {
+              var xw = yalin(x.w);
+              var uygun = function (y) { var yw = yalin(y.w); return yw.toLowerCase() !== xw.toLowerCase() && ayriAnlam(x.t, y.t) && !kelimeRe(yw).test(x.o); };
+              var es = liste.filter(function (y) { return uygun(y) && tg(y.tur) === tg(x.tur); });
+              if (es.length < 2) es = seviyeListe.filter(function (y) { return uygun(y) && tg(y.tur) === tg(x.tur); });
+              if (es.length < 2) es = liste.filter(uygun);
+              var bos = x.o.replace(kelimeRe(xw, "g"), function (m, on) { return on + "_____"; });
+              return {
+                b: kod, k: gid + "-bd", grp: gid, w: x.w, tur: x.tur, dil: D.ses,
+                s: '<span class="en-bosluk" lang="' + lang + '">' + bos + '</span><span class="en-bosluk-tr">' + x.ot + "</span>",
+                c: [xw].concat(karistir(es).slice(0, 2).map(function (y) { return yalin(y.w); })),
+                a: '<span class="en-anlam"><strong lang="' + lang + '">' + x.w + "</strong> = " + x.t + '</span><span class="en-ornek"><em lang="' + lang + '">' + x.o + "</em> " + x.ot + "</span>"
+              };
+            });
+          }
+        }
         // 🔁 Ters yön ("de-a1-1-ty"): Türkçe anlam → kelime; şıklar aynı türden, anlamı ayrı kelimeler (Japoncada hiraganasıyla).
         var grupAdTam = D.ad + " " + sv.ad.split(" · ")[0] + " · " + gn + ". Grup";
         O.konular.push({ id: gid + "-ty", ad: grupAdTam + " · Ters Yön", seviye: sv.id, no: gn, grup: kod, ty: true });
@@ -884,7 +909,7 @@
   function seviyeSor(id) {
     var t = testBilgi(id);
     seviyeHedef = id;
-    var tur = t.dil ? DILLER[t.dil].ikon + " " + DILLER[t.dil].ad + " · " + (/-ty$/.test(id) ? "🔁 Ters Yön" : kelimeZor(id) ? "📌 Zorlandıklarım" : "📝 Kelime Testi") : t.en ? "🇬🇧 İngilizce · " + (/-ez$/.test(id) ? "🔄 Eş / Zıt Anlam" : /-bd$/.test(id) ? "🧩 Boşluk Doldurma" : /-ty$/.test(id) ? "🔁 Ters Yön" : /-yz$/.test(id) ? "✍️ Yazarak Hatırla" : "📝 Kelime Testi") : id === "uni-zor" ? "🎓 Üniversite · 📌 Zorlandıklarım" : id === "yks-zor" ? "📘 YKS · 📌 Zorlandıklarım" : id === TEKRAR ? "📘 YKS · 🔁 Konu Tekrarı" : id === TUM_TEKRAR ? "📘 YKS · 🔁 Tüm konular" : id === "uni-tekrar" ? "🎓 Üniversite · 🔁 Konu Tekrarı" : id === "uni-tumtekrar" ? "🎓 Üniversite · 🔁 Tüm bölümler" : t.yks ? "📘 YKS · 📝 Konu Testi" : t.bolum ? "🎓 Üniversite · 📝 " + (O.bolumBaslik || "Konu Testi") : id === HAZIRLIK ? "🧭 Calculus'a Hazır mısın?" : "🎯 Konu Turları";
+    var tur = t.dil ? DILLER[t.dil].ikon + " " + DILLER[t.dil].ad + " · " + (/-ty$/.test(id) ? "🔁 Ters Yön" : /-bd$/.test(id) ? "🧩 Boşluk Doldurma" : kelimeZor(id) ? "📌 Zorlandıklarım" : "📝 Kelime Testi") : t.en ? "🇬🇧 İngilizce · " + (/-ez$/.test(id) ? "🔄 Eş / Zıt Anlam" : /-bd$/.test(id) ? "🧩 Boşluk Doldurma" : /-ty$/.test(id) ? "🔁 Ters Yön" : /-yz$/.test(id) ? "✍️ Yazarak Hatırla" : "📝 Kelime Testi") : id === "uni-zor" ? "🎓 Üniversite · 📌 Zorlandıklarım" : id === "yks-zor" ? "📘 YKS · 📌 Zorlandıklarım" : id === TEKRAR ? "📘 YKS · 🔁 Konu Tekrarı" : id === TUM_TEKRAR ? "📘 YKS · 🔁 Tüm konular" : id === "uni-tekrar" ? "🎓 Üniversite · 🔁 Konu Tekrarı" : id === "uni-tumtekrar" ? "🎓 Üniversite · 🔁 Tüm bölümler" : t.yks ? "📘 YKS · 📝 Konu Testi" : t.bolum ? "🎓 Üniversite · 📝 " + (O.bolumBaslik || "Konu Testi") : id === HAZIRLIK ? "🧭 Calculus'a Hazır mısın?" : "🎯 Konu Turları";
     $("seviye-tur").textContent = tur;
     $("seviye-baslik").textContent = t.bolum ? t.ad : (id === HAZIRLIK ? "Precalculus hazırlık testi" : t.ad);
     // Tekrar testlerinde "çözdüklerim de gelsin" seçeneği pencerede sorulur
