@@ -186,6 +186,20 @@ window.KK_KITAPLAR = {
               { no: "10.2.3", ad: "Sadeleştirme ve İfadenin Değeri" }
             ] }
           ]
+        },
+        {
+          id: "oran-oranti", ad: "Oran – Orantı", klasor: "lise/oran-oranti", hizliDosya: "data/yks-sorular.js",
+          bolumler: [
+            { no: "11.1", ad: "Oran ve Orantı", testler: 1, hizliTest: "yks-oran", dersler: [
+              { no: "11.1.1", ad: "Oran ve Orantı" },
+              { no: "11.1.2", ad: "Orantı Sabiti" }
+            ] },
+            { no: "11.2", ad: "Orantı Türleri", testler: 1, hizliTest: "yks-oran", dersler: [
+              { no: "11.2.1", ad: "Doğru Orantı" },
+              { no: "11.2.2", ad: "Ters Orantı" },
+              { no: "11.2.3", ad: "Bileşik Orantı" }
+            ] }
+          ]
         }
       ]
     },
