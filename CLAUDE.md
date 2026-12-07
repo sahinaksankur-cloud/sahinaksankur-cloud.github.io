@@ -43,6 +43,7 @@ Düz HTML/CSS/JS, derleme adımı yok. GitHub Pages, `main` dalından yayınlar 
 | `kampus.html` | Kampüsün İçinden: ODTÜ, Boğaziçi, İTÜ kartları (sınav hazırlık ve öğrenci paylaşımları için), her kartta "📤 … sınavı gönder" düğmesi (`iletisim.html?konu=kampus-sinav&okul=odtu|bogazici|itu`: konu, okul ve mesaj kendiliğinden dolar; öğrenci dosyayı e-postaya ekler), "Bize yaz" ve "Okulumu ekleyin" kutuları (`?konu=kampus` / `?konu=kampus-okul`), resmî bağ olmadığı notu. Üniversite logosu kullanılmaz |
 | `makaleler.html`, `makaleler/` | Makaleler; `araclar/makaleleri-olustur.py` ile üretilir (bkz. README) |
 | `yazilar.html`, `yazilar/` | Eski adresler; makalelere yönlendirir |
+| `favicon.svg`, `favicon.ico`, `apple-touch-icon.png` | Sekme simgesi (07.12.2026, kullanıcı seçti): lacivert (#1f4e8c) kare, beyaz serif K, sağ üstte sarı Kuzey Yıldızı. Tüm sayfaların `<head>`'inde `<title>`'dan hemen sonra üç `<link rel="icon"…>` satırı var (makaleler `araclar/makaleleri-olustur.py` şablonundan). **Yeni sayfa eklenirse bu üç satırı da ekle** |
 | `assets/config.js` | Tüm ayarlar ve ders listesi |
 | `assets/app.js`, `assets/style.css` | Site kodu ve görünüm |
 | `assets/pdfjs/` | PDF.js (PDF'leri sayfa içinde, telefonda da göstermek için) |

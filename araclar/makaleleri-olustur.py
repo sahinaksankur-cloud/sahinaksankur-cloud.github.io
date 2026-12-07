@@ -105,6 +105,9 @@ def sayfa(baslik, aciklama, yol, govde, kok="", aktif="makaleler", ek_head=""):
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{e(baslik)}</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="description" content="{e(aciklama)}">
   <link rel="canonical" href="{SITE}/{yol}">
   <meta property="og:title" content="{e(baslik)}">
@@ -114,7 +117,7 @@ def sayfa(baslik, aciklama, yol, govde, kok="", aktif="makaleler", ek_head=""):
 {ek_head}  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{kok}assets/style.css?v=202612071957">
+  <link rel="stylesheet" href="{kok}assets/style.css?v=202612072002">
 </head>
 <body>
   <header class="topbar">
@@ -137,9 +140,9 @@ def sayfa(baslik, aciklama, yol, govde, kok="", aktif="makaleler", ek_head=""):
     </div>
   </footer>
 
-  <script src="{kok}assets/config.js?v=202612071957"></script>
-  <script src="{kok}assets/app.js?v=202612071957"></script>
-  <script src="{kok}assets/canli-takvim.js?v=202612071957"></script>
+  <script src="{kok}assets/config.js?v=202612072002"></script>
+  <script src="{kok}assets/app.js?v=202612072002"></script>
+  <script src="{kok}assets/canli-takvim.js?v=202612072002"></script>
   <!-- Ziyaretçi sayımı: GoatCounter (çerezsiz, kişisel veri yok; yerelde saymaz) -->
   <script data-goatcounter="https://kuzeykampus.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
