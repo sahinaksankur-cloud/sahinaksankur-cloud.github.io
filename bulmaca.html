@@ -7,11 +7,11 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <meta name="description" content="Zekâ açan matematik bulmacaları: EKOK–EBOB Kafesi ve Tuğla Duvarı (işçi problemleri). Ücretsiz, kayıt yok, telefonda da oynanır.">
+  <meta name="description" content="Konu konu matematik bulmacaları: EKOK–EBOB, üslü sayılar, bölünebilme, işçi ve havuz problemleri, yüzde, terazi ile denklem, mutlak değer, fonksiyon makinesi. Ücretsiz, kayıt yok, telefonda da oynanır.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=202612072126">
+  <link rel="stylesheet" href="assets/style.css?v=202612072154">
 </head>
 <body>
   <header class="topbar">
@@ -32,69 +32,34 @@
   <main class="wrap">
     <section class="hero">
       <h1>🧩 Bulmacalar</h1>
-      <p>Zekâ açan matematik bulmacaları. Kayıt yok; çözdüklerin sadece bu cihazda sayılır.</p>
+      <p>Oyna, düşün, öğren: konu konu matematik bulmacaları. Kayıt yok; çözdüklerin sadece bu cihazda sayılır.</p>
     </section>
 
-    <section class="card bulmaca-kart" id="ekok-oyun">
+    <div id="bulmaca-giris">
+      <a class="gunluk-kutu" id="gunluk-kutu" href="#gunluk"></a>
+      <div id="oyun-liste"></div>
+    </div>
+
+    <section class="card bulmaca-kart" id="oyun-ekran" hidden>
+      <a class="oyun-geri" href="#">← Bütün bulmacalar</a>
       <div class="bulmaca-ust">
-        <h2>🔢 EKOK–EBOB Kafesi</h2>
-        <div class="bulmaca-seviye" role="group" aria-label="Zorluk">
-          <button type="button" class="btn" data-ekok-seviye="kolay" aria-pressed="true">Kolay</button>
-          <button type="button" class="btn" data-ekok-seviye="orta" aria-pressed="false">Orta</button>
-          <button type="button" class="btn" data-ekok-seviye="zor" aria-pressed="false">Zor</button>
+        <h2 id="oyun-baslik"></h2>
+        <div class="bulmaca-seviye" id="oyun-seviye" role="group" aria-label="Zorluk">
+          <button type="button" class="btn" data-seviye="kolay">Kolay</button>
+          <button type="button" class="btn" data-seviye="orta">Orta</button>
+          <button type="button" class="btn" data-seviye="zor">Zor</button>
         </div>
       </div>
-      <p class="bulmaca-kural">Kutuları sayılarla doldur. Her <strong>satırın</strong> sağında o satırdaki sayıların <strong>EKOK</strong>'u,
-        her <strong>sütunun</strong> altında o sütundaki sayıların <strong>EBOB</strong>'u yazıyor. Koyu sayılar verilmiş, değişmez.
-        Bir kutuya dokun, sonra alttan sayı seç.</p>
-
-      <div class="bulmaca-alan">
-        <div class="ekok-tahta" id="ekok-tahta"></div>
-        <div class="ekok-palet" id="ekok-palet" aria-label="Sayılar"></div>
-        <div class="bulmaca-alt">
-          <span id="ekok-sure" class="bulmaca-sure"></span>
-          <button type="button" class="btn" data-ekok-ipucu>💡 İpucu</button>
-          <button type="button" class="btn" data-ekok-temizle>↺ Temizle</button>
-          <button type="button" class="btn" data-ekok-yeni>🔀 Yeni bulmaca</button>
-        </div>
-        <p class="bulmaca-durum" id="ekok-durum" aria-live="polite"></p>
-        <p class="bulmaca-kutlama" id="ekok-kutlama" aria-live="polite" hidden></p>
-        <p class="bulmaca-sayac" id="ekok-sayac"></p>
+      <p class="gunluk-etiket" id="oyun-gunluk" hidden></p>
+      <p class="bulmaca-kural" id="oyun-kural"></p>
+      <div id="oyun-govde"></div>
+      <p class="bulmaca-kutlama" id="oyun-sonuc" aria-live="polite" hidden></p>
+      <div class="bulmaca-alt">
+        <span class="bulmaca-sure" id="oyun-sure"></span>
+        <button type="button" class="btn" id="oyun-yeni">🔀 Yeni bulmaca</button>
       </div>
-
-      <details class="bulmaca-nasil">
-        <summary>Nasıl düşünülür?</summary>
-        <ul>
-          <li>Satırın EKOK'u 8 ise o satırdaki her sayı 8'i böler: 1, 2, 4 ya da 8 olabilir.</li>
-          <li>Sütunun EBOB'u 3 ise o sütundaki her sayı 3'ün katıdır.</li>
-          <li>EKOK'u 9 olan satırla EBOB'u 3 olan sütunun kesiştiği kutu: hem 9'u bölmeli hem 3'ün katı olmalı → 3 ya da 9.</li>
-          <li>İpuçlarının hepsine uyan her doldurma doğrudur; tek bir cevap aranmaz.</li>
-        </ul>
-      </details>
+      <p class="bulmaca-sayac" id="oyun-sayac"></p>
     </section>
-
-    <section class="card bulmaca-kart" id="tugla-oyun">
-      <div class="bulmaca-ust">
-        <h2>🧱 Tuğla Duvarı</h2>
-        <div class="bulmaca-seviye" role="group" aria-label="Zorluk">
-          <button type="button" class="btn" data-tugla-seviye="kolay" aria-pressed="true">Kolay</button>
-          <button type="button" class="btn" data-tugla-seviye="orta" aria-pressed="false">Orta</button>
-          <button type="button" class="btn" data-tugla-seviye="zor" aria-pressed="false">Zor</button>
-        </div>
-      </div>
-      <p class="bulmaca-kural">İşçi problemlerini tuğlayla çöz: duvarı kaç tuğla (p) alacağına sen karar ver, sonra her işçinin saatte kaç tuğla koyduğunu bul.
-        Sürelerin EKOK'unu seçersen ⭐ kazanırsın. Cevap doğruysa duvar gözünün önünde örülür.</p>
-      <p class="tugla-problem" id="tugla-problem"></p>
-      <ol class="tugla-defter" id="tugla-defter" aria-label="Çözüm adımları"></ol>
-      <div class="tugla-adim" id="tugla-adim"></div>
-      <div class="tugla-duvar" id="tugla-duvar" hidden></div>
-      <div class="tugla-bilgi" id="tugla-bilgi"></div>
-      <p class="bulmaca-kutlama" id="tugla-son" aria-live="polite" hidden></p>
-      <div class="bulmaca-alt"><button type="button" class="btn" data-tugla-yeni>🔀 Yeni problem</button></div>
-      <p class="bulmaca-sayac" id="tugla-sayac"></p>
-    </section>
-
-    <p class="bulmaca-yakinda">Yeni bulmacalar yolda. 🧩</p>
   </main>
 
   <footer>
@@ -106,12 +71,11 @@
     </div>
   </footer>
 
-  <script src="assets/config.js?v=202612072126"></script>
-  <script src="assets/app.js?v=202612072126"></script>
-  <script src="assets/canli-takvim.js?v=202612072126"></script>
+  <script src="assets/config.js?v=202612072154"></script>
+  <script src="assets/app.js?v=202612072154"></script>
+  <script src="assets/canli-takvim.js?v=202612072154"></script>
   <!-- Ziyaretçi sayımı: GoatCounter (çerezsiz, kişisel veri yok; yerelde saymaz) -->
   <script data-goatcounter="https://kuzeykampus.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-  <script src="assets/bulmaca.js?v=202612072126"></script>
-  <script src="assets/tugla.js?v=202612072126"></script>
+  <script src="assets/bulmaca.js?v=202612072154"></script>
 </body>
 </html>

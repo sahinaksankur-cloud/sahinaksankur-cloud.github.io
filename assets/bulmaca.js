@@ -1,249 +1,260 @@
-// 🧩 Bulmacalar: EKOK–EBOB Kafesi
-// Satırın sağında: satırdaki sayıların EKOK'u. Sütunun altında: sütundaki sayıların EBOB'u.
-// Bulmaca her seferinde rastgele üretilir; ipuçlarına uyan her doldurma doğru sayılır.
-// Kayıt sadece cihazda: localStorage → kk-bulmaca-v1 → { ekok: { kolay: n, orta: n, zor: n } }.
+// 🧩 Bulmacalar çekirdeği: oyun kartları, oyun ekranı, Günün Bulmacası, 🔥 seri, kayıt.
+// Her oyun kendi dosyasında (assets/bulmaca/<dosya>.js) ve sadece açılınca yüklenir; KB.ekle(id, { baslat(govde, c) }) ile kaydolur.
+// c: { sv, rnd(), tam(a, b), rs(liste), karistir(liste), bitti({ tam, yildiz, not }), gunluk }
+// baslat isteğe bağlı olarak { dur() } döndürür (zamanlayıcı/klavye temizliği).
+// Kayıt sadece cihazda: localStorage → kk-bulmaca-v1 → { cozum: { id: { kolay, orta, zor } }, yildiz: { id: n }, rekor: { "id:sv": ms }, gun: { tarih: id }, seri: { son, n } }
 (function () {
   "use strict";
   var KAYIT = "kk-bulmaca-v1";
-  var SEVIYELER = {
-    kolay: { ad: "Kolay", n: 3, havuz: [2, 3, 4, 6, 8, 9, 12], verilen: 4 },
-    orta: { ad: "Orta", n: 3, havuz: [2, 3, 4, 5, 6, 8, 9, 10, 12], verilen: 2 },
-    zor: { ad: "Zor", n: 4, havuz: [2, 3, 4, 5, 6, 8, 9, 10, 12], verilen: 4 }
-  };
+  var OYUNLAR = [
+    { id: "ekok", grup: "Sayılar", ikon: "🔢", ad: "EKOK–EBOB Kafesi", kisa: "Satırların EKOK'u, sütunların EBOB'u verilmiş; kutuları doldur.", dosya: "kafes",
+      kural: "Her <b>satırın</b> sağında o satırdaki sayıların <b>EKOK</b>'u, her <b>sütunun</b> altında o sütundaki sayıların <b>EBOB</b>'u yazıyor. Koyu sayılar verilmiş. Bir kutuya dokun, sonra alttan sayı seç." },
+    { id: "us", grup: "Sayılar", ikon: "⚡", ad: "Üs Kafesi", kisa: "Satır ve sütunların çarpımı üslü sayı olarak verilmiş.", dosya: "kafes",
+      kural: "Kutulara 2'nin kuvvetlerini koy. Sağda satırın, altta sütunun <b>çarpımı</b> yazıyor. Aynı tabanlı sayılar çarpılınca üsler toplanır: 2<sup>3</sup> · 2<sup>2</sup> = 2<sup>5</sup>. Zor seviyede 4 ve 8 tabanı da çıkar: 8<sup>2</sup> = 2<sup>6</sup>." },
+    { id: "kalan", grup: "Sayılar", ikon: "🎯", ad: "Kalan Kafesi", kisa: "Bölünebilme kuralları: satır ve sütunlardaki sayıların kalanları.", dosya: "kafes",
+      kural: "Her satır soldan sağa, her sütun yukarıdan aşağıya üç basamaklı bir sayıdır. Sağda satırdaki sayının, altta sütundaki sayının bölümünden <b>kalanı</b> yazıyor. Bölünebilme kurallarını kullan: 3 ve 9 için rakamlar toplamı, 4 için son iki basamak, 5 için son basamak." },
+    { id: "tugla", grup: "Problemler", ikon: "🧱", ad: "Tuğla Duvarı", kisa: "İşçi problemleri: duvarı tuğlayla (p) ör.", dosya: "tugla",
+      kural: "İşçi problemlerini tuğlayla çöz: duvarı kaç tuğla (p) alacağına sen karar ver, sonra her işçinin saatte kaç tuğla koyduğunu bul. Sürelerin EKOK'unu seçersen ⭐ kazanırsın. Cevap doğruysa duvar gözünün önünde örülür." },
+    { id: "havuz", grup: "Problemler", ikon: "💧", ad: "Havuz", kisa: "Havuz problemleri: dolduran ve boşaltan musluklar.", dosya: "tugla",
+      kural: "Havuzu kaç parça su (p) alacağına sen karar ver, sonra her musluğun saatte kaç p doldurduğunu ya da boşalttığını bul. Boşaltan musluğun p'leri çıkarılır. Sürelerin EKOK'unu seçersen ⭐." },
+    { id: "yol", grup: "Problemler", ikon: "🚗", ad: "Yol", kisa: "Hareket problemleri: karşılaşma ve yetişme.", dosya: "tugla",
+      kural: "Yolu kaç parçaya (p) böleceğine sen karar ver, sonra her aracın saatte kaç p gittiğini bul. Karşılaşmada p'ler toplanır, yetişmede çıkarılır. Sürelerin EKOK'unu seçersen ⭐." },
+    { id: "yuzde", grup: "Problemler", ikon: "💯", ad: "Yüzde Blokları", kisa: "Yüzde ve kâr–zarar: sayıyı 100x al.", dosya: "yuzde",
+      kural: "Formül yok: sayıyı (ya da maliyeti) <b>100x</b> al. %20 fazlası 120x, %25 eksiği 75x olur. Adım adım git; bloklar her adımda büyüyüp küçülür." },
+    { id: "terazi", grup: "Denklemler", ikon: "⚖️", ad: "Terazi", kisa: "Denklem çöz: terazinin dengesini bozmadan x'i yalnız bırak.", dosya: "terazi",
+      kural: "Terazi dengede: iki kefe eşit. Bir <b>x kutusuna</b> ya da <b>1'lik ağırlığa</b> dokunursan iki kefeden de birer tane çıkar. Bir kefede sadece x'ler, öbüründe sadece ağırlıklar kalınca iki kefeyi böl. Dengeyi bozan hamle olmadan çözersen ⭐." },
+    { id: "carpim", grup: "Denklemler", ikon: "✖️", ad: "Çarpım–Toplam", kisa: "Çarpanlara ayırma: çarpımı ve toplamı verilen iki sayı.", dosya: "carpim",
+      kural: "x² + bx + c ifadesini çarpanlarına ayırmak için <b>çarpımı c, toplamı b</b> olan iki sayıyı bul. Her turda 5 ifade var. Hepsini ilk denemede bulursan ⭐." },
+    { id: "uzaklik", grup: "Denklemler", ikon: "📏", ad: "Mutlak Değer", kisa: "Mutlak değer uzaklıktır: sayı doğrusunda işaretle.", dosya: "uzaklik",
+      kural: "|x| sayının <b>0'a uzaklığı</b>, |x − 3| sayının <b>3'e uzaklığıdır</b>. Sayı doğrusunda uyan bütün tam sayılara dokun, sonra \"Kontrol et\". Çözüm yoksa \"Çözüm yok\" düğmesine bas. Her turda 5 soru." },
+    { id: "makine", grup: "Fonksiyonlar", ikon: "⚙️", ad: "Fonksiyon Makinesi", kisa: "Makineye sayı at, kuralı bul.", dosya: "makine",
+      kural: "Makinenin gizli bir kuralı var. İstediğin sayıyı at, çıkan sayıya bak; kuralı bulunca \"Kuralı buldum\" de ve soruları cevapla. Az denemeyle bulursan ⭐." }
+  ];
+  var GRUPLAR = ["Sayılar", "Problemler", "Denklemler", "Fonksiyonlar"];
+  var SEVIYE_AD = { kolay: "Kolay", orta: "Orta", zor: "Zor" };
+  var BUL = {}; OYUNLAR.forEach(function (o) { BUL[o.id] = o; });
+  var KAYITLI = {}, YUKLENEN = {};
+  var surum = (function () {
+    var s = document.querySelector('script[src*="assets/bulmaca.js"]');
+    var m = s && s.getAttribute("src").match(/\?v=([^&]+)/);
+    return m ? m[1] : String(Date.now());
+  })();
 
-  function ebob(a, b) { while (b) { var t = a % b; a = b; b = t; } return a; }
-  function ekok(a, b) { return a / ebob(a, b) * b; }
-  function hepsi(l, f) { return l.reduce(f); }
-  function rastgele(l) { return l[Math.floor(Math.random() * l.length)]; }
+  var $ = function (id) { return document.getElementById(id); };
+  var girisEl = $("bulmaca-giris"), ekranEl = $("oyun-ekran"), govdeEl = $("oyun-govde"), sonucEl = $("oyun-sonuc");
+  var sureEl = $("oyun-sure"), sayacEl = $("oyun-sayac"), gunlukEl = $("oyun-gunluk");
 
-  function kayitOku() {
-    try { return JSON.parse(localStorage.getItem(KAYIT)) || {}; } catch (e) { return {}; }
+  // ---- Kayıt ----
+  function oku() {
+    var k;
+    try { k = JSON.parse(localStorage.getItem(KAYIT)) || {}; } catch (e) { k = {}; }
+    k.cozum = k.cozum || {}; k.yildiz = k.yildiz || {}; k.rekor = k.rekor || {}; k.gun = k.gun || {};
+    // Eski biçim (08.12.2026 ilk sürüm): ekok / tugla / tuglaYildiz
+    if (k.ekok) { k.cozum.ekok = k.ekok; delete k.ekok; }
+    if (k.tugla) { k.cozum.tugla = k.tugla; delete k.tugla; }
+    if (k.tuglaYildiz) { k.yildiz.tugla = k.tuglaYildiz; delete k.tuglaYildiz; }
+    return k;
   }
-  function kayitYaz(k) { try { localStorage.setItem(KAYIT, JSON.stringify(k)); } catch (e) {} }
+  function yaz(k) { try { localStorage.setItem(KAYIT, JSON.stringify(k)); } catch (e) {} }
+  function cozulen(k, id) { var c = k.cozum[id] || {}; return (c.kolay || 0) + (c.orta || 0) + (c.zor || 0); }
 
-  var kok = document.getElementById("ekok-oyun");
-  if (!kok) return;
-  var tahtaEl = document.getElementById("ekok-tahta");
-  var paletEl = document.getElementById("ekok-palet");
-  var durumEl = document.getElementById("ekok-durum");
-  var sureEl = document.getElementById("ekok-sure");
-  var sayacEl = document.getElementById("ekok-sayac");
-  var kutlamaEl = document.getElementById("ekok-kutlama");
+  // ---- Tarih (Türkiye saati) ----
+  function tarih(gunFark) { return new Date(Date.now() + 3 * 3600e3 + (gunFark || 0) * 864e5).toISOString().slice(0, 10); }
+  function gunNo(t) { return Math.round((Date.parse(t) - Date.parse("2026-12-08")) / 864e5); }
+  function gunluk() {
+    var t = tarih(), n = gunNo(t), N = OYUNLAR.length;
+    var o = OYUNLAR[((n * 5) % N + N) % N], sv = ["kolay", "orta", "zor"][((n % 3) + 3) % 3];
+    return { t: t, oyun: o, sv: sv };
+  }
+  function seriSay(k) {
+    var s = k.seri;
+    if (!s) return 0;
+    return s.son === tarih() || s.son === tarih(-1) ? s.n : 0;
+  }
 
-  var oyun = null; // { sv, n, cozum, verilen, deger, satir, sutun, secili, bitti, bas }
-  var sureZamanlayici = null;
-  var sonYazma = { i: -1, t: 0 };
+  // ---- Rastgele (Günün Bulmacası'nda tohumlu: herkes aynı bulmacayı görür) ----
+  function tohumlu(metin) {
+    var h = 1779033703 ^ metin.length;
+    for (var i = 0; i < metin.length; i++) { h = Math.imul(h ^ metin.charCodeAt(i), 3432918353); h = h << 13 | h >>> 19; }
+    var a = h >>> 0;
+    return function () {
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      var t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  function araclar(rnd) {
+    return {
+      rnd: rnd,
+      tam: function (a, b) { return a + Math.floor(rnd() * (b - a + 1)); },
+      rs: function (l) { return l[Math.floor(rnd() * l.length)]; },
+      karistir: function (l) { for (var i = l.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)), t = l[i]; l[i] = l[j]; l[j] = t; } return l; }
+    };
+  }
 
-  function uret(sv) {
-    var s = SEVIYELER[sv], n = s.n, en = null, enPuan = -1;
-    // Birçok aday üretip en "bilgi veren"ini seç: sütun EBOB'u 1 olmasın, satır EKOK'u çok büyümesin.
-    for (var d = 0; d < 300; d++) {
-      var c = [];
-      for (var i = 0; i < n * n; i++) c.push(rastgele(s.havuz));
-      var satir = [], sutun = [], puan = 0, uygun = true;
-      for (var r = 0; r < n; r++) {
-        var e = hepsi(c.slice(r * n, r * n + n), ekok);
-        if (e > 120) uygun = false;
-        satir.push(e);
-      }
-      for (var k = 0; k < n; k++) {
-        var col = [];
-        for (var r2 = 0; r2 < n; r2++) col.push(c[r2 * n + k]);
-        var b = hepsi(col, ebob);
-        if (b > 1) puan += 2;
-        sutun.push(b);
-      }
-      if (!uygun) continue;
-      if (new Set(satir).size === n) puan += 1;
-      if (new Set(c).size >= n + 1) puan += 1;
-      puan += Math.random();
-      if (puan > enPuan) { enPuan = puan; en = { cozum: c, satir: satir, sutun: sutun }; }
+  // ---- Giriş: Günün Bulmacası ve kartlar ----
+  function girisCiz() {
+    var k = oku(), g = gunluk(), seri = seriSay(k), bugun = k.gun[g.t];
+    $("gunluk-kutu").innerHTML =
+      '<span class="gunluk-ust">📅 Günün Bulmacası</span>' +
+      '<strong>' + g.oyun.ikon + " " + g.oyun.ad + " · " + SEVIYE_AD[g.sv] + "</strong>" +
+      '<span class="gunluk-alt">Bugün herkes aynı bulmacayı çözüyor.' + (seri ? " 🔥 Serin: <b>" + seri + " gün</b>" : " Her gün çöz, 🔥 serin uzasın.") + "</span>" +
+      '<span class="gunluk-btn">' + (bugun ? "✓ Bugünkünü çözdün" : "Çöz →") + "</span>";
+    $("gunluk-kutu").classList.toggle("cozuldu", !!bugun);
+    $("oyun-liste").innerHTML = GRUPLAR.map(function (gr) {
+      return '<h2 class="oyun-grup">' + gr + '</h2><div class="oyun-kartlar">' + OYUNLAR.filter(function (o) { return o.grup === gr; }).map(function (o) {
+        var c = cozulen(k, o.id), y = k.yildiz[o.id] || 0;
+        return '<a class="oyun-kart" href="#' + o.id + '"><span class="oyun-kart-ikon">' + o.ikon + "</span><span><strong>" + o.ad + "</strong><small>" + o.kisa + "</small>" +
+          (c ? '<em>✓ ' + c + " çözüldü" + (y ? " · ⭐ " + y : "") + "</em>" : "") + "</span></a>";
+      }).join("") + "</div>";
+    }).join("");
+  }
+
+  // ---- Oyun ekranı ----
+  var aktif = null; // { o, sv, gunluk, c, kontrol, bas, bitti }
+  var sureZ = null;
+
+  function yukle(o, sonra) {
+    if (KAYITLI[o.id]) { sonra(); return; }
+    var d = o.dosya;
+    if (!YUKLENEN[d]) {
+      YUKLENEN[d] = [];
+      var s = document.createElement("script");
+      s.src = "assets/bulmaca/" + d + ".js?v=" + surum;
+      s.onload = function () { var l = YUKLENEN[d]; YUKLENEN[d] = true; l.forEach(function (f) { f(); }); };
+      s.onerror = function () { govdeEl.innerHTML = '<p class="bulmaca-durum">Oyun yüklenemedi. Bağlantını kontrol edip sayfayı yenile.</p>'; };
+      document.head.appendChild(s);
     }
-    var idx = [];
-    for (var j = 0; j < n * n; j++) idx.push(j);
-    idx.sort(function () { return Math.random() - 0.5; });
-    var verilen = {};
-    // Verilen kutular: hiçbir satır ya da sütun baştan tamamen dolu olmasın.
-    var satirSay = [], sutunSay = [], adet = 0;
-    idx.forEach(function (j) {
-      var r = Math.floor(j / n), k = j % n;
-      if (adet >= s.verilen || (satirSay[r] || 0) >= n - 1 || (sutunSay[k] || 0) >= n - 1) return;
-      verilen[j] = true; adet++;
-      satirSay[r] = (satirSay[r] || 0) + 1; sutunSay[k] = (sutunSay[k] || 0) + 1;
-    });
-    return { sv: sv, n: n, cozum: en.cozum, satir: en.satir, sutun: en.sutun, verilen: verilen };
+    if (YUKLENEN[d] === true) sonra(); else YUKLENEN[d].push(sonra);
   }
 
-  function basla(sv) {
-    var u = uret(sv);
-    oyun = u;
-    oyun.deger = u.cozum.map(function (v, j) { return u.verilen[j] ? v : 0; });
-    oyun.secili = -1;
-    oyun.bitti = false;
-    oyun.bas = Date.now();
-    oyun.ipucu = 0;
-    kutlamaEl.hidden = true;
-    document.querySelectorAll("[data-ekok-seviye]").forEach(function (b) {
-      b.setAttribute("aria-pressed", b.getAttribute("data-ekok-seviye") === sv ? "true" : "false");
+  function ac(id, gunlukMu) {
+    var o = BUL[id];
+    if (!o) return;
+    var g = gunluk(), sv;
+    if (gunlukMu) { o = g.oyun; sv = g.sv; }
+    else sv = (aktif && aktif.o.id === o.id && !aktif.gunluk) ? aktif.sv : (oku().sonSv || {})[o.id] || "kolay";
+    girisEl.hidden = true;
+    ekranEl.hidden = false;
+    $("oyun-baslik").textContent = o.ikon + " " + o.ad;
+    $("oyun-kural").innerHTML = o.kural;
+    govdeEl.innerHTML = '<p class="bulmaca-sayac">Yükleniyor…</p>';
+    window.scrollTo(0, ekranEl.getBoundingClientRect().top + window.scrollY - 80);
+    yukle(o, function () { baslat(o, sv, gunlukMu); });
+  }
+
+  function baslat(o, sv, gunlukMu) {
+    if (aktif && aktif.kontrol && aktif.kontrol.dur) aktif.kontrol.dur();
+    clearInterval(sureZ);
+    var g = gunluk();
+    var rnd = gunlukMu ? tohumlu(g.t + ":" + o.id + ":" + sv) : Math.random;
+    var c = araclar(rnd);
+    c.sv = sv; c.gunluk = !!gunlukMu;
+    aktif = { o: o, sv: sv, gunluk: !!gunlukMu, c: c, bas: Date.now(), bitti: false };
+    c.bitti = function (s) { bitir(aktif, s || {}); };
+    document.querySelectorAll("#oyun-seviye [data-seviye]").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-seviye") === sv ? "true" : "false");
+      b.disabled = !!gunlukMu && b.getAttribute("data-seviye") !== sv;
     });
-    for (var j = 0; j < oyun.deger.length; j++) if (!oyun.verilen[j]) { oyun.secili = j; break; }
-    ciz();
-    paletCiz();
-    sayacGoster();
-    clearInterval(sureZamanlayici);
-    sureZamanlayici = setInterval(sureGoster, 1000);
+    gunlukEl.hidden = !gunlukMu;
+    gunlukEl.innerHTML = gunlukMu ? "📅 Günün Bulmacası · " + g.t.split("-").reverse().join(".") + " · " + SEVIYE_AD[sv] : "";
+    $("oyun-yeni").hidden = !!gunlukMu;
+    sonucEl.hidden = true;
+    // Her oyuna yeni bir kutu: eski oyunun dinleyicileri yenisine karışmasın.
+    govdeEl.innerHTML = "";
+    var kutu = document.createElement("div");
+    govdeEl.appendChild(kutu);
+    aktif.kontrol = KAYITLI[o.id].baslat(kutu, c) || {};
+    if (!gunlukMu) { var k = oku(); k.sonSv = k.sonSv || {}; k.sonSv[o.id] = sv; yaz(k); }
+    sureZ = setInterval(sureGoster, 1000);
     sureGoster();
+    sayacGoster();
   }
 
-  function sureYazi(ms) {
-    var s = Math.floor(ms / 1000);
-    return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
-  }
-  function sureGoster() {
-    if (!oyun || oyun.bitti) return;
-    sureEl.textContent = "⏱ " + sureYazi(Date.now() - oyun.bas);
-  }
+  function sureYazi(ms) { var s = Math.floor(ms / 1000); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+  function sureGoster() { if (aktif && !aktif.bitti) sureEl.textContent = "⏱ " + sureYazi(Date.now() - aktif.bas); }
 
-  function satirDurumu(r) {
-    var n = oyun.n, l = oyun.deger.slice(r * n, r * n + n);
-    if (l.indexOf(0) >= 0) return "";
-    return hepsi(l, ekok) === oyun.satir[r] ? "tamam" : "hata";
-  }
-  function sutunDurumu(k) {
-    var n = oyun.n, l = [];
-    for (var r = 0; r < n; r++) l.push(oyun.deger[r * n + k]);
-    if (l.indexOf(0) >= 0) return "";
-    return hepsi(l, ebob) === oyun.sutun[k] ? "tamam" : "hata";
-  }
-
-  function ciz() {
-    var n = oyun.n, h = "";
-    tahtaEl.style.setProperty("--n", n);
-    for (var r = 0; r < n; r++) {
-      for (var k = 0; k < n; k++) {
-        var j = r * n + k, v = oyun.deger[j];
-        var sinif = "ekok-hucre" + (oyun.verilen[j] ? " verilen" : "") + (j === oyun.secili ? " secili" : "");
-        h += '<button type="button" class="' + sinif + '" data-j="' + j + '" aria-label="Satır ' + (r + 1) + ', sütun ' + (k + 1) +
-          (v ? ": " + v : ": boş") + '"' + (oyun.verilen[j] ? " disabled" : "") + ">" + (v || "") + "</button>";
+  function bitir(a, s) {
+    if (a !== aktif || a.bitti) return;
+    a.bitti = true;
+    clearInterval(sureZ);
+    var ms = Date.now() - a.bas, k = oku(), id = a.o.id, rk = id + ":" + a.sv, yeniRekor = false, msj;
+    if (s.tam !== false) {
+      k.cozum[id] = k.cozum[id] || {};
+      k.cozum[id][a.sv] = (k.cozum[id][a.sv] || 0) + 1;
+      if (s.yildiz) k.yildiz[id] = (k.yildiz[id] || 0) + 1;
+      if (!k.rekor[rk] || ms < k.rekor[rk]) { yeniRekor = !!k.rekor[rk]; k.rekor[rk] = ms; }
+      if (a.gunluk) {
+        var t = tarih();
+        if (!k.gun[t]) {
+          k.gun[t] = id;
+          var ss = k.seri;
+          k.seri = { son: t, n: ss && ss.son === tarih(-1) ? ss.n + 1 : ss && ss.son === t ? ss.n : 1 };
+        }
       }
-      var sd = satirDurumu(r);
-      h += '<div class="ekok-ipucu satir ' + sd + '"><small>EKOK</small>' + oyun.satir[r] + (sd === "tamam" ? " ✓" : "") + "</div>";
-    }
-    for (var k2 = 0; k2 < n; k2++) {
-      var cd = sutunDurumu(k2);
-      h += '<div class="ekok-ipucu sutun ' + cd + '"><small>EBOB</small>' + oyun.sutun[k2] + (cd === "tamam" ? " ✓" : "") + "</div>";
-    }
-    h += "<div></div>";
-    tahtaEl.innerHTML = h;
-    bittiMi();
-  }
-
-  function paletCiz() {
-    var l = [1].concat(SEVIYELER[oyun.sv].havuz);
-    paletEl.innerHTML = l.map(function (v) {
-      return '<button type="button" class="ekok-sayi" data-v="' + v + '">' + v + "</button>";
-    }).join("") + '<button type="button" class="ekok-sayi sil" data-v="0" aria-label="Kutuyu sil">⌫</button>';
-  }
-
-  function yaz(v) {
-    if (!oyun || oyun.bitti || oyun.secili < 0 || oyun.verilen[oyun.secili]) return;
-    oyun.deger[oyun.secili] = v;
-    ciz();
-  }
-
-  function bittiMi() {
-    var n = oyun.n, eksik = oyun.deger.indexOf(0) >= 0, hataSay = 0;
-    for (var i = 0; i < n; i++) {
-      if (satirDurumu(i) === "hata") hataSay++;
-      if (sutunDurumu(i) === "hata") hataSay++;
-    }
-    if (oyun.bitti) return;
-    if (!eksik && hataSay === 0) {
-      oyun.bitti = true;
-      clearInterval(sureZamanlayici);
-      var sure = sureYazi(Date.now() - oyun.bas);
-      var k = kayitOku();
-      k.ekok = k.ekok || {};
-      k.ekok[oyun.sv] = (k.ekok[oyun.sv] || 0) + 1;
-      kayitYaz(k);
-      sayacGoster();
-      durumEl.textContent = "";
-      kutlamaEl.innerHTML = "🎉 <strong>Harika, çözdün!</strong> Süren: " + sure +
-        (oyun.ipucu ? " · " + oyun.ipucu + " ipucu" : "") +
-        ' <button type="button" class="btn primary" data-ekok-yeni>Yeni bulmaca</button>';
-      kutlamaEl.hidden = false;
-      tahtaEl.classList.add("bitti");
-      setTimeout(function () { tahtaEl.classList.remove("bitti"); }, 900);
-      if (window.KK_SAY) window.KK_SAY("olay/bulmaca/ekok-" + oyun.sv, "Bulmaca çözüldü: EKOK–EBOB " + SEVIYELER[oyun.sv].ad);
-    } else if (hataSay) {
-      durumEl.textContent = "Kırmızı ipucu tutmuyor: o satırı ya da sütunu yeniden düşün.";
+      msj = "🎉 <b>Çözdün!</b> " + (s.yildiz ? "⭐ " : "") + "Süren: " + sureYazi(ms) +
+        (yeniRekor ? " · 🏆 Yeni rekor!" : " · En iyi: " + sureYazi(k.rekor[rk])) +
+        (a.gunluk ? " · 🔥 Seri: " + k.seri.n + " gün" : "");
+      if (window.KK_SAY) window.KK_SAY("olay/bulmaca/" + id + "-" + a.sv, "Bulmaca çözüldü: " + a.o.ad + " " + SEVIYE_AD[a.sv]);
+      if (a.gunluk && window.KK_SAY) window.KK_SAY("olay/bulmaca/gunluk", "Günün Bulmacası çözüldü");
     } else {
-      durumEl.textContent = "";
+      msj = "Bu sefer yardımla çözdün; sayılmadı. " + (a.gunluk ? "Yarın yeni bir bulmaca var!" : "Yeni bir bulmacayla tekrar dene.");
     }
-  }
-
-  function ipucuVer() {
-    if (!oyun || oyun.bitti) return;
-    // Önce yanlış kutular (çözümle uyuşmayan ve ipucunu bozan), sonra boşlar; seçili kutu öncelikli.
-    var aday = [];
-    oyun.deger.forEach(function (v, j) { if (!oyun.verilen[j] && v !== oyun.cozum[j]) aday.push(j); });
-    if (!aday.length) return;
-    var j = aday.indexOf(oyun.secili) >= 0 ? oyun.secili : rastgele(aday);
-    oyun.deger[j] = oyun.cozum[j];
-    oyun.verilen[j] = true;
-    oyun.ipucu++;
-    var sonraki = aday.filter(function (x) { return x !== j; });
-    oyun.secili = sonraki.length ? sonraki[0] : -1;
-    ciz();
+    yaz(k);
+    sonucEl.innerHTML = "<span>" + msj + (s.not ? "<br><small>" + s.not + "</small>" : "") + "</span>" +
+      (a.gunluk ? ' <a class="btn" href="#">Bütün bulmacalar</a>' : ' <button type="button" class="btn primary" data-yeni>Yeni bulmaca</button>');
+    sonucEl.hidden = false;
+    sayacGoster();
   }
 
   function sayacGoster() {
-    var k = kayitOku().ekok || {};
-    var t = (k.kolay || 0) + (k.orta || 0) + (k.zor || 0);
-    sayacEl.textContent = t ? "🧩 Çözdüğün bulmaca: " + t + " (Kolay " + (k.kolay || 0) + " · Orta " + (k.orta || 0) + " · Zor " + (k.zor || 0) + ")" : "";
+    if (!aktif) return;
+    var k = oku(), c = k.cozum[aktif.o.id] || {}, top = cozulen(k, aktif.o.id), y = k.yildiz[aktif.o.id] || 0;
+    var r = k.rekor[aktif.o.id + ":" + aktif.sv];
+    sayacEl.textContent = top ? "Çözdüğün: " + top + " (Kolay " + (c.kolay || 0) + " · Orta " + (c.orta || 0) + " · Zor " + (c.zor || 0) + ")" +
+      (y ? " · ⭐ " + y : "") + (r ? " · " + SEVIYE_AD[aktif.sv] + " rekorun " + sureYazi(r) : "") : "";
   }
 
-  // Olaylar
-  tahtaEl.addEventListener("click", function (e) {
-    var b = e.target.closest(".ekok-hucre");
-    if (!b || !oyun || oyun.bitti) return;
-    oyun.secili = +b.getAttribute("data-j");
-    ciz();
-  });
-  paletEl.addEventListener("click", function (e) {
-    var b = e.target.closest(".ekok-sayi");
-    if (b) yaz(+b.getAttribute("data-v"));
-  });
-  kok.addEventListener("click", function (e) {
-    var sv = e.target.closest("[data-ekok-seviye]");
-    if (sv) basla(sv.getAttribute("data-ekok-seviye"));
-    if (e.target.closest("[data-ekok-yeni]")) basla(oyun ? oyun.sv : "kolay");
-    if (e.target.closest("[data-ekok-ipucu]")) ipucuVer();
-    if (e.target.closest("[data-ekok-temizle]") && oyun && !oyun.bitti) {
-      oyun.deger = oyun.deger.map(function (v, j) { return oyun.verilen[j] ? v : 0; });
-      ciz();
-    }
-  });
-  document.addEventListener("keydown", function (e) {
-    if (!oyun || oyun.bitti || e.metaKey || e.ctrlKey || e.altKey) return;
-    var tag = (e.target.tagName || "").toLowerCase();
-    if (tag === "input" || tag === "textarea" || tag === "select") return;
-    var n = oyun.n, j = oyun.secili;
-    var yon = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -n, ArrowDown: n }[e.key];
-    if (yon !== undefined) {
-      e.preventDefault();
-      var y = j < 0 ? 0 : j + yon;
-      if (y >= 0 && y < n * n && !(Math.abs(yon) === 1 && Math.floor(y / n) !== Math.floor(j / n))) { oyun.secili = y; ciz(); }
-      return;
-    }
-    if (e.key === "Backspace" || e.key === "Delete") { e.preventDefault(); yaz(0); return; }
-    if (/^[0-9]$/.test(e.key) && j >= 0) {
-      var d = +e.key, havuz = [1].concat(SEVIYELER[oyun.sv].havuz);
-      // "1" ardından "0" ya da "2" → 10 / 12
-      if (sonYazma.i === j && Date.now() - sonYazma.t < 900 && oyun.deger[j] === 1 && havuz.indexOf(10 + d) >= 0) d = 10 + d;
-      if (havuz.indexOf(d) >= 0) { yaz(d); sonYazma = { i: j, t: Date.now() }; }
-    }
-  });
+  function kapat() {
+    if (aktif && aktif.kontrol && aktif.kontrol.dur) aktif.kontrol.dur();
+    clearInterval(sureZ);
+    aktif = null;
+    ekranEl.hidden = true;
+    girisEl.hidden = false;
+    govdeEl.innerHTML = "";
+    girisCiz();
+  }
 
-  basla("kolay");
+  function adresten() {
+    var h = decodeURIComponent(location.hash.slice(1));
+    if (h === "gunluk") ac(gunluk().oyun.id, true);
+    else if (BUL[h]) ac(h, false);
+    else kapat();
+  }
+
+  ekranEl.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-seviye]");
+    if (b && aktif && !aktif.gunluk) baslat(aktif.o, b.getAttribute("data-seviye"), false);
+    if (e.target.closest("[data-yeni]") || e.target.closest("#oyun-yeni")) { if (aktif && !aktif.gunluk) baslat(aktif.o, aktif.sv, false); }
+  });
+  window.addEventListener("hashchange", adresten);
+
+  window.KB = {
+    ekle: function (id, oyun) { KAYITLI[id] = oyun; },
+    ebob: function (a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a; },
+    ekok: function (a, b) { return a / KB.ebob(a, b) * b; },
+    sureYazi: sureYazi,
+    // Sayıya yönelme eki: 12'ye, 9'a, 30'a, 100'e
+    ye: function (n) {
+      var s = Math.abs(n), son = s % 10, onl = s % 100, ek;
+      var BIR = { 1: "e", 2: "ye", 3: "e", 4: "e", 5: "e", 6: "ya", 7: "ye", 8: "e", 9: "a" };
+      var ON = { 10: "a", 20: "ye", 30: "a", 40: "a", 50: "ye", 60: "a", 70: "e", 80: "e", 90: "a" };
+      if (son) ek = BIR[son]; else if (onl) ek = ON[onl]; else if (s === 0) ek = "a"; else if (s % 1000) ek = "e"; else ek = "e";
+      return (n < 0 ? "−" + (-n) : n) + "'" + ek;
+    }
+  };
+
+  girisCiz();
+  adresten();
 })();
