@@ -97,6 +97,36 @@ window.KK_KITAPLAR = {
             ] }
           ]
         }
+        ,{
+          id: "uslu-sayilar", ad: "Üslü Sayılar", klasor: "lise/uslu-sayilar", hizliDosya: "data/yks-sorular.js",
+          bolumler: [
+            { no: "5.1", ad: "Üslü Sayılar ve Kuralları", testler: 1, hizliTest: "yks-uslu", dersler: [
+              { no: "5.1.1", ad: "Üs Kavramı" },
+              { no: "5.1.2", ad: "Çarpma ve Bölme" },
+              { no: "5.1.3", ad: "Toplama ve Ortak Çarpan" }
+            ] },
+            { no: "5.2", ad: "Üslü Denklemler ve Karşılaştırma", testler: 1, hizliTest: "yks-uslu", dersler: [
+              { no: "5.2.1", ad: "Üslü Denklemler" },
+              { no: "5.2.2", ad: "Sıralama" },
+              { no: "5.2.3", ad: "Bilimsel Gösterim ve Basamak Sayısı" }
+            ] }
+          ]
+        }
+        ,{
+          id: "koklu-sayilar", ad: "Köklü Sayılar", klasor: "lise/koklu-sayilar", hizliDosya: "data/yks-sorular.js",
+          bolumler: [
+            { no: "6.1", ad: "Kökün Tanımı ve Üslü Sayılarla İlişkisi", testler: 1, hizliTest: "yks-koklu", dersler: [
+              { no: "6.1.1", ad: "Karekökün Tanımı" },
+              { no: "6.1.2", ad: "Kök ve Üs" },
+              { no: "6.1.3", ad: "Kök Dışına Çıkarma, Çarpma ve Bölme" }
+            ] },
+            { no: "6.2", ad: "Köklü İfadelerde İşlemler ve Karşılaştırma", testler: 1, hizliTest: "yks-koklu", dersler: [
+              { no: "6.2.1", ad: "Toplama, Çıkarma ve Paydayı Rasyonel Yapma" },
+              { no: "6.2.2", ad: "Sıralama ve Yaklaşık Değer" },
+              { no: "6.2.3", ad: "İç İçe Kökler" }
+            ] }
+          ]
+        }
       ]
     },
     {
