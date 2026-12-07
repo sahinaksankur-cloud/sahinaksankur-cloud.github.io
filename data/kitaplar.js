@@ -71,6 +71,17 @@ window.KK_KITAPLAR = {
             ] }
           ]
         }
+        ,{
+          id: "bolme-bolunebilme", ad: "Bölme ve Bölünebilme", klasor: "lise/bolme-bolunebilme", hizliDosya: "data/yks-sorular.js",
+          bolumler: [
+            { no: "3.1", ad: "Bölme", testler: 1, hizliTest: "yks-bolme", dersler: [
+              { no: "3.1.1", ad: "Bölme" }
+            ] },
+            { no: "3.2", ad: "Bölünebilme", testler: 1, hizliTest: "yks-bolunebilme", dersler: [
+              { no: "3.2.1", ad: "Bölünebilme" }
+            ] }
+          ]
+        }
       ]
     },
     {
