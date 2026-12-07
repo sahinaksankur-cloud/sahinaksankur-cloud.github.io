@@ -52,13 +52,16 @@
   var ZOR = "en-zor";
   var EN_TUR = { i: "isim", f: "fiil", s: "sıfat", z: "zarf", b: "bağlaç" };
   function enMi(id) { return /^en-/.test(id || ""); }
-  // Diğer diller (İngilizce'nin altındaki dil listesi; sıra listede bu sırayla): sadece kelime ezberi (📇 Kartlar + 📝 Test)
+  // Diğer diller (İngilizce'nin altındaki dil listesi; sıra listede bu sırayla): 📇 Kartlar, 📝 Test, 🔁 Ters yön, 📌 Zorlandıklarım
   var DILLER = {
     de: { ad: "Almanca", ikon: "🇩🇪", dosya: "data/almanca.js", veri: "KK_DE", ses: "de-DE", renk: "de-r1", bicim: "cumle" },
     fr: { ad: "Fransızca", ikon: "🇫🇷", dosya: "data/fransizca.js", veri: "KK_FR", ses: "fr-FR", renk: "fr-r1", bicim: "cumle" },
     ja: { ad: "Japonca", ikon: "🇯🇵", dosya: "data/japonca.js", veri: "KK_JA", ses: "ja-JP", renk: "ja-r1", bicim: "okunus" }
   };
   var DIL_SIRA = ["de", "fr", "ja"];
+  // 📌 Zorlandıklarım (kelime dilleri): "en-zor", "de-zor", "fr-zor", "ja-zor"; her dilin kendi destesi.
+  function kelimeZor(id) { return id === ZOR || (/-zor$/.test(id || "") && !!dilKod(id)); }
+  function zorGrup(id) { return id === ZOR ? "en" : dilKod(id); }
   function dilKod(id) { var m = /^([a-z]{2})-/.exec(id || ""); return m && DILLER[m[1]] ? m[1] : null; }
   function dilMi(id) { return enMi(id) || !!dilKod(id); }   // kelime testleri (İngilizce ve diğer diller)
   function grupAdi(id) { return /^yks-/.test(id || "") ? "yks" : enMi(id) ? "en" : dilKod(id) || "uni"; }
@@ -174,7 +177,7 @@
   }
 
   // Diğer diller (data/almanca.js → window.KK_DE, data/japonca.js → window.KK_JA): dosya, öğrenci o dili seçince yüklenir (dilYukle).
-  // Konu "de-a1-1", "ja-n5-1" …, grup "de" / "ja"; Canlı Yarışma'ya ve Zorlandıklarım'a girmez.
+  // Konu "de-a1-1", "ja-n5-1" …, grup "de" / "ja"; Canlı Yarışma'ya girmez. Ters yön "de-a1-1-ty"; Zorlandıklarım "de-zor".
   // Kelime biçimi: bicim "cumle" → [kelime, tür, Türkçe, örnek cümle, cümlenin Türkçesi]; "okunus" → [yazılış, hiragana, Latin harfleriyle okunuş, tür, Türkçe]
   function dilKur(kod) {
     var D = DILLER[kod], veri = window[D.veri] || {}, kel = veri.kelimeler || {}, lang = D.ses.split("-")[0];
@@ -182,6 +185,9 @@
       : function (r) { return { w: r[0], tur: r[1], t: r[2], o: r[3], ot: r[4] }; };
     D.seviyeler = veri.seviyeler || [];
     var tg = function (t) { return t === "b" ? "z" : t; };
+    var tyGorulenD = {}, dilAdSi = D.ad + "sı";   // Almancası, Fransızcası, Japoncası
+    var kelimeHtml = function (y) { return '<span lang="' + lang + '">' + y.w + "</span>" + (y.kana ? " <small>" + y.kana + "</small>" : ""); };
+    O.konular.push({ id: kod + "-zor", ad: D.ad + " · Zorlandıklarım", grup: kod, zor: true });
     D.seviyeler.forEach(function (sv, si) {
       sv.gruplar = []; sv.renk = D.renk.replace(/1$/, String(Math.min(si + 1, 5)));   // seviye başına ayrı ton
       var seviyeListe = [];
@@ -202,6 +208,27 @@
             s: '<span class="en-soru"><strong lang="' + lang + '">' + x.w + "</strong> <small>" + (EN_TUR[x.tur] || "") + "</small></span>" +
               (okunus ? '<span class="ja-okunus">' + okunus + "</span>" : "") + " ne demek?",
             c: [x.t].concat(karistir(es).slice(0, 2).map(function (y) { return y.t; })),
+            a: '<span class="en-anlam"><strong lang="' + lang + '">' + x.w + "</strong>" + (okunus ? " (" + okunus + ")" : "") + " = " + x.t + "</span>" +
+              (x.o ? '<span class="en-ornek"><em lang="' + lang + '">' + x.o + "</em> " + x.ot + "</span>" : "")
+          };
+        });
+        // 🔁 Ters yön ("de-a1-1-ty"): Türkçe anlam → kelime; şıklar aynı türden, anlamı ayrı kelimeler (Japoncada hiraganasıyla).
+        var grupAdTam = D.ad + " " + sv.ad.split(" · ")[0] + " · " + gn + ". Grup";
+        O.konular.push({ id: gid + "-ty", ad: grupAdTam + " · Ters Yön", seviye: sv.id, no: gn, grup: kod, ty: true });
+        O.sorular[gid + "-ty"] = liste.map(function (x) {
+          var uygun = function (y) { return y.w !== x.w && ayriAnlam(x.t, y.t); };
+          var es = liste.filter(function (y) { return uygun(y) && tg(y.tur) === tg(x.tur); });
+          if (es.length < 2) es = seviyeListe.filter(function (y) { return uygun(y) && tg(y.tur) === tg(x.tur); });
+          if (es.length < 2) es = liste.filter(uygun);
+          var etk = EN_TUR[x.tur] || "";
+          var s = '<span class="en-soru"><strong>' + x.t + "</strong> <small>" + etk + "</small></span> " + dilAdSi + " hangisi?";
+          // Aynı Türkçe anlam başka bir grupta da varsa soru metni benzersiz olsun (oyun soruyu metninden tanır)
+          if (tyGorulenD[s]) s = s.replace("<small>" + etk, "<small>" + etk + " · " + grupAdTam);
+          tyGorulenD[s] = 1;
+          var okunus = x.r ? (x.kana ? '<span lang="ja">' + x.kana + "</span> · " : "") + x.r : "";
+          return {
+            b: kod, k: gid + "-ty", grp: gid, w: x.w, tur: x.tur, dil: D.ses, s: s,
+            c: [kelimeHtml(x)].concat(karistir(es).slice(0, 2).map(kelimeHtml)),
             a: '<span class="en-anlam"><strong lang="' + lang + '">' + x.w + "</strong>" + (okunus ? " (" + okunus + ")" : "") + " = " + x.t + "</span>" +
               (x.o ? '<span class="en-ornek"><em lang="' + lang + '">' + x.o + "</em> " + x.ot + "</span>" : "")
           };
@@ -295,9 +322,9 @@
     return l;
   }
   // Kartlar için: zorlanılan soruların kelimeleri (her kelime bir kez, kelime testindeki hâliyle)
-  function zorKelimeler() {
+  function zorKelimeler(g) {
     var gorulen = {}, l = [];
-    zorSorular().forEach(function (q) {
+    zorSorular(g).forEach(function (q) {
       var k = q.grp + "|" + q.w;
       if (gorulen[k]) return; gorulen[k] = 1;
       var t = (O.sorular[q.grp] || []).filter(function (x) { return x.w === q.w; })[0];
@@ -316,7 +343,7 @@
     if (no) return tumSorular().filter(function (q) { return String(q.b).split(".")[0] === String(no); });
     if (id === "karisik") return tumSorular();
     if (tekrarMi(id)) return tekrarHavuz(id);
-    if (id === ZOR) return zorSorular();
+    if (kelimeZor(id)) return zorSorular(zorGrup(id));
     if (zorMu(id)) return zorSorular(ZORLAR[id]);
     return O.sorular[id] || [];
   }
@@ -768,13 +795,18 @@
 
     // 🇬🇧 İngilizce: her seviye bir şerit; her grupta 📇 Kartlar ve 📝 Test
     if ($("panel-en") && EN) {
-      var zs = havuz(ZOR), zk = zorKelimeler();
-      $("en-zor").innerHTML = zs.length
-        ? '<div class="en-zor-serit"><div><strong>📌 Zorlandıklarım</strong><span>' + zk.length + " kelime · " + zs.length + " soru. Testlerde kaçırdıkların burada toplanır; doğru yaptığın desteden çıkar.</span></div>" +
-          '<div class="en-zor-dugmeler"><button type="button" class="btn" data-kart="' + ZOR + '">📇 Kartlar</button><button type="button" class="btn primary" data-konu="' + ZOR + '">📝 Test</button></div></div>'
-        : '<p class="en-zor-bos">📌 <strong>Zorlandıklarım</strong>: testlerde kaçırdığın kelimeler burada toplanır. Şu an boş.</p>';
-      baglan("#en-zor", "[data-kart]", function (b) { kartBasla(b.getAttribute("data-kart")); });
-      baglan("#en-zor", "[data-konu]", function (b) { seviyeSor(b.getAttribute("data-konu")); });
+      // 📌 Zorlandıklarım şeridi (İngilizce ve diğer diller; kutu id'si = deste id'si: "en-zor", "de-zor" …)
+      var zorSerit = function (zid) {
+        if (!$(zid)) return;
+        var zs = havuz(zid), zk = zorKelimeler(zorGrup(zid));
+        $(zid).innerHTML = zs.length
+          ? '<div class="en-zor-serit"><div><strong>📌 Zorlandıklarım</strong><span>' + zk.length + " kelime · " + zs.length + " soru. Testlerde kaçırdıkların burada toplanır; doğru yaptığın desteden çıkar.</span></div>" +
+            '<div class="en-zor-dugmeler"><button type="button" class="btn" data-kart="' + zid + '">📇 Kartlar</button><button type="button" class="btn primary" data-konu="' + zid + '">📝 Test</button></div></div>'
+          : '<p class="en-zor-bos">📌 <strong>Zorlandıklarım</strong>: testlerde kaçırdığın kelimeler burada toplanır. Şu an boş.</p>';
+        baglan("#" + zid, "[data-kart]", function (b) { kartBasla(b.getAttribute("data-kart")); });
+        baglan("#" + zid, "[data-konu]", function (b) { seviyeSor(b.getAttribute("data-konu")); });
+      };
+      zorSerit(ZOR);
       var seritHtml = function (sv, si, ic) {
         var toplamK = 0, toplamC = 0;
         var kartlar = sv.gruplar.map(function (gid) {
@@ -834,6 +866,7 @@
       DIL_SIRA.forEach(function (kod) {
         var D = DILLER[kod];
         if (!$("panel-" + kod)) return;
+        if (D.yuklendi) zorSerit(kod + "-zor"); else if ($(kod + "-zor")) $(kod + "-zor").innerHTML = "";
         $(kod + "-seviyeler").innerHTML = D.yuklendi ? D.seviyeler.map(function (sv, si) { return seritHtml(sv, si, false); }).join("")
           : '<p class="en-alan-not">' + (D.hata ? "Kelimeler yüklenemedi; sayfayı yenile." : "Yükleniyor…") + "</p>";
         baglan("#" + kod + "-seviyeler", "[data-kart]", function (b) { kartBasla(b.getAttribute("data-kart")); });
@@ -851,7 +884,7 @@
   function seviyeSor(id) {
     var t = testBilgi(id);
     seviyeHedef = id;
-    var tur = t.dil ? DILLER[t.dil].ikon + " " + DILLER[t.dil].ad + " · 📝 Kelime Testi" : t.en ? "🇬🇧 İngilizce · " + (/-ez$/.test(id) ? "🔄 Eş / Zıt Anlam" : /-bd$/.test(id) ? "🧩 Boşluk Doldurma" : /-ty$/.test(id) ? "🔁 Ters Yön" : /-yz$/.test(id) ? "✍️ Yazarak Hatırla" : "📝 Kelime Testi") : id === "uni-zor" ? "🎓 Üniversite · 📌 Zorlandıklarım" : id === "yks-zor" ? "📘 YKS · 📌 Zorlandıklarım" : id === TEKRAR ? "📘 YKS · 🔁 Konu Tekrarı" : id === TUM_TEKRAR ? "📘 YKS · 🔁 Tüm konular" : id === "uni-tekrar" ? "🎓 Üniversite · 🔁 Konu Tekrarı" : id === "uni-tumtekrar" ? "🎓 Üniversite · 🔁 Tüm bölümler" : t.yks ? "📘 YKS · 📝 Konu Testi" : t.bolum ? "🎓 Üniversite · 📝 " + (O.bolumBaslik || "Konu Testi") : id === HAZIRLIK ? "🧭 Calculus'a Hazır mısın?" : "🎯 Konu Turları";
+    var tur = t.dil ? DILLER[t.dil].ikon + " " + DILLER[t.dil].ad + " · " + (/-ty$/.test(id) ? "🔁 Ters Yön" : kelimeZor(id) ? "📌 Zorlandıklarım" : "📝 Kelime Testi") : t.en ? "🇬🇧 İngilizce · " + (/-ez$/.test(id) ? "🔄 Eş / Zıt Anlam" : /-bd$/.test(id) ? "🧩 Boşluk Doldurma" : /-ty$/.test(id) ? "🔁 Ters Yön" : /-yz$/.test(id) ? "✍️ Yazarak Hatırla" : "📝 Kelime Testi") : id === "uni-zor" ? "🎓 Üniversite · 📌 Zorlandıklarım" : id === "yks-zor" ? "📘 YKS · 📌 Zorlandıklarım" : id === TEKRAR ? "📘 YKS · 🔁 Konu Tekrarı" : id === TUM_TEKRAR ? "📘 YKS · 🔁 Tüm konular" : id === "uni-tekrar" ? "🎓 Üniversite · 🔁 Konu Tekrarı" : id === "uni-tumtekrar" ? "🎓 Üniversite · 🔁 Tüm bölümler" : t.yks ? "📘 YKS · 📝 Konu Testi" : t.bolum ? "🎓 Üniversite · 📝 " + (O.bolumBaslik || "Konu Testi") : id === HAZIRLIK ? "🧭 Calculus'a Hazır mısın?" : "🎯 Konu Turları";
     $("seviye-tur").textContent = tur;
     $("seviye-baslik").textContent = t.bolum ? t.ad : (id === HAZIRLIK ? "Precalculus hazırlık testi" : t.ad);
     // Tekrar testlerinde "çözdüklerim de gelsin" seçeneği pencerede sorulur
@@ -860,9 +893,9 @@
       var n = tekrarMi(id) || zorMu(id) ? Math.min(t.sayi, havuz(id).length) : t.sayi;
       $("seviye-aciklama").textContent = tekrarMi(id) && !n ? "Seçtiğin konulardaki bütün soruları çözmüşsün. “Çözdüklerim de gelsin”i seç."
         : zorMu(id) ? (n ? "Daha önce kaçırdığın ve henüz doğru yapamadığın sorular (" + havuz(id).length + " soru); bir testte en fazla " + n + " soru gelir. Doğru yaptığın soru desteden çıkar. Her soru için ne kadar süre istersin?" : "Desten boş: kaçırdığın bütün soruları doğru yapmışsın.")
-        : id === ZOR && !ozelListe ? "Daha önce kaçırdığın ve henüz doğru yapamadığın sorular (" + havuz(ZOR).length + " soru). Doğru yaptığın soru desteden çıkar. Her soru için ne kadar süre istersin?"
+        : kelimeZor(id) && !ozelListe ? "Daha önce kaçırdığın ve henüz doğru yapamadığın sorular (" + havuz(id).length + " soru). Doğru yaptığın soru desteden çıkar. Her soru için ne kadar süre istersin?"
         : t.en && /-yz$/.test(id) ? "Türkçe anlamı verilen kelimenin İngilizcesini klavyeyle yaz; ilk harfi ve harf sayısı ipucu. Yazmak için her soruya " + YAZ_EK + " sn eklenir. " + n + " kelime. Her kelime için ne kadar süre istersin?"
-        : t.en && /-ty$/.test(id) ? "Türkçe anlamı verilen kelimenin İngilizcesini seç. " + n + " kelime. Her kelime için ne kadar süre istersin?"
+        : t.en && /-ty$/.test(id) ? "Türkçe anlamı verilen kelimenin " + (t.dil ? DILLER[t.dil].ad + "sını" : "İngilizcesini") + " seç. " + n + " kelime. Her kelime için ne kadar süre istersin?"
         : t.en && /-bd$/.test(id) ? "Cümledeki boşluğa uyan kelimeyi seç; altında cümlenin Türkçesi var. " + n + " cümle. Her cümle için ne kadar süre istersin?"
         : t.en && !/-ez$/.test(id) ? (ozelListe ? "Kartlarda çalıştığın " + ozelListe.length + " kelime." : n + " kelime.") + " Her kelime için ne kadar süre istersin?"
         : n + " soru. Her soru için ne kadar süre istersin?";
@@ -894,7 +927,7 @@
   function seviyeKapat() { $("seviye-perde").hidden = true; seviyeHedef = null; }
 
   // ---- ℹ️ Puan kuralları: teste başlarken kısa hâli, "Puanlar nasıl işler?" penceresinde tamamı ----
-  function bonusOlur(id) { var t = testBilgi(id); return !zorMu(id) && id !== ZOR && t.sayi >= (O.soruSayisi || 10); }
+  function bonusOlur(id) { var t = testBilgi(id); return !zorMu(id) && !kelimeZor(id) && t.sayi >= (O.soruSayisi || 10); }
   function bonusYazi() {
     return SEVIYELER.map(function (sv) {
       var b = TAM_BONUS[sv.id] || {};
@@ -906,8 +939,8 @@
     if (tekrarMi(id) && tekrarSecim(TEKRARLAR[id]).c) k.push("⭐ Daha önce çözdüğün sorular da gelir; onlar puan getirmez, sadece yeni çözdüklerin 1 puan getirir.");
     else k.push("⭐ Her soru, <strong>ilk kez doğru</strong> çözdüğünde 1 puan getirir. Süre dolarsa puan yok.");
     if (bonusOlur(id)) k.push("🎯 Hepsini doğru yaparsan bonus: " + bonusYazi() + ".");
-    else if (zorMu(id) || id === ZOR) k.push("🎯 Zorlandıklarım'da bonus yok; bonus konu testlerinde.");
-    if (zorMu(id) || id === ZOR) k.push("📌 En önce kaçırdığın soru önce gelir. Doğru yaptığın soru desteden çıkar.");
+    else if (zorMu(id) || kelimeZor(id)) k.push("🎯 Zorlandıklarım'da bonus yok; bonus konu testlerinde.");
+    if (zorMu(id) || kelimeZor(id)) k.push("📌 En önce kaçırdığın soru önce gelir. Doğru yaptığın soru desteden çıkar.");
     else if (!tekrarMi(id) && !ozelListe) k.push("🔁 Önce hiç görmediğin sorular, sonra kaçırdıkların gelir.");
     return k;
   }
@@ -1452,7 +1485,7 @@
     seviyeKapat();
     if (secimModu) tekrarModu(false);
     kart.id = id;
-    kart.deste = id === ZOR ? karistir(zorKelimeler()).slice(0, KART_SAYI) : soruSec(id, KART_SAYI);
+    kart.deste = kelimeZor(id) ? karistir(zorKelimeler(zorGrup(id))).slice(0, KART_SAYI) : soruSec(id, KART_SAYI);
     kart.calisilan = kart.deste.slice();
     kart.bilinen = 0;
     $("kart-ad").textContent = "📇 " + ((bul(O.konular, id) || {}).ad || "");
