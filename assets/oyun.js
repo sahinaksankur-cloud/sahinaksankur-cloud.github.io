@@ -188,6 +188,10 @@
     // Artikelsiz kelime ve kelimeyi cümlede bulan düzenli ifade (ü, é gibi harfler kelimenin parçası sayılır)
     var yalin = function (w) { return w.replace(/^(?:(?:der|die|das|le|la|les)\s+|l['’])/i, ""); };
     var kelimeRe = function (w, g) { return new RegExp("(^|[^\\p{L}\\p{N}_])(" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")(?![\\p{L}\\p{N}_])", "iu" + (g || "")); };
+    // Japonca: Eş / Zıt şıklarında kelimenin hiraganası (sitedeki bütün gruplardan)
+    var kanaHarita = {};
+    if (D.bicim === "okunus") Object.keys(kel).forEach(function (g) { kel[g].forEach(function (r) { if (r[1]) kanaHarita[r[0]] = r[1]; }); });
+    Object.keys(veri.ezKana || {}).forEach(function (w) { kanaHarita[w] = veri.ezKana[w]; });   // listede olmayan şıkların hiraganası
     var yzGorulenD = {}, tyGorulenD = {}, dilAdSi = D.ad + "sı";   // Almancası, Fransızcası, Japoncası
     var kelimeHtml = function (y) { return '<span lang="' + lang + '">' + y.w + "</span>" + (y.kana ? " <small>" + y.kana + "</small>" : ""); };
     O.konular.push({ id: kod + "-zor", ad: D.ad + " · Zorlandıklarım", grup: kod, zor: true });
@@ -250,6 +254,27 @@
             return {
               b: kod, k: gid + "-yz", grp: gid, w: x.w, on: x.w.slice(0, x.w.length - yalin(x.w).length), tur: x.tur, dil: D.ses, yaz: true, s: s, c: [x.w],
               a: '<span class="en-anlam"><strong lang="' + lang + '">' + x.w + "</strong> = " + x.t + '</span><span class="en-ornek"><em lang="' + lang + '">' + x.o + "</em> " + x.ot + "</span>"
+            };
+          });
+        }
+        // 🔄 Eş / Zıt anlam ("de-a1-1-ez"): şıklar dil dosyasında elle yazılı (ezAnlam, İngilizce ile aynı biçim); kartın arkasında da görünür.
+        var ez = (veri.ezAnlam || {})[gid];
+        if (ez && ez.length) {
+          var kelimeQ = {};
+          O.sorular[gid].forEach(function (q) { kelimeQ[q.w] = q; });
+          O.konular.push({ id: gid + "-ez", ad: grupAdTam + " · Eş / Zıt", seviye: sv.id, no: gn, grup: kod, ez: true });
+          O.sorular[gid + "-ez"] = ez.map(function (e) {
+            var kq = kelimeQ[e[0]] || { t: "" }, es = e[1] === "e";
+            (kq[es ? "es" : "zit"] = kq[es ? "es" : "zit"] || []).push(e[2]);
+            var sik = function (w) { return D.bicim === "okunus" ? kelimeHtml({ w: w, kana: kanaHarita[w] }) : w; };
+            var okunus = kq.r ? (kq.kana ? '<span lang="ja">' + kq.kana + "</span> · " : "") + kq.r : "";
+            return {
+              b: kod, k: gid + "-ez", grp: gid, w: e[0], dil: D.ses,
+              s: '<span class="en-soru"><strong lang="' + lang + '">' + e[0] + "</strong></span>" + (okunus ? '<span class="ja-okunus">' + okunus + "</span>" : "") + " kelimesinin " +
+                (es ? '<span class="en-es">eş anlamlısı</span>' : '<span class="en-zit">zıt anlamlısı</span>') + " hangisi?",
+              c: [sik(e[2]), sik(e[4]), sik(e[5])],
+              a: '<span class="en-anlam"><strong lang="' + lang + '">' + e[0] + "</strong> (" + kq.t + ") " + (es ? "≈" : "↔") +
+                ' <strong lang="' + lang + '">' + e[2] + "</strong> (" + e[3] + ")</span>"
             };
           });
         }
@@ -924,7 +949,7 @@
   function seviyeSor(id) {
     var t = testBilgi(id);
     seviyeHedef = id;
-    var tur = t.dil ? DILLER[t.dil].ikon + " " + DILLER[t.dil].ad + " · " + (/-ty$/.test(id) ? "🔁 Ters Yön" : /-bd$/.test(id) ? "🧩 Boşluk Doldurma" : /-yz$/.test(id) ? "✍️ Yazarak Hatırla" : kelimeZor(id) ? "📌 Zorlandıklarım" : "📝 Kelime Testi") : t.en ? "🇬🇧 İngilizce · " + (/-ez$/.test(id) ? "🔄 Eş / Zıt Anlam" : /-bd$/.test(id) ? "🧩 Boşluk Doldurma" : /-ty$/.test(id) ? "🔁 Ters Yön" : /-yz$/.test(id) ? "✍️ Yazarak Hatırla" : "📝 Kelime Testi") : id === "uni-zor" ? "🎓 Üniversite · 📌 Zorlandıklarım" : id === "yks-zor" ? "📘 YKS · 📌 Zorlandıklarım" : id === TEKRAR ? "📘 YKS · 🔁 Konu Tekrarı" : id === TUM_TEKRAR ? "📘 YKS · 🔁 Tüm konular" : id === "uni-tekrar" ? "🎓 Üniversite · 🔁 Konu Tekrarı" : id === "uni-tumtekrar" ? "🎓 Üniversite · 🔁 Tüm bölümler" : t.yks ? "📘 YKS · 📝 Konu Testi" : t.bolum ? "🎓 Üniversite · 📝 " + (O.bolumBaslik || "Konu Testi") : id === HAZIRLIK ? "🧭 Calculus'a Hazır mısın?" : "🎯 Konu Turları";
+    var tur = t.dil ? DILLER[t.dil].ikon + " " + DILLER[t.dil].ad + " · " + (/-ty$/.test(id) ? "🔁 Ters Yön" : /-bd$/.test(id) ? "🧩 Boşluk Doldurma" : /-yz$/.test(id) ? "✍️ Yazarak Hatırla" : /-ez$/.test(id) ? "🔄 Eş / Zıt Anlam" : kelimeZor(id) ? "📌 Zorlandıklarım" : "📝 Kelime Testi") : t.en ? "🇬🇧 İngilizce · " + (/-ez$/.test(id) ? "🔄 Eş / Zıt Anlam" : /-bd$/.test(id) ? "🧩 Boşluk Doldurma" : /-ty$/.test(id) ? "🔁 Ters Yön" : /-yz$/.test(id) ? "✍️ Yazarak Hatırla" : "📝 Kelime Testi") : id === "uni-zor" ? "🎓 Üniversite · 📌 Zorlandıklarım" : id === "yks-zor" ? "📘 YKS · 📌 Zorlandıklarım" : id === TEKRAR ? "📘 YKS · 🔁 Konu Tekrarı" : id === TUM_TEKRAR ? "📘 YKS · 🔁 Tüm konular" : id === "uni-tekrar" ? "🎓 Üniversite · 🔁 Konu Tekrarı" : id === "uni-tumtekrar" ? "🎓 Üniversite · 🔁 Tüm bölümler" : t.yks ? "📘 YKS · 📝 Konu Testi" : t.bolum ? "🎓 Üniversite · 📝 " + (O.bolumBaslik || "Konu Testi") : id === HAZIRLIK ? "🧭 Calculus'a Hazır mısın?" : "🎯 Konu Turları";
     $("seviye-tur").textContent = tur;
     $("seviye-baslik").textContent = t.bolum ? t.ad : (id === HAZIRLIK ? "Precalculus hazırlık testi" : t.ad);
     // Tekrar testlerinde "çözdüklerim de gelsin" seçeneği pencerede sorulur
