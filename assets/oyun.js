@@ -159,7 +159,7 @@
       if (ez && ez.length) {
         var kelimeQ = {};
         O.sorular[gid].forEach(function (q) { kelimeQ[q.w] = q; });
-        O.konular.push({ id: gid + "-ez", ad: sv.ad.split(" · ")[0] + " · " + gn + ". Grup · Eş / Zıt", seviye: sv.id, no: gn, grup: "en", ez: true });
+        O.konular.push({ id: gid + "-ez", ad: grupAdTam + " · Eş / Zıt", seviye: sv.id, no: gn, grup: "en", ez: true, alan: !!(sv.alanMi || sv.ozel) });
         O.sorular[gid + "-ez"] = ez.map(function (e) {
           var kq = kelimeQ[e[0]] || { t: "" }, es = e[1] === "e";
           (kq[es ? "es" : "zit"] = kq[es ? "es" : "zit"] || []).push(e[2]);
