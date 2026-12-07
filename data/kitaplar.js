@@ -127,6 +127,21 @@ window.KK_KITAPLAR = {
             ] }
           ]
         }
+        ,{
+          id: "birinci-derece", ad: "Birinci Dereceden Denklemler", klasor: "lise/birinci-derece", hizliDosya: "data/yks-sorular.js",
+          bolumler: [
+            { no: "7.1", ad: "Bir Bilinmeyenli Denklemler", testler: 1, hizliTest: "yks-denklem", dersler: [
+              { no: "7.1.1", ad: "Denklem Ne Anlatır?" },
+              { no: "7.1.2", ad: "Denklem Çözme" },
+              { no: "7.1.3", ad: "Özel Durumlar" }
+            ] },
+            { no: "7.2", ad: "İki Bilinmeyenli Denklemler", testler: 1, hizliTest: "yks-denklem", dersler: [
+              { no: "7.2.1", ad: "İki Bilinmeyen, İki Denklem" },
+              { no: "7.2.2", ad: "Yok Etme Yöntemi" },
+              { no: "7.2.3", ad: "İfadenin Değerini Bulma ve Özel Durumlar" }
+            ] }
+          ]
+        }
       ]
     },
     {
