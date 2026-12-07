@@ -640,7 +640,7 @@
       { m: 'Hızlı Test\'te kaçırdığın Calculus ve YKS soruları <a href="oyun.html#yks-zor">📌 Zorlandıklarım</a> destesinde toplanır; doğru yapınca desteden çıkar.' },
       { m: 'İngilizce\'de kaçırdığın kelimeler <a href="oyun.html#ingilizce">📌 Zorlandıklarım</a> destesinde toplanır; doğru yapınca desteden çıkar.' },
       { m: 'İngilizce kelimeleri <a href="oyun.html#ingilizce">✍️ klavyeyle yazarak</a> da çalışabilirsin; her grupta Boşluk, Ters yön ve Eş / Zıt testleri de var.' },
-      { m: 'Hızlı Test\'te <a href="oyun.html#almanca">🇩🇪 Almanca</a>, <a href="oyun.html#fransizca">🇫🇷 Fransızca</a> ve <a href="oyun.html#japonca">🇯🇵 Japonca</a> da var: Hızlı Test\'teki 🌍 Diller sekmesinden dilini seç. Kelimeleri sesiyle birlikte ezberle.' },
+      { m: 'Hızlı Test\'te <a href="oyun.html#almanca">🇩🇪 Almanca</a>, <a href="oyun.html#fransizca">🇫🇷 Fransızca</a>, <a href="oyun.html#japonca">🇯🇵 Japonca</a> ve <a href="oyun.html#rusca">🇷🇺 Rusça</a> da var: Hızlı Test\'teki 🌍 Diller sekmesinden dilini seç. Kelimeleri sesiyle birlikte ezberle.' },
       { m: 'Hızlı Test\'te <a href="oyun.html#yks">📘 YKS</a> sekmesi var: Temel Kavramlar\'ın bütün konuları, 🔁 Konu Tekrarı ve ✅ Doğru / Yanlış.' },
       { m: 'Okulunun vize–final sınavını <a href="kampus.html">🏛 Kampüsün İçinden</a>\'den gönderebilirsin; okuluna özel hazırlık birlikte büyüyor.', sakla: "kampus" },
       { m: '🚩 Bir soruda hata görürsen cevaptan sonra çıkan "Hata bildir"e dokun; e-postan kendiliğinden hazırlanır.' },

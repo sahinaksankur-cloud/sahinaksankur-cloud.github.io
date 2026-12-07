@@ -56,9 +56,11 @@
   var DILLER = {
     de: { ad: "Almanca", ikon: "🇩🇪", dosya: "data/almanca.js", veri: "KK_DE", ses: "de-DE", renk: "de-r1", bicim: "cumle" },
     fr: { ad: "Fransızca", ikon: "🇫🇷", dosya: "data/fransizca.js", veri: "KK_FR", ses: "fr-FR", renk: "fr-r1", bicim: "cumle" },
-    ja: { ad: "Japonca", ikon: "🇯🇵", dosya: "data/japonca.js", veri: "KK_JA", ses: "ja-JP", renk: "ja-r1", bicim: "okunus" }
+    ja: { ad: "Japonca", ikon: "🇯🇵", dosya: "data/japonca.js", veri: "KK_JA", ses: "ja-JP", renk: "ja-r1", bicim: "okunus" },
+    // Rusça: Japonca ile aynı "okunus" biçimi, hiragana alanı boş; şıklarda kelimenin yanında Latin okunuşu (sikOkunus)
+    ru: { ad: "Rusça", ikon: "🇷🇺", dosya: "data/rusca.js", veri: "KK_RU", ses: "ru-RU", renk: "ru-r1", bicim: "okunus", sikOkunus: true }
   };
-  var DIL_SIRA = ["de", "fr", "ja"];
+  var DIL_SIRA = ["de", "fr", "ja", "ru"];
   // 📌 Zorlandıklarım (kelime dilleri): "en-zor", "de-zor", "fr-zor", "ja-zor"; her dilin kendi destesi.
   function kelimeZor(id) { return id === ZOR || (/-zor$/.test(id || "") && !!dilKod(id)); }
   function zorGrup(id) { return id === ZOR ? "en" : dilKod(id); }
@@ -190,10 +192,10 @@
     var kelimeRe = function (w, g) { return new RegExp("(^|[^\\p{L}\\p{N}_])(" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")(?![\\p{L}\\p{N}_])", "iu" + (g || "")); };
     // Japonca: Eş / Zıt şıklarında kelimenin hiraganası (sitedeki bütün gruplardan)
     var kanaHarita = {};
-    if (D.bicim === "okunus") Object.keys(kel).forEach(function (g) { kel[g].forEach(function (r) { if (r[1]) kanaHarita[r[0]] = r[1]; }); });
+    if (D.bicim === "okunus") Object.keys(kel).forEach(function (g) { kel[g].forEach(function (r) { var o = r[1] || (D.sikOkunus ? r[2] : ""); if (o) kanaHarita[r[0]] = o; }); });
     Object.keys(veri.ezKana || {}).forEach(function (w) { kanaHarita[w] = veri.ezKana[w]; });   // listede olmayan şıkların hiraganası
     var yzGorulenD = {}, tyGorulenD = {}, dilAdSi = D.ad + "sı";   // Almancası, Fransızcası, Japoncası
-    var kelimeHtml = function (y) { return '<span lang="' + lang + '">' + y.w + "</span>" + (y.kana ? " <small>" + y.kana + "</small>" : ""); };
+    var kelimeHtml = function (y) { var o = y.kana || (D.sikOkunus ? y.r : ""); return '<span lang="' + lang + '">' + y.w + "</span>" + (o ? " <small>" + o + "</small>" : ""); };
     O.konular.push({ id: kod + "-zor", ad: D.ad + " · Zorlandıklarım", grup: kod, zor: true });
     D.seviyeler.forEach(function (sv, si) {
       sv.gruplar = []; sv.renk = D.renk.replace(/1$/, String(Math.min(si + 1, 5)));   // seviye başına ayrı ton
@@ -1683,7 +1685,7 @@
   });
 
   // ---- Sekmeler: 🎓 Üniversite / 📘 YKS / 🌍 Diller ----
-  // 🌍 Diller sekmesinin altında bayraklı dil düğmeleri (#dil-secici: İngilizce, Almanca, Fransızca, Japonca);
+  // 🌍 Diller sekmesinin altında bayraklı dil düğmeleri (#dil-secici: İngilizce, Almanca, Fransızca, Japonca, Rusça);
   // seçilen dilin paneli gösterilir. Sekmeye dokununca son seçilen dil açılır (kk-oyun-v1 → dil).
   var SEKMELER = ["uni", "yks", "en"].concat(DIL_SIRA);
   function sekmeAc(ad) {
@@ -1714,8 +1716,8 @@
   // oyun.html#bolum-2, #limit, #yks, #yks-rakam, #ingilizce, #en-a1 (test), #kart-en-a1 (kartlar) gibi linkler
   // ilgili sekmeyi açar ve testi başlatır
   var hedef = decodeURIComponent((location.hash || "").slice(1));
-  var kartHedef = /^kart-((?:en|de|fr|ja)-.+)$/.exec(hedef);
-  var hedefDil = { almanca: "de", fransizca: "fr", japonca: "ja" }[hedef] || dilKod(kartHedef ? kartHedef[1] : hedef);
+  var kartHedef = /^kart-((?:en|de|fr|ja|ru)-.+)$/.exec(hedef);
+  var hedefDil = { almanca: "de", fransizca: "fr", japonca: "ja", rusca: "ru" }[hedef] || dilKod(kartHedef ? kartHedef[1] : hedef);
   sekmeAc(hedef === "yks" || yksMi(hedef) ? "yks" : hedefDil ? hedefDil : hedef === "ingilizce" || enMi(hedef) || kartHedef ? "en" : hedef ? "uni" : (oku().sekme || "uni"));
   var rota = function () {
     if (kartHedef && havuz(kartHedef[1]).length) kartBasla(kartHedef[1]);
