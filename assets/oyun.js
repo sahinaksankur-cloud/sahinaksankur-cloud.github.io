@@ -86,8 +86,8 @@
       sv.gruplar.push(gid);
       var liste = EN.kelimeler[gid].map(function (r) { return { w: r[0], tur: r[1], t: r[2], o: r[3], ot: r[4] }; });
       var tg = function (t) { return t === "b" ? "z" : t; };   // zarf ve bağlaçlar şık için aynı grupta
-      O.konular.push({ id: gid, ad: sv.alanMi ? sv.ad + " · " + ((sv.grupAd || [])[gn - 1] || gn + ". Grup") : sv.ad.split(" · ")[0] + " · " + gn + ". Grup",
-        seviye: sv.id, no: gn, grup: "en", alan: !!sv.alanMi });
+      O.konular.push({ id: gid, ad: sv.grupAd ? (sv.ozel ? "🎯 " : sv.ad + " · ") + ((sv.grupAd || [])[gn - 1] || gn + ". Grup") : sv.ad.split(" · ")[0] + " · " + gn + ". Grup",
+        seviye: sv.id, no: gn, grup: "en", alan: !!(sv.alanMi || sv.ozel) });
       O.sorular[gid] = liste.map(function (x) {
         var uygun = function (y) { return y.w !== x.w && ayriAnlam(x.t, y.t); };
         var es = liste.filter(function (y) { return uygun(y) && tg(y.tur) === tg(x.tur); });
@@ -101,9 +101,9 @@
           a: '<span class="en-anlam"><strong lang="en">' + x.w + "</strong> = " + x.t + '</span><span class="en-ornek"><em lang="en">' + x.o + "</em> " + x.ot + "</span>"
         };
       });
-      var grupAdTam = sv.alanMi ? sv.ad + " · " + ((sv.grupAd || [])[gn - 1] || gn + ". Grup") : sv.ad.split(" · ")[0] + " · " + gn + ". Grup";
+      var grupAdTam = sv.grupAd ? (sv.ozel ? "🎯 " : sv.ad + " · ") + ((sv.grupAd || [])[gn - 1] || gn + ". Grup") : sv.ad.split(" · ")[0] + " · " + gn + ". Grup";
       // ✍️ Yazarak hatırla ("en-a1-1-yz"): Türkçe anlam → İngilizcesini klavyeyle yaz (ilk harf + harf sayısı ipucu).
-      O.konular.push({ id: gid + "-yz", ad: grupAdTam + " · Yazarak", seviye: sv.id, no: gn, grup: "en", yz: true, alan: !!sv.alanMi });
+      O.konular.push({ id: gid + "-yz", ad: grupAdTam + " · Yazarak", seviye: sv.id, no: gn, grup: "en", yz: true, alan: !!(sv.alanMi || sv.ozel) });
       O.sorular[gid + "-yz"] = liste.map(function (x) {
         var etk = (EN_TUR[x.tur] || "") + (sv.etiket ? " · " + sv.etiket : "");
         var s = '<span class="en-soru"><strong>' + x.t + "</strong> <small>" + etk + "</small></span> İngilizcesini yaz.";
@@ -115,7 +115,7 @@
         };
       });
       // 🔁 Ters yön ("en-a1-1-ty"): Türkçe anlam → İngilizce kelime; şıklar aynı türden, anlamı ayrı kelimeler.
-      O.konular.push({ id: gid + "-ty", ad: grupAdTam + " · Ters Yön", seviye: sv.id, no: gn, grup: "en", ty: true, alan: !!sv.alanMi });
+      O.konular.push({ id: gid + "-ty", ad: grupAdTam + " · Ters Yön", seviye: sv.id, no: gn, grup: "en", ty: true, alan: !!(sv.alanMi || sv.ozel) });
       O.sorular[gid + "-ty"] = liste.map(function (x) {
         var uygun = function (y) { return y.w !== x.w && ayriAnlam(x.t, y.t); };
         var es = liste.filter(function (y) { return uygun(y) && tg(y.tur) === tg(x.tur); });
@@ -138,7 +138,7 @@
       var bdListe = liste.filter(function (x) { return new RegExp("\\b" + kacis(x.w) + "\\b", "i").test(x.o); });
       if (bdListe.length >= 5) {
         O.konular.push({ id: gid + "-bd", ad: grupAdTam + " · Boşluk Doldurma",
-          seviye: sv.id, no: gn, grup: "en", bd: true, alan: !!sv.alanMi });
+          seviye: sv.id, no: gn, grup: "en", bd: true, alan: !!(sv.alanMi || sv.ozel) });
         O.sorular[gid + "-bd"] = bdListe.map(function (x) {
           var uygun = function (y) { return y.w !== x.w && ayriAnlam(x.t, y.t) && !new RegExp("\\b" + kacis(y.w) + "\\b", "i").test(x.o); };
           var es = liste.filter(function (y) { return uygun(y) && tg(y.tur) === tg(x.tur); });
@@ -887,7 +887,7 @@
               '<span class="en-ek-yazi"> ' + yazi + '</span></span><span class="en-ez-puan">' + (c === n ? "✓ " + n + "/" + n : c + "/" + n) + "</span></button>";
           };
           toplamK += hk.length; toplamC += c;
-          return '<div class="en-grup' + (c === hk.length && c ? " bitti" : "") + '"><small>' + (sv.alanMi && (sv.grupAd || [])[k.no - 1] ? sv.grupAd[k.no - 1] : k.no + ". Grup") + '<span class="en-uzun"> · ' + hk.length + " kelime</span></small>" +
+          return '<div class="en-grup' + (c === hk.length && c ? " bitti" : "") + '"><small>' + ((sv.grupAd || [])[k.no - 1] ? sv.grupAd[k.no - 1] : k.no + ". Grup") + '<span class="en-uzun"> · ' + hk.length + " kelime</span></small>" +
             "<strong>" + (c === hk.length && c ? '✓<span class="en-uzun"> Tamamlandı ·</span> ' : "") + '<span class="en-uzun">Puan: </span>' + c + " / " + hk.length + "</strong>" +
             (bdk ? '<span class="en-ez-satir">🧩 ' + bdc + " / " + bdh.length + "</span>" : "") +
             (tyk ? '<span class="en-ez-satir">🔁 ' + tyc + " / " + tyh.length + "</span>" : "") +
@@ -902,7 +902,7 @@
         // ic: Bölüme Özel şeridinin içinde (renkli kutu yok; bölüm adı ve puanı küçük başlık olarak)
         if (ic) return '<p class="en-alan-ust"><strong>' + sv.ad + "</strong> · " + toplamC + " / " + toplamK + " kelime" + (sv.aciklama ? '<span class="en-uzun"> · ' + sv.aciklama + "</span>" : "") + "</p>" +
           '<div class="secenekler en-gruplar">' + kartlar + "</div>";
-        return '<section class="serit en-serit"><div class="tur ' + (sv.alanMi ? "en-alan" : sv.renk || "en-r" + (si + 1)) + '"><h2>' + sv.ad + "</h2><p>" + (sv.aciklama || "") + "</p>" +
+        return '<section class="serit en-serit"' + (sv.ozel ? ' id="' + sv.id + '"' : "") + '><div class="tur ' + (sv.alanMi ? "en-alan" : sv.renk || "en-r" + (si + 1)) + '"><h2>' + sv.ad + "</h2><p>" + (sv.aciklama || "") + "</p>" +
           '<span class="ozellik">' + (sv.ust ? sv.ust + " · " : "") + toplamC + " / " + toplamK + " kelime</span></div>" +
           '<div class="secenekler en-gruplar">' + kartlar + "</div></section>";
       };
@@ -1730,5 +1730,6 @@
     var ka = oku(); ka.alan = hedefAlan.id; yaz(ka);
     alanYukle(hedefAlan.id, function () { girisCiz(); rota(); });
   } else rota();
-  if (hedef === "en-bolume-ozel") setTimeout(function () { var e = $("en-bolume-ozel"); if (e) e.scrollIntoView({ block: "start" }); }, 50);
+  // 07.12.2026: #en-sinav → 🎯 IELTS · TOEFL şeridine
+  if (hedef === "en-bolume-ozel" || hedef === "en-sinav") setTimeout(function () { var e = $(hedef); if (e) e.scrollIntoView({ block: "start" }); }, 50);
 })();

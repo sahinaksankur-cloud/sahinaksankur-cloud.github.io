@@ -47,6 +47,7 @@
       metin: "İngilizce, Almanca, Fransızca, Japonca ve Rusça: kelime kartları, testler ve zorlandığın kelimeler. Ücretsiz, kayıt yok.",
       baglar: [
         ["🇬🇧", "İngilizce", "A1–C1, 1.500 kelime", "oyun.html#ingilizce"],
+        ["🎯", "IELTS · TOEFL", "Akademik kelimeler, grafik anlatma, kampüs ve ders dili", "oyun.html#en-sinav"],
         ["🇩🇪", "Almanca", "A1–C1, 1.500 kelime", "oyun.html#almanca"],
         ["🇫🇷", "Fransızca", "A1–C1, 1.500 kelime", "oyun.html#fransizca"],
         ["🇯🇵", "Japonca", "N5–N1, 1.850 kelime, hiragana ve okunuşuyla", "oyun.html#japonca"],
