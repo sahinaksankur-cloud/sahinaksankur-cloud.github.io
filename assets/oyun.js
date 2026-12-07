@@ -52,7 +52,7 @@
   var ZOR = "en-zor";
   var EN_TUR = { i: "isim", f: "fiil", s: "sıfat", z: "zarf", b: "bağlaç" };
   function enMi(id) { return /^en-/.test(id || ""); }
-  // Diğer diller (İngilizce'nin altındaki dil listesi; sıra listede bu sırayla): 📇 Kartlar, 📝 Test, 🧩 Boşluk (Almanca, Fransızca), 🔁 Ters yön, 📌 Zorlandıklarım
+  // Diğer diller (İngilizce'nin altındaki dil listesi; sıra listede bu sırayla): 📇 Kartlar, 📝 Test, 🧩 Boşluk ve ✍️ Yazarak (Almanca, Fransızca), 🔁 Ters yön, 📌 Zorlandıklarım
   var DILLER = {
     de: { ad: "Almanca", ikon: "🇩🇪", dosya: "data/almanca.js", veri: "KK_DE", ses: "de-DE", renk: "de-r1", bicim: "cumle" },
     fr: { ad: "Fransızca", ikon: "🇫🇷", dosya: "data/fransizca.js", veri: "KK_FR", ses: "fr-FR", renk: "fr-r1", bicim: "cumle" },
@@ -188,7 +188,7 @@
     // Artikelsiz kelime ve kelimeyi cümlede bulan düzenli ifade (ü, é gibi harfler kelimenin parçası sayılır)
     var yalin = function (w) { return w.replace(/^(?:(?:der|die|das|le|la|les)\s+|l['’])/i, ""); };
     var kelimeRe = function (w, g) { return new RegExp("(^|[^\\p{L}\\p{N}_])(" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")(?![\\p{L}\\p{N}_])", "iu" + (g || "")); };
-    var tyGorulenD = {}, dilAdSi = D.ad + "sı";   // Almancası, Fransızcası, Japoncası
+    var yzGorulenD = {}, tyGorulenD = {}, dilAdSi = D.ad + "sı";   // Almancası, Fransızcası, Japoncası
     var kelimeHtml = function (y) { return '<span lang="' + lang + '">' + y.w + "</span>" + (y.kana ? " <small>" + y.kana + "</small>" : ""); };
     O.konular.push({ id: kod + "-zor", ad: D.ad + " · Zorlandıklarım", grup: kod, zor: true });
     D.seviyeler.forEach(function (sv, si) {
@@ -215,6 +215,7 @@
               (x.o ? '<span class="en-ornek"><em lang="' + lang + '">' + x.o + "</em> " + x.ot + "</span>" : "")
           };
         });
+        var grupAdTam = D.ad + " " + sv.ad.split(" · ")[0] + " · " + gn + ". Grup";
         // 🧩 Boşluk doldurma ("de-a1-1-bd"; sadece örnek cümlesi olan dillerde): cümlede kelimenin yeri boş, altında Türkçesi.
         // Boşluğa artikelsiz kelime gelir (der/die/das, le/la/les/l' cümlede kalır); sadece kelimenin cümlede aynen geçtiği cümleler.
         if (D.bicim === "cumle") {
@@ -237,8 +238,22 @@
             });
           }
         }
+        // ✍️ Yazarak hatırla ("de-a1-1-yz"; Almanca, Fransızca): Türkçe anlam → kelimeyi artikeliyle yaz.
+        // İpucu: artikel harfleri boş, kelimenin ilk harfi açık; ä/ae, é/e gibi yazımlar doğru sayılır (yazAyni).
+        if (D.bicim === "cumle") {
+          O.konular.push({ id: gid + "-yz", ad: grupAdTam + " · Yazarak", seviye: sv.id, no: gn, grup: kod, yz: true });
+          O.sorular[gid + "-yz"] = liste.map(function (x) {
+            var etk = EN_TUR[x.tur] || "";
+            var s = '<span class="en-soru"><strong>' + x.t + "</strong> <small>" + etk + "</small></span> " + D.ad + "sını yaz.";
+            if (yzGorulenD[s]) s = s.replace("<small>" + etk, "<small>" + etk + " · " + grupAdTam);
+            yzGorulenD[s] = 1;
+            return {
+              b: kod, k: gid + "-yz", grp: gid, w: x.w, on: x.w.slice(0, x.w.length - yalin(x.w).length), tur: x.tur, dil: D.ses, yaz: true, s: s, c: [x.w],
+              a: '<span class="en-anlam"><strong lang="' + lang + '">' + x.w + "</strong> = " + x.t + '</span><span class="en-ornek"><em lang="' + lang + '">' + x.o + "</em> " + x.ot + "</span>"
+            };
+          });
+        }
         // 🔁 Ters yön ("de-a1-1-ty"): Türkçe anlam → kelime; şıklar aynı türden, anlamı ayrı kelimeler (Japoncada hiraganasıyla).
-        var grupAdTam = D.ad + " " + sv.ad.split(" · ")[0] + " · " + gn + ". Grup";
         O.konular.push({ id: gid + "-ty", ad: grupAdTam + " · Ters Yön", seviye: sv.id, no: gn, grup: kod, ty: true });
         O.sorular[gid + "-ty"] = liste.map(function (x) {
           var uygun = function (y) { return y.w !== x.w && ayriAnlam(x.t, y.t); };
@@ -909,7 +924,7 @@
   function seviyeSor(id) {
     var t = testBilgi(id);
     seviyeHedef = id;
-    var tur = t.dil ? DILLER[t.dil].ikon + " " + DILLER[t.dil].ad + " · " + (/-ty$/.test(id) ? "🔁 Ters Yön" : /-bd$/.test(id) ? "🧩 Boşluk Doldurma" : kelimeZor(id) ? "📌 Zorlandıklarım" : "📝 Kelime Testi") : t.en ? "🇬🇧 İngilizce · " + (/-ez$/.test(id) ? "🔄 Eş / Zıt Anlam" : /-bd$/.test(id) ? "🧩 Boşluk Doldurma" : /-ty$/.test(id) ? "🔁 Ters Yön" : /-yz$/.test(id) ? "✍️ Yazarak Hatırla" : "📝 Kelime Testi") : id === "uni-zor" ? "🎓 Üniversite · 📌 Zorlandıklarım" : id === "yks-zor" ? "📘 YKS · 📌 Zorlandıklarım" : id === TEKRAR ? "📘 YKS · 🔁 Konu Tekrarı" : id === TUM_TEKRAR ? "📘 YKS · 🔁 Tüm konular" : id === "uni-tekrar" ? "🎓 Üniversite · 🔁 Konu Tekrarı" : id === "uni-tumtekrar" ? "🎓 Üniversite · 🔁 Tüm bölümler" : t.yks ? "📘 YKS · 📝 Konu Testi" : t.bolum ? "🎓 Üniversite · 📝 " + (O.bolumBaslik || "Konu Testi") : id === HAZIRLIK ? "🧭 Calculus'a Hazır mısın?" : "🎯 Konu Turları";
+    var tur = t.dil ? DILLER[t.dil].ikon + " " + DILLER[t.dil].ad + " · " + (/-ty$/.test(id) ? "🔁 Ters Yön" : /-bd$/.test(id) ? "🧩 Boşluk Doldurma" : /-yz$/.test(id) ? "✍️ Yazarak Hatırla" : kelimeZor(id) ? "📌 Zorlandıklarım" : "📝 Kelime Testi") : t.en ? "🇬🇧 İngilizce · " + (/-ez$/.test(id) ? "🔄 Eş / Zıt Anlam" : /-bd$/.test(id) ? "🧩 Boşluk Doldurma" : /-ty$/.test(id) ? "🔁 Ters Yön" : /-yz$/.test(id) ? "✍️ Yazarak Hatırla" : "📝 Kelime Testi") : id === "uni-zor" ? "🎓 Üniversite · 📌 Zorlandıklarım" : id === "yks-zor" ? "📘 YKS · 📌 Zorlandıklarım" : id === TEKRAR ? "📘 YKS · 🔁 Konu Tekrarı" : id === TUM_TEKRAR ? "📘 YKS · 🔁 Tüm konular" : id === "uni-tekrar" ? "🎓 Üniversite · 🔁 Konu Tekrarı" : id === "uni-tumtekrar" ? "🎓 Üniversite · 🔁 Tüm bölümler" : t.yks ? "📘 YKS · 📝 Konu Testi" : t.bolum ? "🎓 Üniversite · 📝 " + (O.bolumBaslik || "Konu Testi") : id === HAZIRLIK ? "🧭 Calculus'a Hazır mısın?" : "🎯 Konu Turları";
     $("seviye-tur").textContent = tur;
     $("seviye-baslik").textContent = t.bolum ? t.ad : (id === HAZIRLIK ? "Precalculus hazırlık testi" : t.ad);
     // Tekrar testlerinde "çözdüklerim de gelsin" seçeneği pencerede sorulur
@@ -919,6 +934,7 @@
       $("seviye-aciklama").textContent = tekrarMi(id) && !n ? "Seçtiğin konulardaki bütün soruları çözmüşsün. “Çözdüklerim de gelsin”i seç."
         : zorMu(id) ? (n ? "Daha önce kaçırdığın ve henüz doğru yapamadığın sorular (" + havuz(id).length + " soru); bir testte en fazla " + n + " soru gelir. Doğru yaptığın soru desteden çıkar. Her soru için ne kadar süre istersin?" : "Desten boş: kaçırdığın bütün soruları doğru yapmışsın.")
         : kelimeZor(id) && !ozelListe ? "Daha önce kaçırdığın ve henüz doğru yapamadığın sorular (" + havuz(id).length + " soru). Doğru yaptığın soru desteden çıkar. Her soru için ne kadar süre istersin?"
+        : t.dil && /-yz$/.test(id) ? "Türkçe anlamı verilen kelimenin " + DILLER[t.dil].ad + "sını klavyeyle yaz; isimleri artikeliyle (" + (t.dil === "de" ? "der / die / das" : "le / la / l' / les") + "). İpucu ilk harf ve harf sayısı; " + (t.dil === "de" ? "ä yerine ae ya da a, ß yerine ss" : "é yerine e, ç yerine c") + " yazabilirsin. Yazmak için her soruya " + YAZ_EK + " sn eklenir. " + n + " kelime. Her kelime için ne kadar süre istersin?"
         : t.en && /-yz$/.test(id) ? "Türkçe anlamı verilen kelimenin İngilizcesini klavyeyle yaz; ilk harfi ve harf sayısı ipucu. Yazmak için her soruya " + YAZ_EK + " sn eklenir. " + n + " kelime. Her kelime için ne kadar süre istersin?"
         : t.en && /-ty$/.test(id) ? "Türkçe anlamı verilen kelimenin " + (t.dil ? DILLER[t.dil].ad + "sını" : "İngilizcesini") + " seç. " + n + " kelime. Her kelime için ne kadar süre istersin?"
         : t.en && /-bd$/.test(id) ? "Cümledeki boşluğa uyan kelimeyi seç; altında cümlenin Türkçesi var. " + n + " cümle. Her cümle için ne kadar süre istersin?"
@@ -1047,11 +1063,13 @@
     $("oyun-sonraki").hidden = true;
     if (q.yaz) {
       // ✍️ Yazarak: şık yok, kutuya yazılır; ipucu ilk harf ve harf sayısı
-      var harf = q.w.replace(/[^A-Za-z]/g, "").length;
-      var ipucu = q.w.split("").map(function (ch, j) { return j === 0 ? ch : /[A-Za-z]/.test(ch) ? "_" : ch === " " ? "\u00a0\u00a0" : ch; }).join(" ");
+      // Diğer dillerde (q.on: artikel, "der " / "l'") artikelin harfleri de boş; kelimenin ilk harfi açık.
+      var on = q.on || "", harfMi = function (ch) { return /\p{L}/u.test(ch); };
+      var harf = q.w.split("").filter(harfMi).length, yzLang = q.dil ? q.dil.split("-")[0] : "en";
+      var ipucu = q.w.split("").map(function (ch, j) { return j === on.length ? ch : harfMi(ch) ? "_" : ch === " " ? "\u00a0\u00a0" : ch; }).join(" ");
       $("oyun-secenekler").innerHTML = '<form class="yaz-form" id="yaz-form" autocomplete="off" novalidate>' +
-        '<p class="yaz-ipucu"><span lang="en">' + ipucu + "</span> <small>(" + harf + " harf)</small></p>" +
-        '<div class="yaz-satir"><input id="yaz-girdi" class="yaz-girdi" type="text" lang="en" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="done" aria-label="İngilizcesini yaz">' +
+        '<p class="yaz-ipucu"><span lang="' + yzLang + '">' + ipucu + "</span> <small>(" + harf + " harf" + (on ? ", artikeliyle" : "") + ")</small></p>" +
+        '<div class="yaz-satir"><input id="yaz-girdi" class="yaz-girdi" type="text" lang="' + yzLang + '" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="done" aria-label="Kelimeyi yaz">' +
         '<button type="submit" class="btn primary" id="yaz-kontrol">Kontrol et</button></div></form>';
       $("yaz-form").addEventListener("submit", function (e) {
         e.preventDefault();
@@ -1097,14 +1115,26 @@
     return String(t).toLowerCase().replace(/[’`]/g, "'").replace(/[.!?,;:]+$/g, "").replace(/\s+/g, " ").trim()
       .replace(/is(e|es|ed|ing)\b/g, "iz$1").replace(/ys(e|es|ed|ing)\b/g, "yz$1");
   }
+  // Almanca / Fransızca: ä ö ü yerine ae oe ue ya da a o u, ß yerine ss, é è ê ç yerine e e e c yazılabilir (telefon klavyesi).
+  function yazAyni(a, b) {
+    var katla = function (t, umlaut) {
+      t = yazNorm(t).replace(/ß/g, "ss");
+      if (umlaut) t = t.replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue");
+      return t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/œ/g, "oe").replace(/æ/g, "ae");
+    };
+    var ya = [katla(a, true), katla(a, false)], yb = [katla(b, true), katla(b, false)];
+    return ya.some(function (x) { return yb.indexOf(x) >= 0; });
+  }
   function yazCevapla(q) {
     var kalanSn = Math.max(0, (sayacBitis - Date.now()) / 1000);
     sayaciDurdur();
     $("oyun-sure").classList.remove("az", "uyari");
-    var g = $("yaz-girdi"), dogru = yazNorm(g.value) === yazNorm(q.w);
+    var g = $("yaz-girdi"), tam = yazNorm(g.value) === yazNorm(q.w), dogru = tam || (!!q.dil && yazAyni(g.value, q.w));
+    var yzLang = q.dil ? q.dil.split("-")[0] : "en";
     g.disabled = true; $("yaz-kontrol").disabled = true;
     g.classList.add(dogru ? "dogru" : "yanlis");
-    if (!dogru) $("yaz-form").insertAdjacentHTML("beforeend", '<p class="yaz-dogru">Doğrusu: <strong lang="en">' + q.w + "</strong></p>");
+    if (!dogru) $("yaz-form").insertAdjacentHTML("beforeend", '<p class="yaz-dogru">Doğrusu: <strong lang="' + yzLang + '">' + q.w + "</strong></p>");
+    else if (!tam) $("yaz-form").insertAdjacentHTML("beforeend", '<p class="yaz-dogru">Doğru. Yazılışı: <strong lang="' + yzLang + '">' + q.w + "</strong></p>");
     sonucIsle(q, dogru, kalanSn);
   }
   function sonucIsle(q, dogru, kalanSn) {
