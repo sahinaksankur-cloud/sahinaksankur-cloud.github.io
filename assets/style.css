@@ -1213,3 +1213,49 @@ body[data-kitle="dil"] .kitle-kart[aria-pressed="false"] { opacity: 0.8; }
 .dil-istek[hidden] { display: none; }
 .dil-istek button { font: inherit; font-size: 0.88rem; padding: 4px 11px; margin-left: 4px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; }
 @media (hover: hover) { .dil-istek button:hover { border-color: var(--accent); } }
+
+/* 🧩 Bulmacalar (bulmaca.html, assets/bulmaca.js) */
+.bulmaca-kart { padding: 20px; }
+.bulmaca-ust { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.bulmaca-ust h2 { margin: 0; }
+.bulmaca-seviye { display: flex; gap: 6px; }
+.bulmaca-seviye .btn[aria-pressed="true"] { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+.bulmaca-kural { color: var(--muted); margin: 12px 0 16px; }
+.bulmaca-alan { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.ekok-tahta { --n: 3; --h: clamp(52px, 17vw, 72px); display: grid; grid-template-columns: repeat(var(--n), var(--h)) minmax(64px, auto); gap: 6px; }
+.ekok-hucre {
+  width: var(--h); height: var(--h); font: 700 1.6rem var(--font); color: var(--accent);
+  background: var(--surface); border: 2px solid var(--border); border-radius: 10px; cursor: pointer; padding: 0;
+}
+.ekok-hucre:hover { border-color: var(--accent); }
+.ekok-hucre.secili { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.ekok-hucre.verilen { color: var(--text); background: var(--accent-soft); cursor: default; border-color: transparent; }
+.ekok-ipucu {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 700; font-size: 1.15rem;
+  border-radius: 10px; border: 2px dashed var(--border); color: var(--text); min-height: 48px; padding: 2px 6px;
+}
+.ekok-ipucu small { font-size: .68rem; font-weight: 600; color: var(--muted); letter-spacing: .04em; }
+.ekok-ipucu.tamam { border-style: solid; border-color: #2e9d5b; color: #2e9d5b; }
+.ekok-ipucu.hata { border-style: solid; border-color: #d64545; color: #d64545; }
+.ekok-palet { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: 420px; }
+.ekok-sayi {
+  min-width: 46px; height: 46px; font: 700 1.15rem var(--font); background: var(--surface); color: var(--text);
+  border: 2px solid var(--border); border-radius: 10px; cursor: pointer;
+}
+.ekok-sayi:hover { border-color: var(--accent); color: var(--accent); }
+.ekok-sayi.sil { color: var(--muted); }
+.bulmaca-alt { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; }
+.bulmaca-sure { font-variant-numeric: tabular-nums; color: var(--muted); min-width: 60px; }
+.bulmaca-durum { color: #d64545; margin: 0; min-height: 1.2em; text-align: center; }
+.bulmaca-kutlama { margin: 0; font-size: 1.1rem; text-align: center; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; }
+.bulmaca-sayac { color: var(--muted); font-size: .9rem; margin: 0; }
+.bulmaca-nasil { margin-top: 18px; }
+.bulmaca-nasil summary { cursor: pointer; font-weight: 600; }
+.bulmaca-yakinda { text-align: center; color: var(--muted); }
+.ekok-tahta.bitti .ekok-hucre { animation: bulmaca-zipla .6s ease; }
+@keyframes bulmaca-zipla { 40% { transform: scale(1.12); } }
+@media (prefers-reduced-motion: reduce) { .ekok-tahta.bitti .ekok-hucre { animation: none; } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ekok-ipucu.tamam { border-color: #6fcf97; color: #6fcf97; } :root:not([data-theme="light"]) .ekok-ipucu.hata { border-color: #ff8a80; color: #ff8a80; } :root:not([data-theme="light"]) .bulmaca-durum { color: #ff8a80; } }
+.bulmaca-serit { display: flex; align-items: center; gap: 12px; margin: 0 0 18px; padding: 12px 16px; background: var(--surface); border: 2px solid #8a5cd6; border-radius: var(--radius); color: var(--text); box-shadow: var(--shadow); }
+.bulmaca-serit:hover { text-decoration: none; border-color: #6c3fc0; }
+.bulmaca-serit span { color: var(--muted); }

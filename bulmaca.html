@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bulmacalar – Kuzey Kampüs</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="description" content="Zekâ açan matematik bulmacaları: EKOK–EBOB Kafesi. Ücretsiz, kayıt yok, telefonda da oynanır.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css?v=202612072110">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="index.html">Kuzey <span>Kampüs</span></a>
+      <nav class="nav">
+        <a href="dersler.html">Dersler</a>
+        <a href="kitaplar.html">Kitaplar</a>
+        <a href="oyun.html"><span class="nav-uzun3">Hızlı Test</span><span class="nav-kisa3">Test</span></a>
+        <a href="kampus.html"><span class="nav-uzun">Kampüsün İçinden</span><span class="nav-kisa">Kampüs</span></a>
+        <a href="makaleler.html">Makaleler</a>
+        <a href="iletisim.html"><span class="nav-uzun2">Birebir Ders</span><span class="nav-kisa2">Birebir</span></a>
+        <a data-yt href="#" target="_blank" rel="noopener" class="nav-yt">YouTube</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>🧩 Bulmacalar</h1>
+      <p>Zekâ açan matematik bulmacaları. Kayıt yok; çözdüklerin sadece bu cihazda sayılır.</p>
+    </section>
+
+    <section class="card bulmaca-kart" id="ekok-oyun">
+      <div class="bulmaca-ust">
+        <h2>🔢 EKOK–EBOB Kafesi</h2>
+        <div class="bulmaca-seviye" role="group" aria-label="Zorluk">
+          <button type="button" class="btn" data-ekok-seviye="kolay" aria-pressed="true">Kolay</button>
+          <button type="button" class="btn" data-ekok-seviye="orta" aria-pressed="false">Orta</button>
+          <button type="button" class="btn" data-ekok-seviye="zor" aria-pressed="false">Zor</button>
+        </div>
+      </div>
+      <p class="bulmaca-kural">Kutuları sayılarla doldur. Her <strong>satırın</strong> sağında o satırdaki sayıların <strong>EKOK</strong>'u,
+        her <strong>sütunun</strong> altında o sütundaki sayıların <strong>EBOB</strong>'u yazıyor. Koyu sayılar verilmiş, değişmez.
+        Bir kutuya dokun, sonra alttan sayı seç.</p>
+
+      <div class="bulmaca-alan">
+        <div class="ekok-tahta" id="ekok-tahta"></div>
+        <div class="ekok-palet" id="ekok-palet" aria-label="Sayılar"></div>
+        <div class="bulmaca-alt">
+          <span id="ekok-sure" class="bulmaca-sure"></span>
+          <button type="button" class="btn" data-ekok-ipucu>💡 İpucu</button>
+          <button type="button" class="btn" data-ekok-temizle>↺ Temizle</button>
+          <button type="button" class="btn" data-ekok-yeni>🔀 Yeni bulmaca</button>
+        </div>
+        <p class="bulmaca-durum" id="ekok-durum" aria-live="polite"></p>
+        <p class="bulmaca-kutlama" id="ekok-kutlama" aria-live="polite" hidden></p>
+        <p class="bulmaca-sayac" id="ekok-sayac"></p>
+      </div>
+
+      <details class="bulmaca-nasil">
+        <summary>Nasıl düşünülür?</summary>
+        <ul>
+          <li>Satırın EKOK'u 8 ise o satırdaki her sayı 8'i böler: 1, 2, 4 ya da 8 olabilir.</li>
+          <li>Sütunun EBOB'u 3 ise o sütundaki her sayı 3'ün katıdır.</li>
+          <li>EKOK'u 9 olan satırla EBOB'u 3 olan sütunun kesiştiği kutu: hem 9'u bölmeli hem 3'ün katı olmalı → 3 ya da 9.</li>
+          <li>İpuçlarının hepsine uyan her doldurma doğrudur; tek bir cevap aranmaz.</li>
+        </ul>
+      </details>
+    </section>
+
+    <p class="bulmaca-yakinda">Yeni bulmacalar yolda. 🧩</p>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© Kuzey Kampüs – Şahin Aksankur</span>
+      <a href="iletisim.html">İletişim</a>
+      <a data-yt href="#" target="_blank" rel="noopener">YouTube kanalı</a>
+      <a data-wa-kanal href="#" target="_blank" rel="noopener" hidden>WhatsApp kanalı</a>
+    </div>
+  </footer>
+
+  <script src="assets/config.js?v=202612072110"></script>
+  <script src="assets/app.js?v=202612072110"></script>
+  <script src="assets/canli-takvim.js?v=202612072110"></script>
+  <!-- Ziyaretçi sayımı: GoatCounter (çerezsiz, kişisel veri yok; yerelde saymaz) -->
+  <script data-goatcounter="https://kuzeykampus.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <script src="assets/bulmaca.js?v=202612072110"></script>
+</body>
+</html>
