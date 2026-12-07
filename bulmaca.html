@@ -7,11 +7,11 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <meta name="description" content="Zekâ açan matematik bulmacaları: EKOK–EBOB Kafesi. Ücretsiz, kayıt yok, telefonda da oynanır.">
+  <meta name="description" content="Zekâ açan matematik bulmacaları: EKOK–EBOB Kafesi ve Tuğla Duvarı (işçi problemleri). Ücretsiz, kayıt yok, telefonda da oynanır.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=202612072110">
+  <link rel="stylesheet" href="assets/style.css?v=202612072119">
 </head>
 <body>
   <header class="topbar">
@@ -73,6 +73,27 @@
       </details>
     </section>
 
+    <section class="card bulmaca-kart" id="tugla-oyun">
+      <div class="bulmaca-ust">
+        <h2>🧱 Tuğla Duvarı</h2>
+        <div class="bulmaca-seviye" role="group" aria-label="Zorluk">
+          <button type="button" class="btn" data-tugla-seviye="kolay" aria-pressed="true">Kolay</button>
+          <button type="button" class="btn" data-tugla-seviye="orta" aria-pressed="false">Orta</button>
+          <button type="button" class="btn" data-tugla-seviye="zor" aria-pressed="false">Zor</button>
+        </div>
+      </div>
+      <p class="bulmaca-kural">İşçi problemlerini tuğlayla çöz: duvarı kaç tuğla (p) alacağına sen karar ver, sonra her işçinin saatte kaç tuğla koyduğunu bul.
+        Sürelerin EKOK'unu seçersen ⭐ kazanırsın. Cevap doğruysa duvar gözünün önünde örülür.</p>
+      <p class="tugla-problem" id="tugla-problem"></p>
+      <ol class="tugla-defter" id="tugla-defter" aria-label="Çözüm adımları"></ol>
+      <div class="tugla-adim" id="tugla-adim"></div>
+      <div class="tugla-duvar" id="tugla-duvar" hidden></div>
+      <div class="tugla-bilgi" id="tugla-bilgi"></div>
+      <p class="bulmaca-kutlama" id="tugla-son" aria-live="polite" hidden></p>
+      <div class="bulmaca-alt"><button type="button" class="btn" data-tugla-yeni>🔀 Yeni problem</button></div>
+      <p class="bulmaca-sayac" id="tugla-sayac"></p>
+    </section>
+
     <p class="bulmaca-yakinda">Yeni bulmacalar yolda. 🧩</p>
   </main>
 
@@ -85,11 +106,12 @@
     </div>
   </footer>
 
-  <script src="assets/config.js?v=202612072110"></script>
-  <script src="assets/app.js?v=202612072110"></script>
-  <script src="assets/canli-takvim.js?v=202612072110"></script>
+  <script src="assets/config.js?v=202612072119"></script>
+  <script src="assets/app.js?v=202612072119"></script>
+  <script src="assets/canli-takvim.js?v=202612072119"></script>
   <!-- Ziyaretçi sayımı: GoatCounter (çerezsiz, kişisel veri yok; yerelde saymaz) -->
   <script data-goatcounter="https://kuzeykampus.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-  <script src="assets/bulmaca.js?v=202612072110"></script>
+  <script src="assets/bulmaca.js?v=202612072119"></script>
+  <script src="assets/tugla.js?v=202612072119"></script>
 </body>
 </html>
