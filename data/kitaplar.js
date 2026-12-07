@@ -82,6 +82,21 @@ window.KK_KITAPLAR = {
             ] }
           ]
         }
+        ,{
+          id: "ebob-ekok", ad: "EBOB – EKOK", klasor: "lise/ebob-ekok", hizliDosya: "data/yks-sorular.js",
+          bolumler: [
+            { no: "4.1", ad: "EBOB", testler: 1, hizliTest: "yks-ebob", dersler: [
+              { no: "4.1.1", ad: "Ortak Bölenler ve EBOB" },
+              { no: "4.1.2", ad: "Bölen Sayısı ve EBOB'u Verilen Sayılar" },
+              { no: "4.1.3", ad: "EBOB Problemleri" }
+            ] },
+            { no: "4.2", ad: "EKOK", testler: 1, hizliTest: "yks-ebob", dersler: [
+              { no: "4.2.1", ad: "Ortak Katlar ve EKOK" },
+              { no: "4.2.2", ad: "Kalanlı Bölmede EKOK" },
+              { no: "4.2.3", ad: "EKOK Problemleri" }
+            ] }
+          ]
+        }
       ]
     },
     {
