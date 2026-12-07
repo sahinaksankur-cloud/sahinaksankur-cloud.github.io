@@ -171,6 +171,21 @@ window.KK_KITAPLAR = {
               { no: "9.2.3", ad: "İki Mutlak Değerin Toplamı ve Farkı" }
             ] }
           ]
+        },
+        {
+          id: "carpanlara-ayirma", ad: "Çarpanlara Ayırma", klasor: "lise/carpanlara-ayirma", hizliDosya: "data/yks-sorular.js",
+          bolumler: [
+            { no: "10.1", ad: "Ortak Çarpan ve Özdeşlikler", testler: 1, hizliTest: "yks-carpan", dersler: [
+              { no: "10.1.1", ad: "Ortak Çarpan ve Gruplandırma" },
+              { no: "10.1.2", ad: "Tam Kare ve İki Kare Farkı" },
+              { no: "10.1.3", ad: "Küp Özdeşlikleri" }
+            ] },
+            { no: "10.2", ad: "Üç Terimliler ve Uygulamalar", testler: 1, hizliTest: "yks-carpan", dersler: [
+              { no: "10.2.1", ad: "x² + bx + c" },
+              { no: "10.2.2", ad: "ax² + bx + c ve Değişken Değiştirme" },
+              { no: "10.2.3", ad: "Sadeleştirme ve İfadenin Değeri" }
+            ] }
+          ]
         }
       ]
     },
