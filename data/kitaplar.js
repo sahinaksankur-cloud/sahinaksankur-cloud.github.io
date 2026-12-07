@@ -156,6 +156,22 @@ window.KK_KITAPLAR = {
             ] }
           ]
         }
+        ,
+        {
+          id: "mutlak-deger", ad: "Mutlak Değer", klasor: "lise/mutlak-deger", hizliDosya: "data/yks-sorular.js",
+          bolumler: [
+            { no: "9.1", ad: "Mutlak Değerin Anlamı", testler: 1, hizliTest: "yks-mutlak", dersler: [
+              { no: "9.1.1", ad: "Mutlak Değer Nedir?" },
+              { no: "9.1.2", ad: "İki Nokta Arası Uzaklık" },
+              { no: "9.1.3", ad: "Mutlak Değerin Dışına Çıkma" }
+            ] },
+            { no: "9.2", ad: "Mutlak Değerli Denklem ve Eşitsizlikler", testler: 1, hizliTest: "yks-mutlak", dersler: [
+              { no: "9.2.1", ad: "Mutlak Değerli Denklemler" },
+              { no: "9.2.2", ad: "Mutlak Değerli Eşitsizlikler" },
+              { no: "9.2.3", ad: "İki Mutlak Değerin Toplamı ve Farkı" }
+            ] }
+          ]
+        }
       ]
     },
     {
