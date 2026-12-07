@@ -1207,3 +1207,9 @@ body[data-kitle="dil"] .kitle-kart[aria-pressed="false"] { opacity: 0.8; }
   .dil-sahne, .dil-sahne::before, .dil-sahne::after, .dil-selam, .dil-bayraklar i { animation: none; }
   .dil-selam[style*="--i:0"] { opacity: 1; }
 }
+
+/* 🌍 "Başka hangi dili istersin?" satırı (oyun.html, Diller sekmesi) */
+.dil-istek { margin: 22px 0 0; font-size: 0.92rem; color: var(--muted); line-height: 2.2; }
+.dil-istek[hidden] { display: none; }
+.dil-istek button { font: inherit; font-size: 0.88rem; padding: 4px 11px; margin-left: 4px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; }
+@media (hover: hover) { .dil-istek button:hover { border-color: var(--accent); } }

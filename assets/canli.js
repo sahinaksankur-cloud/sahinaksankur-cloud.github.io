@@ -149,6 +149,7 @@
   // sitenin diğer sayfalarında 5 ve 1 dakika kala küçük bir uyarı görür (canli-takvim.js)
   function sirdaki() { var t = simdi(); return yarismalar(t - GUN, t + 2 * GUN).filter(function (y) { return plan(y).bit > t; })[0]; }
   function katil() {
+    if (window.KK_SAY) window.KK_SAY("canli/katil", "Canlı Yarışmaya katılım");
     katildi = true; A.sesBaglam(); uyanik();
     var y = sirdaki();
     if (y) { var k = A.oku(); k.canliKayit = y.anahtar; A.yaz(k); }

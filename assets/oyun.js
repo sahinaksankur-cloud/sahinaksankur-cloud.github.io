@@ -1066,7 +1066,12 @@
   });
 
   // ---- Oyun ----
+  function sayGrup(id) {   // olay sayımı için konunun bölümü: uni, yks, en, de, fr, ja, ru
+    var k = O.konular.filter(function (x) { return x.id === id; })[0];
+    return dilKod(id) || (k && k.grup) || "uni";
+  }
   function basla(konu) {
+    if (window.KK_SAY) { var sg = sayGrup(konu); window.KK_SAY("test/" + sg, "Test başlatıldı: " + sg); }
     if (secimModu) tekrarModu(false);
     durum.konu = konu;
     var t = testBilgi(konu);
@@ -1563,6 +1568,7 @@
   var kart = { id: null, deste: [], calisilan: [], bilinen: 0, cevrildi: false };
   var konusma = "speechSynthesis" in window && typeof window.SpeechSynthesisUtterance === "function";
   function kartBasla(id) {
+    if (window.KK_SAY) { var sg = sayGrup(id); window.KK_SAY("kart/" + sg, "Kelime kartları açıldı: " + sg); }
     sayaciDurdur();
     seviyeKapat();
     if (secimModu) tekrarModu(false);
@@ -1697,6 +1703,7 @@
       $("sekme-" + x).setAttribute("aria-selected", String(x === ad || (x === "en" && dilde)));
     });
     if ($("dil-secici")) $("dil-secici").hidden = !dilde;
+    if ($("dil-istek")) $("dil-istek").hidden = !dilde;
     Array.prototype.forEach.call(document.querySelectorAll("#dil-secici [data-dil]"), function (b) {
       b.setAttribute("aria-pressed", String(b.getAttribute("data-dil") === ad));
     });
@@ -1705,11 +1712,24 @@
     altUygula();
     if (DILLER[ad] && !DILLER[ad].yuklendi) dilYukle(ad, girisYenile);
   }
+  function say(yol, baslik) { if (window.KK_SAY) window.KK_SAY(yol, baslik); }
   ["uni", "yks"].forEach(function (x) {
-    if ($("sekme-" + x)) $("sekme-" + x).addEventListener("click", function () { sekmeAc(x); });
+    if ($("sekme-" + x)) $("sekme-" + x).addEventListener("click", function () { say("sekme/" + x, "Hızlı Test sekmesi: " + x); sekmeAc(x); });
   });
-  if ($("sekme-en")) $("sekme-en").addEventListener("click", function () { sekmeAc(oku().dil || "en"); });
-  baglan("#dil-secici", "[data-dil]", function (b) { sekmeAc(b.getAttribute("data-dil")); });
+  if ($("sekme-en")) $("sekme-en").addEventListener("click", function () { say("sekme/diller", "Hızlı Test sekmesi: diller"); sekmeAc(oku().dil || "en"); });
+  baglan("#dil-secici", "[data-dil]", function (b) { var d = b.getAttribute("data-dil"); say("dil/" + d, "Dil seçimi: " + d); sekmeAc(d); });
+  // "Başka hangi dili istersin?" satırı: tıklama sayılır, cihazda bir kez sorulur (kk-oyun-v1 → istek)
+  function istekCiz() {
+    var p = $("dil-istek"); if (!p) return;
+    var v = oku().istek;
+    p.querySelector(".dil-istek-sor").hidden = !!v;
+    p.querySelector(".dil-istek-tesekkur").hidden = !v;
+  }
+  baglan("#dil-istek", "[data-istek]", function (b) {
+    var d = b.getAttribute("data-istek"); say("dil-istek/" + d, "İstenen dil: " + d);
+    var k = oku(); k.istek = d; yaz(k); istekCiz();
+  });
+  istekCiz();
 
   girisCiz();
   if (altIcin(hedefOn())) altKaydet(altIcin(hedefOn()));

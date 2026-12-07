@@ -287,12 +287,16 @@
   function dersteMi() { var h = hal(); return !!(h && h.faz === "ders" && h.kalan > 0); }
 
   // ---- Başlatma / bitirme ----
+  function say(yol, baslik) { if (window.KK_SAY) window.KK_SAY(yol, baslik); }
   function kisiselBasla() {
+    say("kamp/kendi-saatinde", "Kendi saatinde çalış başladı");
     sesKilidiAc(); bildirimIzni();
     kayit.aktif = { tur: "kisisel", sure: ayar.sure, faz: "ders", fazBas: simdi(), dersNo: 1, kisa: 0, toplam: 0, bas: simdi() };
     yaz(); haberVerildi = false; ekranGoster(); arkaBaslat();
   }
   function kampaKatil(anahtar) {
+    var kid = String(anahtar).split(" ").pop();
+    say("kamp/" + kid, "Kampa katılım: " + kid);
     sesKilidiAc(); bildirimIzni();
     kayit.aktif = { tur: "kamp", kamp: anahtar, katil: simdi() };
     yaz(); ekranGoster(); arkaBaslat();
@@ -720,6 +724,7 @@
   $("isinma-basla").addEventListener("click", function () {
     var id = $("isinma-konu").value, k = O.konular.filter(function (x) { return x.id === id; })[0];
     ayar.isinma = id; yaz();
+    say("kamp/isinma", "Derse Isınma başladı");
     var qs = A.soruSec(id, 5);
     if (!qs.length) return;
     isin = { id: id, ad: k ? k.ad : "", sorular: qs, i: 0, puan: 0 };

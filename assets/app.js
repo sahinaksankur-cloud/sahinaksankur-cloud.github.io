@@ -3,6 +3,21 @@
 
   var CFG = window.KK_CONFIG;
 
+  // 📊 Olay sayımı (GoatCounter "event"): kitle seçimi, sekme/dil seçimi, test başlatma, kamp ve yarışma katılımı.
+  // Sadece "kaç kez" sayılır; kişisel veri ve çerez yok. Aynı olay bir sayfa açılışında bir kez sayılır.
+  // Panelde "olay/…" adlarıyla görünür. localhost'ta GoatCounter saymaz.
+  var sayilan = {};
+  window.KK_SAY = function (yol, baslik) {
+    if (!yol || sayilan[yol]) return;
+    sayilan[yol] = 1;
+    var n = 0;
+    (function dene() {
+      var gc = window.goatcounter;
+      if (gc && gc.count) { try { gc.count({ path: "olay/" + yol, title: baslik || yol, event: true }); } catch (e) {} return; }
+      if (++n < 20) setTimeout(dene, 500);   // sayaç betiği henüz yüklenmediyse bekle
+    })();
+  };
+
   // ---------- Veri ----------
 
   function parseCSV(text) {

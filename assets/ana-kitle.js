@@ -98,6 +98,7 @@
     var b = e.target.closest("[data-kitle]");
     if (!b) return;
     var k = b.getAttribute("data-kitle");
+    if (window.KK_SAY) window.KK_SAY("kitle/" + k, "Ana sayfa kitle seçimi: " + k);
     var ilk = !oku();
     yaz(k);
     goster(k);
