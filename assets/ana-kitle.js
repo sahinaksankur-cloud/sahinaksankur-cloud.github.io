@@ -1,5 +1,5 @@
 // Ana sayfa: kişiye özel karşılama (SITE-MASTER-PLAN 4, kullanıcı 06.12.2026).
-// İlk girişte "Sen hangisisin?" (lise · sınav · üniversite). Seçim cihazda: localStorage "kk-kitle-v1".
+// İlk girişte "Sen hangisisin?" (lise · sınav · üniversite · dil). Seçim cihazda: localStorage "kk-kitle-v1".
 // Seçince: "Senin için" kutuları gelir, o kitlenin bölümleri (data-icin) öne alınır; diğerleri kaybolmaz, aşağıda kalır.
 (function () {
   var DEPO = "kk-kitle-v1";
@@ -38,6 +38,20 @@
         ["📕", "Calculus Kitabı", "Ders ders PDF ve çalışma soruları", "kitaplar.html#universite"],
         ["🏛", "Kampüsün İçinden", "Okuluna özel vize–final hazırlığı", "kampus.html"],
         ["🧭", "Calculus'a Hazır mısın?", "Kısa testlerle kendini dene", "oyun.html"]
+      ]
+    },
+    // 07.12.2026 kullanıcı: dil seçenekleri de ana sayfada bir kart olsun, resmi canlı ve renkli
+    dil: {
+      ad: "🌍 Diller", baslik: "Buradan başla",
+      hero: "Dil öğrenenler için kelime çalışması.",
+      metin: "İngilizce, Almanca, Fransızca, Japonca ve Rusça: kelime kartları, testler ve zorlandığın kelimeler. Ücretsiz, kayıt yok.",
+      baglar: [
+        ["🇬🇧", "İngilizce", "A1–C1, 1.500 kelime", "oyun.html#ingilizce"],
+        ["🇩🇪", "Almanca", "A1–C1, 1.500 kelime", "oyun.html#almanca"],
+        ["🇫🇷", "Fransızca", "A1–C1, 1.500 kelime", "oyun.html#fransizca"],
+        ["🇯🇵", "Japonca", "N5–N1, 1.850 kelime, hiragana ve okunuşuyla", "oyun.html#japonca"],
+        ["🇷🇺", "Rusça", "A1–A2, 600 kelime, okunuşuyla", "oyun.html#rusca"],
+        ["🎓", "Bölüme Özel İngilizce", "Calculus, Ekonomi, İşletme, Mühendislik, Psikoloji, Siyaset Bilimi", "oyun.html#en-bolume-ozel"]
       ]
     }
   };
