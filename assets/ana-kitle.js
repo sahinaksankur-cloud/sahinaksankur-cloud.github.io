@@ -13,6 +13,7 @@
         ["📘", "AYT Kitapları", "Fonksiyonlar, Polinomlar, Parabol ve fazlası", "kitaplar.html#ayt"],
         ["🎥", "Konu Anlatımı", "Lise matematiği videoları ve notları", "ders.html?liste=yks-ayt"],
         ["⚡", "Hızlı Test", "Her dersin kısa testi, puanın birikir", "oyun.html#yks"],
+        ["🧩", "Bulmacalar", "EKOK–EBOB Kafesi, Tuğla Duvarı: oyna, düşün, öğren", "bulmaca.html"],
         ["🏕", "Ders Çalışma Kampı", "Her gün birlikte çalış: 08:00 · 13:00 · 19:00", "kamp.html"]
       ]
     },
@@ -25,6 +26,7 @@
         ["📗", "TYT Kitapları", "Temel matematik, ders ders", "kitaplar.html#tyt"],
         ["📘", "AYT Kitapları", "İleri matematik, ders ders", "kitaplar.html#ayt"],
         ["🔴", "Canlı Yarışma", "Her gün YKS yarışması, herkes aynı soruları çözer", "canli.html"],
+        ["🧩", "Bulmacalar", "Matematik bulmacaları: EKOK–EBOB, işçi problemleri", "bulmaca.html"],
         ["🏕", "Ders Çalışma Kampı", "Pomodoro düzeniyle birlikte çalış", "kamp.html"]
       ]
     },
