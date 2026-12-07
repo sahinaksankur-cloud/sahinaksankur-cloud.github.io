@@ -1495,7 +1495,17 @@ window.KK_YKS = {
       { ders: "9.2.2", s: "2 < |a| < 5 eşitsizliği hangisiyle aynı anlamdadır?", c: ["−5 < a < −2 ya da 2 < a < 5", "2 < a < 5", "−5 < a < 5"], a: "Sıfırın iki yanında: sağda 2 ile 5 arası, solda −5 ile −2 arası." },
       { ders: "9.2.2", s: "2 < |a| < 5 koşulunu sağlayan kaç tam sayı vardır?", c: ["4", "2", "8"], a: "Sağda 3 ve 4, solda −3 ve −4: dört tane." },
       { ders: "9.2.2", s: "1 ≤ |−a| ≤ 3 ne demektir?", c: ["−a'nın sıfıra uzaklığı 1 ile 3 birim arasındadır", "−a, 1 ile 3 arasındadır", "−a'nın sıfıra uzaklığı 3 birimden fazladır"], a: "|−a|, −a'nın sıfıra uzaklığı: en az 1, en çok 3 birim." },
-      { ders: "9.2.2", s: "|x| < −1 eşitsizliğinin çözümü için hangisi doğrudur?", c: ["Çözüm yoktur", "x < −1", "−1 < x < 1"], a: "Mutlak değer 0 ya da pozitif; negatif bir sayıdan küçük olamaz." }
+      { ders: "9.2.2", s: "|x| < −1 eşitsizliğinin çözümü için hangisi doğrudur?", c: ["Çözüm yoktur", "x < −1", "−1 < x < 1"], a: "Mutlak değer 0 ya da pozitif; negatif bir sayıdan küçük olamaz." },
+      // İki mutlak değerin toplamı ve farkı
+      { ders: "9.2.3", s: "|x − 1| + |x − 5| ne demektir?", c: ["x'in 1'e ve 5'e uzaklıklarının toplamı", "x'in 6'ya uzaklığı", "1 ile 5 arasındaki uzaklık"], a: "Her mutlak değer bir uzaklık: x'in 1'e uzaklığı + x'in 5'e uzaklığı." },
+      { ders: "9.2.3", s: "|x − 2| + |x − 8| toplamının alabileceği en küçük değer kaçtır?", c: ["6", "10", "0"], a: "x, 2 ile 8 arasındayken toplam bu iki noktanın arası: 8 − 2 = 6." },
+      { ders: "9.2.3", s: "|x − 1| + |x − 5| = 4 denkleminin çözümü hangisidir?", c: ["1 ≤ x ≤ 5", "x = 1 ya da x = 5", "Çözüm yoktur"], a: "1 ile 5 arası 4 birim: aradaki her sayı için toplam 4 (uçlar dahil)." },
+      { ders: "9.2.3", s: "|x − 1| + |x − 5| = 3 denkleminin çözümü için hangisi doğrudur?", c: ["Çözüm yoktur", "x = 2", "1 ≤ x ≤ 5"], a: "Toplam en az 4 (1 ile 5 arası); 3 olamaz." },
+      { ders: "9.2.3", s: "|x − 2| + |x − 6| = 8 ise x hangileridir?", c: ["0 ya da 8", "−2 ya da 10", "2 ya da 6"], a: "2 ile 6 arası 4; fazla 8 − 4 = 4, her uçtan 2 dışarı: 2 − 2 = 0, 6 + 2 = 8." },
+      { ders: "9.2.3", s: "|x + 1| + |x − 3| = 4 koşulunu sağlayan kaç tam sayı vardır?", c: ["5", "4", "2"], a: "−1 ile 3 arası 4 birim: −1 ≤ x ≤ 3, yani −1, 0, 1, 2, 3." },
+      { ders: "9.2.3", s: "|x| + |x − 4| + |x − 10| toplamının en küçük değeri kaçtır?", c: ["10", "14", "4"], a: "Üç nokta: 0, 4, 10. x ortadaki 4'teyken: 4 + 0 + 6 = 10." },
+      { ders: "9.2.3", s: "|x + 2| − |x − 3| farkı hangi aralıkta değer alır?", c: ["−5 ile 5 arası (uçlar dahil)", "0 ile 5 arası", "−1 ile 5 arası"], a: "−2 ile 3 arası 5 birim: fark en çok 5, en az −5." },
+      { ders: "9.2.3", s: "x = 10 iken |x + 2| − |x − 3| kaçtır?", c: ["5", "−5", "19"], a: "12 − 7 = 5. x, 3'ün sağındayken fark hep 5'tir." },
     ],
     // Çarpanlara Ayırma (kullanıcı kararı): iki değişkenli parantez açma → ortak çarpan parantezine alma → iki kare farkı → tam kareler.
     // Açma ile ayırma birbirinin tersi; her kural iki yönden sorulur. Çok adımlı yok.
@@ -2730,6 +2740,12 @@ window.KK_YKS = {
     { k: "yks-mutlak", ders: "9.1.1", s: "√((−5)<sup>2</sup>) = |−5|", d: true },
     { k: "yks-mutlak", ders: "9.2.1", s: "“x, 90'dan 10 fazla ya da 10 eksik” ifadesi |x − 90| = 10 ile gösterilir.", d: true },
     { k: "yks-mutlak", ders: "9.2.2", s: "“x, 45'ten en çok 3 farklı” ifadesi |x − 45| ≥ 3 ile gösterilir.", d: false, n: "En çok 3: |x − 45| ≤ 3" },
+    { k: "yks-mutlak", ders: "9.2.3", s: "x, 1 ile 5 arasındayken |x − 1| + |x − 5| toplamı hep 4'tür.", d: true },
+    { k: "yks-mutlak", ders: "9.2.3", s: "|x − 2| + |x − 8| = 4 denkleminin iki çözümü vardır.", d: false, n: "Toplam en az 6: çözüm yok" },
+    { k: "yks-mutlak", ders: "9.2.3", s: "|x + 3| + |x − 3| toplamının en küçük değeri 0'dır.", d: false, n: "−3 ile 3 arasında toplam 6: en küçük değer 6" },
+    { k: "yks-mutlak", ders: "9.2.3", s: "Üç mutlak değerin toplamı, x ortadaki noktadayken en küçüktür.", d: true },
+    { k: "yks-mutlak", ders: "9.2.3", s: "|x + 6| − |x − 4| farkı 12 olabilir.", d: false, n: "Fark −10 ile 10 arasında kalır" },
+    { k: "yks-mutlak", ders: "9.2.3", s: "x = 4 için |x + 6| − |x − 4| = 10'dur.", d: true },
     { k: "yks-carpan", s: "(a + b)<sup>2</sup> = a<sup>2</sup> + b<sup>2</sup>", d: false, n: "Ortadaki 2ab unutulmasın: a<sup>2</sup> + 2ab + b<sup>2</sup>" },
     { k: "yks-carpan", s: "a<sup>2</sup> − b<sup>2</sup> = (a − b)(a + b)", d: true },
     { k: "yks-carpan", s: "(a − b)<sup>2</sup> = a<sup>2</sup> − b<sup>2</sup>", d: false, n: "a<sup>2</sup> − 2ab + b<sup>2</sup>" },
