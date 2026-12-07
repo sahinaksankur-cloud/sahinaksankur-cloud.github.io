@@ -142,6 +142,20 @@ window.KK_KITAPLAR = {
             ] }
           ]
         }
+        ,{
+          id: "basit-esitsizlikler", ad: "Basit Eşitsizlikler", klasor: "lise/basit-esitsizlikler", hizliDosya: "data/yks-sorular.js",
+          bolumler: [
+            { no: "8.1", ad: "Eşitsizlik ve Sayı Doğrusu", testler: 1, hizliTest: "yks-esitsizlik", dersler: [
+              { no: "8.1.1", ad: "Eşitsizlik Ne Anlatır?" },
+              { no: "8.1.2", ad: "Arasında Olma ve Olmama" }
+            ] },
+            { no: "8.2", ad: "Eşitsizlik Çözme", testler: 1, hizliTest: "yks-esitsizlik", dersler: [
+              { no: "8.2.1", ad: "Ekleme, Çıkarma ve Pozitif Sayıyla Çarpma" },
+              { no: "8.2.2", ad: "Negatif Sayıyla Çarpma ve Bölme" },
+              { no: "8.2.3", ad: "Çift Taraflı Eşitsizlikler ve Aralıklarla İşlemler" }
+            ] }
+          ]
+        }
       ]
     },
     {
