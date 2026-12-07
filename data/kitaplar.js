@@ -65,20 +65,9 @@ window.KK_KITAPLAR = {
             ] },
             { no: "2.6", ad: "Faktöriyel", testler: 1, hizliTest: "yks-faktoriyel", dersler: [
               { no: "2.6.1", ad: "Faktöriyel" }
-            ] }
-          ]
-        },
-        {
-          id: "sayi-basamaklari", ad: "Sayı Basamakları", klasor: "lise/sayi-basamaklari", hizliDosya: "data/yks-sorular.js",
-          bolumler: [
-            { no: "3.1", ad: "Basamak Kavramı", testler: 1, hizliTest: "yks-basamak", dersler: [
-              { no: "3.1.1", ad: "Basamak Kavramı" }
             ] },
-            { no: "3.2", ad: "Çözümleme", testler: 1, hizliTest: "yks-basamak", dersler: [
-              { no: "3.2.1", ad: "Çözümleme" }
-            ] },
-            { no: "3.3", ad: "En Büyük – En Küçük", testler: 1, hizliTest: "yks-basamak", dersler: [
-              { no: "3.3.1", ad: "En Büyük – En Küçük" }
+            { no: "2.7", ad: "Sayı Basamakları", testler: 1, hizliTest: "yks-basamak", dersler: [
+              { no: "2.7.1", ad: "Sayı Basamakları" }
             ] }
           ]
         }
