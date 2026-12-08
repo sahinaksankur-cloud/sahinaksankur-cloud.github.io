@@ -1,12 +1,12 @@
-// 🏖️ Kumsal Yarışı (08.12.2026): yukarıdan bakışlı kumsal yarışı; 3 rakip, 3 tur. Yolda her turda bir cevap kapısı: kapının üç bölmesinde
-// birer cevap yazar, soru pistin üstündeki çubukta. Doğru bölmeden (ya da sınırına yakın) geçen 4 sn turbo alır, yanlıştan geçen ıslak kuma batar.
-// Altı pist, her biri bir konu; ilk üçe giren sonraki pisti açar. Deniz kabukları toplanır, kabuklarla yeni renk açılır.
+// 🏖️ Kumsal Yarışı (08.12.2026): yukarıdan bakışlı kumsal yarışı; 3 rakip, 3 tur. Her turda bir soru; üç cevap yolun farklı yerlerine
+// (farklı uzaklık ve şeritte) dağılmış renkli pullardır. Değilen ilk pul cevaptır: doğru → 4 sn turbo + 5 altın, yanlış → çarpma (yavaşlar, sarsılır).
+// Altı pist, her biri bir konu; ilk üçe giren sonraki pisti açar. Yolda altın toplanır (kayıtta adı kabuk), altınla yeni renk açılır.
 // Kod ve çizimler kendi yazımımız. Kayıt sadece cihazda: localStorage → kk-kumsal-v1 → { acik, yildiz: { pist: n }, sure: { pist: sn }, kabuk, renk, ses }
 (function () {
   "use strict";
   var kok = document.getElementById("ks");
   if (!kok) return;
-  var KAYIT = "kk-kumsal-v1", TUR = 3, YARI = 95, ARA = 10, VMAX = 330, DONUS = 2.7, KAPI = [0.6];
+  var KAYIT = "kk-kumsal-v1", TUR = 3, YARI = 95, ARA = 10, VMAX = 231, DONUS = 2.7, KAPI = [0.6], CEVAP_F = [0.4, 0.58, 0.76], PUL = 32; // VMAX: 08.12.2026 kullanıcı: hepsi %30 yavaş (330 → 231)
   var AZ_HAREKET = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // ---- Sorular: cevaplar tam sayı, en çok 4 karakter ----
@@ -99,16 +99,16 @@
   // ---- Pistler, rakipler, renkler ----
   // Pist çizgisi: r(θ) = R · (1 + Σ a · sin(kθ + φ)), x ve y ayrı esnetilir (kendini kesmez).
   var PISTLER = [
-    { id: "kabuk", ad: "Kabuk Koyu", ikon: "🐚", konu: "islem", konuAd: "Dört işlem", R: 1300, sx: 1.25, sy: 0.85, h: [[2, 0.12, 0.5], [3, 0.06, 1.3]], ai: 0.95, dp: 0.45, kum: "#f3e0b0", yol: "#c9a06a" },
-    { id: "liman", ad: "Liman Yolu", ikon: "⚓", konu: "ebob", konuAd: "EKOK – EBOB", R: 1380, sx: 1.2, sy: 0.9, h: [[2, 0.1, 2.1], [3, 0.1, 0.4]], ai: 0.96, dp: 0.5, kum: "#f1dca6", yol: "#bf9663" },
-    { id: "palmiye", ad: "Palmiye Sahili", ikon: "🌴", konu: "yuzde", konuAd: "Yüzde", R: 1450, sx: 1.3, sy: 0.85, h: [[2, 0.08, 1], [3, 0.12, 2.5], [4, 0.04, 0.2]], ai: 0.97, dp: 0.55, kum: "#f4e2b4", yol: "#c49a62" },
-    { id: "fener", ad: "Fener Burnu", ikon: "🗼", konu: "us", konuAd: "Üslü ve köklü sayılar", R: 1450, sx: 1.15, sy: 1.0, h: [[3, 0.13, 0.7], [5, 0.035, 1.9]], ai: 0.98, dp: 0.6, kum: "#ecd6a0", yol: "#b78d5b" },
-    { id: "lagun", ad: "Yengeç Lagünü", ikon: "🦀", konu: "denklem", konuAd: "Denklemler", R: 1520, sx: 1.25, sy: 0.9, h: [[2, 0.12, 2.6], [4, 0.07, 0.9], [5, 0.025, 0.3]], ai: 0.99, dp: 0.65, kum: "#efdaa4", yol: "#bb9160" },
-    { id: "firtina", ad: "Fırtına Koyu", ikon: "⛈️", konu: "karisik", konuAd: "Bütün konular karışık", R: 1600, sx: 1.2, sy: 0.95, h: [[3, 0.12, 1.6], [4, 0.06, 0.2], [6, 0.02, 2.2]], ai: 1.0, dp: 0.7, kum: "#d9c594", yol: "#a88257", firtina: true }
+    { id: "kabuk", ad: "Kabuk Koyu", ikon: "🐚", konu: "islem", konuAd: "Dört işlem", R: 1300, sx: 1.25, sy: 0.85, h: [[2, 0.12, 0.5], [3, 0.06, 1.3]], ai: 1.0, dp: 0.45, kum: "#f3e0b0", yol: "#c9a06a" },
+    { id: "liman", ad: "Liman Yolu", ikon: "⚓", konu: "ebob", konuAd: "EKOK – EBOB", R: 1380, sx: 1.2, sy: 0.9, h: [[2, 0.1, 2.1], [3, 0.1, 0.4]], ai: 1.0, dp: 0.5, kum: "#f1dca6", yol: "#bf9663" },
+    { id: "palmiye", ad: "Palmiye Sahili", ikon: "🌴", konu: "yuzde", konuAd: "Yüzde", R: 1450, sx: 1.3, sy: 0.85, h: [[2, 0.08, 1], [3, 0.12, 2.5], [4, 0.04, 0.2]], ai: 1.01, dp: 0.55, kum: "#f4e2b4", yol: "#c49a62" },
+    { id: "fener", ad: "Fener Burnu", ikon: "🗼", konu: "us", konuAd: "Üslü ve köklü sayılar", R: 1450, sx: 1.15, sy: 1.0, h: [[3, 0.13, 0.7], [5, 0.035, 1.9]], ai: 1.01, dp: 0.6, kum: "#ecd6a0", yol: "#b78d5b" },
+    { id: "lagun", ad: "Yengeç Lagünü", ikon: "🦀", konu: "denklem", konuAd: "Denklemler", R: 1520, sx: 1.25, sy: 0.9, h: [[2, 0.12, 2.6], [4, 0.07, 0.9], [5, 0.025, 0.3]], ai: 1.02, dp: 0.65, kum: "#efdaa4", yol: "#bb9160" },
+    { id: "firtina", ad: "Fırtına Koyu", ikon: "⛈️", konu: "karisik", konuAd: "Bütün konular karışık", R: 1600, sx: 1.2, sy: 0.95, h: [[3, 0.12, 1.6], [4, 0.06, 0.2], [6, 0.02, 2.2]], ai: 1.02, dp: 0.7, kum: "#d9c594", yol: "#a88257", firtina: true }
   ];
   var RAKIP = [{ ad: "🐬 Yunus", renk: "#2f6fd6" }, { ad: "🐙 Ahtapot", renk: "#8a4fc9" }, { ad: "🦀 Yengeç", renk: "#e0612e" }];
   var RENKLER = [{ id: "sari", ad: "Sarı", r: "#f2c230", k: 0 }, { id: "kirmizi", ad: "Kırmızı", r: "#e04848", k: 40 }, { id: "turkuaz", ad: "Turkuaz", r: "#1fb5ad", k: 100 }, { id: "pembe", ad: "Pembe", r: "#ec6aa8", k: 200 }];
-  var SERIT_RENK = ["#2f6fd6", "#e07a2e", "#8a4fc9"], SERIT_OK = ["⬅", "⬆", "➡"];
+  var SERIT_RENK = ["#2f6fd6", "#e07a2e", "#8a4fc9"];
 
   // ---- Kayıt ----
   function oku() {
@@ -215,9 +215,9 @@
       for (i = 0; i < M; i += 3) if ((p[i].x - x) * (p[i].x - x) + (p[i].y - y) * (p[i].y - y) < (YARI + 70) * (YARI + 70)) { yakin = true; break; }
       if (!yakin) R.susler.push({ x: x, y: y, t: rn() < 0.45 ? 0 : rn() < 0.5 ? 1 : rn() < 0.6 ? 2 : 3, a: rn() * 6.28, s: 0.8 + rn() * 0.5, r: Math.floor(rn() * 4) });
     }
-    // deniz kabukları: kapılardan ve başlangıçtan uzakta küçük gruplar
+    // altınlar: cevap pullarından ve başlangıçtan uzakta küçük gruplar
     for (i = 40; i < M - 20; i += 26 + Math.floor(rn() * 16)) {
-      if (R.kapilar.some(function (g) { return Math.abs(g - i) < 18; })) continue;
+      if (CEVAP_F.some(function (f) { return Math.abs(f * M - i) < 16; })) continue;
       var lat = (rn() * 2 - 1) * (YARI - 22);
       for (var e = 0; e < 3; e++) { var q = p[(i + e * 3) % M]; R.kabuklar.push({ x: q.x + q.nx * lat, y: q.y + q.ny * lat, al: -1 }); }
     }
@@ -252,7 +252,7 @@
     var lat = lateral(c), disari = Math.abs(lat) > YARI;
     var vmax = VMAX * c.hiz * hizK * (c.turbo > 0 ? 1.45 : 1) * (c.yavas > 0 ? 0.45 : 1) * (disari ? 0.55 : 1);
     if (fren) c.v -= 520 * dt;
-    else if (c.v < vmax) c.v = Math.min(vmax, c.v + (c.turbo > 0 ? 480 : 260) * dt);
+    else if (c.v < vmax) c.v = Math.min(vmax, c.v + (c.turbo > 0 ? 380 : 200) * dt);
     if (c.v > vmax) c.v = Math.max(vmax, c.v - (disari || c.yavas > 0 ? 560 : 300) * dt);
     if (c.v < 0) c.v = 0;
     c.a += DONUS * Math.min(1, c.v / 140) * yon * dt;
@@ -280,7 +280,7 @@
     O.oy.robot = !!window.KK_KUMSAL_ROBOT;
     O.arabalar.push(O.oy);
     O.camX = O.oy.x; O.camY = O.oy.y; O.camA = O.oy.a;
-    O.soru = yeniSoru(P.konu);
+    O.sk = 0; O.sars = 0; O.soru = soruKur(0);
     say("olay/kumsal/basla-" + P.id, "Kumsal Yarışı");
     ekranOyun(); soruYaz();
     sonZ = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(kare);
@@ -311,7 +311,7 @@
         } else { yon = (TUS.sag ? 1 : 0) - (TUS.sol ? 1 : 0); fren = TUS.fren; }
         var disari = sur(c, h, yon, fren, hizK);
         if (disari && c.v > 90) c.toz += h;
-        kapiKontrol(c);
+        if (c.ai) kapiKontrol(c); else pulKontrol(c);
         if (c.tur > TUR && !c.bitti) { c.bitti = ++O.biten; if (c === oy) bitir(); }
       });
       carpisma();
@@ -323,6 +323,7 @@
     });
     // tur sesi
     if (oy.tur !== O.sonTur) { if (O.sonTur && oy.tur > O.sonTur && oy.tur <= TUR) { cal("tur"); mesaj(oy.tur === TUR ? "🏁 Son tur!" : "Tur " + oy.tur + " / " + TUR); } O.sonTur = oy.tur; }
+    if (O.sars > 0) O.sars -= dt;
     if (O.bilgiZ > 0) { O.bilgiZ -= dt; if (O.bilgiZ <= 0) { O.bilgi = null; soruYaz(); } }
     parcaGuncelle(dt);
     kamera(dt);
@@ -333,26 +334,47 @@
     O.camX = oy.x + Math.cos(oy.a) * 70; O.camY = oy.y + Math.sin(oy.a) * 70;
     O.camA += aci(oy.a - O.camA) * k;
   }
-  function robotSerit(c) { // deneme sürücüsü: kapıya yaklaşınca doğru (ya da istenirse yanlış) bölmeye girer
-    var kalan = kapiYeri(c) - ilerleme(c);
-    if (kalan < 45 && O.soru) {
-      var m = window.KK_KUMSAL_ROBOT, q = O.soru;
-      if (q.rh === undefined) q.rh = m === "yanlis" || (m === "yarim" && Math.random() < 0.5) ? (q.dk + 1) % 3 : q.dk;
-      c.seritH = [1, 0, -1][q.rh] * YARI * 2 / 3;
-    }
-    else c.seritH = 0;
+  function soruKur(k) { // k. soru (k + 1). turda: üç cevap pulu farklı uzaklıkta ve farklı şeritte
+    var q = yeniSoru(O.P.konu), M = pist.M, yer = karistir([0, 1, 2]), lat = karistir([-58, 0, 58]);
+    q.pul = q.sec.map(function (v, j) {
+      var g = Math.round(CEVAP_F[yer[j]] * M), pp = pist.p[g];
+      return { j: j, i: (k + 1) * M + g, x: pp.x + pp.nx * lat[j], y: pp.y + pp.ny * lat[j], lat: lat[j] };
+    });
+    q.son = Math.max.apply(null, q.pul.map(function (u) { return u.i; }));
+    return q;
   }
-  function kapiKontrol(c) {
+  function karistir(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function robotSerit(c) { // deneme sürücüsü: sıradaki pul doğruysa (ya da istenirse yanlışsa) üstüne gider, değilse kaçar
+    var q = O.soru, il = ilerleme(c); c.seritH = 0;
+    if (!q) return;
+    var m = window.KK_KUMSAL_ROBOT;
+    if (q.rh === undefined) q.rh = m === "yanlis" || (m === "yarim" && Math.random() < 0.5) ? (q.dk + 1) % 3 : q.dk;
+    var on = q.pul.filter(function (u) { return u.i > il - 2 && u.i - il < 60; }).sort(function (a, b) { return a.i - b.i; })[0];
+    if (!on) return;
+    c.seritH = on.j === q.rh ? on.lat : Math.max(-78, Math.min(78, on.lat >= 0 ? on.lat - 88 : on.lat + 88));
+  }
+  function kapiKontrol(c) { // rakipler: turda bir kez, pistin %60'ında şansa göre turbo ya da ıslak kum
     if (c.kapi >= TUR * KAPI.length || ilerleme(c) < kapiYeri(c)) return;
-    var g = pist.kapilar[c.kapi % KAPI.length], q = pist.p[g], lat = (c.x - q.x) * q.nx + (c.y - q.y) * q.ny;
     c.kapi++;
-    if (c.ai) { if (Math.random() < c.dp) c.turbo = 3; else c.yavas = 1.4; return; }
-    var S2 = O.soru, dogruYer = [1, 0, -1][S2.dk] * YARI * 2 / 3;
-    if (Math.abs(lat - dogruYer) <= YARI / 3 + 16) { // bölme sınırına yakın geçiş de doğru sayılır
-      O.dogru++; c.turbo = 4; c.yavas = 0; cal("dogru"); setTimeout(function () { cal("turbo"); }, 150); O.bilgi = { ok: true, m: "✓ Doğru! 🚀 Turbo" }; }
-    else { O.yanlis++; c.yavas = 2; c.turbo = 0; cal("yanlis"); O.bilgi = { ok: false, m: "✗ Doğrusu: <b>" + sy(S2.d) + "</b> <small>(" + S2.s + ")</small>" }; sicrat(c.x, c.y, 18, "#8fc5e0"); }
-    O.bilgiZ = 1.8;
-    O.soru = c.kapi < TUR * KAPI.length ? yeniSoru(O.P.konu) : null;
+    if (Math.random() < c.dp) c.turbo = 3; else c.yavas = 1.4;
+  }
+  function pulKontrol(c) { // değilen ilk pul cevaptır; hiçbirine değmeden geçilirse soru kaçar
+    var q = O.soru; if (!q) return;
+    var il = ilerleme(c), r2 = (PUL + 10) * (PUL + 10), sonuc = 0, u;
+    for (var k = 0; k < 3; k++) { u = q.pul[k]; if (Math.abs(il - u.i) < 10 && (c.x - u.x) * (c.x - u.x) + (c.y - u.y) * (c.y - u.y) < r2) { sonuc = u.j === q.dk ? 1 : -1; break; } }
+    if (!sonuc && il > q.son + 6) sonuc = 2;
+    if (!sonuc) return;
+    var dogrusu = "Doğrusu: <b>" + sy(q.d) + "</b> <small>(" + q.s + ")</small>";
+    if (sonuc === 1) {
+      O.dogru++; O.kabuk += 5; c.turbo = 4; c.yavas = 0; cal("dogru"); setTimeout(function () { cal("turbo"); }, 150);
+      sicrat(u.x, u.y, 22, "#ffd23f"); O.bilgi = { ok: true, m: "✓ Doğru! 🚀 Turbo · +5 <i class=ks-altin></i>" };
+    } else if (sonuc === -1) { // çarpma
+      O.yanlis++; c.yavas = 2; c.turbo = 0; c.v *= 0.4; O.sars = 0.45; cal("yanlis");
+      sicrat(u.x, u.y, 22, SERIT_RENK[u.j]); sicrat(c.x, c.y, 14, "rgba(214,190,140,.9)");
+      O.bilgi = { ok: false, m: "💥 Yanlış! " + dogrusu };
+    } else { O.yanlis++; cal("yanlis"); O.bilgi = { ok: false, m: "Cevaba değmedin. " + dogrusu }; }
+    O.bilgiZ = 2;
+    O.sk++; O.soru = O.sk < TUR ? soruKur(O.sk) : null;
     soruYaz();
   }
   function carpisma() {
@@ -395,8 +417,8 @@
     var el = kok.querySelector(".rl-soru"), sonraki = O.pi + 1 < PISTLER.length && K.acik >= O.pi + 1;
     el.innerHTML = '<div class="rl-soru-kutu ' + (yer <= 3 ? "benzin" : "bitti") + '"><div class="rl-soru-ust">' + ["", "🏆 Birinci oldun!", "🥈 İkinci oldun!", "🥉 Üçüncü oldun!", "🏁 Dördüncü oldun."][yer] + '</div>' +
       '<div class="ks-yildiz ks-buyuk">' + "★".repeat(yildiz) + "☆".repeat(3 - yildiz) + '</div>' +
-      '<div class="rl-sonuc"><span>⏱ <b>' + sureYaz(sure) + '</b></span><span>✓ <b>' + O.dogru + ' / ' + (O.dogru + O.yanlis) + '</b></span><span>🐚 <b>+' + O.kabuk + '</b></span></div>' +
-      '<p>' + (acildi ? "🔓 Yeni pist açıldı: <b>" + PISTLER[O.pi + 1].ikon + " " + PISTLER[O.pi + 1].ad + "</b>!" : yer > 3 ? "Sonraki pist için ilk üçe girmelisin. Doğru kapılar turbo verir!" : rekor && eskiS ? "⏱ Bu pistte yeni rekor!" : "") +
+      '<div class="rl-sonuc"><span>⏱ <b>' + sureYaz(sure) + '</b></span><span>✓ <b>' + O.dogru + ' / ' + (O.dogru + O.yanlis) + '</b></span><span><i class=ks-altin></i> <b>+' + O.kabuk + '</b></span></div>' +
+      '<p>' + (acildi ? "🔓 Yeni pist açıldı: <b>" + PISTLER[O.pi + 1].ikon + " " + PISTLER[O.pi + 1].ad + "</b>!" : yer > 3 ? "Sonraki pist için ilk üçe girmelisin. Doğru cevaplar turbo verir!" : rekor && eskiS ? "⏱ Bu pistte yeni rekor!" : "") +
       (yeniRenk ? " 🎨 Yeni renk açıldı: <b>" + yeniRenk.ad + "</b>" : "") + '</p>' +
       '<div class="rl-dugmeler"><button type="button" class="btn birincil" data-yaris="' + O.pi + '">🔁 Tekrar</button>' +
       (sonraki ? '<button type="button" class="btn birincil" data-yaris="' + (O.pi + 1) + '">➡️ Sonraki pist</button>' : "") +
@@ -413,10 +435,10 @@
     var q = O.soru;
     if (!q) { el.className = "ks-soru"; el.innerHTML = '<span class="ks-soru-metin">🏁 Sorular bitti, bitiş çizgisine koş!</span>'; return; }
     el.className = "ks-soru";
-    el.innerHTML = '<span class="ks-soru-metin">' + q.s + '</span><span class="ks-cipler">' + q.sec.map(function (v, k) { return '<span class="ks-cip ks-c' + k + '">' + SERIT_OK[k] + " " + sy(v) + '</span>'; }).join("") + '</span>';
+    el.innerHTML = '<span class="ks-soru-metin">' + q.s + '</span><span class="ks-cipler">' + q.sec.map(function (v, k) { return '<span class="ks-cip ks-c' + k + '">' + sy(v) + '</span>'; }).join("") + '</span>';
   }
   function ekranOyun() {
-    kok.innerHTML = '<div class="rl-hud ks-hud"><span class="ks-sira">🏁 4 / 4</span><span class="ks-tur">Tur 1 / ' + TUR + '</span><span class="ks-sure">⏱ 0:00,0</span><span class="ks-kabuk">🐚 0</span>' +
+    kok.innerHTML = '<div class="rl-hud ks-hud"><span class="ks-sira">🏁 4 / 4</span><span class="ks-tur">Tur 1 / ' + TUR + '</span><span class="ks-sure">⏱ 0:00,0</span><span class="ks-kabuk"><i class=ks-altin></i> 0</span>' +
       '<button type="button" class="rl-ikon" data-ses aria-label="Sesi aç/kapat">' + (K.ses ? "🔊" : "🔇") + '</button><button type="button" class="rl-ikon" data-pistler aria-label="Pistlere dön">🏖️</button></div>' +
       '<div class="ks-soru" aria-live="polite"></div>' +
       '<div class="rl-alan ks-alan"><canvas class="rl-tuval" aria-label="Yarış pisti"></canvas><div class="rl-mesaj" role="status"></div><div class="rl-soru" hidden></div>' +
@@ -424,7 +446,7 @@
       '<button type="button" class="rl-pedal ks-fren" data-pedal="fren" aria-label="Fren">■<small>Fren</small></button>' +
       '<button type="button" class="rl-pedal ks-sag" data-pedal="sag" aria-label="Sağa dön">▶</button></div>' +
       '<p class="rl-not">Araba kendisi gaza basar. Yön: ← → (ya da A, D) · Fren: ↓ ya da boşluk; telefonda alttaki düğmeler. ' +
-      'Soru üstteki çubukta; ⬅ ⬆ ➡ işaretleri cevabın kapının hangi bölmesinde olduğunu gösterir. Doğru bölme 🚀 turbo verir, yanlış bölmede ıslak kuma batarsın. 3 tur sonunda ilk üçe girersen sonraki pist açılır.</p>';
+      'Soru üstteki çubukta; üç cevap yolun farklı yerlerinde renkli pullardır. Doğru cevabın üstünden geç: 🚀 turbo ve +5 <i class=ks-altin></i>. Yanlış cevaba çarparsan yavaşlarsın; yanlışlardan kaç! İlk değdiğin pul cevabın sayılır. 3 tur sonunda ilk üçe girersen sonraki pist açılır.</p>';
     boyutla(); hudYaz();
     var ust = kok.getBoundingClientRect().top;
     if (ust < 0 || ust > 140) kok.scrollIntoView({ behavior: AZ_HAREKET ? "auto" : "smooth", block: "start" });
@@ -435,12 +457,12 @@
     e.textContent = "🏁 " + sira() + " / 4";
     kok.querySelector(".ks-tur").textContent = "Tur " + Math.max(1, Math.min(TUR, O.oy.tur)) + " / " + TUR;
     kok.querySelector(".ks-sure").textContent = "⏱ " + sureYaz(O.t);
-    kok.querySelector(".ks-kabuk").textContent = "🐚 " + O.kabuk;
+    kok.querySelector(".ks-kabuk").innerHTML = "<i class=ks-altin></i> " + O.kabuk;
   }
   function pistlerCiz() {
     cancelAnimationFrame(raf); O = null; TUS.sol = TUS.sag = TUS.fren = false; motorDur();
     var toplam = 0; PISTLER.forEach(function (P) { toplam += K.yildiz[P.id] || 0; });
-    kok.innerHTML = '<div class="rl-garaj-ust"><h2>🏖️ Pistler</h2><span class="rl-servet">🐚 ' + K.kabuk + '</span><span class="rl-rekor">★ ' + toplam + ' / ' + PISTLER.length * 3 + '</span>' +
+    kok.innerHTML = '<div class="rl-garaj-ust"><h2>🏖️ Pistler</h2><span class="rl-servet"><i class=ks-altin></i> ' + K.kabuk + '</span><span class="rl-rekor">★ ' + toplam + ' / ' + PISTLER.length * 3 + '</span>' +
       '<button type="button" class="rl-ikon" data-ses aria-label="Sesi aç/kapat">' + (K.ses ? "🔊" : "🔇") + '</button></div>' +
       '<div class="ks-pistler">' + PISTLER.map(function (P, i) {
         var acik = i <= K.acik, y = K.yildiz[P.id] || 0;
@@ -450,9 +472,9 @@
       }).join("") + '</div>' +
       '<h3>Arabanın rengi</h3><div class="ks-renkler">' + RENKLER.map(function (r) {
         var acik = K.kabuk >= r.k;
-        return '<button type="button" class="ks-renk' + (K.renk === r.id && acik ? " secili" : "") + '" data-renk="' + r.id + '"' + (acik ? "" : " disabled") + '><i style="background:' + r.r + '"></i>' + r.ad + (acik ? "" : " · 🐚 " + r.k) + '</button>';
+        return '<button type="button" class="ks-renk' + (K.renk === r.id && acik ? " secili" : "") + '" data-renk="' + r.id + '"' + (acik ? "" : " disabled") + '><i style="background:' + r.r + '"></i>' + r.ad + (acik ? "" : " · <i class=ks-altin></i> " + r.k) + '</button>';
       }).join("") + '</div>' +
-      '<p class="rl-not">Rakiplerin: ' + RAKIP.map(function (r) { return r.ad; }).join(", ") + '. Deniz kabuklarını topla; kabuk biriktikçe yeni renkler açılır. Kayıt yok; ilerlemen sadece bu cihazda saklanır. ' +
+      '<p class="rl-not">Rakiplerin: ' + RAKIP.map(function (r) { return r.ad; }).join(", ") + '. Yoldaki altınları topla; altın biriktikçe yeni renkler açılır. Kayıt yok; ilerlemen sadece bu cihazda saklanır. ' +
       '<button type="button" class="rl-link" data-sifirla>↺ Baştan başla</button></p>';
   }
 
@@ -511,7 +533,8 @@
     c.setTransform(DPR, 0, 0, DPR, 0, 0);
     c.fillStyle = P.kum; c.fillRect(0, 0, W, H);
     c.save();
-    c.translate(W / 2, H * 0.56); c.scale(SC, SC); c.rotate(-O.camA - Math.PI / 2); c.translate(-O.camX, -O.camY);
+    var sr = O.sars > 0 ? O.sars * 22 : 0;
+    c.translate(W / 2 + (Math.random() - 0.5) * sr, H * 0.56 + (Math.random() - 0.5) * sr); c.scale(SC, SC); c.rotate(-O.camA - Math.PI / 2); c.translate(-O.camX, -O.camY);
     var gorus = (Math.hypot(W, H) / SC) * 0.75 + 60;
     function gorunur(x, y, pay) { return Math.abs(x - O.camX) < gorus + pay && Math.abs(y - O.camY) < gorus + pay; }
     // deniz
@@ -534,29 +557,25 @@
     c.save(); c.translate(q0.x, q0.y); c.rotate(q0.a);
     for (var r = 0; r < 2; r++) for (var k = 0; k < 10; k++) { c.fillStyle = (r + k) % 2 ? "#222" : "#fff"; c.fillRect(-8 + r * 8, -YARI + k * YARI / 5, 8, YARI / 5); }
     c.restore();
-    // kapılar
-    var aktif = oy.kapi < TUR * KAPI.length ? pist.kapilar[oy.kapi % KAPI.length] : -1;
-    pist.kapilar.forEach(function (g) {
-      var q = p[g]; if (!gorunur(q.x, q.y, 200)) return;
-      c.save(); c.translate(q.x, q.y); c.rotate(q.a);
-      var lw = YARI * 2 / 3;
-      for (var s = 0; s < 3; s++) {
-        var ly = -YARI + s * lw, bolme = s; // yerel −y = normal (+n) yönü = sürücünün solu = 0. bölme
-        c.fillStyle = g === aktif && O.soru ? SERIT_RENK[bolme] : "rgba(120,120,120,.55)";
-        c.globalAlpha = g === aktif ? 0.85 : 0.5; c.fillRect(-14, ly + 3, 28, lw - 6); c.globalAlpha = 1;
-      }
-      c.fillStyle = "#fff"; c.fillRect(-3, -YARI - 14, 6, YARI * 2 + 28);
-      [[-YARI - 14], [YARI + 14]].forEach(function (d) { c.fillStyle = "#e07a2e"; c.beginPath(); c.arc(0, d[0], 9, 0, 7); c.fill(); c.fillStyle = "#fff"; c.beginPath(); c.arc(0, d[0], 4, 0, 7); c.fill(); });
-      c.restore();
+    // cevap pulları: yerde renkli daireler
+    var pullar = O.soru ? O.soru.pul : [];
+    pullar.forEach(function (u) {
+      if (!gorunur(u.x, u.y, 60)) return;
+      var nb = 1 + Math.sin(z * 5 + u.j) * 0.06;
+      c.fillStyle = "rgba(0,0,0,.18)"; c.beginPath(); c.arc(u.x + 4, u.y + 4, PUL * nb, 0, 7); c.fill();
+      c.fillStyle = SERIT_RENK[u.j]; c.beginPath(); c.arc(u.x, u.y, PUL * nb, 0, 7); c.fill();
+      c.strokeStyle = "#fff"; c.lineWidth = 5; c.stroke();
     });
     // süsler
     pist.susler.forEach(function (s) { if (gorunur(s.x, s.y, 60)) sus(c, s, z); });
     // kabuklar
     pist.kabuklar.forEach(function (k) {
       if (k.al === oy.tur || !gorunur(k.x, k.y, 20)) return;
-      c.save(); c.translate(k.x, k.y); c.rotate(Math.sin(z * 2 + k.x) * 0.3);
-      c.fillStyle = "#f7b6a8"; c.beginPath(); c.moveTo(0, 7); c.arc(0, 7, 13, Math.PI * 1.15, Math.PI * 1.85); c.closePath(); c.fill();
-      c.strokeStyle = "#d9806e"; c.lineWidth = 1.5; for (var i = -2; i <= 2; i++) { c.beginPath(); c.moveTo(0, 7); c.lineTo(Math.sin(i * 0.28) * 12, 7 - Math.cos(i * 0.28) * 12); c.stroke(); }
+      var en = Math.abs(Math.cos(z * 3 + k.x * 0.01)) * 0.75 + 0.25; // dönen altın
+      c.save(); c.translate(k.x, k.y); c.scale(en, 1);
+      c.fillStyle = "#c98a00"; c.beginPath(); c.arc(1.5, 1.5, 11, 0, 7); c.fill();
+      c.fillStyle = "#ffd21f"; c.beginPath(); c.arc(0, 0, 11, 0, 7); c.fill();
+      c.strokeStyle = "#fff3a8"; c.lineWidth = 2; c.beginPath(); c.arc(0, 0, 7, 0, 7); c.stroke();
       c.restore();
     });
     // parçacıklar
@@ -565,18 +584,18 @@
     // arabalar
     O.arabalar.forEach(function (a) { if (a !== oy) buggy(c, a); }); buggy(c, oy);
     c.restore();
-    // ekran yazıları: aktif kapının cevapları
-    if (aktif >= 0 && O.soru) {
-      var q = p[aktif], lwP = YARI * 2 / 3 * SC, fs = Math.max(12, Math.min(20, lwP * 0.42));
+    // ekran yazıları: pulların üstündeki cevaplar
+    if (pullar.length) {
+      var fs = Math.max(13, Math.min(20, PUL * SC * 0.75));
       c.font = "800 " + Math.round(fs) + "px Inter, system-ui, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle";
-      for (var s = 0; s < 3; s++) {
-        var off = [1, 0, -1][s] * YARI * 2 / 3, P2 = scr(q.x + q.nx * off, q.y + q.ny * off);
-        if (P2[0] < -40 || P2[0] > W + 40 || P2[1] < -30 || P2[1] > H + 30) continue;
-        var t = sy(O.soru.sec[s]), tw = Math.max(c.measureText(t).width + 12, fs * 1.8);
-        c.fillStyle = SERIT_RENK[s]; kutu(c, P2[0] - tw / 2, P2[1] - fs * 0.75, tw, fs * 1.5, 6); c.fill();
+      pullar.forEach(function (u) {
+        var P2 = scr(u.x, u.y);
+        if (P2[0] < -40 || P2[0] > W + 40 || P2[1] < -30 || P2[1] > H + 30) return;
+        var t = sy(O.soru.sec[u.j]), tw = Math.max(c.measureText(t).width + 12, fs * 1.8);
+        c.fillStyle = SERIT_RENK[u.j]; kutu(c, P2[0] - tw / 2, P2[1] - fs * 0.75, tw, fs * 1.5, 6); c.fill();
         c.strokeStyle = "#fff"; c.lineWidth = 2; c.stroke();
         c.fillStyle = "#fff"; c.fillText(t, P2[0], P2[1] + 1);
-      }
+      });
     }
     // rakip adları
     c.font = "700 11px Inter, system-ui, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle";
@@ -632,7 +651,7 @@
     if (b.hasAttribute("data-ses")) { K.ses = !K.ses; yaz(); b.textContent = K.ses ? "🔊" : "🔇"; if (K.ses) sesAc(); else motorDur(); return; }
     if (b.hasAttribute("data-renk")) { K.renk = b.getAttribute("data-renk"); yaz(); pistlerCiz(); return; }
     if (b.hasAttribute("data-sifirla")) {
-      if (confirm("Bütün pistlerin, yıldızların, kabukların ve renklerin silinsin mi?")) { try { localStorage.removeItem(KAYIT); } catch (x) {} K = oku(); pistlerCiz(); }
+      if (confirm("Bütün pistlerin, yıldızların, altınların ve renklerin silinsin mi?")) { try { localStorage.removeItem(KAYIT); } catch (x) {} K = oku(); pistlerCiz(); }
     }
   });
   function durdur() {
