@@ -54,6 +54,74 @@
   function rs(l) { return l[Math.floor(Math.random() * l.length)]; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
+  // ---- Sesler (08.12.2026, kullanıcı: seçimde ufak ses, kuş sesleri) — dosya yok, Web Audio ile üretilir ----
+  // Kayıt: kk-maden-v1 → ses: { efekt: true|false, kus: true|false }. Ses bağlamı ilk dokunuşta açılır (iPhone).
+  var SES = (function () {
+    var c = null, ana = null, kusZaman = null, ruzgar = null;
+    function ayar() { var k = oku(); return k.ses || { efekt: true, kus: true }; }
+    function ayarYaz(a) { var k = oku(); k.ses = a; yaz(k); }
+    function ac() {
+      if (!c) { var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; c = new AC(); ana = c.createGain(); ana.gain.value = 0.5; ana.connect(c.destination); try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {} }
+      if (c.state === "suspended") c.resume();
+      return c;
+    }
+    function ton(f, f2, bas, sure, ses, tip, hedef) {
+      var o = c.createOscillator(), g = c.createGain(), t = c.currentTime + bas;
+      o.type = tip || "sine"; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + sure);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(ses, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + sure);
+      o.connect(g); g.connect(hedef || ana); o.start(t); o.stop(t + sure + 0.05);
+    }
+    function gurultu(bas, sure, ses, frek) {
+      var n = Math.floor(c.sampleRate * sure), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
+      for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
+      var s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(), t = c.currentTime + bas;
+      f.type = "bandpass"; f.frequency.value = frek; f.Q.value = 1.2; g.gain.value = ses;
+      s.buffer = b; s.connect(f); f.connect(g); g.connect(ana); s.start(t);
+    }
+    var EFEKT = {
+      tik: function () { ton(1400, 900, 0, 0.05, 0.12, "triangle"); },
+      sec: function () { ton(660, 990, 0, 0.09, 0.14, "triangle"); },
+      pazar: function () { ton(523, 0, 0, 0.12, 0.16, "triangle"); ton(784, 0, 0.09, 0.16, 0.16, "triangle"); },
+      maden: function () { gurultu(0, 0.12, 0.5, 900); ton(180, 90, 0, 0.18, 0.25); ton(1320, 0, 0.06, 0.35, 0.08, "triangle"); gurultu(0.22, 0.1, 0.35, 1100); ton(1480, 0, 0.27, 0.3, 0.06, "triangle"); },
+      gel: function () { [523, 659, 784].forEach(function (f, i) { ton(f, 0, i * 0.07, 0.18, 0.13, "triangle"); }); },
+      elmas: function () { [1568, 2093, 2637, 3136].forEach(function (f, i) { ton(f, 0, i * 0.06, 0.4, 0.07); }); },
+      kart: function () { gurultu(0, 0.25, 0.25, 2500); ton(440, 880, 0.05, 0.2, 0.08, "triangle"); },
+      sira: function () { ton(880, 0, 0, 0.15, 0.08); ton(1175, 0, 0.1, 0.25, 0.08); },
+      bitti: function () { [523, 659, 784, 1047, 784, 1047].forEach(function (f, i) { ton(f, 0, i * 0.13, 0.3, 0.14, "triangle"); }); }
+    };
+    function cal(ad) { if (!ayar().efekt || !ac()) return; try { EFEKT[ad](); } catch (e) {} }
+    // Kuşlar: çok hafif rüzgâr + ara ara cıvıltı (cik cik, ıslık, hızlı ötüş), sağdan soldan
+    function civilti() {
+      if (document.hidden) return;
+      var t0 = c.currentTime + Math.random() * 0.3, tur = Math.floor(Math.random() * 3), taban = 2500 + Math.random() * 1800;
+      var n = tur === 0 ? 2 + Math.floor(Math.random() * 3) : tur === 1 ? 1 + Math.floor(Math.random() * 2) : 4 + Math.floor(Math.random() * 4);
+      var pan = c.createStereoPanner ? c.createStereoPanner() : null, kg = c.createGain();
+      kg.gain.value = 0.35; kg.connect(ana); if (pan) { pan.pan.value = Math.random() * 1.6 - 0.8; pan.connect(kg); }
+      for (var k = 0; k < n; k++) {
+        var o = c.createOscillator(), g = c.createGain(), b = t0 + k * (tur === 2 ? 0.07 : tur === 1 ? 0.5 : 0.16), d = tur === 1 ? 0.4 : tur === 2 ? 0.05 : 0.1;
+        o.type = "sine";
+        if (tur === 1) { o.frequency.setValueAtTime(taban * 0.8, b); o.frequency.linearRampToValueAtTime(taban * 1.25, b + d * 0.4); o.frequency.linearRampToValueAtTime(taban * 0.7, b + d); }
+        else { o.frequency.setValueAtTime(taban * 1.3, b); o.frequency.exponentialRampToValueAtTime(taban * 0.75, b + d); }
+        g.gain.setValueAtTime(0.0001, b); g.gain.exponentialRampToValueAtTime(0.09, b + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, b + d);
+        o.connect(g); g.connect(pan || kg); o.start(b); o.stop(b + d + 0.05);
+      }
+    }
+    function kusBasla() {
+      if (kusZaman || !ayar().kus || !ac()) return;
+      var n = Math.floor(c.sampleRate * 2), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0), son = 0;
+      for (var i = 0; i < n; i++) { son = (son + 0.02 * (Math.random() * 2 - 1)) / 1.02; d[i] = son * 3.5; }
+      var s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+      s.buffer = b; s.loop = true; f.type = "lowpass"; f.frequency.value = 600; g.gain.value = 0.05;
+      s.connect(f); f.connect(g); g.connect(ana); s.start(); ruzgar = s;
+      civilti(); kusZaman = setInterval(function () { if (Math.random() < 0.45) civilti(); }, 1700);
+    }
+    function kusDur() { clearInterval(kusZaman); kusZaman = null; if (ruzgar) { try { ruzgar.stop(); } catch (e) {} ruzgar = null; } }
+    document.addEventListener("visibilitychange", function () { if (!c) return; if (document.hidden) c.suspend(); else if (ayar().efekt || ayar().kus) c.resume(); });
+    function dugmeler() { var a = ayar(); return '<button type="button" class="btn" data-ses-efekt aria-pressed="' + a.efekt + '">' + (a.efekt ? "🔊 Ses açık" : "🔇 Ses kapalı") + '</button> <button type="button" class="btn" data-ses-kus aria-pressed="' + a.kus + '">' + (a.kus ? "🐦 Kuşlar açık" : "🐦 Kuşlar kapalı") + "</button>"; }
+    function degis(ne) { var a = ayar(); a[ne] = !a[ne]; ayarYaz(a); if (ne === "kus") { if (a.kus) kusBasla(); else kusDur(); } else if (a.efekt) cal("sec"); }
+    return { cal: cal, kusBasla: kusBasla, kusDur: kusDur, dugmeler: dugmeler, degis: degis };
+  })();
+
   // ---- Çizimler: ürün simgeleri (SVG sembolleri) ----
   var SEMBOL =
     '<symbol id="mk-odun" viewBox="0 0 40 40"><rect x="3" y="21" width="30" height="11" rx="5.5" fill="#9a5f2c"/><circle cx="32" cy="26.5" r="5.5" fill="#e6b47c" stroke="#9a5f2c" stroke-width="1.5"/><circle cx="32" cy="26.5" r="2.2" fill="none" stroke="#b9803f"/>' +
@@ -170,7 +238,7 @@
     kaydet();
     if (p.bot) { ciz(); kuzeyDe("🤖 <b>" + esc(p.ad) + "</b> düşünüyor…"); bekle = setTimeout(function () { botOyna(p); }, 900); return; }
     if (insanSayisi() > 1) { perdeAc(p, uretim, atilan.length); return; }
-    ciz(); kuzeyDe(sirandaYazi(p, uretim, atilan.length));
+    ciz(); SES.cal("sira"); kuzeyDe(sirandaYazi(p, uretim, atilan.length));
   }
   function sirandaYazi(p, uretim, atilan) {
     return "Sıra sende" + (insanSayisi() > 1 ? ", <b>" + esc(p.ad) + "</b>" : "") + "! " + (uretim ? "Madenlerin üretti: <b>" + uretim + "</b>. " : "") +
@@ -194,20 +262,20 @@
 
   // ---- Hamleler (insan ve bilgisayar aynı işlevleri kullanır) ----
   function ikiFarkli(l) { var o = []; l.forEach(function (t) { if (o.indexOf(t) < 0 && o.length < 2) o.push(t); }); while (o.length < 2) { var x = rs(URUN); if (o.indexOf(x) < 0) o.push(x); } return o; }
-  function pazarAl(p, l) { l = ikiFarkli(l); l.forEach(function (t) { p.u[t]++; }); hamleBitti(p, "🛒 " + p.ad + " pazardan aldı: " + l.map(function (t) { return UAD[t].toLowerCase(); }).join(" + ")); }
+  function pazarAl(p, l) { l = ikiFarkli(l); l.forEach(function (t) { p.u[t]++; }); SES.cal("pazar"); hamleBitti(p, "🛒 " + p.ad + " pazardan aldı: " + l.map(function (t) { return UAD[t].toLowerCase(); }).join(" + ")); }
   function madenAl(p, j) {
-    var y = O.yerler[j]; ode(p, bedel(y.t)); y.s = O.sira;
+    var y = O.yerler[j]; ode(p, bedel(y.t)); y.s = O.sira; SES.cal("maden");
     hamleBitti(p, (y.t === "elmas" ? "💎 " : "⛏️ ") + p.ad + " " + MADEN[y.t].ad + " satın aldı.");
   }
-  function madenGel(p, j) { var y = O.yerler[j]; ode(p, gelBedel(y.t)); y.sv = 2; hamleBitti(p, "⬆️ " + p.ad + " " + MADEN[y.t].ad + " geliştirdi (artık 2 üretir)."); }
+  function madenGel(p, j) { var y = O.yerler[j]; ode(p, gelBedel(y.t)); y.sv = 2; SES.cal("gel"); hamleBitti(p, "⬆️ " + p.ad + " " + MADEN[y.t].ad + " geliştirdi (artık 2 üretir)."); }
   function elmasAl(p, n) {
     for (var i = 0; i < n; i++) ode(p, ELMAS_BEDEL);
-    p.ek += n;
+    p.ek += n; SES.cal("elmas");
     hamleBitti(p, "💎 " + p.ad + " " + n + " elmas aldı.");
   }
   function kacElmas(p) { var n = 0, u = {}; URUN.forEach(function (t) { u[t] = p.u[t]; }); while (n < ELMAS_EN_COK && Object.keys(ELMAS_BEDEL).every(function (t) { return u[t] >= ELMAS_BEDEL[t]; })) { Object.keys(ELMAS_BEDEL).forEach(function (t) { u[t] -= ELMAS_BEDEL[t]; }); n++; } return n; }
   function surprizCek(p, hedefSec) {
-    ode(p, SURPRIZ_BEDEL);
+    ode(p, SURPRIZ_BEDEL); SES.cal("kart");
     if (!O.sdeste.length) { Object.keys(SURPRIZ).forEach(function (k) { for (var a = 0; a < SURPRIZ[k].adet; a++) O.sdeste.push(k); }); karistir(O.sdeste); }
     var k = O.sdeste.pop(), S = SURPRIZ[k];
     if (S.hedef) {
@@ -393,7 +461,7 @@
   }
 
   function bitir() {
-    O.bitti = true; clearTimeout(bekle);
+    O.bitti = true; clearTimeout(bekle); SES.cal("bitti");
     var sira = O.oyuncular.map(function (p, i) { return { p: p, i: i, e: elmas(p) }; }).sort(function (a, b) { return b.e - a.e || urunSay(b.p) - urunSay(a.p); });
     var kazanan = sira[0].p, insanKazandi = !kazanan.bot, k = oku();
     k.istat = k.istat || { oyun: 0, kazanma: 0, enCok: 0 };
@@ -439,6 +507,7 @@
     ciz2();
     kok.onclick = function (e) {
       var t = e.target;
+      if (t.closest("button")) { SES.cal(t.closest("[data-tur]") ? "sec" : "tik"); SES.kusBasla(); }
       if (t.closest("[data-ekle]") && kol.length < 4) { kol.push({ ad: BOT_AD[kol.length], bot: 2 }); a.koltuk = kol; ciz2(); }
       else if (t.closest("[data-sil]")) { kol.splice(+t.closest("[data-sil]").getAttribute("data-sil"), 1); a.koltuk = kol; ciz2(); }
       else if (t.closest("[data-tur]")) { a.tur = t.closest("[data-tur]").getAttribute("data-tur"); ciz2(); }
@@ -474,11 +543,15 @@
   // ---- Oyun ekranı ve dokunmalar ----
   var oyunEl;
   function oyunKur() {
-    kok.innerHTML = '<div class="mk-oyun"></div><p class="mk-alt-dugme"><button type="button" class="btn" data-kural>📖 Kurallar</button> <button type="button" class="btn" data-cik>⏹ Oyundan çık</button></p>';
+    kok.innerHTML = '<div class="mk-oyun"></div><p class="mk-alt-dugme"><button type="button" class="btn" data-kural>📖 Kurallar</button> <button type="button" class="btn" data-cik>⏹ Oyundan çık</button> <span class="mk-ses">' + SES.dugmeler() + "</span></p>";
     oyunEl = kok.querySelector(".mk-oyun");
     kok.oninput = kok.onchange = null;
     kok.onclick = function (e) {
       var t = e.target;
+      SES.kusBasla();
+      if (t.closest("[data-ses-efekt]")) { SES.degis("efekt"); sesYenile(); return; }
+      if (t.closest("[data-ses-kus]")) { SES.degis("kus"); sesYenile(); return; }
+      if (t.closest("button,[data-yer]") && !t.closest("[data-pazaral],[data-madenal],[data-madengel],[data-elmas],[data-surpriz]")) SES.cal(t.closest("[data-yer],[data-pazar]") ? "sec" : "tik");
       if (t.closest("[data-kural]")) return kurallar();
       if (t.closest("[data-cik]")) { if (confirm("Oyundan çıkılsın mı? Oyun kaydedildi, sonra devam edebilirsin.")) { kaydet(); clearTimeout(bekle); perdeAcik = false; giris(); } return; }
       if (t.closest("[data-tekrar]")) { var k = oku(); yeniOyun(k.ayar.koltuk, k.ayar.tur); document.querySelectorAll(".mk-perde").forEach(function (x) { x.remove(); }); oyunKur(); return; }
@@ -501,6 +574,7 @@
     perdeAcik = false;
     turBasla2();
   }
+  function sesYenile() { var x = kok.querySelector(".mk-ses"); if (x) x.innerHTML = SES.dugmeler(); }
   function turBasla2() {
     // Kaydedilmiş oyuna dönüşte üretimi tekrar yapmadan sırayı sürdür
     if (O.devam) { var p = simdi(); ciz(); if (p.bot) bekle = setTimeout(function () { botOyna(p); }, 700); else if (insanSayisi() > 1) perdeAc(p, "", 0); else kuzeyDe(sirandaYazi(p, "", 0)); return; }
