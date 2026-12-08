@@ -7,6 +7,10 @@
   "use strict";
   var KAYIT = "kk-bulmaca-v1";
   var OYUNLAR = [
+    { id: "sudoku", grup: "Sudoku", ikon: "🔢", ad: "Sudoku", kisa: "Klasik sudoku: Kolay 4×4, Orta 6×6, Zor 9×9.", dosya: "sudoku",
+      kural: "Her <b>satırda</b>, her <b>sütunda</b> ve kalın çizgili her <b>bölgede</b> rakamlar birer kez bulunur (Kolay 1–4, Orta 1–6, Zor 1–9). Bir kutuya dokun, sonra alttan rakam seç. ✏️ Not ile olası rakamları küçük yaz; takılınca 🐧 Kuzey'e sor: rakamı söylemez, yolu gösterir." },
+    { id: "ksudoku", grup: "Sudoku", ikon: "🐧", ad: "Kuzey'in Sudokusu", kisa: "Matematikli sudoku: verilen rakamlar işlem, kafeslerin toplamı verilmiş.", dosya: "sudoku",
+      kural: "Sudoku kuralları geçerli: her satırda, sütunda ve kalın çizgili bölgede rakamlar birer kez. <b>🧮 Hesaplı</b>: mavi zeminli kutular işlemdir, sonucu o kutunun rakamıdır (2<sup>3</sup> − 1 → 7). <b>➕ Kafes</b>: kesik çizgili kafesteki rakamlar farklıdır ve toplamı (Zor'da bazen çarpımı ×) köşede yazar. Takılınca 🐧 Kuzey'e sor." },
     { id: "ekok", grup: "Sayılar", ikon: "🔢", ad: "EKOK–EBOB Kafesi", kisa: "Satırların EKOK'u, sütunların EBOB'u verilmiş; kutuları doldur.", dosya: "kafes",
       kural: "Her <b>satırın</b> sağında o satırdaki sayıların <b>EKOK</b>'u, her <b>sütunun</b> altında o sütundaki sayıların <b>EBOB</b>'u yazıyor. Koyu sayılar verilmiş. Bir kutuya dokun, sonra alttan sayı seç." },
     { id: "us", grup: "Sayılar", ikon: "⚡", ad: "Üs Kafesi", kisa: "Satır ve sütunların çarpımı üslü sayı olarak verilmiş.", dosya: "kafes",
@@ -30,7 +34,7 @@
     { id: "makine", grup: "Fonksiyonlar", ikon: "⚙️", ad: "Fonksiyon Makinesi", kisa: "Makineye sayı at, kuralı bul.", dosya: "makine",
       kural: "Makinenin gizli bir kuralı var. İstediğin sayıyı at, çıkan sayıya bak; kuralı bulunca \"Kuralı buldum\" de ve soruları cevapla. Az denemeyle bulursan ⭐." }
   ];
-  var GRUPLAR = ["Sayılar", "Problemler", "Denklemler", "Fonksiyonlar"];
+  var GRUPLAR = ["Sudoku", "Sayılar", "Problemler", "Denklemler", "Fonksiyonlar"];
   var SEVIYE_AD = { kolay: "Kolay", orta: "Orta", zor: "Zor" };
   var BUL = {}; OYUNLAR.forEach(function (o) { BUL[o.id] = o; });
   var KAYITLI = {}, YUKLENEN = {};
