@@ -652,6 +652,7 @@
       { m: 'Yeni: <a href="bulmaca.html">🧩 Bulmacalar</a> sayfasında 13 oyun var: 🔢 Sudoku ve 🐧 Kuzey\'in Sudokusu (işlemli, kafesli), kafesler, tuğla-havuz-yol, yüzde, terazi, mutlak değer, fonksiyon makinesi. Her gün bir 📅 Günün Bulmacası!', sakla: "bulmaca" },
       { m: 'Yeni: <a href="macera.html">⚔️ Matematik Macerası</a>: beş bölgede 25 canavar, köylü görevleri ve Karanlık Büyücü ile son savaş: soruları çöz, Kuzey Diyarı\'nı kurtar!', sakla: "macera" },
       { m: 'Yeni: <a href="yilan.html">🐍 Sayı Yılanı</a>: sorunun cevabını bul, yılanı doğru sayıya götür. Yanlış sayılar duvar!', sakla: "yilan" },
+      { m: 'Yeni: <a href="masa.html">🎲 Masa Oyunları</a>: Mangala, XOX, Satranç, Go ve Nim. Bilgisayara karşı ya da arkadaşınla oyna!', sakla: "masa" },
       { m: 'Yeni: <a href="ralli.html">🚙 Matematik Rallisi</a>: tepeleri aş, altın topla; benzin istasyonunda soruyu bil, depoyu doldur, garajda yeni araba al!', sakla: "ralli" },
       { m: 'Yeni: <a href="kumsal.html">🏖️ Kumsal Yarışı</a>: rakiplerinle yarış, doğru cevabın kapısından geç, turbo kazan! Altı pist, altı konu.', sakla: "kumsal" },
       { m: 'Yeni: <a href="penguen.html">🐧 Kuzey\'in Macerası</a>: penguenle koş, zıpla; doğru cevabın kutusuna alttan vur, kapıyı aç. Beş dünya, beş dev!', sakla: "penguen" },

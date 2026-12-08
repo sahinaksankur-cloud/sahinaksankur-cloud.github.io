@@ -1773,3 +1773,93 @@ body[data-kitle="dil"] .kitle-kart[aria-pressed="false"] { opacity: 0.8; }
 .pg-bolumler .ks-pist { align-items: center; text-align: center; }
 .penguen-serit { background: linear-gradient(120deg, #1f2a38, #3c6fb0 55%, #f29a2e); }
 .penguen-serit .macera-serit-ok { color: #1f2a38; }
+
+/* ===== 🎲 Masa Oyunları (masa.html, assets/masa*.js) ===== */
+.mo { padding: 14px; max-width: 560px; margin: 0 auto; }
+.mo-sekmeler { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.mo-sekmeler button { flex: 1 1 auto; padding: 8px 10px; border: 2px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); font: 600 .95rem var(--font); cursor: pointer; white-space: nowrap; }
+.mo-sekmeler button.secili { border-color: var(--accent); background: var(--accent-soft); }
+.mo-sekmeler .mo-ses { flex: 0 0 auto; font-size: 1.1rem; padding: 6px 10px; }
+.mo-ust { display: flex; flex-wrap: wrap; gap: 6px 10px; }
+.mo-sec { display: flex; gap: 4px; flex: 1 1 auto; }
+.mo-sec[hidden] { display: none; }
+.mo-sec button { flex: 1; padding: 6px 6px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface); color: var(--muted); font: 600 .85rem var(--font); cursor: pointer; white-space: nowrap; }
+.mo-sec button.secili { border-color: var(--accent); color: var(--text); background: var(--accent-soft); }
+.mo-durum { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin: 10px 2px 8px; min-height: 1.6em; }
+.mo-sira { font-weight: 700; }
+.mo-sira small { font-weight: 400; color: var(--muted); }
+.mo-sira.iyi { color: #2e9d5b; } .mo-sira.kotu { color: #d64545; }
+.mo-skor { font-size: .85rem; color: var(--muted); }
+.mo-alan { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.mo-alt { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
+.mo-kural { margin-top: 12px; font-size: .92rem; color: var(--text); }
+.mo-kural summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+.mo-kural ul { margin: 8px 0 0; padding-left: 20px; } .mo-kural li { margin: 3px 0; }
+.mo-yukleniyor, .mo-hata { text-align: center; color: var(--muted); padding: 30px 0; }
+
+/* Mangala */
+.mg-tahta { display: grid; grid-template-columns: 1fr repeat(6, 1.15fr) 1fr; grid-template-rows: 1fr 1fr; gap: 6px; width: 100%; padding: 10px; border-radius: 22px; background: linear-gradient(160deg, #9a6233, #6e4120); box-shadow: inset 0 2px 6px rgba(0,0,0,.35), 0 3px 10px rgba(0,0,0,.18); box-sizing: border-box; }
+.mg-kuyu, .mg-hazine { position: relative; border: 0; border-radius: 50%; background: radial-gradient(circle at 50% 40%, #4a2a12, #5d371a 70%); box-shadow: inset 0 3px 7px rgba(0,0,0,.55); aspect-ratio: 1; padding: 0; cursor: default; color: #fff; overflow: hidden; }
+.mg-hazine { border-radius: 40px; aspect-ratio: auto; }
+.mg-kuyu b, .mg-hazine b { position: absolute; right: 6px; bottom: 3px; font: 700 .8rem var(--font); text-shadow: 0 1px 2px #000; }
+.mg-hazine b { right: 50%; transform: translateX(50%); bottom: 6px; font-size: 1rem; }
+.mg-taslar { position: absolute; inset: 18%; }
+.mg-taslar i { position: absolute; left: calc(50% + var(--x) * .8); top: calc(50% + var(--y) * .8); width: 26%; aspect-ratio: 1; margin: -13% 0 0 -13%; border-radius: 50%; transform: rotate(var(--r)); background: radial-gradient(circle at 35% 30%, #fff8, transparent 45%), hsl(calc(var(--r) * 1), 55%, 55%); box-shadow: 0 1px 2px rgba(0,0,0,.5); }
+.mg-hazine .mg-taslar { inset: 12% 18% 22%; }
+.mg-hazine .mg-taslar i { width: 34%; margin: -17% 0 0 -17%; }
+.mg-kuyu.oynar { cursor: pointer; box-shadow: inset 0 3px 7px rgba(0,0,0,.55), 0 0 0 3px #f4c95d; }
+.mg-kuyu.oynar:hover { filter: brightness(1.2); }
+.mg-kuyu:disabled, .mg-hazine:disabled { opacity: 1; }
+.mg-kuyu.son, .mg-hazine.son { box-shadow: inset 0 3px 7px rgba(0,0,0,.55), 0 0 0 3px #7fe0a0; }
+.mg-etiket { display: flex; justify-content: space-between; width: 100%; font-size: .8rem; color: var(--muted); flex-wrap: wrap; gap: 4px; }
+
+/* XOX */
+.xo-kucuk { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; position: relative; background: var(--border); border-radius: 8px; padding: 3px; }
+.xo-tek { width: min(300px, 86vw); gap: 6px; padding: 6px; border-radius: 14px; }
+.xo-h { aspect-ratio: 1; border: 0; border-radius: 6px; background: var(--surface); color: var(--text); font: 700 1rem var(--font); cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center; }
+.xo-tek .xo-h { font-size: 3rem; border-radius: 10px; }
+.xo-h:disabled { cursor: default; }
+.xo-h:not(:disabled):hover { background: var(--accent-soft); }
+.xo-x { color: #2f6fd1; } .xo-o { color: #e0663a; }
+.xo-h.xo-cizgi, .xo-kucuk.xo-cizgi { background: #fff1b8; }
+.xo-buyuk { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: min(420px, 92vw); }
+.xo-buyuk .xo-h { font-size: clamp(.8rem, 3.4vw, 1.2rem); }
+.xo-kucuk.hedef { background: #f2b630; box-shadow: 0 0 0 2px #f2b630; }
+.xo-kucuk.bitti .xo-h { opacity: .45; }
+.xo-kaplama { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 700 clamp(2.6rem, 14vw, 4.4rem) var(--font); pointer-events: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .xo-h.xo-cizgi, :root:not([data-theme="light"]) .xo-kucuk.xo-cizgi { background: #5a4a10; } }
+
+/* Nim */
+.nim-yiginlar { display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 16px; background: linear-gradient(160deg, #2f6b4f, #1f4d39); width: 100%; box-sizing: border-box; }
+.nim-sira { display: flex; align-items: center; gap: 6px; }
+.nim-no { width: 26px; font: 700 1rem var(--font); color: #e8f5ec; text-align: center; }
+.nim-tas { width: clamp(30px, 9vw, 44px); aspect-ratio: 1; border-radius: 50%; border: 0; padding: 0; cursor: pointer; background: radial-gradient(circle at 35% 30%, #fff6c8, #e0b23a 55%, #a87b12); box-shadow: 0 2px 3px rgba(0,0,0,.4); transition: transform .15s, opacity .3s; }
+.nim-tas.yok { visibility: hidden; }
+.nim-tas:disabled { cursor: default; }
+.nim-tas.sec { transform: translateY(-4px); box-shadow: 0 0 0 3px #ff8a65; }
+.nim-tas.gidiyor { opacity: .15; transform: scale(.6); }
+
+/* Satranç */
+.st-tahta { display: grid; grid-template-columns: repeat(8, 1fr); width: min(440px, 92vw); border-radius: 8px; overflow: hidden; box-shadow: 0 3px 12px rgba(0,0,0,.2); }
+.st-kare { position: relative; aspect-ratio: 1; border: 0; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.st-kare.acik { background: #f0dab5; } .st-kare.koyu { background: #b58863; }
+.st-kare.son.acik { background: #f6eb7a; } .st-kare.son.koyu { background: #d9c34a; }
+.st-kare.secili { background: #8fc77a !important; }
+.st-kare.sah { background: radial-gradient(circle, #ff5a4a 20%, transparent 75%), #b58863; }
+.st-kare.hedef::after { content: ""; position: absolute; width: 28%; height: 28%; border-radius: 50%; background: rgba(30,60,30,.35); }
+.st-kare.hedef.al::after { width: 86%; height: 86%; background: none; border: 4px solid rgba(30,60,30,.35); box-sizing: border-box; }
+.st-tas { font-size: clamp(1.6rem, 8.6vw, 2.6rem); line-height: 1; font-family: "Segoe UI Symbol", "DejaVu Sans", "Noto Sans Symbols 2", serif; user-select: none; }
+.st-tas.beyaz { color: #fff; text-shadow: 0 0 2px #000, 0 0 1px #000, 0 1px 1px #000; }
+.st-tas.siyah { color: #1b1b1b; text-shadow: 0 0 1px #fff8; }
+.st-r, .st-f { position: absolute; font: 600 .6rem var(--font); font-style: normal; color: rgba(0,0,0,.55); }
+.st-r { left: 2px; top: 1px; } .st-f { right: 3px; bottom: 1px; }
+.st-terfi { display: flex; align-items: center; gap: 6px; padding: 8px 10px; border-radius: 12px; background: var(--accent-soft); }
+.st-terfi[hidden] { display: none; }
+.st-terfi button { border: 1px solid var(--border); border-radius: 8px; background: #d9b88f; cursor: pointer; padding: 2px 8px; }
+
+/* Go */
+.go-tuval { border-radius: 10px; box-shadow: 0 3px 12px rgba(0,0,0,.22); cursor: pointer; touch-action: manipulation; }
+
+/* Bulmacalar sayfasındaki şerit */
+.masa-serit { background: linear-gradient(120deg, #5b3a1e, #8a5a2b 55%, #2f5d8a); }
+.masa-serit .macera-serit-ok { color: #5b3a1e; }
