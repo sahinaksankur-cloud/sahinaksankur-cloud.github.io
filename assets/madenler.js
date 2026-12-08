@@ -16,7 +16,7 @@
     tugla: { ad: "Tuğla Ocağı", bedel: { odun: 1, tas: 1, komur: 1 } },
     komur: { ad: "Kömür Madeni", bedel: { odun: 2, tas: 1 } },
     bakir: { ad: "Bakır Madeni", bedel: { tas: 2, odun: 1, komur: 1 } },
-    elmas: { ad: "Elmas Madeni", bedel: { bakir: 2, tugla: 2, komur: 2, tas: 2 } }
+    elmas: { ad: "Elmas Madeni", bedel: { bakir: 3, tugla: 3, komur: 3, tas: 3 } }
   };
   var YERLER = [
     ["elmas", 430, 105], ["elmas", 600, 88],
@@ -239,7 +239,15 @@
     if (O.bitti || simdi() !== p) return;
     var z = p.bot, ben = O.sira, hiz = uretimHizi(ben), madenSay = O.yerler.filter(function (y) { return y.s === ben; }).length;
     // 1) Elmas madeni (oyunun başında)
-    if (z > 1) { for (var e = 0; e < O.yerler.length; e++) if (O.yerler[e].t === "elmas" && O.yerler[e].s < 0 && yeter(p, MADEN.elmas.bedel) && O.el <= 8 && Math.random() < (z === 3 ? 0.9 : 0.5)) return madenAl(p, e); }
+    if (z > 1) { for (var e = 0; e < O.yerler.length; e++) if (O.yerler[e].t === "elmas" && O.yerler[e].s < 0 && yeter(p, MADEN.elmas.bedel) && O.el <= 9 && Math.random() < (z === 3 ? 0.9 : 0.5)) return madenAl(p, e); }
+    // 1b) Bazı botlar elmas madeni için ürün biriktirir
+    if (p.hm === undefined) p.hm = z > 1 && Math.random() < (z === 3 ? 0.5 : 0.3);
+    var bosElmas = -1; O.yerler.forEach(function (y, j) { if (y.t === "elmas" && y.s < 0 && bosElmas < 0) bosElmas = j; });
+    if (p.hm && bosElmas >= 0 && O.el <= 9 && O.el >= 2) {
+      var eb = MADEN.elmas.bedel, ist = [];
+      Object.keys(eb).sort(function (a, b) { return (p.u[a] - eb[a]) - (p.u[b] - eb[b]); }).forEach(function (t) { for (var q = p.u[t]; q < eb[t]; q++) ist.push(t); });
+      if (ist.length) return pazarAl(p, [ist[0], ist[1] || ist[0]]);
+    }
     // 2) Zor: ilk ellerde önce eksik madenleri kur
     if (z === 3 && O.el <= 5) {
       var eks = ["bakir", "komur", "tugla"].filter(function (t) { return !hiz[t]; });
