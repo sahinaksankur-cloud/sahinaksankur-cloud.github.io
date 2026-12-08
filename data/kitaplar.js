@@ -200,6 +200,51 @@ window.KK_KITAPLAR = {
               { no: "11.2.3", ad: "Bileşik Orantı" }
             ] }
           ]
+        },
+        {
+          id: "problemler", ad: "Problemler", klasor: "lise/problemler", hizliDosya: "data/yks-sorular.js",
+          bolumler: [
+            { no: "12.1", ad: "Denklem Kurma", testler: 1, hizliTest: "yks-denklemkurma", dersler: [
+              { no: "12.1.1", ad: "Denklem Kurma" }
+            ] },
+            { no: "12.2", ad: "Sayı Problemleri", testler: 1, hizliTest: "yks-sayiprob", dersler: [
+              { no: "12.2.1", ad: "Sayı Problemleri" }
+            ] },
+            { no: "12.3", ad: "Kesir Problemleri", testler: 1, hizliTest: "yks-kesirprob", dersler: [
+              { no: "12.3.1", ad: "Kesir Problemleri" }
+            ] },
+            { no: "12.4", ad: "Yaş Problemleri", testler: 1, hizliTest: "yks-yasprob", dersler: [
+              { no: "12.4.1", ad: "Yaş Problemleri" }
+            ] },
+            { no: "12.5", ad: "İşçi Problemleri", testler: 1, hizliTest: "yks-isciprob", dersler: [
+              { no: "12.5.1", ad: "İşçi Problemleri" }
+            ] },
+            { no: "12.6", ad: "Havuz Problemleri", testler: 1, hizliTest: "yks-havuzprob", dersler: [
+              { no: "12.6.1", ad: "Havuz Problemleri" }
+            ] },
+            { no: "12.7", ad: "Yüzde Problemleri", testler: 1, hizliTest: "yks-yuzdeprob", dersler: [
+              { no: "12.7.1", ad: "Yüzde Problemleri" }
+            ] },
+            { no: "12.8", ad: "Kâr – Zarar Problemleri", testler: 1, hizliTest: "yks-karzarar", dersler: [
+              { no: "12.8.1", ad: "Kâr – Zarar Problemleri" }
+            ] },
+            { no: "12.9", ad: "Karışım Problemleri", testler: 1, hizliTest: "yks-karisim", dersler: [
+              { no: "12.9.1", ad: "Karışım Problemleri" }
+            ] },
+            { no: "12.10", ad: "Faiz Problemleri", testler: 1, hizliTest: "yks-faiz", dersler: [
+              { no: "12.10.1", ad: "Faiz Problemleri" }
+            ] },
+            { no: "12.11", ad: "Hareket Problemleri", testler: 2, hizliTest: "yks-hareket", dersler: [
+              { no: "12.11.1", ad: "Tek Aracın Hareketi" },
+              { no: "12.11.2", ad: "İki Araç ve Tren" }
+            ] },
+            { no: "12.12", ad: "Grafik Problemleri", testler: 4, dersler: [
+              { no: "12.12.1", ad: "Sütun ve Çizgi Grafikleri" },
+              { no: "12.12.2", ad: "Daire Grafiği ve Dönüştürme" },
+              { no: "12.12.3", ad: "Hareket Grafikleri" },
+              { no: "12.12.4", ad: "Havuz ve Para Grafikleri" }
+            ] }
+          ]
         }
       ]
     },
