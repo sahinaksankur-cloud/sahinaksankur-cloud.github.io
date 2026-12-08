@@ -17,6 +17,16 @@
       if (++n < 20) setTimeout(dene, 500);   // sayaç betiği henüz yüklenmediyse bekle
     })();
   };
+  // 👁 İki sayaç (08.12.2026 kullanıcı kararı): "kişi" = aynı cihaz günde (UTC) bir kez olay/ziyaret,
+  // "sayfa" = her sayfa açılışı olay/sayfa. Tıklama olayları bu ikisine karışmaz.
+  try {
+    var zGun = new Date().toISOString().slice(0, 10);
+    if (localStorage.getItem("kk-ziyaret") !== zGun) {
+      localStorage.setItem("kk-ziyaret", zGun);
+      window.KK_SAY("ziyaret", "Siteye giren kişi");
+    }
+  } catch (e) { window.KK_SAY("ziyaret", "Siteye giren kişi"); }
+  window.KK_SAY("sayfa", "Açılan sayfa");
 
   // ---------- Veri ----------
 
@@ -626,23 +636,27 @@
     // Gün GoatCounter'a göre UTC'dir (Türkiye saatiyle 03.00–03.00); herkese açık sayaç saat kabul etmiyor (02.12.2026 kararı).
     // GoatCounter ayarlarında "Allow adding visitor counts on your website" açık olmalı; toplam alınamazsa hiç görünmez.
     if (sayac && window.fetch) {
-      var gc = "https://kuzeykampus.goatcounter.com/counter/TOTAL.json";
+      // 08.12.2026: iki sayı: kişi (olay/ziyaret) ve sayfa (olay/sayfa). Bu sayımlar 08.12.2026 ~16.00 UTC'de başladı;
+      // öncesi için ONCEKI eklenir (24.11–08.12 arası tahmin: ana sayfa açılışı ≈ kişi, sayfa açılışı tıklamalar hariç).
+      var ONCEKI = { kisi: 140, sayfa: 810 };
+      var gcYol = function (y) { return "https://kuzeykampus.goatcounter.com/counter/" + encodeURIComponent(y) + ".json"; };
       var al = function (u) {
         return fetch(u, { cache: "no-store" })
-          .then(function (r) { if (!r.ok) throw new Error(); return r.json(); })
-          .then(function (d) {
-            var say = function (v) { return parseInt(String(v == null ? "" : v).replace(/[^\d]/g, ""), 10) || 0; };
-            return say(d.count_unique) || say(d.count);   // tekil sayı yoksa ya da 0 gelirse toplam görüntüleme
-          });
+          .then(function (r) { if (r.status === 404) return { count: 0 }; if (!r.ok) throw new Error(); return r.json(); })
+          .then(function (d) { return parseInt(String(d.count == null ? "" : d.count).replace(/[^\d]/g, ""), 10) || 0; });
       };
       var bugun = new Date().toISOString().slice(0, 10);   // UTC tarihi
-      Promise.all([al(gc), al(gc + "?start=" + bugun).catch(function () { return null; })])
-        .then(function (s) {
-          var toplam = s[0], gun = s[1];
-          karsila(gun, toplam);
-          if (!toplam) return;
+      var yok = function () { return null; };
+      Promise.all([
+        al(gcYol("olay/ziyaret")), al(gcYol("olay/ziyaret") + "?start=" + bugun).catch(yok),
+        al(gcYol("olay/sayfa")), al(gcYol("olay/sayfa") + "?start=" + bugun).catch(yok)
+      ]).then(function (s) {
+          var kT = s[0] + ONCEKI.kisi, kG = s[1], sT = s[2] + ONCEKI.sayfa, sG = s[3];
+          karsila(kG, kT);
           var f = function (n) { return n.toLocaleString("tr-TR"); };
-          sayac.querySelector("span").textContent = (gun != null ? "Bugün " + f(gun) + " · " : "") + "Toplam " + f(toplam);
+          sayac.querySelector("span").textContent =
+            (kG != null ? "Bugün " + f(kG) + " kişi, " + f(sG || 0) + " sayfa · " : "") +
+            "Toplam " + f(kT) + " kişi, " + f(sT) + " sayfa";
           sayac.hidden = false;
         }).catch(function () { karsila(null, null); });
     } else if (sayac) karsila(null, null);
