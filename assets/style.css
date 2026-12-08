@@ -1758,3 +1758,14 @@ body[data-kitle="dil"] .kitle-kart[aria-pressed="false"] { opacity: 0.8; }
   :root:not([data-theme="light"]) .ks-soru.dogru { background: #1d3527; border-color: #2e9d5b; color: #8fd6a9; }
   :root:not([data-theme="light"]) .ks-soru.yanlis { background: #3a1f1f; border-color: #d64545; color: #f0a0a0; }
 }
+/* 🐧 Kuzey'in Macerası (penguen.html, assets/penguen.js; Kumsal ve Ralli sınıflarını da kullanır) */
+.pg-alan .rl-pedal.pg-sag { left: calc(min(27%, 92px) + 16px); background: rgba(29,127,168,.8); }
+.pg-alan .rl-pedal.pg-zipla { right: 8px; background: rgba(46,157,91,.85); }
+.pg-ipucu { flex-basis: 100%; font-weight: 500; font-size: .8rem; opacity: .8; }
+.pg .ks-hud .pg-kalp { letter-spacing: 1px; }
+.pg-dunya h3 { margin: 14px 0 0; font-family: var(--serif); }
+.pg-dunya h3 small { font: 500 .8rem var(--font); color: var(--muted); margin-left: 6px; }
+.pg-bolumler { grid-template-columns: repeat(3, 1fr); margin: 8px 0 0; }
+.pg-bolumler .ks-pist { align-items: center; text-align: center; }
+.penguen-serit { background: linear-gradient(120deg, #1f2a38, #3c6fb0 55%, #f29a2e); }
+.penguen-serit .macera-serit-ok { color: #1f2a38; }

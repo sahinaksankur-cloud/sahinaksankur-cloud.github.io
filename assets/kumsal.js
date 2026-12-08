@@ -1,12 +1,12 @@
-// 🏖️ Kumsal Yarışı (08.12.2026): yukarıdan bakışlı kumsal yarışı; 3 rakip, 3 tur. Yolda cevap kapıları: kapının üç bölmesinde
-// birer cevap yazar, soru pistin üstündeki çubukta. Doğru bölmeden geçen 3 sn turbo alır, yanlıştan geçen ıslak kuma batar.
+// 🏖️ Kumsal Yarışı (08.12.2026): yukarıdan bakışlı kumsal yarışı; 3 rakip, 3 tur. Yolda her turda bir cevap kapısı: kapının üç bölmesinde
+// birer cevap yazar, soru pistin üstündeki çubukta. Doğru bölmeden (ya da sınırına yakın) geçen 4 sn turbo alır, yanlıştan geçen ıslak kuma batar.
 // Altı pist, her biri bir konu; ilk üçe giren sonraki pisti açar. Deniz kabukları toplanır, kabuklarla yeni renk açılır.
 // Kod ve çizimler kendi yazımımız. Kayıt sadece cihazda: localStorage → kk-kumsal-v1 → { acik, yildiz: { pist: n }, sure: { pist: sn }, kabuk, renk, ses }
 (function () {
   "use strict";
   var kok = document.getElementById("ks");
   if (!kok) return;
-  var KAYIT = "kk-kumsal-v1", TUR = 3, YARI = 80, ARA = 10, VMAX = 330, DONUS = 2.7, KAPI = [0.3, 0.75];
+  var KAYIT = "kk-kumsal-v1", TUR = 3, YARI = 95, ARA = 10, VMAX = 330, DONUS = 2.7, KAPI = [0.6];
   var AZ_HAREKET = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // ---- Sorular: cevaplar tam sayı, en çok 4 karakter ----
@@ -99,12 +99,12 @@
   // ---- Pistler, rakipler, renkler ----
   // Pist çizgisi: r(θ) = R · (1 + Σ a · sin(kθ + φ)), x ve y ayrı esnetilir (kendini kesmez).
   var PISTLER = [
-    { id: "kabuk", ad: "Kabuk Koyu", ikon: "🐚", konu: "islem", konuAd: "Dört işlem", R: 900, sx: 1.25, sy: 0.85, h: [[2, 0.12, 0.5], [3, 0.06, 1.3]], ai: 0.92, dp: 0.45, kum: "#f3e0b0", yol: "#c9a06a" },
-    { id: "liman", ad: "Liman Yolu", ikon: "⚓", konu: "ebob", konuAd: "EKOK – EBOB", R: 950, sx: 1.2, sy: 0.9, h: [[2, 0.1, 2.1], [3, 0.1, 0.4]], ai: 0.93, dp: 0.5, kum: "#f1dca6", yol: "#bf9663" },
-    { id: "palmiye", ad: "Palmiye Sahili", ikon: "🌴", konu: "yuzde", konuAd: "Yüzde", R: 1000, sx: 1.3, sy: 0.85, h: [[2, 0.08, 1], [3, 0.12, 2.5], [4, 0.04, 0.2]], ai: 0.94, dp: 0.55, kum: "#f4e2b4", yol: "#c49a62" },
-    { id: "fener", ad: "Fener Burnu", ikon: "🗼", konu: "us", konuAd: "Üslü ve köklü sayılar", R: 1000, sx: 1.15, sy: 1.0, h: [[3, 0.13, 0.7], [5, 0.035, 1.9]], ai: 0.95, dp: 0.6, kum: "#ecd6a0", yol: "#b78d5b" },
-    { id: "lagun", ad: "Yengeç Lagünü", ikon: "🦀", konu: "denklem", konuAd: "Denklemler", R: 1050, sx: 1.25, sy: 0.9, h: [[2, 0.12, 2.6], [4, 0.07, 0.9], [5, 0.025, 0.3]], ai: 0.96, dp: 0.65, kum: "#efdaa4", yol: "#bb9160" },
-    { id: "firtina", ad: "Fırtına Koyu", ikon: "⛈️", konu: "karisik", konuAd: "Bütün konular karışık", R: 1100, sx: 1.2, sy: 0.95, h: [[3, 0.12, 1.6], [4, 0.06, 0.2], [6, 0.02, 2.2]], ai: 0.97, dp: 0.7, kum: "#d9c594", yol: "#a88257", firtina: true }
+    { id: "kabuk", ad: "Kabuk Koyu", ikon: "🐚", konu: "islem", konuAd: "Dört işlem", R: 1300, sx: 1.25, sy: 0.85, h: [[2, 0.12, 0.5], [3, 0.06, 1.3]], ai: 0.95, dp: 0.45, kum: "#f3e0b0", yol: "#c9a06a" },
+    { id: "liman", ad: "Liman Yolu", ikon: "⚓", konu: "ebob", konuAd: "EKOK – EBOB", R: 1380, sx: 1.2, sy: 0.9, h: [[2, 0.1, 2.1], [3, 0.1, 0.4]], ai: 0.96, dp: 0.5, kum: "#f1dca6", yol: "#bf9663" },
+    { id: "palmiye", ad: "Palmiye Sahili", ikon: "🌴", konu: "yuzde", konuAd: "Yüzde", R: 1450, sx: 1.3, sy: 0.85, h: [[2, 0.08, 1], [3, 0.12, 2.5], [4, 0.04, 0.2]], ai: 0.97, dp: 0.55, kum: "#f4e2b4", yol: "#c49a62" },
+    { id: "fener", ad: "Fener Burnu", ikon: "🗼", konu: "us", konuAd: "Üslü ve köklü sayılar", R: 1450, sx: 1.15, sy: 1.0, h: [[3, 0.13, 0.7], [5, 0.035, 1.9]], ai: 0.98, dp: 0.6, kum: "#ecd6a0", yol: "#b78d5b" },
+    { id: "lagun", ad: "Yengeç Lagünü", ikon: "🦀", konu: "denklem", konuAd: "Denklemler", R: 1520, sx: 1.25, sy: 0.9, h: [[2, 0.12, 2.6], [4, 0.07, 0.9], [5, 0.025, 0.3]], ai: 0.99, dp: 0.65, kum: "#efdaa4", yol: "#bb9160" },
+    { id: "firtina", ad: "Fırtına Koyu", ikon: "⛈️", konu: "karisik", konuAd: "Bütün konular karışık", R: 1600, sx: 1.2, sy: 0.95, h: [[3, 0.12, 1.6], [4, 0.06, 0.2], [6, 0.02, 2.2]], ai: 1.0, dp: 0.7, kum: "#d9c594", yol: "#a88257", firtina: true }
   ];
   var RAKIP = [{ ad: "🐬 Yunus", renk: "#2f6fd6" }, { ad: "🐙 Ahtapot", renk: "#8a4fc9" }, { ad: "🦀 Yengeç", renk: "#e0612e" }];
   var RENKLER = [{ id: "sari", ad: "Sarı", r: "#f2c230", k: 0 }, { id: "kirmizi", ad: "Kırmızı", r: "#e04848", k: 40 }, { id: "turkuaz", ad: "Turkuaz", r: "#1fb5ad", k: 100 }, { id: "pembe", ad: "Pembe", r: "#ec6aa8", k: 200 }];
@@ -147,6 +147,18 @@
     tur: function (c) { ton(c, 988, 0, 0.12, "triangle", 0.15); ton(c, 1319, 0.1, 0.2, "triangle", 0.15); },
     bitis: function (c) { [523, 659, 784, 1047].forEach(function (fr, i) { ton(c, fr, i * 0.11, 0.3, "triangle", 0.22); }); [1047, 1319, 1568].forEach(function (fr) { ton(c, fr, 0.5, 0.9, "triangle", 0.12); }); }
   };
+  var motor = null;
+  function sesAc() { if (!K.ses) return; try { if (!ses) ses = new (window.AudioContext || window.webkitAudioContext)(); if (ses.state === "suspended") ses.resume(); } catch (e) {} }
+  function motorAyar() { // motor uğultusu: hızla yükselir, turboda tizleşir
+    if (!K.ses || !O || !ses) { motorDur(); return; }
+    try {
+      if (!motor) { var o = ses.createOscillator(), f = ses.createBiquadFilter(), g = ses.createGain(); o.type = "sawtooth"; f.type = "lowpass"; f.frequency.value = 600; g.gain.value = 0.0001; o.connect(f); f.connect(g); g.connect(ses.destination); o.start(); motor = { o: o, g: g }; }
+      var t = ses.currentTime, akar = O.mod === "yaris" || O.mod === "sayim";
+      motor.o.frequency.setTargetAtTime(52 + O.oy.v * 0.3 + (O.oy.turbo > 0 ? 45 : 0), t, 0.08);
+      motor.g.gain.setTargetAtTime(akar ? 0.05 : 0.0001, t, 0.1);
+    } catch (e) {}
+  }
+  function motorDur() { if (motor) { try { motor.g.gain.value = 0.0001; motor.o.stop(); } catch (e) {} motor = null; } }
   function cal(ad) {
     if (!K.ses) return;
     try { if (!ses) ses = new (window.AudioContext || window.webkitAudioContext)(); if (ses.state === "suspended") ses.resume(); SESLER[ad](ses); } catch (e) {}
@@ -198,7 +210,7 @@
     var R = { p: p, M: M, yol: yol, minX: minX, maxX: maxX, minY: minY, maxY: maxY, deniz: maxX + 330, susler: [], kabuklar: [], kapilar: KAPI.map(function (f) { return Math.round(f * M); }) };
     // süsler: palmiye, şemsiye, havlu, taş (yoldan uzakta, her pistte aynı yerde)
     var rn = tohumlu(9001 + pi * 77);
-    for (var k = 0; k < 260 && R.susler.length < 95; k++) {
+    for (var k = 0; k < 500 && R.susler.length < 190; k++) {
       var x = minX - 500 + rn() * (R.deniz - minX + 420), y = minY - 500 + rn() * (maxY - minY + 1000), yakin = false;
       for (i = 0; i < M; i += 3) if ((p[i].x - x) * (p[i].x - x) + (p[i].y - y) * (p[i].y - y) < (YARI + 70) * (YARI + 70)) { yakin = true; break; }
       if (!yakin) R.susler.push({ x: x, y: y, t: rn() < 0.45 ? 0 : rn() < 0.5 ? 1 : rn() < 0.6 ? 2 : 3, a: rn() * 6.28, s: 0.8 + rn() * 0.5, r: Math.floor(rn() * 4) });
@@ -277,7 +289,7 @@
     if (!O || O.mod === "bitti") return;
     var dt = Math.min(0.05, (t - sonZ) / 1000); sonZ = t;
     if (O.mod === "sayim" || O.mod === "yaris") guncelle(dt);
-    ciz();
+    motorAyar(); ciz();
     raf = requestAnimationFrame(kare);
   }
   function guncelle(dt) {
@@ -335,9 +347,10 @@
     var g = pist.kapilar[c.kapi % KAPI.length], q = pist.p[g], lat = (c.x - q.x) * q.nx + (c.y - q.y) * q.ny;
     c.kapi++;
     if (c.ai) { if (Math.random() < c.dp) c.turbo = 3; else c.yavas = 1.4; return; }
-    var serit = lat > YARI / 3 ? 0 : lat < -YARI / 3 ? 2 : 1, S2 = O.soru;
-    if (serit === S2.dk) { O.dogru++; c.turbo = 3; c.yavas = 0; cal("dogru"); setTimeout(function () { cal("turbo"); }, 150); O.bilgi = { ok: true, m: "✓ Doğru! 🚀 Turbo" }; }
-    else { O.yanlis++; c.yavas = 1.5; c.turbo = 0; cal("yanlis"); O.bilgi = { ok: false, m: "✗ Doğrusu: <b>" + sy(S2.d) + "</b> <small>(" + S2.s + ")</small>" }; sicrat(c.x, c.y, 18, "#8fc5e0"); }
+    var S2 = O.soru, dogruYer = [1, 0, -1][S2.dk] * YARI * 2 / 3;
+    if (Math.abs(lat - dogruYer) <= YARI / 3 + 16) { // bölme sınırına yakın geçiş de doğru sayılır
+      O.dogru++; c.turbo = 4; c.yavas = 0; cal("dogru"); setTimeout(function () { cal("turbo"); }, 150); O.bilgi = { ok: true, m: "✓ Doğru! 🚀 Turbo" }; }
+    else { O.yanlis++; c.yavas = 2; c.turbo = 0; cal("yanlis"); O.bilgi = { ok: false, m: "✗ Doğrusu: <b>" + sy(S2.d) + "</b> <small>(" + S2.s + ")</small>" }; sicrat(c.x, c.y, 18, "#8fc5e0"); }
     O.bilgiZ = 1.8;
     O.soru = c.kapi < TUR * KAPI.length ? yeniSoru(O.P.konu) : null;
     soruYaz();
@@ -368,7 +381,7 @@
   function sureYaz(s) { var m = Math.floor(s / 60), x = Math.floor(s % 60), o = Math.floor((s * 10) % 10); return m + ":" + (x < 10 ? "0" : "") + x + "," + o; }
 
   function bitir() {
-    O.mod = "bitti"; cancelAnimationFrame(raf); TUS.sol = TUS.sag = TUS.fren = false; ciz();
+    O.mod = "bitti"; cancelAnimationFrame(raf); TUS.sol = TUS.sag = TUS.fren = false; motorDur(); ciz();
     var yer = O.oy.bitti, P = O.P, yildiz = Math.max(0, 4 - yer), sure = Math.round(O.t * 10) / 10;
     var eskiY = K.yildiz[P.id] || 0, eskiS = K.sure[P.id], rekor = yer <= 3 && (!eskiS || sure < eskiS), acildi = false;
     if (yildiz > eskiY) K.yildiz[P.id] = yildiz;
@@ -425,7 +438,7 @@
     kok.querySelector(".ks-kabuk").textContent = "🐚 " + O.kabuk;
   }
   function pistlerCiz() {
-    cancelAnimationFrame(raf); O = null; TUS.sol = TUS.sag = TUS.fren = false;
+    cancelAnimationFrame(raf); O = null; TUS.sol = TUS.sag = TUS.fren = false; motorDur();
     var toplam = 0; PISTLER.forEach(function (P) { toplam += K.yildiz[P.id] || 0; });
     kok.innerHTML = '<div class="rl-garaj-ust"><h2>🏖️ Pistler</h2><span class="rl-servet">🐚 ' + K.kabuk + '</span><span class="rl-rekor">★ ' + toplam + ' / ' + PISTLER.length * 3 + '</span>' +
       '<button type="button" class="rl-ikon" data-ses aria-label="Sesi aç/kapat">' + (K.ses ? "🔊" : "🔇") + '</button></div>' +
@@ -613,10 +626,10 @@
   kok.addEventListener("contextmenu", function (e) { if (e.target.closest("[data-pedal]")) e.preventDefault(); });
   kok.addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return;
-    if (b.hasAttribute("data-yaris")) { yarisBasla(+b.getAttribute("data-yaris")); return; }
+    if (b.hasAttribute("data-yaris")) { sesAc(); yarisBasla(+b.getAttribute("data-yaris")); return; }
     if (b.hasAttribute("data-pistler")) { pistlerCiz(); kok.scrollIntoView({ block: "start" }); return; }
-    if (b.hasAttribute("data-devam")) { devam(); return; }
-    if (b.hasAttribute("data-ses")) { K.ses = !K.ses; yaz(); b.textContent = K.ses ? "🔊" : "🔇"; return; }
+    if (b.hasAttribute("data-devam")) { sesAc(); devam(); return; }
+    if (b.hasAttribute("data-ses")) { K.ses = !K.ses; yaz(); b.textContent = K.ses ? "🔊" : "🔇"; if (K.ses) sesAc(); else motorDur(); return; }
     if (b.hasAttribute("data-renk")) { K.renk = b.getAttribute("data-renk"); yaz(); pistlerCiz(); return; }
     if (b.hasAttribute("data-sifirla")) {
       if (confirm("Bütün pistlerin, yıldızların, kabukların ve renklerin silinsin mi?")) { try { localStorage.removeItem(KAYIT); } catch (x) {} K = oku(); pistlerCiz(); }
@@ -624,7 +637,7 @@
   });
   function durdur() {
     if (!O || (O.mod !== "yaris" && O.mod !== "sayim")) return;
-    O.eskiMod = O.mod; O.mod = "durdu"; TUS.sol = TUS.sag = TUS.fren = false;
+    O.eskiMod = O.mod; O.mod = "durdu"; TUS.sol = TUS.sag = TUS.fren = false; motorAyar();
     var el = kok.querySelector(".rl-soru");
     el.innerHTML = '<div class="rl-soru-kutu"><div class="rl-soru-ust">⏸ Durdu</div><button type="button" class="btn birincil" data-devam>▶ Devam et</button></div>';
     el.hidden = false; kok.querySelector(".rl-alan").classList.add("soruda");
