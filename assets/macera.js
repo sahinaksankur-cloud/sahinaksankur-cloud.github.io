@@ -1,8 +1,10 @@
-// ⚔️ Matematik Macerası (orta sürüm, 08.12.2026): dört bölge (Sayı Ormanı, Kesir Bataklığı, Üs Dağı, Problem Kalesi),
-// her bölgede 4 canavar + son düşman; altın, dükkân (kılıç, kalkan, iksir).
+// ⚔️ Matematik Macerası (büyük sürüm, 08.12.2026): beş bölge (Sayı Ormanı, Kesir Bataklığı, Üs Dağı, Problem Kalesi,
+// Fonksiyon Yanardağı), her bölgede 4 canavar + son düşman; hikâye sahneleri, Karanlık Büyücü; karakter sınıfı güçleri;
+// köylü görevleri ve özel eşyalar; altın, dükkân (kılıç, kalkan, iksir).
 // Savaş: 3 şıklı soru; doğru cevap canavara vurur (7 sn içinde ⚡ hızlı vuruş ×1,5), yanlış cevapta canavar vurur.
 // Kayıt sadece cihazda: localStorage → kk-macera-v1 →
-//   { kah, sv, xp, iksir, altin, kilic, kalkan, yildiz: { canavar id: 1–3 }, b: { bölge id: { acik, tur } }, bs, ses }
+//   { kah, sv, xp, iksir, altin, kilic, kalkan, yildiz: { canavar id: 1–3 }, b: { bölge id: { acik, tur } }, bs, ses,
+//     esya: { id: 1 }, gv: { görev id: ilerleme }, gt: { görev id: 1 }, hg: { bölge id: 1 (giriş hikâyesi görüldü) } }
 //   (küçük sürümün acik/tur alanları b.orman'a taşınır)
 (function () {
   "use strict";
@@ -37,6 +39,10 @@
       var y = dogru + (e % 2 ? 1 : -1) * Math.ceil(e / 2);
       if (!gor[anahtar(y)]) { gor[anahtar(y)] = 1; c.push(y); }
     }
+    for (var e2 = 1; c.length < 3 && dogru && dogru.f && e2 < 20; e2++) { // kesir yedeği: payı kaydır
+      var z = fo(dogru.f.p + (e2 % 2 ? 1 : -1) * Math.ceil(e2 / 2), dogru.f.q);
+      if (z.f.p !== 0 && !gor[anahtar(z)]) { gor[anahtar(z)] = 1; c.push(z); }
+    }
     return { s: s, dogru: dogru, secenek: karistir(c), a: a, k: k || {} };
   }
   function goster(x) { return typeof x === "number" ? sy(x) : typeof x === "object" ? x.g : x; }
@@ -46,6 +52,11 @@
   function kH(p, q) { return '<span class="kesir"><span>' + p + '</span><span>' + q + '</span></span>'; }
   function fg(f) { return f.q === 1 ? sy(f.p) : (f.p < 0 ? "−" : "") + kH(Math.abs(f.p), f.q); }
   function fo(p, q) { if (!q) return { gecersiz: true }; var f = kes(p, q); return { g: fg(f), v: f.p + "/" + f.q, f: f }; }
+  function isaretli(b) { return b < 0 ? "− " + (-b) : "+ " + b; }
+  function lin(a, b) { // a·x + b, ör. "2x + 5", "−x − 3", "3x"
+    var bas = a === 1 ? "x" : a === -1 ? "−x" : sy(a) + "x";
+    return b === 0 ? bas : bas + " " + isaretli(b);
+  }
   function us(t, n) { return t + "<sup>" + sy(n) + "</sup>"; }
   function kok2(c, m) { return (c === 1 ? "" : sy(c)) + "√" + m; }
 
@@ -374,12 +385,50 @@
       return soru(n1 + " " + esya + " " + T + " TL ise aynı " + { kalem: "kalemden", defter: "defterden", silgi: "silgiden", kitap: "kitaptan" }[esya] + " " + n2 + " tane kaç TL olur?", ans,
         [T * n1 / n2, T + n2, ans + birim, T * n2],
         "1 " + esya + " " + T + " ÷ " + n1 + " = " + birim + " TL. " + n2 + " " + esya + ": " + n2 + " · " + birim + " = " + ans + " TL.", { t: "dogru", n1: n1, T: T, n2: n2 });
+    },
+
+    // 🌋 Fonksiyon Yanardağı (doğrusal fonksiyonlar; zorda x² de var)
+    fDeger: function (zor) {
+      var k = rnd(zor ? -5 : -3, 5);
+      if (zor && Math.random() < 0.4) {
+        var b2 = rnd(-9, 9), v2 = k * k + b2;
+        return soru("f(x) = x<sup>2</sup> " + isaretli(b2) + " ise f(" + sy(k) + ") kaçtır?", v2, [-k * k + b2, 2 * k + b2, k + b2],
+          "x yerine " + sy(k) + " yaz: (" + sy(k) + ")<sup>2</sup> " + isaretli(b2) + " = " + k * k + " " + isaretli(b2) + " = " + sy(v2) + ". Negatif sayının karesi pozitiftir.", { t: "fkare", b: b2, k: k });
+      }
+      var a = rs([-3, -2, 2, 3, 4, 5]), b = rnd(-9, 9), v = a * k + b;
+      return soru("f(x) = " + lin(a, b) + " ise f(" + sy(k) + ") kaçtır?", v, [a * k - b, a + k + b, a * (k + b), -v],
+        "x yerine " + sy(k) + " yaz: " + sy(a) + " · (" + sy(k) + ") " + isaretli(b) + " = " + sy(a * k) + " " + isaretli(b) + " = " + sy(v) + ".", { t: "flin", a: a, b: b, k: k });
+    },
+    fDenk: function (zor) {
+      var a = rs(zor ? [-3, -2, 2, 3, 4, 5] : [2, 3, 4, 5]), b = rnd(-9, 9), m = rnd(zor ? -6 : 1, 8), c = a * m + b;
+      return soru("f(x) = " + lin(a, b) + " ve f(a) = " + sy(c) + " ise a kaçtır?", m, [a * c + b, m + 1, -m, c - b],
+        "f(a) = " + lin(a, b).replace(/x/g, "a") + " = " + sy(c) + " → " + lin(a, 0).replace(/x/g, "a") + " = " + sy(c - b) + " → a = " + sy(m) + ".", { t: "fdenk", a: a, b: b, c: c });
+    },
+    fKaydir: function (zor) {
+      var a = rs(zor ? [-3, -2, 2, 3, 4] : [2, 3, 4, 5]), b = rnd(-6, 6), h = rs(zor ? [-3, -2, -1, 1, 2, 3] : [1, 2, 3]);
+      function o(p, q) { return { g: lin(p, q), v: p + "|" + q }; }
+      var ic = "x " + (h > 0 ? "+ " + h : "− " + (-h));
+      return soru("f(x) = " + lin(a, b) + " ise f(" + ic + ") hangisidir?", o(a, a * h + b), [o(a, b + h), o(a + h, b), o(a, a * h - b), o(a * h, b)],
+        "x yerine (" + ic + ") yaz: " + sy(a) + "(" + ic + ") " + isaretli(b) + " = " + lin(a, a * h) + " " + isaretli(b) + " = " + lin(a, a * h + b) + ".", { t: "fkay", a: a, b: b, h: h });
+    },
+    bileske: function (zor) {
+      var a = rs([2, 3, 4]), b = rnd(-5, 5), c = rs(zor ? [-2, 2, 3] : [2, 3]), d = rnd(-5, 5), k = rnd(zor ? -3 : 0, 4);
+      var g = c * k + d, v = a * g + b, ters = c * (a * k + b) + d;
+      return soru("f(x) = " + lin(a, b) + " ve g(x) = " + lin(c, d) + " ise (f ∘ g)(" + sy(k) + ") kaçtır?", v, [ters, (a * k + b) + g, (a * k + b) * g, g],
+        "Önce içteki: g(" + sy(k) + ") = " + sy(g) + ". Sonra f(" + sy(g) + ") = " + a + " · (" + sy(g) + ") " + isaretli(b) + " = " + sy(v) + ".", { t: "bil", a: a, b: b, c: c, d: d, k: k });
+    },
+    tersF: function (zor) {
+      var a = rs(zor ? [-3, -2, 2, 3, 4, 5] : [2, 3, 4, 5]), b = rnd(-9, 9), m = rnd(zor ? -5 : 0, 7), c = a * m + b;
+      return soru("f(x) = " + lin(a, b) + " ise f<sup>−1</sup>(" + sy(c) + ") kaçtır?", m, [a * c + b, m + 1, -m, c],
+        "f<sup>−1</sup>(" + sy(c) + ") = t demek f(t) = " + sy(c) + " demektir: " + lin(a, b).replace(/x/g, "t") + " = " + sy(c) + " → t = " + sy(m) + ".", { t: "ters", a: a, b: b, c: c });
     }
   };
 
   // ---- Bölgeler ve canavarlar ----
   var BOLGELER = [
     { id: "orman", ad: "Sayı Ormanı", ikon: "🌲", yon: "Sayı Ormanı'na", hikaye: "Ormana canavarlar dadandı. Her biri bir konunun bekçisi.",
+      giris: "Sayı Ormanı'nın ağaçları EKOK ve EBOB ile büyür. Karanlık Büyücü'nün canavarları ağaçların arasına saklandı. Köylüler yardımını bekliyor; onlardan görev de alabilirsin.",
+      cikis: "Kuzey Ejderhası yere düşerken pençesinden bir parşömen kaydı: \"Efendim Karanlık Büyücü, bataklıkta kesirleri parçalıyor…\" Yolun Kesir Bataklığı'na çıkıyor.",
       canavar: [
         { id: "yarasa", ad: "EKOK Yarasası", ni: "EKOK Yarasası'nı", ikon: "🦇", konu: ["ekok"], kad: "EKOK – EBOB", can: 80, vur: 15, xp: 30, altin: 15 },
         { id: "kurt", ad: "Yüzde Kurdu", ni: "Yüzde Kurdu'nu", ikon: "🐺", konu: ["yuzde"], kad: "Yüzde", can: 90, vur: 18, xp: 35, altin: 15 },
@@ -388,6 +437,8 @@
         { id: "ejder", ad: "Kuzey Ejderhası", ni: "Kuzey Ejderhası'nı", ikon: "🐉", kad: "Hepsi karışık", can: 180, vur: 25, xp: 100, altin: 50, boss: true }
       ] },
     { id: "bataklik", ad: "Kesir Bataklığı", ikon: "🌾", yon: "Kesir Bataklığı'na", hikaye: "Sisli bataklıkta kesirler parçalanmış. Onları yeniden bir araya getir!",
+      giris: "Sisli bataklıkta bütün kesirler parçalanmış; balıkçılar ağlarını bile paylaşamıyor. Bataklık Timsahı, büyücünün en sadık bekçisi.",
+      cikis: "Timsah sulara gömülünce sis dağıldı. Uzakta, zirvesi bulutlara değen Üs Dağı göründü. Büyücünün izleri oraya gidiyor.",
       canavar: [
         { id: "kurbaga", ad: "Sadeleştirme Kurbağası", ni: "Sadeleştirme Kurbağası'nı", ikon: "🐸", konu: ["sadeles", "ondalikKesir"], kad: "Sadeleştirme, ondalık sayılar", can: 130, vur: 22, xp: 50, altin: 25 },
         { id: "sivrisinek", ad: "Toplama Sivrisineği", ni: "Toplama Sivrisineği'ni", ikon: "🦟", konu: ["topla", "cikar"], kad: "Kesirlerde toplama, çıkarma", can: 140, vur: 23, xp: 55, altin: 25 },
@@ -396,6 +447,8 @@
         { id: "timsah", ad: "Bataklık Timsahı", ni: "Bataklık Timsahı'nı", ikon: "🐊", kad: "Hepsi karışık", can: 260, vur: 30, xp: 140, altin: 70, boss: true }
       ] },
     { id: "dag", ad: "Üs Dağı", ikon: "⛰️", yon: "Üs Dağı'na", hikaye: "Dağın yamaçları kuvvetlerle, zirvesi köklerle dolu. Tırmanış başlıyor!",
+      giris: "Üs Dağı'nda her şey katlanarak büyür. Madenciler köklerin derinine inemiyor; Dağ Kartalı bütün yolları kapatmış.",
+      cikis: "Kartal kanatlarını kapatıp yere kondu: \"Büyücü, kalenin problemlerini kilitledi.\" Problem Kalesi'nin kapıları seni bekliyor.",
       canavar: [
         { id: "keci", ad: "Üs Keçisi", ni: "Üs Keçisi'ni", ikon: "🐐", konu: ["usCarp", "usBol", "usUs"], kad: "Üslü sayılarda işlemler", can: 170, vur: 26, xp: 65, altin: 35 },
         { id: "akrep", ad: "Negatif Üs Akrebi", ni: "Negatif Üs Akrebi'ni", ikon: "🦂", konu: ["negUs", "sifirUs", "parantez"], kad: "Negatif ve sıfır üs, parantez", can: 180, vur: 27, xp: 70, altin: 35 },
@@ -403,13 +456,25 @@
         { id: "koc", ad: "Kök Koçu", ni: "Kök Koçu'nu", ikon: "🐏", konu: ["kokCarp", "kokTopla"], kad: "Köklü sayılarda işlemler", can: 190, vur: 30, xp: 75, altin: 40 },
         { id: "kartal", ad: "Dağ Kartalı", ni: "Dağ Kartalı'nı", ikon: "🦅", kad: "Hepsi karışık", can: 320, vur: 35, xp: 180, altin: 90, boss: true }
       ] },
-    { id: "kale", ad: "Problem Kalesi", ikon: "🏰", yon: "Problem Kalesi'ne", hikaye: "Kalenin kapıları ancak problemleri çözene açılır. Son düşman içeride bekliyor.",
+    { id: "kale", ad: "Problem Kalesi", ikon: "🏰", yon: "Problem Kalesi'ne", hikaye: "Kalenin kapıları ancak problemleri çözene açılır. Kale Lordu içeride bekliyor.",
+      giris: "Kalenin her kapısı bir problemle kilitli. İşçiler duvarı bitiremiyor, havuzlar dolmuyor. Kale Lordu artık büyücüye hizmet ediyor.",
+      cikis: "Kale Lordu diz çöktü: \"Büyücü, Fonksiyon Yanardağı'nda… Her sayıyı başka bir sayıya çeviriyor!\" Son yolculuk başlıyor.",
       canavar: [
         { id: "iskelet", ad: "İşçi İskeleti", ni: "İşçi İskeleti'ni", ikon: "💀", konu: ["isci"], kad: "İşçi problemleri (p yöntemi)", can: 210, vur: 30, xp: 80, altin: 45 },
         { id: "ahtapot", ad: "Havuz Ahtapotu", ni: "Havuz Ahtapotu'nu", ikon: "🐙", konu: ["havuz"], kad: "Havuz problemleri (p yöntemi)", can: 220, vur: 31, xp: 85, altin: 45 },
         { id: "zombi", ad: "Yaş Zombisi", ni: "Yaş Zombisi'ni", ikon: "🧟", konu: ["yas"], kad: "Yaş problemleri", can: 230, vur: 32, xp: 85, altin: 50 },
         { id: "orumcek", ad: "Oran Örümceği", ni: "Oran Örümceği'ni", ikon: "🕷️", konu: ["oran", "ters", "dogruOr"], kad: "Oran – orantı", can: 230, vur: 34, xp: 90, altin: 50 },
         { id: "lord", ad: "Kale Lordu", ni: "Kale Lordu'nu", ikon: "🧛", kad: "Hepsi karışık", can: 380, vur: 40, xp: 220, altin: 110, boss: true }
+      ] },
+    { id: "yanardag", ad: "Fonksiyon Yanardağı", ikon: "🌋", yon: "Fonksiyon Yanardağı'na", hikaye: "Yanardağın içinde Karanlık Büyücü bekliyor. Son savaş!",
+      giris: "Yanardağın kalbinde Karanlık Büyücü, her sayıyı başka bir sayıya dönüştüren fonksiyonlar üretiyor. Lavların arasından geç, onu durdur!",
+      cikis: "Karanlık Büyücü'nün asası kırıldı; sayılar yeniden yerine oturdu. Beş bölgenin köylüleri adını şarkılarla anıyor. Kuzey Diyarı kurtuldu!",
+      canavar: [
+        { id: "kertenkele", ad: "Değer Kertenkelesi", ni: "Değer Kertenkelesi'ni", ikon: "🦎", konu: ["fDeger"], kad: "Fonksiyonda değer bulma", can: 250, vur: 36, xp: 95, altin: 55 },
+        { id: "domuz", ad: "Kaydırma Domuzu", ni: "Kaydırma Domuzu'nu", ikon: "🐗", konu: ["fKaydir", "fDenk"], kad: "f(x + 1), f(a) = c", can: 260, vur: 37, xp: 100, altin: 55 },
+        { id: "boga", ad: "Bileşke Boğası", ni: "Bileşke Boğası'nı", ikon: "🐂", konu: ["bileske"], kad: "Bileşke fonksiyon", can: 270, vur: 38, xp: 100, altin: 60 },
+        { id: "baykus", ad: "Ters Baykuş", ni: "Ters Baykuş'u", ikon: "🦉", konu: ["tersF"], kad: "Ters fonksiyon", can: 270, vur: 38, xp: 105, altin: 60 },
+        { id: "buyucu", ad: "Karanlık Büyücü", ni: "Karanlık Büyücü'yü", ikon: "👿", kad: "Hepsi karışık", can: 460, vur: 46, xp: 300, altin: 150, boss: true }
       ] }
   ];
   BOLGELER.forEach(function (b) {
@@ -417,7 +482,37 @@
     b.canavar.forEach(function (c) { if (c.konu) hepsi = hepsi.concat(c.konu); });
     b.canavar.forEach(function (c) { if (c.boss) c.konu = hepsi; });
   });
-  var KAHRAMAN = [["🧙", "Büyücü"], ["🧝", "Okçu"], ["🥷", "Ninja"], ["🦸", "Kahraman"]];
+  var KAHRAMAN = [
+    ["🧙", "Büyücü", "🔮 Her savaşta bir kez yanlış bir şıkkı siler."],
+    ["🧝", "Okçu", "🏹 ⚡ Hızlı vuruş süresi 10 saniye."],
+    ["🥷", "Ninja", "💨 Her savaşta ilk yanlışta darbe almaz."],
+    ["🦸", "Kahraman", "💪 30 can fazlası var."]
+  ];
+  function sinif() { for (var i = 0; i < KAHRAMAN.length; i++) if (KAHRAMAN[i][0] === K.kah) return KAHRAMAN[i]; return KAHRAMAN[0]; }
+  var ESYA = {
+    tuy: ["🪶", "Hız Tüyü", "⚡ hızlı vuruş süresi +2 sn"],
+    yuzuk: ["💍", "Bilge Yüzüğü", "+15 can"],
+    dis: ["🦷", "Ejder Dişi", "+5 güç"],
+    pelerin: ["🧥", "Gölge Pelerini", "canavarın vuruşu −3"],
+    asa: ["🪄", "Işık Asası", "⚡ hızlı vuruş ×1,75"]
+  };
+  // Köylü görevleri: konu (o konulardan n doğru), hizli (o bölgede n ⚡), hatasiz (o canavarı ★★★ yen)
+  var GOREVLER = [
+    { id: "o1", b: "orman", kim: "👵 Nine Ayşe", metin: "Torunum EKOK ile EBOB'u karıştırıyor. 5 EKOK – EBOB sorusunu doğru çöz.", tur: "konu", konu: ["ekok"], n: 5, odul: { altin: 30 } },
+    { id: "o2", b: "orman", kim: "🧔 Oduncu Mert", metin: "Yüzde Kurdu koyun sürüsünü dağıttı. Onu hiç yanlış yapmadan yen (★★★).", tur: "hatasiz", c: "kurt", odul: { esya: "tuy" } },
+    { id: "o3", b: "orman", kim: "🧒 Küçük Can", metin: "Ormanda 3 kez ⚡ hızlı vuruş yap, ben de izleyeyim!", tur: "hizli", n: 3, odul: { altin: 20, iksir: 1 } },
+    { id: "b1", b: "bataklik", kim: "👩 Balıkçı Elif", metin: "Ağlarımı paylaşamıyorum. 6 kesir toplama ya da çıkarma sorusu çöz.", tur: "konu", konu: ["topla", "cikar"], n: 6, odul: { altin: 50 } },
+    { id: "b2", b: "bataklik", kim: "👴 Bilge Dede", metin: "Kesir Salyangozu'nu hatasız yen (★★★); sana yüzüğümü vereyim.", tur: "hatasiz", c: "salyangoz", odul: { esya: "yuzuk" } },
+    { id: "b3", b: "bataklik", kim: "🧒 Küçük Deniz", metin: "Bataklıkta 5 kez ⚡ hızlı vuruş yap.", tur: "hizli", n: 5, odul: { altin: 30, iksir: 1 } },
+    { id: "d1", b: "dag", kim: "👩 Çoban Zeynep", metin: "Keçilerim üslerle kaçıyor. 6 üslü sayı sorusu çöz.", tur: "konu", konu: ["usCarp", "usBol", "usUs", "negUs", "sifirUs", "parantez"], n: 6, odul: { altin: 60 } },
+    { id: "d2", b: "dag", kim: "🧔 Madenci Deniz", metin: "Kök Ayısı madeni kapattı. Onu hatasız yen (★★★).", tur: "hatasiz", c: "ayi", odul: { esya: "dis" } },
+    { id: "d3", b: "dag", kim: "🧒 Küçük Ece", metin: "Dağda 6 kez ⚡ hızlı vuruş yap.", tur: "hizli", n: 6, odul: { altin: 40, iksir: 1 } },
+    { id: "k1", b: "kale", kim: "💂 Muhafız Ali", metin: "Kale işçileri işi bitiremiyor. 5 işçi ya da havuz sorusu çöz.", tur: "konu", konu: ["isci", "havuz"], n: 5, odul: { altin: 70 } },
+    { id: "k2", b: "kale", kim: "👸 Prenses Ece", metin: "Oran Örümceği ağını kuleme ördü. Onu hatasız yen (★★★).", tur: "hatasiz", c: "orumcek", odul: { esya: "pelerin" } },
+    { id: "k3", b: "kale", kim: "🧒 Küçük Mert", metin: "Kalede 6 kez ⚡ hızlı vuruş yap.", tur: "hizli", n: 6, odul: { altin: 50, iksir: 1 } },
+    { id: "y1", b: "yanardag", kim: "🧚 Peri Lale", metin: "Fonksiyonlar lavları büyütüyor. 6 fonksiyon sorusu çöz.", tur: "konu", konu: ["fDeger", "fDenk", "fKaydir", "bileske", "tersF"], n: 6, odul: { altin: 80 } },
+    { id: "y2", b: "yanardag", kim: "👵 Nine Ayşe", metin: "Buraya kadar geldim! Bileşke Boğası'nı hatasız yen (★★★); sana asamı vereyim.", tur: "hatasiz", c: "boga", odul: { esya: "asa" } }
+  ];
   var KILIC = [["🗡️", "Tahta Kılıç", 40], ["⚔️", "Demir Kılıç", 90], ["⚔️", "Çelik Kılıç", 160], ["✨", "Kuzey Kılıcı", 250]];
   var KALKAN = [["🛡️", "Tahta Kalkan", 35], ["🛡️", "Demir Kalkan", 80], ["🛡️", "Çelik Kalkan", 140], ["✨", "Kuzey Kalkanı", 220]];
   var KILIC_GUC = 5, KALKAN_KORUMA = 3;
@@ -429,6 +524,7 @@
     k.sv = k.sv || 1; k.xp = k.xp || 0; k.iksir = k.iksir === undefined ? 1 : k.iksir;
     k.altin = k.altin || 0; k.kilic = k.kilic || 0; k.kalkan = k.kalkan || 0;
     k.yildiz = k.yildiz || {}; k.b = k.b || {}; k.bs = k.bs || 0;
+    k.esya = k.esya || {}; k.gv = k.gv || {}; k.gt = k.gt || {}; k.hg = k.hg || {};
     if (k.acik !== undefined || k.tur !== undefined) { // küçük sürümden taşı
       k.b.orman = { acik: k.acik || 0, tur: k.tur || 0 };
       delete k.acik; delete k.tur;
@@ -442,12 +538,15 @@
   function yaz() { try { localStorage.setItem(KAYIT, JSON.stringify(K)); } catch (e) {} }
   var K = oku();
 
-  function maxCan() { return 100 + 10 * (K.sv - 1); }
-  function guc() { return 20 + 4 * (K.sv - 1) + KILIC_GUC * K.kilic; }
+  function maxCan() { return 100 + 10 * (K.sv - 1) + (K.kah === "🦸" ? 30 : 0) + (K.esya.yuzuk ? 15 : 0); }
+  function guc() { return 20 + 4 * (K.sv - 1) + KILIC_GUC * K.kilic + (K.esya.dis ? 5 : 0); }
+  function hizliMs() { return (K.kah === "🧝" ? 10000 : 7000) + (K.esya.tuy ? 2000 : 0); }
+  function hizliCarpan() { return K.esya.asa ? 1.75 : 1.5; }
+  function koruma() { return KALKAN_KORUMA * K.kalkan + (K.esya.pelerin ? 3 : 0); }
   function gerekXp() { return 60 + 20 * (K.sv - 1); }
   function turu(bi) { return K.b[BOLGELER[bi].id].tur; }
   function dusCan(c, bi) { return Math.round(c.can * (1 + 0.25 * turu(bi))); }
-  function dusVur(c, bi) { return Math.max(5, c.vur + 3 * turu(bi) - KALKAN_KORUMA * K.kalkan); }
+  function dusVur(c, bi) { return Math.max(5, c.vur + 3 * turu(bi) - koruma()); }
 
   // ---- Ses (Web Audio, dosya yok) ----
   // Doğru/yanlış/kutlama sesleri Hızlı Test'tekilerle aynı (oyun.js → SESLER).
@@ -538,25 +637,82 @@
     var oran = Math.min(100, Math.round(100 * K.xp / gerekXp()));
     return '<div class="mc-durum">' +
       '<span class="mc-kah-ikon" aria-hidden="true">' + K.kah + '</span>' +
-      '<div class="mc-durum-bilgi"><div><b>Seviye ' + K.sv + '</b> · ❤️ ' + maxCan() + ' · ⚔️ ' + guc() + (K.kalkan ? ' · 🛡️ ' + KALKAN_KORUMA * K.kalkan : '') + ' · 🧪 ' + K.iksir + ' · 🪙 ' + K.altin + '</div>' +
+      '<div class="mc-durum-bilgi"><div><b>Seviye ' + K.sv + '</b> · ❤️ ' + maxCan() + ' · ⚔️ ' + guc() + (koruma() ? ' · 🛡️ ' + koruma() : '') + ' · 🧪 ' + K.iksir + ' · 🪙 ' + K.altin + '</div>' +
       '<div class="mc-xp" title="Deneyim"><i style="width:' + oran + '%"></i></div><small>XP ' + K.xp + ' / ' + gerekXp() + '</small></div>' +
       '<button type="button" class="mc-ses" data-ses aria-label="Sesi aç/kapat">' + (K.ses ? "🔊" : "🔇") + '</button></div>';
   }
 
-  function secimCiz() {
+  function secimCiz(degistir) {
     temizle(); S = null;
-    kok.innerHTML = '<h2 class="mc-baslik">Kahramanını seç</h2><p class="mc-hikaye">Kuzey Diyarı\'na canavarlar dadandı: Sayı Ormanı, Kesir Bataklığı, Üs Dağı ve Problem Kalesi tehlikede. Onları sadece matematik yenebilir! Doğru cevap canavara vurur; 7 saniyede cevap verirsen ⚡ hızlı vuruş olur. Yanlış cevapta canavar sana vurur.</p>' +
+    kok.innerHTML = '<h2 class="mc-baslik">' + (degistir ? "Kahramanını değiştir" : "Kahramanını seç") + '</h2>' +
+      (degistir ? '<p class="mc-hikaye">Seviyen, altının, eşyaların ve bölgelerin aynen kalır; sadece kahramanın ve gücü değişir.</p>' :
+      '<div class="mc-hikaye-kart b-orman"><div class="mc-hikaye-ikon" aria-hidden="true">📜</div><p>Kuzey Diyarı\'nda her şey sayılarla işlerdi. Bir gün <b>Karanlık Büyücü</b> sayıları karıştırdı ve beş bölgeye canavarlar saldı: Sayı Ormanı, Kesir Bataklığı, Üs Dağı, Problem Kalesi ve Fonksiyon Yanardağı. Diyarı ancak matematik bilen bir kahraman kurtarabilir: sen!</p></div>' +
+      '<p class="mc-hikaye">Doğru cevap canavara vurur; çabuk cevap verirsen ⚡ hızlı vuruş olur. Yanlış cevapta canavar sana vurur. Her kahramanın bir gücü var:</p>') +
       '<div class="mc-kahramanlar">' + KAHRAMAN.map(function (h) {
-        return '<button type="button" class="mc-kah-sec" data-kah="' + h[0] + '"><span>' + h[0] + '</span>' + h[1] + '</button>';
-      }).join("") + '</div>';
+        return '<button type="button" class="mc-kah-sec' + (degistir && h[0] === K.kah ? " secili" : "") + '" data-kah="' + h[0] + '"><span>' + h[0] + '</span><b>' + h[1] + '</b><small>' + h[2] + '</small></button>';
+      }).join("") + '</div>' +
+      (degistir ? '<div class="mc-sonuc-dugme"><button type="button" class="btn" data-harita>🗺 Haritaya dön</button></div>' : '');
   }
 
   function yildizHtml(n) { var s = ""; for (var i = 1; i <= 3; i++) s += i <= n ? "★" : "☆"; return '<span class="mc-yildiz" aria-label="' + n + ' yıldız">' + s + '</span>'; }
   function bolgeYildiz(b) { var t = 0; b.canavar.forEach(function (c) { t += K.yildiz[c.id] || 0; }); return t; }
 
+  function odulYazi(o) {
+    var l = [];
+    if (o.altin) l.push("+" + o.altin + " 🪙");
+    if (o.iksir) l.push("+" + o.iksir + " 🧪");
+    if (o.esya) l.push(ESYA[o.esya][0] + " " + ESYA[o.esya][1] + " (" + ESYA[o.esya][2] + ")");
+    return l.join(" · ");
+  }
+  function gorevlerHtml(B) {
+    var l = GOREVLER.filter(function (g) { return g.b === B.id; });
+    if (!l.length) return "";
+    return '<div class="mc-gorevler"><h3>📜 Köylülerin görevleri</h3><ul>' + l.map(function (g) {
+      var bitti = !!K.gt[g.id], n = g.n || 1, v = Math.min(n, K.gv[g.id] || 0);
+      return '<li class="mc-gorev' + (bitti ? " bitti" : "") + '"><b>' + g.kim + '</b><span>' + g.metin + '</span>' +
+        '<small>' + (bitti ? "✓ Tamamlandı · " : (n > 1 ? v + " / " + n + " · " : "")) + "Ödül: " + odulYazi(g.odul) + '</small>' +
+        (!bitti && n > 1 ? '<div class="mc-gorev-cubuk"><i style="width:' + Math.round(100 * v / n) + '%"></i></div>' : '') + '</li>';
+    }).join("") + '</ul></div>';
+  }
+  // Görev ilerlemesi: tur "dogru" (bilgi: konu, bolge, hizli) ya da "zafer" (bilgi: c, y). Biten görevlerin ödülü hemen verilir.
+  function gorevIlerle(tur, bilgi) {
+    var biten = [];
+    GOREVLER.forEach(function (g) {
+      if (K.gt[g.id]) return;
+      var ok = (g.tur === "konu" && tur === "dogru" && g.konu.indexOf(bilgi.konu) >= 0) ||
+        (g.tur === "hizli" && tur === "dogru" && bilgi.hizli && bilgi.bolge === g.b) ||
+        (g.tur === "hatasiz" && tur === "zafer" && bilgi.c === g.c && bilgi.y === 3);
+      if (!ok) return;
+      K.gv[g.id] = (K.gv[g.id] || 0) + 1;
+      if (K.gv[g.id] >= (g.n || 1)) {
+        K.gt[g.id] = 1;
+        var o = g.odul;
+        if (o.altin) K.altin += o.altin;
+        if (o.iksir) K.iksir = Math.min(IKSIR_EN_COK, K.iksir + o.iksir);
+        if (o.esya) K.esya[o.esya] = 1;
+        biten.push(g);
+        say("olay/macera/gorev-" + g.id, "Macera: görev");
+      }
+    });
+    yaz();
+    return biten;
+  }
+  function gorevNot(biten) {
+    return biten.map(function (g) { return '<p class="mc-gorev-not">📜 Görev tamamlandı: ' + g.kim + ' → ' + odulYazi(g.odul) + '</p>'; }).join("");
+  }
+
+  function hikayeCiz(bi) {
+    temizle(); S = null;
+    var B = BOLGELER[bi];
+    kok.innerHTML = durumHtml() + '<div class="mc-hikaye-kart b-' + B.id + '"><div class="mc-hikaye-ikon" aria-hidden="true">📜</div>' +
+      '<h2 class="mc-baslik">' + B.ikon + ' ' + B.ad + '</h2><p>' + B.giris + '</p>' +
+      '<button type="button" class="btn birincil" data-hikaye="' + bi + '">Haritaya geç →</button></div>';
+  }
+
   function haritaCiz(not) {
     temizle(); S = null;
     var bi = K.bs, B = BOLGELER[bi], D = K.b[B.id];
+    if (!K.hg[B.id]) { hikayeCiz(bi); return; }
     var secici = '<div class="mc-bolgeler" role="group" aria-label="Bölgeler">' + BOLGELER.map(function (b, i) {
       var acik = bolgeAcik(K, i);
       return '<button type="button" class="mc-bolge-btn' + (i === bi ? " secili" : "") + '" data-bolge="' + i + '"' + (acik ? "" : " disabled") + '>' +
@@ -573,9 +729,9 @@
           '<span class="mc-dugum-yazi"><b>' + c.ad + '</b><small>' + c.kad + ' · ❤️ ' + dusCan(c, bi) + '</small></span>' +
           (K.yildiz[c.id] ? yildizHtml(K.yildiz[c.id]) : (kilit ? "" : '<span class="mc-dovus-yaz">Savaş →</span>')) +
           '</button></li>';
-      }).join("") + '</ol></div>' +
-      '<p class="mc-alt-not">Her zaferde XP, 🪙 altın ve 🧪 iksir kazanırsın (iksir en çok ' + IKSIR_EN_COK + '). Altınla dükkândan kılıç ve kalkan alırsın. Bölgenin son düşmanını yenince sıradaki bölge açılır. Hatasız zafer ★★★. ' +
-      '<button type="button" class="mc-link" data-sifirla>↺ Baştan başla</button></p>';
+      }).join("") + '</ol></div>' + gorevlerHtml(B) +
+      '<p class="mc-alt-not">' + K.kah + ' <b>' + sinif()[1] + '</b>: ' + sinif()[2] + ' Her zaferde XP, 🪙 altın ve 🧪 iksir kazanırsın (iksir en çok ' + IKSIR_EN_COK + '). Altınla dükkândan kılıç ve kalkan alırsın; köylülerin görevleri özel eşya verir. Bölgenin son düşmanını yenince sıradaki bölge açılır. Hatasız zafer ★★★. ' +
+      '<button type="button" class="mc-link" data-kah-degistir>🔄 Kahramanı değiştir</button> · <button type="button" class="mc-link" data-sifirla>↺ Baştan başla</button></p>';
   }
 
   function dukkanCiz(not) {
@@ -594,7 +750,13 @@
       satir(KALKAN, K.kalkan, "Kalkan", "Canavarın vuruşu −" + KALKAN_KORUMA, "kalkan") +
       '<li class="mc-urun"><span class="mc-urun-ikon">🧪</span><span class="mc-urun-yazi"><b>İksir</b><small>Savaşta +' + IKSIR_CAN + ' can · Sende ' + K.iksir + ' / ' + IKSIR_EN_COK + '</small></span>' +
       '<button type="button" class="btn' + (iksirOlur ? " birincil" : "") + '" data-al="iksir"' + (iksirOlur ? "" : " disabled") + '>🪙 ' + IKSIR_FIYAT + '</button></li>' +
-      '</ul><div class="mc-sonuc-dugme"><button type="button" class="btn" data-harita>🗺 Haritaya dön</button></div></div>';
+      '</ul>' + cantaHtml() + '<div class="mc-sonuc-dugme"><button type="button" class="btn" data-harita>🗺 Haritaya dön</button></div></div>';
+  }
+  function cantaHtml() {
+    var l = Object.keys(ESYA).filter(function (e) { return K.esya[e]; });
+    return '<h3 class="mc-canta-baslik">🎒 Çantan</h3>' + (l.length ? '<ul class="mc-canta">' + l.map(function (e) {
+      return '<li><span>' + ESYA[e][0] + '</span><b>' + ESYA[e][1] + '</b><small>' + ESYA[e][2] + '</small></li>';
+    }).join("") + '</ul>' : '<p class="mc-hikaye">Özel eşyalar dükkânda satılmaz; köylülerin görevlerini yaparak kazanılır.</p>');
   }
 
   function satinAl(ne) {
@@ -603,7 +765,7 @@
       var sv = K[ne];
       if (sv >= liste.length || K.altin < liste[sv][2]) return;
       K.altin -= liste[sv][2]; K[ne] = sv + 1;
-      not = liste[sv][0] + " " + liste[sv][1] + " senin! " + (ne === "kilic" ? "Gücün " + guc() + " oldu." : "Canavarların vuruşu " + KALKAN_KORUMA * K.kalkan + " azaldı.");
+      not = liste[sv][0] + " " + liste[sv][1] + " senin! " + (ne === "kilic" ? "Gücün " + guc() + " oldu." : "Canavarların vuruşu " + koruma() + " azaldı.");
       say("olay/macera/dukkan-" + ne, "Macera: dükkân");
     } else {
       if (K.altin < IKSIR_FIYAT || K.iksir >= IKSIR_EN_COK) return;
@@ -617,7 +779,8 @@
   function savasBasla(bi, i) {
     temizle();
     var c = BOLGELER[bi].canavar[i];
-    S = { bi: bi, i: i, c: c, dcan: dusCan(c, bi), dmax: dusCan(c, bi), kcan: maxCan(), yanlis: 0, kilit: true, q: null, t0: 0 };
+    S = { bi: bi, i: i, c: c, dcan: dusCan(c, bi), dmax: dusCan(c, bi), kcan: maxCan(), yanlis: 0, kilit: true, q: null, t0: 0,
+      buyu: K.kah === "🧙" ? 1 : 0, ninja: K.kah === "🥷" };
     kok.innerHTML = durumHtml() +
       '<div class="mc-arena b-' + BOLGELER[bi].id + '">' +
         '<div class="mc-taraf mc-kah"><div class="mc-ikon" id="mc-kah">' + K.kah + '</div><div class="mc-can"><i id="mc-kcan"></i></div><small id="mc-kcan-y"></small></div>' +
@@ -629,7 +792,8 @@
       '<p class="mc-soru" id="mc-soru"></p>' +
       '<div class="mc-secenekler" id="mc-sec"></div>' +
       '<div class="mc-not" id="mc-not"></div>' +
-      '<div class="mc-savas-alt"><button type="button" class="btn" data-iksir></button><button type="button" class="btn" data-kac>🏃 Kaç</button></div>';
+      '<div class="mc-savas-alt">' + (S.buyu ? '<button type="button" class="btn" data-buyu>🔮 Büyü</button>' : '') +
+      '<button type="button" class="btn" data-iksir></button><button type="button" class="btn" data-kac>🏃 Kaç</button></div>';
     canlar();
     sonra(yeniSoru, 300);
   }
@@ -649,6 +813,7 @@
   function yeniSoru() {
     if (!S) return;
     var konu = rs(S.c.konu);
+    S.konu = konu;
     S.q = KONU[konu](!!S.c.boss || turu(S.bi) > 0);
     document.getElementById("mc-soru").innerHTML = S.q.s;
     document.getElementById("mc-not").innerHTML = "";
@@ -658,8 +823,10 @@
     var hiz = document.getElementById("mc-hiz");
     hiz.style.transition = "none"; hiz.style.width = "100%";
     void hiz.offsetWidth;
-    hiz.style.transition = "width " + HIZLI_MS + "ms linear"; hiz.style.width = "0%";
+    hiz.style.transition = "width " + hizliMs() + "ms linear"; hiz.style.width = "0%";
     S.t0 = Date.now(); S.kilit = false;
+    var bb = kok.querySelector("[data-buyu]");
+    if (bb) bb.disabled = S.buyu < 1;
   }
 
   function sars(id) {
@@ -690,25 +857,42 @@
     });
     var not = document.getElementById("mc-not");
     if (dogru) {
-      var hizli = dt <= HIZLI_MS, h = Math.round(guc() * (hizli ? 1.5 : 1));
+      var hizli = dt <= hizliMs(), h = Math.round(guc() * (hizli ? hizliCarpan() : 1));
       S.dcan -= h;
       hasarYaz("mc-dus", "−" + h, hizli ? "hizli" : "");
       sars("mc-dus"); cal(hizli ? "hizli" : "dogru");
-      not.innerHTML = '<p class="mc-iyi">✓ Doğru! ' + (hizli ? "⚡ Hızlı vuruş: " : "Vuruş: ") + h + '</p>';
+      var biten = gorevIlerle("dogru", { konu: S.konu, bolge: BOLGELER[S.bi].id, hizli: hizli });
+      not.innerHTML = '<p class="mc-iyi">✓ Doğru! ' + (hizli ? "⚡ Hızlı vuruş: " : "Vuruş: ") + h + '</p>' + gorevNot(biten);
+      if (biten.length) { cal("altin"); var dd = kok.querySelector(".mc-durum"); if (dd) dd.outerHTML = durumHtml(); }
+      S.gorevler = (S.gorevler || []).concat(biten);
       canlar();
-      if (S.dcan <= 0) sonra(zafer, 900); else sonra(yeniSoru, 1000);
+      if (S.dcan <= 0) sonra(zafer, biten.length ? 1600 : 900); else sonra(yeniSoru, biten.length ? 1800 : 1000);
     } else {
-      var v = dusVur(S.c, S.bi);
+      var v = dusVur(S.c, S.bi), kacis = S.ninja;
+      if (kacis) { v = 0; S.ninja = false; }
       S.kcan -= v; S.yanlis++;
-      hasarYaz("mc-kah", "−" + v);
-      sars("mc-kah"); cal("yanlis");
+      hasarYaz("mc-kah", kacis ? "💨" : "−" + v);
+      if (!kacis) sars("mc-kah");
+      cal("yanlis");
       canlar();
-      not.innerHTML = '<p class="mc-kotu">✗ ' + S.c.ad + ' vurdu: −' + v + '. Doğrusu: <b>' + goster(S.q.dogru) + '</b></p>' +
+      not.innerHTML = '<p class="mc-kotu">✗ ' + (kacis ? '💨 Gölge kaçışı! ' + S.c.ad + ' vurdu ama darbe sana değmedi.' : S.c.ad + ' vurdu: −' + v + '.') + ' Doğrusu: <b>' + goster(S.q.dogru) + '</b></p>' +
         '<p class="mc-aciklama">' + S.q.a + '</p>' +
         '<button type="button" class="btn mc-devam" data-devam>' + (S.kcan <= 0 ? "Devam" : "Sonraki soru →") + '</button>';
       var d = not.querySelector("[data-devam]");
       if (d) d.focus({ preventScroll: true });
     }
+  }
+
+  function buyuYap() {
+    if (!S || S.kilit || S.buyu < 1) return;
+    var adaylar = [];
+    kok.querySelectorAll(".mc-secenek").forEach(function (b, n) { if (!b.disabled && S.q.secenek[n] !== S.q.dogru) adaylar.push(b); });
+    if (!adaylar.length) return;
+    var b = rs(adaylar);
+    b.disabled = true; b.classList.add("silindi");
+    S.buyu--;
+    var bb = kok.querySelector("[data-buyu]"); if (bb) bb.disabled = true;
+    cal("iksir");
   }
 
   function devam() {
@@ -738,14 +922,17 @@
     var atla = 0;
     while (K.xp >= gerekXp()) { K.xp -= gerekXp(); K.sv++; atla++; }
     if (!c.boss && i === D.acik) D.acik++;
+    var biten = (S.gorevler || []).concat(gorevIlerle("zafer", { c: c.id, y: y }));
     var bossNot = "", yeniBolge = null, diyar = false, kurtar = B.ad + (B.id === "kale" ? "'ni" : "'nı");
     if (c.boss) {
       if (D.tur === 0 && bi + 1 < BOLGELER.length) yeniBolge = bi + 1;
       diyar = D.tur === 0 && bi === BOLGELER.length - 1;
+      var ilkKez = D.tur === 0;
       D.tur++; D.acik = B.canavar.length - 1;
       bossNot = '<p class="mc-buyuk">🏆 ' + kurtar + ' kurtardın!</p>' +
+        (ilkKez ? '<div class="mc-hikaye-kart kucuk b-' + B.id + '"><div class="mc-hikaye-ikon" aria-hidden="true">📜</div><p>' + B.cikis + '</p></div>' : '') +
         (yeniBolge !== null ? '<p class="mc-seviye">🗺 Yeni bölge açıldı: ' + BOLGELER[yeniBolge].ikon + ' ' + BOLGELER[yeniBolge].ad + '!</p>' : '') +
-        (diyar ? '<p class="mc-seviye">👑 Dört bölgeyi de kurtardın: Kuzey Diyarı artık güvende! Gerçek bir matematik kahramanısın.</p>' : '') +
+        (diyar ? '<p class="mc-seviye">👑 Beş bölgeyi de kurtardın ve Karanlık Büyücü\'yü yendin: Kuzey Diyarı artık güvende! Gerçek bir matematik kahramanısın.</p>' : '') +
         '<p>Buradaki canavarlar daha güçlü dönecek: şimdi Güç ' + (D.tur + 1) + ' başlıyor, sorular zorlaşıyor.</p>';
       if (yeniBolge !== null) K.bs = yeniBolge;
     }
@@ -761,7 +948,7 @@
     kok.innerHTML = durumHtml() + '<div class="mc-sonuc">' +
       '<div class="mc-sonuc-ikon">🎉</div><p class="mc-buyuk">' + c.ni + ' yendin!</p>' + yildizHtml(y) +
       '<p>+' + xp + ' XP · +' + altin + ' 🪙' + (iksirKazan ? ' · +1 🧪' : '') + (y === 3 ? ' · Hatasız zafer!' : ' · Hatasız yenersen ★★★') + '</p>' +
-      (atla ? '<p class="mc-seviye">⬆️ Seviye ' + K.sv + '! Canın ' + maxCan() + ', gücün ' + guc() + ' oldu.</p>' : '') + bossNot +
+      (atla ? '<p class="mc-seviye">⬆️ Seviye ' + K.sv + '! Canın ' + maxCan() + ', gücün ' + guc() + ' oldu.</p>' : '') + gorevNot(biten) + bossNot +
       '<div class="mc-sonuc-dugme">' + sonraki + '<button type="button" class="btn" data-dovus="' + bi + ':' + i + '">🔁 Tekrar savaş</button><button type="button" class="btn" data-dukkan>🛒 Dükkân</button><button type="button" class="btn" data-harita>🗺 Haritaya dön</button></div></div>';
   }
 
@@ -782,7 +969,14 @@
   kok.addEventListener("click", function (e) {
     var b = e.target.closest("button");
     if (!b || !kok.contains(b)) return;
-    if (b.hasAttribute("data-kah")) { K.kah = b.getAttribute("data-kah"); yaz(); haritaCiz("Hoş geldin " + K.kah + "! İlk canavar Sayı Ormanı'nda, mağaranın ağzında bekliyor."); return; }
+    if (b.hasAttribute("data-kah")) {
+      var ilk = !K.kah; K.kah = b.getAttribute("data-kah"); yaz();
+      haritaCiz(ilk ? "Hoş geldin " + K.kah + " " + sinif()[1] + "! İlk canavar Sayı Ormanı'nda, mağaranın ağzında bekliyor." : K.kah + " " + sinif()[1] + " seçildi: " + sinif()[2]);
+      return;
+    }
+    if (b.hasAttribute("data-kah-degistir")) { secimCiz(true); yukari(); return; }
+    if (b.hasAttribute("data-hikaye")) { K.hg[BOLGELER[+b.getAttribute("data-hikaye")].id] = 1; yaz(); haritaCiz(); return; }
+    if (b.hasAttribute("data-buyu")) { buyuYap(); return; }
     if (b.hasAttribute("data-dovus")) { var p = b.getAttribute("data-dovus").split(":"); savasBasla(+p[0], +p[1]); yukari(); return; }
     if (b.hasAttribute("data-cevap")) { cevapla(+b.getAttribute("data-cevap")); return; }
     if (b.hasAttribute("data-devam")) { devam(); return; }
@@ -790,12 +984,12 @@
     if (b.hasAttribute("data-kac")) { haritaCiz("🏃 Kaçtın. Hazır olunca geri dön!"); return; }
     if (b.hasAttribute("data-harita")) { haritaCiz(); return; }
     if (b.hasAttribute("data-bolge")) { var n = +b.getAttribute("data-bolge"); if (bolgeAcik(K, n)) { K.bs = n; yaz(); haritaCiz(); } return; }
-    if (b.hasAttribute("data-git")) { K.bs = +b.getAttribute("data-git"); yaz(); haritaCiz(BOLGELER[K.bs].ikon + " " + BOLGELER[K.bs].hikaye); yukari(); return; }
+    if (b.hasAttribute("data-git")) { K.bs = +b.getAttribute("data-git"); yaz(); haritaCiz(); yukari(); return; }
     if (b.hasAttribute("data-dukkan")) { dukkanCiz(); yukari(); return; }
     if (b.hasAttribute("data-al")) { satinAl(b.getAttribute("data-al")); return; }
     if (b.hasAttribute("data-ses")) { K.ses = !K.ses; yaz(); b.textContent = K.ses ? "🔊" : "🔇"; return; }
     if (b.hasAttribute("data-sifirla")) {
-      if (confirm("Bütün ilerlemen (seviye, yıldızlar, altın, eşyalar, bölgeler) silinsin mi?")) {
+      if (confirm("Bütün ilerlemen (seviye, yıldızlar, altın, eşyalar, görevler, bölgeler) silinsin mi?")) {
         var ses0 = K.ses; try { localStorage.removeItem(KAYIT); } catch (er) {}
         K = oku(); K.ses = ses0; secimCiz();
       }
@@ -806,12 +1000,12 @@
     var t = e.target && e.target.tagName;
     if (t === "INPUT" || t === "TEXTAREA") return;
     var n = { "1": 0, "2": 1, "3": 2, a: 0, b: 1, c: 2, A: 0, B: 1, C: 2 }[e.key];
-    if (n !== undefined && !S.kilit) { e.preventDefault(); cevapla(n); }
+    if (n !== undefined && !S.kilit) { var sb = kok.querySelectorAll(".mc-secenek")[n]; if (sb && !sb.disabled) { e.preventDefault(); cevapla(n); } }
     else if (e.key === "Enter" && kok.querySelector("[data-devam]") && document.activeElement !== kok.querySelector("[data-devam]")) { e.preventDefault(); devam(); }
   });
 
   // Test için (sayfada görünmez): üreticiler ve bölgeler
-  window.KK_MACERA = { KONU: KONU, BOLGELER: BOLGELER };
+  window.KK_MACERA = { KONU: KONU, BOLGELER: BOLGELER, GOREVLER: GOREVLER };
 
   if (K.kah) haritaCiz(); else secimCiz();
 })();
