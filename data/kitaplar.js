@@ -610,6 +610,44 @@ window.KK_KITAPLAR = {
               { no: "3.5.4", ad: "Indeterminate Powers" }
             ] }
           ]
+        },
+        {
+          id: "calculus-12", ad: "Chapter 12 – Vectors and the Geometry of Space", klasor: "universite/calculus-12",
+          bolumler: [
+            { no: "12.1", ad: "Three-Dimensional Coordinate Systems", dersler: [
+              { no: "12.1.1", ad: "The 3D Coordinate System" },
+              { no: "12.1.2", ad: "Distance and Spheres in Space" }
+            ] },
+            { no: "12.2", ad: "Vectors", dersler: [
+              { no: "12.2.1", ad: "Component Form and Length" },
+              { no: "12.2.2", ad: "Vector Algebra Operations" },
+              { no: "12.2.3", ad: "Unit Vectors" },
+              { no: "12.2.4", ad: "Applications: Velocity and Force" }
+            ] },
+            { no: "12.3", ad: "The Dot Product", dersler: [
+              { no: "12.3.1", ad: "Dot Product and the Angle Between Vectors" },
+              { no: "12.3.2", ad: "Vector Projections" },
+              { no: "12.3.3", ad: "Work" }
+            ] },
+            { no: "12.4", ad: "The Cross Product", dersler: [
+              { no: "12.4.1", ad: "The Cross Product" },
+              { no: "12.4.2", ad: "Calculating the Cross Product as a Determinant" },
+              { no: "12.4.3", ad: "Area and Torque" },
+              { no: "12.4.4", ad: "The Triple Scalar Product" }
+            ] },
+            { no: "12.5", ad: "Lines and Planes in Space", dersler: [
+              { no: "12.5.1", ad: "Lines and Line Segments in Space" },
+              { no: "12.5.2", ad: "Distance from a Point to a Line" },
+              { no: "12.5.3", ad: "Equations for a Plane" },
+              { no: "12.5.4", ad: "Lines of Intersection" },
+              { no: "12.5.5", ad: "Distance to a Plane and Angles Between Planes" }
+            ] },
+            { no: "12.6", ad: "Cylinders and Quadric Surfaces", dersler: [
+              { no: "12.6.1", ad: "Cylinders" },
+              { no: "12.6.2", ad: "Quadric Surfaces" },
+              { no: "12.6.3", ad: "Identifying Quadric Surfaces" }
+            ] }
+          ]
         }
       ]
     }
