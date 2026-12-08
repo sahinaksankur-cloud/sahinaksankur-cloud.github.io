@@ -90,6 +90,7 @@ Düz HTML/CSS/JS, derleme adımı yok. GitHub Pages, `main` dalından yayınlar 
 - Yeni video eklenirken: kullanıcı YouTube linki + Canva dosyası verir → `videos.csv` satırı + PDF'ler + bu dosyaya 3 soru → ekran görüntüsüyle kullanıcıya gösterilir → onaydan sonra yayın.
 
 ## PDF'ler
+- **Kitap adları sitede DEĞİŞMEZ** (08.12.2026, kullanıcı: "web'de yapma", "sakın değiştirmesinler"): iCloud ve Notability'de kitaplar artık fasikül adlı (`TYT 01 – Sayılar`, `AYT 02 – Polinomlar · Hızlı Test`, `CH12 – …`). **Bu adlar siteye taşınmaz**: sitedeki PDF dosya adları (`kitap/<klasor>/…-anlatim.pdf` …), `data/kitaplar.js`'teki kitap adları ve klasörler olduğu gibi kalır. iCloud adlarını da hiçbir oturum geri çevirmez (proje deposu `CLAUDE.md` bölüm 2, `kitaplar/README.md` kural 42).
 - **Kitap PDF'leri** (Kitaplar sayfası) Typst kaynağından ders ders üretilir (gizli proje deposu `kitaplar/README.md` → "Sitede yayın"); © notu kaynakta eklenir, "kitaba dönüşüyor" sayfası ve Ghostscript gerekmez. Bu depoda `kitap/` klasöründe (kullanıcı kararı 04.12.2026: ayrı depo yerine şimdilik ana site). Adları `<klasor>/<ders no tireli>-anlatim.pdf`, `-calisma.pdf` (çalışma soruları + cevaplar), `<bölüm no tireli>-test-<n>.pdf`; adres `data/kitaplar.js` → `taban` + `klasor`.
 - Tüm PDF'ler sitenin içinde (`pdf/`). Sitede Google Drive linki kalmadı.
 - Her PDF'te üç şey var; yeni PDF eklerken aynısını yap:
