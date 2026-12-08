@@ -425,6 +425,57 @@ window.KK_KITAPLAR = {
               { no: "5.4.3", ad: "Köklerin İşareti" }
             ] }
           ]
+        },
+        {
+          id: "trigonometri", ad: "Trigonometri", klasor: "lise/trigonometri",
+          bolumler: [
+            { no: "6.1", ad: "Açı ve Birim Çember", testler: 1, dersler: [
+              { no: "6.1.1", ad: "Açı Ölçü Birimleri ve Yönlü Açı" },
+              { no: "6.1.2", ad: "Birim Çember" },
+              { no: "6.1.3", ad: "Esas Ölçü" }
+            ] },
+            { no: "6.2", ad: "Trigonometrik Fonksiyonlar", testler: 1, dersler: [
+              { no: "6.2.1", ad: "Sinüs Fonksiyonu" },
+              { no: "6.2.2", ad: "Kosinüs Fonksiyonu" },
+              { no: "6.2.3", ad: "Tanjant Fonksiyonu" },
+              { no: "6.2.4", ad: "Kotanjant Fonksiyonu" }
+            ] },
+            { no: "6.3", ad: "Dik Üçgen ve Özel Açılar", testler: 1, dersler: [
+              { no: "6.3.1", ad: "Dar Açıların Oranları ve Özel Açılar" },
+              { no: "6.3.2", ad: "Dik Üçgen Soruları" },
+              { no: "6.3.3", ad: "Eksenler Üzerindeki Noktalar" }
+            ] },
+            { no: "6.4", ad: "Büyük Açılar ve İndirgeme", testler: 1, dersler: [
+              { no: "6.4.1", ad: "Büyük Açıların Değerleri" },
+              { no: "6.4.2", ad: "İndirgeme Bağıntıları" }
+            ] },
+            { no: "6.5", ad: "Üçgende Trigonometri", testler: 1, dersler: [
+              { no: "6.5.1", ad: "Kosinüs ve Sinüs Teoremleri" }
+            ] },
+            { no: "6.6", ad: "Trigonometrik Özdeşlikler", testler: 1, dersler: [
+              { no: "6.6.1", ad: "Trigonometrik Özdeşlikler" }
+            ] },
+            { no: "6.7", ad: "Periyot", testler: 1, dersler: [
+              { no: "6.7.1", ad: "Periyot" }
+            ] },
+            { no: "6.8", ad: "Grafikler", testler: 1, dersler: [
+              { no: "6.8.1", ad: "Sinüs ve Kosinüs Grafikleri" },
+              { no: "6.8.2", ad: "Tanjant ve Kotanjant Grafikleri" }
+            ] },
+            { no: "6.9", ad: "Ters Trigonometrik Fonksiyonlar", testler: 1, dersler: [
+              { no: "6.9.1", ad: "arcsin, arccos ve arctan" }
+            ] },
+            { no: "6.10", ad: "Toplam ve Fark Formülleri", testler: 1, dersler: [
+              { no: "6.10.1", ad: "Toplam ve Fark Formülleri" }
+            ] },
+            { no: "6.11", ad: "İki Kat ve Yarım Açı", testler: 1, dersler: [
+              { no: "6.11.1", ad: "İki Kat ve Yarım Açı Formülleri" }
+            ] },
+            { no: "6.12", ad: "Trigonometrik Denklemler", testler: 1, dersler: [
+              { no: "6.12.1", ad: "sin x = a ve cos x = a" },
+              { no: "6.12.2", ad: "tan x = a, cot x = a ve Karışık Denklemler" }
+            ] }
+          ]
         }
       ]
     },
