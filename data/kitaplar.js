@@ -260,6 +260,21 @@ window.KK_KITAPLAR = {
               { no: "13.2.3", ad: "Açık Önerme ve Niceleyiciler" }
             ] }
           ]
+        },
+        {
+          id: "kumeler", ad: "Kümeler", klasor: "lise/kumeler", hizliDosya: "data/yks-sorular.js",
+          bolumler: [
+            { no: "14.1", ad: "Kümelerde Temel Kavramlar", testler: 1, dersler: [
+              { no: "14.1.1", ad: "Küme ve Gösterimi" },
+              { no: "14.1.2", ad: "Alt Küme" }
+            ] },
+            { no: "14.2", ad: "Kümelerde İşlemler", testler: 2, dersler: [
+              { no: "14.2.1", ad: "Birleşim ve Kesişim" },
+              { no: "14.2.2", ad: "Fark ve Tümleyen" },
+              { no: "14.2.3", ad: "Küme Problemleri 1" },
+              { no: "14.2.4", ad: "Küme Problemleri 2" }
+            ] }
+          ]
         }
       ]
     },
