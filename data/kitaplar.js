@@ -400,6 +400,31 @@ window.KK_KITAPLAR = {
               { no: "4.5.1", ad: "En Büyük ve En Küçük Değer Problemleri" }
             ] }
           ]
+        },
+        {
+          id: "esitsizlikler", ad: "Eşitsizlikler", klasor: "lise/esitsizlikler",
+          bolumler: [
+            { no: "5.1", ad: "İşaret Tablosu", testler: 1, dersler: [
+              { no: "5.1.1", ad: "Hatırlayalım ve Tek Çarpan" },
+              { no: "5.1.2", ad: "Çarpım ve Bölüm" },
+              { no: "5.1.3", ad: "Daha Çok Çarpan" }
+            ] },
+            { no: "5.2", ad: "Özel Çarpanlar", testler: 1, dersler: [
+              { no: "5.2.1", ad: "Çift ve Tek Katlı Kökler" },
+              { no: "5.2.2", ad: "Kökü Olmayan Çarpanlar" },
+              { no: "5.2.3", ad: "Mutlak Değerli Çarpanlar" }
+            ] },
+            { no: "5.3", ad: "Eşitsizlik Çözme", testler: 1, dersler: [
+              { no: "5.3.1", ad: "İkinci Dereceden Eşitsizlikler" },
+              { no: "5.3.2", ad: "Kesirli Eşitsizlikler" },
+              { no: "5.3.3", ad: "Eşitsizlik Sistemleri" }
+            ] },
+            { no: "5.4", ad: "Uygulamalar", testler: 1, dersler: [
+              { no: "5.4.1", ad: "Köklü İfadeler" },
+              { no: "5.4.2", ad: "Grafikten Eşitsizlik" },
+              { no: "5.4.3", ad: "Köklerin İşareti" }
+            ] }
+          ]
         }
       ]
     },
