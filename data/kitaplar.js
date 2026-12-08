@@ -503,6 +503,27 @@ window.KK_KITAPLAR = {
               { no: "7.5.3", ad: "Eşitsizlikler" }
             ] }
           ]
+        },
+        {
+          id: "diziler", ad: "Diziler", klasor: "lise/diziler",
+          bolumler: [
+            { no: "8.1", ad: "Dizi Kavramı", testler: 1, dersler: [
+              { no: "8.1.1", ad: "Dizi Nedir?" },
+              { no: "8.1.2", ad: "Dizinin Terimleri" }
+            ] },
+            { no: "8.2", ad: "Dizi Türleri", testler: 2, dersler: [
+              { no: "8.2.1", ad: "Sabit ve Monoton Diziler" },
+              { no: "8.2.2", ad: "Örüntüler ve Fibonacci" },
+              { no: "8.2.3", ad: "Aritmetik Dizi" },
+              { no: "8.2.4", ad: "Geometrik Dizi" }
+            ] },
+            { no: "8.3", ad: "Toplamlar", testler: 2, dersler: [
+              { no: "8.3.1", ad: "Kısmi Toplamlar" },
+              { no: "8.3.2", ad: "Aritmetik Dizide Toplam" },
+              { no: "8.3.3", ad: "Geometrik Dizide Toplam" },
+              { no: "8.3.4", ad: "Toplam Sembolü" }
+            ] }
+          ]
         }
       ]
     },
