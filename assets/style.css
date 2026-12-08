@@ -262,7 +262,7 @@ button.card.oyun-konu:hover { border-color: var(--accent); }
 .oyun-secenekler { display: grid; gap: 10px; }
 .oyun-secenek {
   font: inherit; font-size: 1.1rem; text-align: left; padding: 14px 16px; border-radius: 12px; cursor: pointer;
-  border: 2px solid var(--border); background: var(--bg); color: var(--text); line-height: 1.4; overflow-wrap: anywhere;
+  border: 2px solid var(--border); background: var(--bg); color: var(--text); line-height: 1.4; overflow-wrap: break-word;
 }
 .oyun-secenek:hover:not(:disabled) { border-color: var(--accent); }
 .oyun-secenek:disabled { cursor: default; opacity: 0.6; }
@@ -1339,12 +1339,13 @@ body[data-kitle="dil"] .kitle-kart[aria-pressed="false"] { opacity: 0.8; }
 @media (max-width: 560px) { .gunluk-kutu { grid-template-columns: 1fr; } .gunluk-btn { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 8px; } }
 .oyun-grup { font-size: 1.1rem; margin: 18px 0 10px; color: var(--muted); }
 .oyun-kartlar { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
-.oyun-kart { display: flex; gap: 12px; align-items: flex-start; padding: 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; color: var(--text); box-shadow: var(--shadow); transition: transform .15s, border-color .15s; }
-.oyun-kart:hover { text-decoration: none; border-color: var(--accent); transform: translateY(-2px); }
+/* Bulmaca listesi kartları: yalnız .oyun-kartlar içinde (test kartı .oyun-kart ile çakışmasın, 08.12.2026) */
+.oyun-kartlar .oyun-kart { display: flex; gap: 12px; align-items: flex-start; padding: 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; color: var(--text); box-shadow: var(--shadow); transition: transform .15s, border-color .15s; }
+.oyun-kartlar .oyun-kart:hover { text-decoration: none; border-color: var(--accent); transform: translateY(-2px); }
 .oyun-kart-ikon { font-size: 1.7rem; line-height: 1; }
-.oyun-kart strong { display: block; }
-.oyun-kart small { display: block; color: var(--muted); line-height: 1.35; margin-top: 2px; }
-.oyun-kart em { display: block; font-style: normal; font-size: .82rem; color: #2e9d5b; margin-top: 4px; }
+.oyun-kartlar .oyun-kart strong { display: block; }
+.oyun-kartlar .oyun-kart small { display: block; color: var(--muted); line-height: 1.35; margin-top: 2px; }
+.oyun-kartlar .oyun-kart em { display: block; font-style: normal; font-size: .82rem; color: #2e9d5b; margin-top: 4px; }
 .oyun-geri { display: inline-block; margin-bottom: 8px; font-size: .92rem; }
 .gunluk-etiket { margin: 8px 0 0; font-weight: 600; color: #8a4fd6; }
 .bulmaca-seviye .btn:disabled { opacity: .35; }
