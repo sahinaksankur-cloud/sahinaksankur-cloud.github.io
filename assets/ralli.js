@@ -339,14 +339,14 @@
         m = "✗ " + dogrusu + " ⛽ Depo <b>%" + yuzde + "</b> doldu" + (O.yanlisSeri > 1 ? " (peş peşe " + O.yanlisSeri + " yanlış)" : "") + ".";
       }
     }
-    not.innerHTML = "<p>" + m + "</p>";
-    not.insertAdjacentHTML("beforeend", '<button type="button" class="btn birincil rl-devam" data-devam>Devam →</button>');
+    not.innerHTML = "<p>" + m + "</p>"; kok.querySelector(".rl-alan").classList.add("cevaplandi");
+    not.insertAdjacentHTML("beforeend", '<button type="button" class="btn birincil rl-devam" data-devam>Devam →</button><small class="rl-devam-ipucu">ya da hemen gaza bas (→ / ↑ / ▶ Gaz), hız kaybetmezsin</small>');
     var dv = not.querySelector("[data-devam]"); if (dv) dv.focus({ preventScroll: true });
     hudYaz();
   }
   function devam() {
     if (!O || O.mod !== "soru") return;
-    kok.querySelector(".rl-soru").hidden = true; kok.querySelector(".rl-alan").classList.remove("soruda"); O.mod = "yol"; O.soru = null; sonZ = performance.now();
+    kok.querySelector(".rl-soru").hidden = true; kok.querySelector(".rl-alan").classList.remove("soruda", "cevaplandi"); O.mod = "yol"; O.soru = null; sonZ = performance.now();
   }
 
   function bitir(neden) {
@@ -530,7 +530,12 @@
   document.addEventListener("keydown", function (e) {
     if (!O) return;
     if (O.mod === "soru") {
-      if (O.soru.bitti) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); devam(); } return; }
+      // Cevaptan sonra gaz tuşu doğrudan devam ettirir ve gaza basılı başlar (hız kaybı yok, 08.12.2026 kullanıcı).
+      if (O.soru.bitti) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); devam(); }
+        else if (GAZ[e.key]) { e.preventDefault(); devam(); TUS.gaz = true; }
+        return;
+      }
       var n = { "1": 0, "2": 1, "3": 2 }[e.key];
       if (n !== undefined && n < O.soru.q.sec.length) { e.preventDefault(); cevapla(n); }
       return;
@@ -540,7 +545,9 @@
   });
   document.addEventListener("keyup", function (e) { if (GAZ[e.key]) TUS.gaz = false; if (FREN[e.key]) TUS.fren = false; });
   kok.addEventListener("pointerdown", function (e) {
-    var p = e.target.closest("[data-pedal]"); if (!p || !O || O.mod !== "yol") return;
+    var p = e.target.closest("[data-pedal]"); if (!p || !O) return;
+    if (O.mod === "soru" && O.soru && O.soru.bitti && p.getAttribute("data-pedal") === "gaz") devam();  // telefonda gaz düğmesi de devam ettirir
+    if (O.mod !== "yol") return;
     e.preventDefault(); TUS[p.getAttribute("data-pedal")] = true; p.classList.add("basili");
     try { p.setPointerCapture(e.pointerId); } catch (x) {}
     if (K.ses && !ses) { try { ses = new (window.AudioContext || window.webkitAudioContext)(); } catch (x) {} }

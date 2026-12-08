@@ -1721,6 +1721,8 @@ body[data-kitle="dil"] .kitle-kart[aria-pressed="false"] { opacity: 0.8; }
 }
 .rl-soru-not p { margin: 0; }
 .rl-alan.soruda .rl-pedal { display: none; }
+.rl-alan.soruda.cevaplandi .rl-pedal.gaz { display: flex; z-index: 2; }  /* cevaptan sonra gaz düğmesi devam ettirir */
+.rl-devam-ipucu { color: var(--muted); font-size: .85rem; }
 /* 🏖️ Kumsal Yarışı (kumsal.html, assets/kumsal.js; Ralli'nin .rl-* sınıflarını da kullanır) */
 .ks-soru { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; min-height: 54px; padding: 8px 12px; margin-bottom: 8px; border-radius: 12px; background: #fff6dc; border: 2px solid #f0c75e; color: #3d2a00; font-weight: 700; }
 .ks-soru.dogru { background: #e6f4ea; border-color: #2e9d5b; color: #1e6b3a; }
