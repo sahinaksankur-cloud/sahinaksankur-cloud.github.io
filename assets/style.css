@@ -1609,3 +1609,38 @@ body[data-kitle="dil"] .kitle-kart[aria-pressed="false"] { opacity: 0.8; }
   :root:not([data-theme="light"]) .mc-hikaye-kart .mc-baslik { color: #f1e3c0; }
   :root:not([data-theme="light"]) .mc-gorev-not { background: #3a3014; color: #f5d27a; }
 }
+/* 🐍 Sayı Yılanı (yilan.html, assets/yilan.js) */
+.yl { padding: 14px; max-width: 480px; margin: 0 auto; }
+.yl-ust { display: flex; align-items: center; gap: 8px; }
+.yl-seviye { display: flex; gap: 6px; flex: 1; }
+.yl-seviye button { flex: 1; padding: 7px 4px; border: 2px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); font: 600 .9rem var(--font); cursor: pointer; }
+.yl-seviye button.secili { border-color: var(--accent); background: var(--accent-soft); }
+.yl-ikon-btn { background: none; border: 1px solid var(--border); border-radius: 10px; font-size: 1.1rem; padding: 5px 8px; cursor: pointer; color: var(--text); }
+.yl-durum { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin: 10px 2px 6px; font-size: .9rem; color: var(--muted); }
+.yl-durum #yl-puan { color: var(--text); font-weight: 700; }
+.yl-soru { min-height: 2.6em; display: flex; align-items: center; justify-content: center; text-align: center; padding: 8px 10px; margin-bottom: 8px; border-radius: 12px; background: var(--accent-soft); font: 700 1.3rem var(--font); }
+.yl-iyi { color: #2e9d5b; font-size: 1.05rem; }
+.yl-kotu { color: #d64545; font-size: 1.05rem; }
+.yl-alan { position: relative; display: flex; justify-content: center; touch-action: none; }
+.yl-alan canvas { display: block; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,.12); }
+.yl-alan.sars { animation: yl-sars .4s; }
+@keyframes yl-sars { 0%, 100% { transform: none; } 20% { transform: translateX(-7px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(3px); } }
+.yl-perde { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 16px; }
+.yl-perde[hidden] { display: none; }
+.yl-sonuc { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; padding: 18px 20px; max-width: 300px; border-radius: 16px; background: var(--surface); color: var(--text); box-shadow: 0 6px 24px rgba(0,0,0,.25); }
+.yl-sonuc b { font-size: 1.2rem; }
+.yl-sonuc span, .yl-sonuc small { color: var(--muted); }
+.yl-sonuc .btn.birincil { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+.yl-oklar { display: grid; grid-template-columns: repeat(3, 58px); grid-template-rows: repeat(2, 48px); gap: 6px; justify-content: center; margin-top: 10px; }
+.yl-oklar button { border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); font-size: 1.2rem; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.yl-oklar button:active { background: var(--accent-soft); }
+.yl-oklar [data-yon="0,-1"] { grid-column: 2; grid-row: 1; }
+.yl-oklar [data-yon="-1,0"] { grid-column: 1; grid-row: 2; }
+.yl-oklar [data-yon="0,1"] { grid-column: 2; grid-row: 2; }
+.yl-oklar [data-yon="1,0"] { grid-column: 3; grid-row: 2; }
+@media (hover: hover) and (pointer: fine) and (min-width: 700px) { .yl-oklar { display: none; } }
+.yl-not { font-size: .8rem; color: var(--muted); margin: 10px 0 0; }
+.yilan-serit { background: linear-gradient(120deg, #1e5a2a, #3f8a2e 55%, #c8a020); }
+.yilan-serit .macera-serit-ok { color: #1e5a2a; }
+@media (prefers-reduced-motion: reduce) { .yl-alan.sars { animation: none; } }
+.yl { scroll-margin-top: 72px; }

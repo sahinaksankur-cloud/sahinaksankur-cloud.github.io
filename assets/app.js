@@ -651,6 +651,7 @@
     var IPUCLARI = [
       { m: 'Yeni: <a href="bulmaca.html">🧩 Bulmacalar</a> sayfasında 11 oyun var: kafesler, tuğla-havuz-yol, yüzde, terazi, mutlak değer, fonksiyon makinesi. Her gün bir 📅 Günün Bulmacası!', sakla: "bulmaca" },
       { m: 'Yeni: <a href="macera.html">⚔️ Matematik Macerası</a>: beş bölgede 25 canavar, köylü görevleri ve Karanlık Büyücü ile son savaş: soruları çöz, Kuzey Diyarı\'nı kurtar!', sakla: "macera" },
+      { m: 'Yeni: <a href="yilan.html">🐍 Sayı Yılanı</a>: sorunun cevabını bul, yılanı doğru sayıya götür. Yanlış sayılar duvar!', sakla: "yilan" },
       { m: 'Her gün sabah, öğle ve akşam <a href="kamp.html">🏕 Ders Çalışma Kampları</a> var: başka öğrencilerle aynı saatte ders çalış, molada zil çalsın.', sakla: "kamp", tam: true },
       { m: 'İngilizce\'de <a href="oyun.html#en-bolume-ozel">🎓 Bölüme Özel İngilizce</a> var: Calculus, Ekonomi, İşletme, Mühendislik, Psikoloji ve Siyaset Bilimi terimleri.' },
       { m: 'Her gün <a href="canli.html">🔴 Canlı Yarışma</a> var: herkes aynı anda aynı soruları çözer. Saatleri Hızlı Test sayfasındaki kırmızı şeritte.', sakla: "canli" },
