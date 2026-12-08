@@ -476,6 +476,33 @@ window.KK_KITAPLAR = {
               { no: "6.12.2", ad: "tan x = a, cot x = a ve Karışık Denklemler" }
             ] }
           ]
+        },
+        {
+          id: "logaritma", ad: "Üstel ve Logaritmik Fonksiyonlar", klasor: "lise/logaritma",
+          bolumler: [
+            { no: "7.1", ad: "Üstel Fonksiyon", testler: 1, dersler: [
+              { no: "7.1.1", ad: "Üstel Fonksiyon" },
+              { no: "7.1.2", ad: "Üstel Fonksiyonun Grafiği" }
+            ] },
+            { no: "7.2", ad: "Logaritma Fonksiyonu", testler: 2, dersler: [
+              { no: "7.2.1", ad: "Logaritma Nedir?" },
+              { no: "7.2.2", ad: "Tanım Aralığı" },
+              { no: "7.2.3", ad: "Onluk ve Doğal Logaritma" }
+            ] },
+            { no: "7.3", ad: "Logaritma Grafikleri", testler: 1, dersler: [
+              { no: "7.3.1", ad: "Logaritma Grafikleri" }
+            ] },
+            { no: "7.4", ad: "Logaritmanın Özellikleri", testler: 2, dersler: [
+              { no: "7.4.1", ad: "Logaritmanın Özellikleri" },
+              { no: "7.4.2", ad: "Taban Değiştirme" },
+              { no: "7.4.3", ad: "Basamak Sayısı" }
+            ] },
+            { no: "7.5", ad: "Denklemler ve Eşitsizlikler", testler: 2, dersler: [
+              { no: "7.5.1", ad: "Üstel Denklemler" },
+              { no: "7.5.2", ad: "Logaritmik Denklemler" },
+              { no: "7.5.3", ad: "Eşitsizlikler" }
+            ] }
+          ]
         }
       ]
     },
