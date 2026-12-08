@@ -57,8 +57,8 @@
       var aB = "Bölenlerini yaz: " + a + " → " + bolenler(a) + "; " + b + " → " + bolenler(b) + ". Ortak olanların en büyüğü " + G + ".";
       if (tip === 0) return soru("EKOK(" + a + ", " + b + ") kaçtır?", L, [a * b, G, b, 2 * L], aK);
       if (tip === 1) return soru("EBOB(" + a + ", " + b + ") kaçtır?", G, [L, a, 1, 2 * G, b - a], aB);
-      if (tip === 2) return soru(a + " ve " + b + " sayılarının ikisine de bölünen en küçük pozitif sayı kaçtır?", L, [a * b, G, b, 2 * L], "Bu, EKOK(" + a + ", " + b + "). " + aK);
-      return soru(a + " ve " + b + " sayılarının ikisini de bölen en büyük sayı kaçtır?", G, [L, a, 1, 2 * G, b - a], "Bu, EBOB(" + a + ", " + b + "). " + aB);
+      if (tip === 2) return soru(a + " ve " + b + " sayılarının ikisine de bölünen en küçük pozitif tam sayı kaçtır?", L, [a * b, G, b, 2 * L], "Bu, EKOK(" + a + ", " + b + "). " + aK);
+      return soru(a + " ve " + b + " sayılarının ikisini de bölen en büyük tam sayı kaçtır?", G, [L, a, 1, 2 * G, b - a], "Bu, EBOB(" + a + ", " + b + "). " + aB);
     },
     yuzde: function (zor) {
       var P = zor ? [5, 10, 15, 20, 25, 30, 40, 50, 60, 75] : [10, 20, 25, 50];
