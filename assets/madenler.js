@@ -122,17 +122,12 @@
     O = {
       v: 2, tur: tur, hedef: hedef, sira: 0, el: 1, son: false, bitti: false, gunluk: [],
       oyuncular: koltuklar.map(function (k, i) {
-        return { ad: k.ad, renk: RENKLER[i], bot: k.bot || 0, u: { odun: 1, tas: 1, tugla: 2, komur: 2, bakir: 1 }, ek: 0, kalkan: 0, dondu: 0 };
+        return { ad: k.ad, renk: RENKLER[i], bot: k.bot || 0, u: { odun: 0, tas: 0, tugla: 0, komur: 0, bakir: 0 }, ek: 0, kalkan: 0, dondu: 0 };
       }),
       yerler: YERLER.map(function (y) { return { t: y[0], s: -1, sv: 1, f: 0 }; }),
       sdeste: karistir(sd)
     };
-    // Başlangıç madeni: sırayla bir orman ya da taş ocağı
-    O.oyuncular.forEach(function (p, i) {
-      var tur = i % 2 ? "tas" : "odun", bos = [];
-      O.yerler.forEach(function (y, j) { if (y.t === tur && y.s < 0) bos.push(j); });
-      O.yerler[rs(bos)].s = i;
-    });
+    // Başlangıçta kimsenin ürünü ve madeni yok (kullanıcı kararı)
     gunluk("⛏️ " + TURLER[tur].ad + " oyun başladı. Hedef: " + hedef + " 💎");
     var k = oku(); k.ayar = { kisi: koltuklar.length, koltuk: koltuklar, tur: tur }; yaz(k);
     say("olay/maden/basla-" + koltuklar.length, "Kuzey'in Madenleri başladı");
@@ -179,7 +174,7 @@
   }
   function sirandaYazi(p, uretim, atilan) {
     return "Sıra sende" + (insanSayisi() > 1 ? ", <b>" + esc(p.ad) + "</b>" : "") + "! " + (uretim ? "Madenlerin üretti: <b>" + uretim + "</b>. " : "") +
-      (atilan ? "Çantan doldu, " + atilan + " ürün bıraktın. " : "") + "Bir hamle seç: haritadan maden, Kuyumcu'dan elmas, ya da Pazar'dan 2 ürün.";
+      (atilan ? "Çantan doldu, " + atilan + " ürün bıraktın. " : "") + "Tek hamle seç: Pazar'dan 2 farklı ürün, ya da haritadan maden, ya da Kuyumcu'dan elmas.";
   }
   function sonEl(p) { O.son = true; gunluk("🏁 " + p.ad + " " + O.hedef + " 💎'a ulaştı! Bu el son el."); }
   function hamleBitti(p, m) {
@@ -198,7 +193,8 @@
   }
 
   // ---- Hamleler (insan ve bilgisayar aynı işlevleri kullanır) ----
-  function pazarAl(p, l) { l.forEach(function (t) { p.u[t]++; }); hamleBitti(p, "🛒 " + p.ad + " pazardan aldı: " + l.map(function (t) { return UAD[t].toLowerCase(); }).join(" + ")); }
+  function ikiFarkli(l) { var o = []; l.forEach(function (t) { if (o.indexOf(t) < 0 && o.length < 2) o.push(t); }); while (o.length < 2) { var x = rs(URUN); if (o.indexOf(x) < 0) o.push(x); } return o; }
+  function pazarAl(p, l) { l = ikiFarkli(l); l.forEach(function (t) { p.u[t]++; }); hamleBitti(p, "🛒 " + p.ad + " pazardan aldı: " + l.map(function (t) { return UAD[t].toLowerCase(); }).join(" + ")); }
   function madenAl(p, j) {
     var y = O.yerler[j]; ode(p, bedel(y.t)); y.s = O.sira;
     hamleBitti(p, (y.t === "elmas" ? "💎 " : "⛏️ ") + p.ad + " " + MADEN[y.t].ad + " satın aldı.");
@@ -248,17 +244,17 @@
     if (O.bitti || simdi() !== p) return;
     var z = p.bot, ben = O.sira, hiz = uretimHizi(ben), madenSay = O.yerler.filter(function (y) { return y.s === ben; }).length;
     // 1) Elmas madeni (oyunun başında)
-    if (z > 1) { for (var e = 0; e < O.yerler.length; e++) if (O.yerler[e].t === "elmas" && O.yerler[e].s < 0 && yeter(p, MADEN.elmas.bedel) && O.el <= 9 && Math.random() < (z === 3 ? 0.9 : 0.5)) return madenAl(p, e); }
+    if (z > 1) { for (var e = 0; e < O.yerler.length; e++) if (O.yerler[e].t === "elmas" && O.yerler[e].s < 0 && yeter(p, MADEN.elmas.bedel) && O.el <= (O.tur === "uzun" ? 16 : 11) && Math.random() < (z === 3 ? 0.9 : 0.5)) return madenAl(p, e); }
     // 1b) Bazı botlar elmas madeni için ürün biriktirir
     if (p.hm === undefined) p.hm = z > 1 && Math.random() < (z === 3 ? 0.5 : 0.3);
     var bosElmas = -1; O.yerler.forEach(function (y, j) { if (y.t === "elmas" && y.s < 0 && bosElmas < 0) bosElmas = j; });
-    if (p.hm && bosElmas >= 0 && O.el <= 9 && O.el >= 2) {
+    if (p.hm && bosElmas >= 0 && O.el <= (O.tur === "uzun" ? 16 : 11) && madenSay >= 3) {
       var eb = MADEN.elmas.bedel, ist = [];
       Object.keys(eb).sort(function (a, b) { return (p.u[a] - eb[a]) - (p.u[b] - eb[b]); }).forEach(function (t) { for (var q = p.u[t]; q < eb[t]; q++) ist.push(t); });
-      if (ist.length) return pazarAl(p, [ist[0], ist[1] || ist[0]]);
+      if (ist.length) return pazarAl(p, ist);
     }
     // 2) Zor: ilk ellerde önce eksik madenleri kur
-    if (z === 3 && O.el <= 5) {
+    if (z === 3 && O.el <= 8) {
       var eks = ["bakir", "komur", "tugla"].filter(function (t) { return !hiz[t]; });
       for (var a2 = 0; a2 < eks.length; a2++) if (yeter(p, bedel(eks[a2]))) for (var j2 = 0; j2 < O.yerler.length; j2++) if (O.yerler[j2].t === eks[a2] && O.yerler[j2].s < 0) return madenAl(p, j2);
     }
@@ -290,13 +286,16 @@
     if (z > 1 && Math.random() < 0.5) {
       for (var g = 0; g < O.yerler.length; g++) { var y = O.yerler[g]; if (y.s === ben && y.sv === 1 && y.t !== "elmas" && yeter(p, gelBedel(y.t))) return madenGel(p, g); }
     }
-    // 7) Pazar: elmasın eksiklerinden 2 ürün
+    // 7) Pazar: elmasın eksiklerinden 2 farklı ürün (madeni azsa önce maden bedelini topla)
     var isteK = [];
+    if (madenSay < (z === 1 ? 2 : 3)) {
+      var sira = ["odun", "tas", "komur", "tugla", "bakir"].filter(function (t3) { return !hiz[t3] && O.yerler.some(function (y3) { return y3.t === t3 && y3.s < 0; }); });
+      if (sira.length) { var bd = bedel(sira[0]); Object.keys(bd).forEach(function (t4) { for (var a4 = p.u[t4]; a4 < bd[t4]; a4++) isteK.push(t4); }); }
+    }
     Object.keys(ihtiyac).forEach(function (t2) { for (var a = p.u[t2]; a < ihtiyac[t2]; a++) isteK.push(t2); });
     if (z > 1 && isteK.length < 2 && !hiz.bakir) isteK.push("bakir", "tas");
-    while (isteK.length < 2) isteK.push(rs(URUN));
     if (z === 1 && Math.random() < 0.4) isteK = [rs(URUN), rs(URUN)];
-    pazarAl(p, isteK.slice(0, 2));
+    pazarAl(p, isteK);
   }
 
   // ---- Çizim ----
@@ -344,7 +343,7 @@
       else if (y.s === O.sira && y.sv === 1 && y.t !== "elmas") h += "<p>Geliştir, 2 üretsin: " + bedelYaz(gelBedel(y.t)) + '</p><button type="button" class="btn primary" data-madengel' + (yeter(p, gelBedel(y.t)) ? "" : " disabled") + ">⬆️ Geliştir</button>";
       h += ' <button type="button" class="btn" data-vazgec>Vazgeç</button></div>';
     } else {
-      h += '<div class="mk-secim mk-pazar"><h3>🛒 Pazar <small>2 ürün seç</small></h3><div class="mk-pazar-l">' + URUN.map(function (t) {
+      h += '<div class="mk-secim mk-pazar"><h3>🛒 Pazar <small>2 farklı ürün seç</small></h3><div class="mk-pazar-l">' + URUN.map(function (t) {
         var n = secim.pazar.filter(function (x) { return x === t; }).length;
         return '<button type="button" class="mk-pz' + (n ? " sec" : "") + '" data-pazar="' + t + '">' + ik(t) + "<span>" + UAD[t] + "</span>" + (n ? "<b>×" + n + "</b>" : "") + "</button>";
       }).join("") + '</div><button type="button" class="btn primary" data-pazaral' + (secim.pazar.length === 2 ? "" : " disabled") + ">Al" + (secim.pazar.length ? " (" + secim.pazar.map(function (t) { return UAD[t]; }).join(" + ") + ")" : "") + "</button>" + (secim.pazar.length ? ' <button type="button" class="btn" data-vazgec>Temizle</button>' : "") + '<p class="mk-not">Ya da haritadan bir madene dokun, Kuyumcu\'dan elmas al.</p></div>';
@@ -405,7 +404,8 @@
     clearTimeout(bekle); O = null;
     var k = oku();
     if (k.oyun && k.oyun.v !== 2) { k.oyun = null; yaz(k); }
-    var a = k.ayar || { koltuk: [{ ad: "Madenci" }, { ad: "Kartal", bot: 2 }, { ad: "Tilki", bot: 2 }] };
+    var a = k.ayar || { koltuk: [{ ad: "Kuzey" }, { ad: "Kartal", bot: 2 }, { ad: "Tilki", bot: 2 }] };
+    a.koltuk.forEach(function (c) { if (c.ad === "Madenci") c.ad = "Kuzey"; });
     if (!TURLER[a.tur]) a.tur = "kisa";
     var kol = a.koltuk.slice();
     function satir(c, i) {
@@ -439,7 +439,7 @@
       }
     };
     kok.oninput = function (e) { var i = e.target.getAttribute("data-ad"); if (i !== null) kol[+i].ad = e.target.value; };
-    kok.onchange = function (e) { var i = e.target.getAttribute("data-tip"); if (i !== null) { kol[+i].bot = +e.target.value; if (kol[+i].bot && kol[+i].ad === "Madenci") kol[+i].ad = BOT_AD[+i]; ciz2(); } };
+    kok.onchange = function (e) { var i = e.target.getAttribute("data-tip"); if (i !== null) { kol[+i].bot = +e.target.value; if (kol[+i].bot && kol[+i].ad === "Kuzey") kol[+i].ad = BOT_AD[+i]; ciz2(); } };
   }
   function kurallar() {
     var d = document.createElement("div");
@@ -448,7 +448,9 @@
       "<li><b>Amaç:</b> Hedefteki kadar 💎 elmas toplamak. Biri hedefe ulaşınca el tamamlanır, en çok 💎'ı olan kazanır.</li>" +
       "<li><b>Oyun türü:</b> ⚡ Kısa oyunda madenler ucuzdur (1–3 ürün), hedef 15 💎. 🏔️ Uzun oyunda her maden 3 ürün, hedef 20 💎; burada elmas madeni çok değerlidir.</li>" +
       "<li><b>Üretim:</b> Sıran gelince her madenin kendiliğinden ürün verir: " + ik("odun") + " orman, " + ik("tas") + " taş ocağı, " + ik("tugla") + " tuğla ocağı, " + ik("komur") + " kömür, " + ik("bakir") + " bakır. Elmas madeni pahalıdır ama her 3 elde 1 💎 verir.</li>" +
-      "<li><b>Sıranda tek hamle yap:</b> 🛒 Pazar'dan istediğin 2 ürünü al · ⛏️ boş bir madeni satın al · ⬆️ madenini geliştir (2 üretir) · 💎 Kuyumcu'dan elmas al (her biri 1 tuğla + 1 kömür + 1 bakır; bir hamlede en çok 2) · ❓ sürpriz kart çek.</li>" +
+      "<li><b>Sıranda tek hamle yap:</b> 🛒 Pazar'dan 2 farklı ürün al · ⛏️ boş bir madeni satın al · ⬆️ madenini geliştir (2 üretir) · 💎 Kuyumcu'dan elmas al (her biri 1 tuğla + 1 kömür + 1 bakır; bir hamlede en çok 2) · ❓ sürpriz kart çek.</li>" +
+      "<li><b>Bir elde tek hamle:</b> Ürün aldıysan o el maden alamazsın, maden aldıysan ürün alamazsın. Planını buna göre yap!</li>" +
+      "<li><b>Başlangıç:</b> Kimsenin ürünü ve madeni yok. İlk elde Pazar'dan ürün al, sonra ilk madenini kur.</li>" +
       "<li><b>Sürpriz kartlar</b> boş çıkabilir, ya da: ❄️ bir rakibi dondur, 🤲 rakibin bir elmasını al, ⛈️ rakibin madenini durdur, 🛡️ kalkan, 🍀 bereket, 💎 elmas damarı.</li>" +
       "<li><b>Çanta:</b> En çok " + EL_SINIRI + " ürün taşıyabilirsin, fazlası bırakılır. Ürünleri biriktirme, kullan!</li>" +
       "<li><b>İpucu:</b> Başta ucuz madenler kur, üretimin artsın. Elmas için bakır ve kömür gerekir: o madenleri kaçırma!</li></ol>" +
@@ -475,7 +477,7 @@
       var yer = t.closest("[data-yer]"), pz = t.closest("[data-pazar]"), el = t.closest("[data-elmas]");
       if (yer) { secim = { pazar: [], yer: +yer.getAttribute("data-yer"), kart: -1 }; ciz(); return; }
       if (el) { var n2 = +el.getAttribute("data-elmas"); if (kacElmas(p) >= n2) elmasAl(p, n2); return; }
-      if (pz) { if (secim.pazar.length < 2) secim.pazar.push(pz.getAttribute("data-pazar")); else secim.pazar = [pz.getAttribute("data-pazar")]; ciz(); return; }
+      if (pz) { var u0 = pz.getAttribute("data-pazar"), i0 = secim.pazar.indexOf(u0); if (i0 >= 0) secim.pazar.splice(i0, 1); else if (secim.pazar.length < 2) secim.pazar.push(u0); else secim.pazar = [secim.pazar[1], u0]; ciz(); return; }
       if (t.closest("[data-vazgec]")) { secim = { pazar: [], yer: -1, kart: -1 }; ciz(); return; }
       if (t.closest("[data-pazaral]") && secim.pazar.length === 2) return pazarAl(p, secim.pazar);
       if (t.closest("[data-madenal]")) { var y = O.yerler[secim.yer]; if (y.s < 0 && yeter(p, bedel(y.t))) madenAl(p, secim.yer); return; }
