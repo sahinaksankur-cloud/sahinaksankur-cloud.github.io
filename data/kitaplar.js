@@ -425,16 +425,6 @@ window.KK_KITAPLAR = {
               { no: "5.4.3", ad: "Köklerin İşareti" }
             ] }
           ]
-        },
-        {
-          id: "trigonometri", ad: "Trigonometri", klasor: "lise/trigonometri",
-          bolumler: [
-            { no: "6.1", ad: "Açı ve Birim Çember", testler: 1, dersler: [
-              { no: "6.1.1", ad: "Açı Ölçü Birimleri ve Yönlü Açı" },
-              { no: "6.1.2", ad: "Birim Çember" },
-              { no: "6.1.3", ad: "Esas Ölçü" }
-            ] }
-          ]
         }
       ]
     },
