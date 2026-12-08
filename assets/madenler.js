@@ -1,4 +1,4 @@
-// ⛏️ Kuzey'in Madenleri (08.12.2026): strateji oyunu. Madenleri satın al, her el ürün üretsinler; ürünlerle yapı kartı al, 💎 topla.
+// ⛏️ Kuzey'in Madenleri (08.12.2026): strateji oyunu. Madenleri satın al, her el ürün üretsinler; ürünlerle 💎 elmas al; elmas madeni 3 elde 1 💎 verir.
 // Hiçbir kutu oyununun kopyası değil: harita, kartlar, kurallar ve çizimler bizim. Resim/ses dosyası yok; harita SVG ile kodla çizilir.
 // Oyuncular: 2–4; her koltuk insan (aynı cihazda sırayla) ya da bilgisayar (Kolay/Orta/Zor). Sunucu yok.
 // Kayıt: kk-maden-v1 → { oyun (süren oyun), istat: { oyun, kazanma, enCok }, ayar: { kisi, koltuk, hedef } }
@@ -26,28 +26,18 @@
     ["komur", 700, 405], ["komur", 830, 362], ["komur", 935, 445], ["komur", 790, 500],
     ["bakir", 680, 575], ["bakir", 880, 585], ["bakir", 958, 325], ["bakir", 270, 575]
   ];
-  var YAPI = [
-    // [ad, simge, 💎, bedel, adet]
-    ["Kulübe", "🛖", 1, { odun: 2, tas: 1 }, 2], ["Kuyu", "🪣", 1, { tas: 2, odun: 1 }, 2], ["Ambar", "🏚️", 1, { odun: 2, tugla: 1 }, 2],
-    ["Fırın", "🍞", 1, { tugla: 2, komur: 1 }, 2], ["Çeşme", "⛲", 1, { tas: 2, tugla: 1 }, 2], ["Bahçe Evi", "🏡", 1, { odun: 1, tugla: 1, tas: 1 }, 2],
-    ["Değirmen", "⚙️", 2, { odun: 2, tas: 2, tugla: 1 }, 2], ["Köprü", "🌉", 2, { tas: 3, odun: 2 }, 2], ["Demirci", "⚒️", 2, { komur: 2, bakir: 2 }, 2],
-    ["Pazar Yeri", "🏪", 2, { tugla: 2, odun: 2, tas: 1 }, 2], ["Okul", "🏫", 2, { tugla: 3, odun: 1, bakir: 1 }, 2], ["Fener", "🗼", 2, { tas: 3, komur: 1, bakir: 1 }, 2],
-    ["Saat Kulesi", "🕰️", 3, { tas: 3, bakir: 2, komur: 1 }, 1], ["Kütüphane", "📚", 3, { tugla: 3, odun: 2, bakir: 2 }, 1], ["Liman", "⚓", 3, { odun: 3, tas: 2, bakir: 2 }, 1],
-    ["Hamam", "♨️", 3, { tugla: 3, komur: 3 }, 1], ["Tiyatro", "🎭", 3, { tugla: 2, tas: 2, bakir: 2, odun: 1 }, 1],
-    ["Rasathane", "🔭", 4, { tas: 4, bakir: 3, komur: 1 }, 1], ["Kale", "🏰", 4, { tas: 4, tugla: 3, bakir: 1 }, 1], ["Müze", "🏛️", 4, { tas: 3, tugla: 2, bakir: 2, komur: 2 }, 1],
-    ["Saray", "👑", 5, { tugla: 4, bakir: 4, tas: 2 }, 1], ["Kuzey Yıldızı Kulesi", "⭐", 5, { tas: 3, bakir: 4, komur: 3, odun: 1 }, 1]
-  ];
+  var ELMAS_BEDEL = { tugla: 1, komur: 1, bakir: 1 }, ELMAS_EN_COK = 2;
   var SURPRIZ_BEDEL = { komur: 1, bakir: 1 };
   var SURPRIZ = {
     bos: { ad: "Boş Kazı", ikon: "🕳️", y: "Kazdın ama bir şey çıkmadı. Bazen böyle olur!", adet: 6 },
     dondur: { ad: "Dondur", ikon: "❄️", y: "Bir rakip bir el hiçbir şey yapamaz, madenleri de üretmez.", adet: 3, hedef: true },
-    ver: { ad: "Kartını Ver", ikon: "🤲", y: "Bir rakibin yapı kartlarından biri senin olur.", adet: 2, hedef: true },
+    ver: { ad: "Elmasını Ver", ikon: "🤲", y: "Bir rakibin 1 elmasını alırsın.", adet: 2, hedef: true },
     firtina: { ad: "Fırtına", ikon: "⛈️", y: "Bir rakibin bir madeni bir el üretmez.", adet: 3, hedef: true },
     kalkan: { ad: "Kalkan", ikon: "🛡️", y: "Sana gelen ilk cezayı durdurur. Elinde saklanır.", adet: 3 },
     bereket: { ad: "Bereket", ikon: "🍀", y: "Rastgele 3 ürün kazandın.", adet: 3 },
     elmas: { ad: "Elmas Damarı", ikon: "💎", y: "Kazarken bir elmas buldun: +1 💎", adet: 2 }
   };
-  var EL_SINIRI = 15, SANTIYE = 5;
+  var EL_SINIRI = 15;
 
   // ---- Kayıt ----
   function oku() { try { return JSON.parse(localStorage.getItem(KAYIT)) || {}; } catch (e) { return {}; } }
@@ -118,19 +108,16 @@
   // ---- Oyun durumu ----
   var O = null, bekle = null, secim = { pazar: [], yer: -1, kart: -1 }, perdeAcik = false;
   function yeniOyun(koltuklar, hedef) {
-    var deste = [];
-    YAPI.forEach(function (y, i) { for (var a = 0; a < y[4]; a++) deste.push(i); });
     var sd = [];
     Object.keys(SURPRIZ).forEach(function (k) { for (var a = 0; a < SURPRIZ[k].adet; a++) sd.push(k); });
     O = {
-      hedef: hedef, sira: 0, el: 1, son: false, bitti: false, gunluk: [],
+      v: 2, hedef: hedef, sira: 0, el: 1, son: false, bitti: false, gunluk: [],
       oyuncular: koltuklar.map(function (k, i) {
-        return { ad: k.ad, renk: RENKLER[i], bot: k.bot || 0, u: { odun: 1, tas: 1, tugla: 2, komur: 2, bakir: 1 }, kartlar: [], ek: 0, kalkan: 0, dondu: 0 };
+        return { ad: k.ad, renk: RENKLER[i], bot: k.bot || 0, u: { odun: 1, tas: 1, tugla: 2, komur: 2, bakir: 1 }, ek: 0, kalkan: 0, dondu: 0 };
       }),
       yerler: YERLER.map(function (y) { return { t: y[0], s: -1, sv: 1, f: 0 }; }),
-      deste: karistir(deste), santiye: [], sdeste: karistir(sd)
+      sdeste: karistir(sd)
     };
-    for (var i = 0; i < SANTIYE; i++) O.santiye.push(O.deste.pop());
     // Başlangıç madeni: sırayla bir orman ya da taş ocağı
     O.oyuncular.forEach(function (p, i) {
       var tur = i % 2 ? "tas" : "odun", bos = [];
@@ -141,7 +128,7 @@
     var k = oku(); k.ayar = { kisi: koltuklar.length, koltuk: koltuklar, hedef: hedef }; yaz(k);
     say("olay/maden/basla-" + koltuklar.length, "Kuzey'in Madenleri başladı");
   }
-  function elmas(p) { return p.ek + p.kartlar.reduce(function (a, i) { return a + YAPI[i][2]; }, 0); }
+  function elmas(p) { return p.ek; }
   function urunSay(p) { return URUN.reduce(function (a, t) { return a + p.u[t]; }, 0); }
   function yeter(p, b) { return Object.keys(b).every(function (t) { return p.u[t] >= b[t]; }); }
   function ode(p, b) { Object.keys(b).forEach(function (t) { p.u[t] -= b[t]; }); }
@@ -183,7 +170,7 @@
   }
   function sirandaYazi(p, uretim, atilan) {
     return "Sıra sende" + (insanSayisi() > 1 ? ", <b>" + esc(p.ad) + "</b>" : "") + "! " + (uretim ? "Madenlerin üretti: <b>" + uretim + "</b>. " : "") +
-      (atilan ? "Çantan doldu, " + atilan + " ürün bıraktın. " : "") + "Bir hamle seç: haritadan maden, Şantiye'den yapı, ya da Pazar'dan 2 ürün.";
+      (atilan ? "Çantan doldu, " + atilan + " ürün bıraktın. " : "") + "Bir hamle seç: haritadan maden, Kuyumcu'dan elmas, ya da Pazar'dan 2 ürün.";
   }
   function sonEl(p) { O.son = true; gunluk("🏁 " + p.ad + " " + O.hedef + " 💎'a ulaştı! Bu el son el."); }
   function hamleBitti(p, m) {
@@ -208,11 +195,12 @@
     hamleBitti(p, (y.t === "elmas" ? "💎 " : "⛏️ ") + p.ad + " " + MADEN[y.t].ad + " satın aldı.");
   }
   function madenGel(p, j) { var y = O.yerler[j]; ode(p, gelBedel(y.t)); y.sv = 2; hamleBitti(p, "⬆️ " + p.ad + " " + MADEN[y.t].ad + " geliştirdi (artık 2 üretir)."); }
-  function yapiAl(p, s) {
-    var i = O.santiye[s]; ode(p, YAPI[i][3]); p.kartlar.push(i);
-    if (O.deste.length) O.santiye[s] = O.deste.pop(); else O.santiye.splice(s, 1);
-    hamleBitti(p, YAPI[i][1] + " " + p.ad + " " + YAPI[i][0] + " yaptı: +" + YAPI[i][2] + " 💎");
+  function elmasAl(p, n) {
+    for (var i = 0; i < n; i++) ode(p, ELMAS_BEDEL);
+    p.ek += n;
+    hamleBitti(p, "💎 " + p.ad + " " + n + " elmas aldı.");
   }
+  function kacElmas(p) { var n = 0, u = {}; URUN.forEach(function (t) { u[t] = p.u[t]; }); while (n < ELMAS_EN_COK && Object.keys(ELMAS_BEDEL).every(function (t) { return u[t] >= ELMAS_BEDEL[t]; })) { Object.keys(ELMAS_BEDEL).forEach(function (t) { u[t] -= ELMAS_BEDEL[t]; }); n++; } return n; }
   function surprizCek(p, hedefSec) {
     ode(p, SURPRIZ_BEDEL);
     if (!O.sdeste.length) { Object.keys(SURPRIZ).forEach(function (k) { for (var a = 0; a < SURPRIZ[k].adet; a++) O.sdeste.push(k); }); karistir(O.sdeste); }
@@ -232,8 +220,8 @@
       if (r.kalkan) { r.kalkan--; m += " Ama " + r.ad + " 🛡️ kalkanla korundu!"; }
       else if (k === "dondur") { r.dondu = 1; m += " " + r.ad + " bir el donacak."; }
       else if (k === "ver") {
-        if (!r.kartlar.length) m += " " + r.ad + " hiç yapısı yoktu, boşa gitti.";
-        else { var en = r.kartlar.slice().sort(function (a, b) { return YAPI[a][2] - YAPI[b][2]; }); var al = p.bot ? en[en.length - 1] : rs(r.kartlar); r.kartlar.splice(r.kartlar.indexOf(al), 1); p.kartlar.push(al); m += " " + r.ad + " " + YAPI[al][0] + " kartını verdi (" + YAPI[al][2] + " 💎)."; }
+        if (!r.ek) m += " " + r.ad + " oyuncusunun hiç elması yoktu, boşa gitti.";
+        else { r.ek--; p.ek++; m += " " + r.ad + " 1 💎 verdi."; }
       } else if (k === "firtina") {
         var my = []; O.yerler.forEach(function (y, j) { if (y.s === h && !y.f) my.push(j); });
         if (!my.length) m += " " + r.ad + " madenleri zaten durmuştu.";
@@ -250,22 +238,28 @@
   function botOyna(p) {
     if (O.bitti || simdi() !== p) return;
     var z = p.bot, ben = O.sira, hiz = uretimHizi(ben), madenSay = O.yerler.filter(function (y) { return y.s === ben; }).length;
-    // 1) Alınabilen en değerli yapı
-    var al = O.santiye.map(function (i, s) { return { s: s, i: i }; }).filter(function (x) { return yeter(p, YAPI[x.i][3]); });
-    if (al.length && (z > 1 || Math.random() < 0.7)) {
-      al.sort(function (a, b) { return YAPI[b.i][2] - YAPI[a.i][2]; });
-      return yapiAl(p, z === 1 ? rs(al).s : al[0].s);
+    // 1) Elmas madeni (oyunun başında)
+    if (z > 1) { for (var e = 0; e < O.yerler.length; e++) if (O.yerler[e].t === "elmas" && O.yerler[e].s < 0 && yeter(p, MADEN.elmas.bedel) && O.el <= 8 && Math.random() < (z === 3 ? 0.9 : 0.5)) return madenAl(p, e); }
+    // 2) Zor: ilk ellerde önce eksik madenleri kur
+    if (z === 3 && O.el <= 5) {
+      var eks = ["bakir", "komur", "tugla"].filter(function (t) { return !hiz[t]; });
+      for (var a2 = 0; a2 < eks.length; a2++) if (yeter(p, MADEN[eks[a2]].bedel)) for (var j2 = 0; j2 < O.yerler.length; j2++) if (O.yerler[j2].t === eks[a2] && O.yerler[j2].s < 0) return madenAl(p, j2);
     }
-    // 2) Elmas madeni
-    if (z > 1) { for (var e = 0; e < O.yerler.length; e++) if (O.yerler[e].t === "elmas" && O.yerler[e].s < 0 && yeter(p, MADEN.elmas.bedel) && O.el <= 9 && Math.random() < (z === 3 ? 0.9 : 0.5)) return madenAl(p, e); }
-    // 3) Sürpriz: önde giden rakibi yavaşlat
+    // Zor/Orta: elmas ürünlerini veren madeni geliştir (üretim 2 olsun)
+    if (z > 1 && O.el <= 12 && (z === 3 || Math.random() < 0.4)) {
+      for (var g0 = 0; g0 < O.yerler.length; g0++) { var y0 = O.yerler[g0]; if (y0.s === ben && y0.sv === 1 && ELMAS_BEDEL[y0.t] && yeter(p, gelBedel(y0.t))) return madenGel(p, g0); }
+    }
+    // 3) Elmas alınabiliyorsa al
+    var n = kacElmas(p);
+    if (n && (z > 1 || Math.random() < 0.7)) return elmasAl(p, n);
+    // Sürpriz: önde giden rakibi yavaşlat
     var lider = -1, le = -1;
     O.oyuncular.forEach(function (r, i) { if (i !== ben && elmas(r) > le) { le = elmas(r); lider = i; } });
     if (z === 3 && le >= O.hedef - 3 && le >= elmas(p) && yeter(p, SURPRIZ_BEDEL) && Math.random() < 0.4) return surprizCek(p, function (k, l, f) { f(lider); });
     if (z < 3 && yeter(p, SURPRIZ_BEDEL) && p.u.komur + p.u.bakir >= 4 && Math.random() < 0.18) return surprizCek(p, function (k, l, f) { f(rs(l)); });
-    // 4) Hedef yapı ve eksik ürünler
-    var hedefK = O.santiye.slice().sort(function (a, b) { return (eksik(p, YAPI[a][3]) - YAPI[a][2] * (z > 1 ? 1.2 : 0)) - (eksik(p, YAPI[b][3]) - YAPI[b][2] * (z > 1 ? 1.2 : 0)); })[0];
-    var ihtiyac = hedefK !== undefined ? YAPI[hedefK][3] : {};
+    // 4) Elmasın eksikleri
+    var ihtiyac = ELMAS_BEDEL;
+
     // 5) Maden al: üretmediği ve ihtiyaç duyduğu türden
     var madenSinir = z === 1 ? 4 : z === 2 ? 6 : 7;
     if (madenSay < madenSinir && (z > 1 || Math.random() < 0.6)) {
@@ -279,7 +273,7 @@
     if (z > 1 && Math.random() < 0.5) {
       for (var g = 0; g < O.yerler.length; g++) { var y = O.yerler[g]; if (y.s === ben && y.sv === 1 && y.t !== "elmas" && yeter(p, gelBedel(y.t))) return madenGel(p, g); }
     }
-    // 7) Pazar: hedef yapının ya da bir madenin eksiklerinden 2 ürün
+    // 7) Pazar: elmasın eksiklerinden 2 ürün
     var isteK = [];
     Object.keys(ihtiyac).forEach(function (t2) { for (var a = p.u[t2]; a < ihtiyac[t2]; a++) isteK.push(t2); });
     if (z > 1 && isteK.length < 2 && !hiz.bakir) isteK.push("bakir", "tas");
@@ -313,10 +307,12 @@
     h += '<p class="mk-harita-ipucu">↔ Haritayı parmağınla kaydır</p>';
     // Yan panel
     h += '<div class="mk-yan">' + panel(p, insanSira) + "</div></div>";
-    h += '<div class="mk-alt"><div class="mk-sant"><h3>🏗️ Şantiye <small>yapı kartları · 💎 verir</small></h3><div class="mk-kartlar">' + O.santiye.map(function (i, s) {
-      var Y = YAPI[i], ok = insanSira && yeter(p, Y[3]);
-      return '<button type="button" class="mk-kart t' + Y[2] + (ok ? " ok" : "") + (s === secim.kart ? " sec" : "") + '" data-kart="' + s + '"' + (insanSira ? "" : " disabled") + '><span class="mk-kart-ust"><b>' + Y[2] + "</b>" + ik("elmas") + '</span><span class="mk-kart-sim">' + Y[1] + "</span><strong>" + Y[0] + "</strong>" + bedelYaz(Y[3]) + "</button>";
-    }).join("") + '<button type="button" class="mk-kart mk-surpriz' + (insanSira && yeter(p, SURPRIZ_BEDEL) ? " ok" : "") + '" data-surpriz' + (insanSira ? "" : " disabled") + '><span class="mk-kart-sim">❓</span><strong>Sürpriz Kart</strong><small>İyi de çıkabilir, boş da!</small>' + bedelYaz(SURPRIZ_BEDEL) + "</button></div></div>";
+    var ne = insanSira ? kacElmas(p) : 0;
+    h += '<div class="mk-alt"><div class="mk-sant"><h3>💎 Kuyumcu <small>elmas al · sürpriz kart çek</small></h3><div class="mk-kartlar">' +
+      '<div class="mk-kart mk-elmas-kart"><span class="mk-kart-sim">' + ik("elmas", "buyuk") + '</span><strong>1 Elmas</strong>' + bedelYaz(ELMAS_BEDEL) +
+      '<span class="mk-elmas-btn"><button type="button" class="btn primary" data-elmas="1"' + (ne >= 1 ? "" : " disabled") + '>💎 1 al</button><button type="button" class="btn primary" data-elmas="2"' + (ne >= 2 ? "" : " disabled") + '>💎💎 2 al</button></span>' +
+      '<small>Bir hamlede en çok ' + ELMAS_EN_COK + ' elmas</small></div>' +
+      '<button type="button" class="mk-kart mk-surpriz' + (insanSira && yeter(p, SURPRIZ_BEDEL) ? " ok" : "") + '" data-surpriz' + (insanSira ? "" : " disabled") + '><span class="mk-kart-sim">❓</span><strong>Sürpriz Kart</strong><small>İyi de çıkabilir, boş da!</small>' + bedelYaz(SURPRIZ_BEDEL) + "</button></div></div>";
     h += '<div class="mk-gunluk"><h3>📜 Olanlar <small>' + O.el + '. el</small></h3><ol>' + O.gunluk.slice(0, 8).map(function (m) { return "<li>" + esc(m) + "</li>"; }).join("") + "</ol></div></div>";
     oyunEl.innerHTML = h;
   }
@@ -330,20 +326,16 @@
       if (y.s < 0) h += "<p>Bedeli: " + bedelYaz(M.bedel) + '</p><button type="button" class="btn primary" data-madenal' + (yeter(p, M.bedel) ? "" : " disabled") + ">⛏️ Satın al</button>" + (yeter(p, M.bedel) ? "" : '<p class="mk-not">Ürünün yetmiyor.</p>');
       else if (y.s === O.sira && y.sv === 1 && y.t !== "elmas") h += "<p>Geliştir, 2 üretsin: " + bedelYaz(gelBedel(y.t)) + '</p><button type="button" class="btn primary" data-madengel' + (yeter(p, gelBedel(y.t)) ? "" : " disabled") + ">⬆️ Geliştir</button>";
       h += ' <button type="button" class="btn" data-vazgec>Vazgeç</button></div>';
-    } else if (secim.kart >= 0) {
-      var Y = YAPI[O.santiye[secim.kart]];
-      h += '<div class="mk-secim"><h3>' + Y[1] + " " + Y[0] + "</h3><p><b>+" + Y[2] + " 💎</b> verir. Bedeli: " + bedelYaz(Y[3]) + '</p><button type="button" class="btn primary" data-yapial' + (yeter(p, Y[3]) ? "" : " disabled") + '>🏗️ Yap</button> <button type="button" class="btn" data-vazgec>Vazgeç</button>' + (yeter(p, Y[3]) ? "" : '<p class="mk-not">Ürünün yetmiyor: madenlerin üretsin ya da Pazar\'dan al.</p>') + "</div>";
     } else {
       h += '<div class="mk-secim mk-pazar"><h3>🛒 Pazar <small>2 ürün seç</small></h3><div class="mk-pazar-l">' + URUN.map(function (t) {
         var n = secim.pazar.filter(function (x) { return x === t; }).length;
         return '<button type="button" class="mk-pz' + (n ? " sec" : "") + '" data-pazar="' + t + '">' + ik(t) + "<span>" + UAD[t] + "</span>" + (n ? "<b>×" + n + "</b>" : "") + "</button>";
-      }).join("") + '</div><button type="button" class="btn primary" data-pazaral' + (secim.pazar.length === 2 ? "" : " disabled") + ">Al" + (secim.pazar.length ? " (" + secim.pazar.map(function (t) { return UAD[t]; }).join(" + ") + ")" : "") + "</button>" + (secim.pazar.length ? ' <button type="button" class="btn" data-vazgec>Temizle</button>' : "") + '<p class="mk-not">Ya da haritadan bir madene, Şantiye\'den bir karta dokun.</p></div>';
+      }).join("") + '</div><button type="button" class="btn primary" data-pazaral' + (secim.pazar.length === 2 ? "" : " disabled") + ">Al" + (secim.pazar.length ? " (" + secim.pazar.map(function (t) { return UAD[t]; }).join(" + ") + ")" : "") + "</button>" + (secim.pazar.length ? ' <button type="button" class="btn" data-vazgec>Temizle</button>' : "") + '<p class="mk-not">Ya da haritadan bir madene dokun, Kuyumcu\'dan elmas al.</p></div>';
     }
     return h + benimElim(p);
   }
   function benimElim(p) {
-    return '<div class="mk-elim"><h3 style="color:' + p.renk + '">' + esc(p.ad) + (p.bot ? " 🤖" : "") + ' <small>çanta ' + urunSay(p) + "/" + EL_SINIRI + '</small></h3><div class="mk-elim-u">' + URUN.map(function (t) { return '<span>' + ik(t, "b") + "<b>" + p.u[t] + "</b><small>" + UAD[t] + "</small></span>"; }).join("") + "</div>" +
-      (p.kartlar.length ? '<div class="mk-elim-k">' + p.kartlar.map(function (i) { return '<span title="' + YAPI[i][0] + " +" + YAPI[i][2] + ' 💎">' + YAPI[i][1] + "</span>"; }).join("") + "</div>" : "") + "</div>";
+    return '<div class="mk-elim"><h3 style="color:' + p.renk + '">' + esc(p.ad) + (p.bot ? " 🤖" : "") + ' <small>çanta ' + urunSay(p) + "/" + EL_SINIRI + '</small></h3><div class="mk-elim-u">' + URUN.map(function (t) { return '<span>' + ik(t, "b") + "<b>" + p.u[t] + "</b><small>" + UAD[t] + "</small></span>"; }).join("") + "</div>" + "</div>";
   }
   var kuzeyMesaj = "";
   function kuzeyDe(m) { kuzeyMesaj = m; var b = oyunEl.querySelector(".mk-balon"); if (b) b.innerHTML = m; }
@@ -374,7 +366,7 @@
 
   function bitir() {
     O.bitti = true; clearTimeout(bekle);
-    var sira = O.oyuncular.map(function (p, i) { return { p: p, i: i, e: elmas(p) }; }).sort(function (a, b) { return b.e - a.e || b.p.kartlar.length - a.p.kartlar.length || urunSay(b.p) - urunSay(a.p); });
+    var sira = O.oyuncular.map(function (p, i) { return { p: p, i: i, e: elmas(p) }; }).sort(function (a, b) { return b.e - a.e || urunSay(b.p) - urunSay(a.p); });
     var kazanan = sira[0].p, insanKazandi = !kazanan.bot, k = oku();
     k.istat = k.istat || { oyun: 0, kazanma: 0, enCok: 0 };
     if (insanSayisi()) { k.istat.oyun++; if (insanKazandi) k.istat.kazanma++; }
@@ -385,8 +377,8 @@
     var d = document.createElement("div");
     d.className = "mk-perde";
     d.innerHTML = '<div class="mk-perde-ic mk-son">' + KUZEY + "<h2>🏆 " + esc(kazanan.ad) + " kazandı!</h2><ol>" + sira.map(function (x, n) {
-      return '<li style="color:' + x.p.renk + '"><b>' + (["🥇", "🥈", "🥉", "4."][n]) + " " + esc(x.p.ad) + "</b> " + x.e + " 💎 · " + x.p.kartlar.length + " yapı</li>";
-    }).join("") + "</ol><p>" + (insanSayisi() === 1 ? (insanKazandi ? "Harika strateji! 🎉" : "Bu sefer olmadı. Madenlerini erken kur, sonra büyük yapılara git!") : "Tebrikler! 🎉") + "</p>" +
+      return '<li style="color:' + x.p.renk + '"><b>' + (["🥇", "🥈", "🥉", "4."][n]) + " " + esc(x.p.ad) + "</b> " + x.e + " 💎</li>";
+    }).join("") + "</ol><p>" + (insanSayisi() === 1 ? (insanKazandi ? "Harika strateji! 🎉" : "Bu sefer olmadı. Madenlerini erken kur, sonra elmasa git!") : "Tebrikler! 🎉") + "</p>" +
       '<p class="mk-not">Oyunların: ' + k.istat.oyun + " · Kazandığın: " + k.istat.kazanma + " · En çok: " + k.istat.enCok + ' 💎</p><button type="button" class="btn primary" data-tekrar>🔁 Tekrar oyna</button> <button type="button" class="btn" data-giris>Ayarlar</button></div>';
     kok.appendChild(d);
       }
@@ -394,7 +386,9 @@
   // ---- Giriş ekranı ----
   function giris() {
     clearTimeout(bekle); O = null;
-    var k = oku(), a = k.ayar || { koltuk: [{ ad: "Madenci" }, { ad: "Kartal", bot: 2 }, { ad: "Tilki", bot: 2 }], hedef: 15 };
+    var k = oku();
+    if (k.oyun && k.oyun.v !== 2) { k.oyun = null; yaz(k); }
+    var a = k.ayar || { koltuk: [{ ad: "Madenci" }, { ad: "Kartal", bot: 2 }, { ad: "Tilki", bot: 2 }], hedef: 15 };
     var kol = a.koltuk.slice();
     function satir(c, i) {
       return '<div class="mk-koltuk" style="--r:' + RENKLER[i] + '"><i></i><input type="text" maxlength="12" value="' + esc(c.ad) + '" data-ad="' + i + '" aria-label="' + RENK_AD[i] + ' oyuncunun adı">' +
@@ -403,8 +397,8 @@
     }
     function ciz2() {
       var st = k.istat;
-      kok.innerHTML = '<div class="mk-giris"><div class="mk-giris-sahne"><svg viewBox="0 0 1000 640" aria-hidden="true">' + ZEMIN + "</svg>" +
-        '<div class="mk-giris-baslik">' + KUZEY + "<div><h2>Kuzey'in Madenleri</h2><p>Madenleri al, ürettir, yapılar kur. <b>" + a.hedef + " 💎</b> toplayan kazanır!</p></div></div></div>" +
+      kok.innerHTML = '<div class="mk-giris"><div class="mk-giris-sahne"><svg viewBox="0 0 1000 640" preserveAspectRatio="xMidYMin slice" aria-hidden="true">' + ZEMIN + "</svg>" +
+        '<div class="mk-giris-baslik">' + KUZEY + "<div><h2>Kuzey'in Madenleri</h2><p>Madenleri al, ürettir, elmas al. <b>" + a.hedef + " 💎</b> toplayan kazanır!</p></div></div></div>" +
         (k.oyun ? '<button type="button" class="btn primary mk-devam" data-devam>▶ Kaldığın oyuna devam et</button>' : "") +
         '<h3>Oyuncular <small>2–4 kişi · 👤 insanlar aynı cihazda sırayla oynar</small></h3><div class="mk-koltuklar">' + kol.map(satir).join("") + "</div>" +
         (kol.length < 4 ? '<button type="button" class="btn" data-ekle>+ Oyuncu ekle</button>' : "") +
@@ -435,10 +429,10 @@
     d.innerHTML = '<div class="mk-perde-ic mk-kural">' + KUZEY + "<h2>📖 Nasıl oynanır?</h2><ol>" +
       "<li><b>Amaç:</b> Hedefteki kadar 💎 elmas toplamak. Biri hedefe ulaşınca el tamamlanır, en çok 💎'ı olan kazanır.</li>" +
       "<li><b>Üretim:</b> Sıran gelince her madenin kendiliğinden ürün verir: " + ik("odun") + " orman, " + ik("tas") + " taş ocağı, " + ik("tugla") + " tuğla ocağı, " + ik("komur") + " kömür, " + ik("bakir") + " bakır. Elmas madeni pahalıdır ama her 3 elde 1 💎 verir.</li>" +
-      "<li><b>Sıranda tek hamle yap:</b> 🛒 Pazar'dan istediğin 2 ürünü al · ⛏️ boş bir madeni satın al · ⬆️ madenini geliştir (2 üretir) · 🏗️ Şantiye'den yapı kartı al (💎 verir) · ❓ sürpriz kart çek.</li>" +
-      "<li><b>Sürpriz kartlar</b> boş çıkabilir, ya da: ❄️ bir rakibi dondur, 🤲 rakibin bir yapısını al, ⛈️ rakibin madenini durdur, 🛡️ kalkan, 🍀 bereket, 💎 elmas damarı.</li>" +
+      "<li><b>Sıranda tek hamle yap:</b> 🛒 Pazar'dan istediğin 2 ürünü al · ⛏️ boş bir madeni satın al · ⬆️ madenini geliştir (2 üretir) · 💎 Kuyumcu'dan elmas al (her biri 1 tuğla + 1 kömür + 1 bakır; bir hamlede en çok 2) · ❓ sürpriz kart çek.</li>" +
+      "<li><b>Sürpriz kartlar</b> boş çıkabilir, ya da: ❄️ bir rakibi dondur, 🤲 rakibin bir elmasını al, ⛈️ rakibin madenini durdur, 🛡️ kalkan, 🍀 bereket, 💎 elmas damarı.</li>" +
       "<li><b>Çanta:</b> En çok " + EL_SINIRI + " ürün taşıyabilirsin, fazlası bırakılır. Ürünleri biriktirme, kullan!</li>" +
-      "<li><b>İpucu:</b> Başta ucuz madenler kur, üretimin artsın. Bakır madeni olmadan büyük yapılar zor!</li></ol>" +
+      "<li><b>İpucu:</b> Başta ucuz madenler kur, üretimin artsın. Elmas için bakır ve kömür gerekir: o madenleri kaçırma!</li></ol>" +
       '<button type="button" class="btn primary">Anladım</button></div>';
     kok.appendChild(d);
     d.querySelector("button").onclick = function () { d.remove(); };
@@ -459,15 +453,14 @@
       if (!O || O.bitti || perdeAcik) return;
       var p = simdi();
       if (p.bot) return;
-      var yer = t.closest("[data-yer]"), kart = t.closest("[data-kart]"), pz = t.closest("[data-pazar]");
+      var yer = t.closest("[data-yer]"), pz = t.closest("[data-pazar]"), el = t.closest("[data-elmas]");
       if (yer) { secim = { pazar: [], yer: +yer.getAttribute("data-yer"), kart: -1 }; ciz(); return; }
-      if (kart) { secim = { pazar: [], yer: -1, kart: +kart.getAttribute("data-kart") }; ciz(); return; }
+      if (el) { var n2 = +el.getAttribute("data-elmas"); if (kacElmas(p) >= n2) elmasAl(p, n2); return; }
       if (pz) { if (secim.pazar.length < 2) secim.pazar.push(pz.getAttribute("data-pazar")); else secim.pazar = [pz.getAttribute("data-pazar")]; ciz(); return; }
       if (t.closest("[data-vazgec]")) { secim = { pazar: [], yer: -1, kart: -1 }; ciz(); return; }
       if (t.closest("[data-pazaral]") && secim.pazar.length === 2) return pazarAl(p, secim.pazar);
       if (t.closest("[data-madenal]")) { var y = O.yerler[secim.yer]; if (y.s < 0 && yeter(p, MADEN[y.t].bedel)) madenAl(p, secim.yer); return; }
       if (t.closest("[data-madengel]")) { var y2 = O.yerler[secim.yer]; if (y2.s === O.sira && yeter(p, gelBedel(y2.t))) madenGel(p, secim.yer); return; }
-      if (t.closest("[data-yapial]")) { if (yeter(p, YAPI[O.santiye[secim.kart]][3])) yapiAl(p, secim.kart); return; }
       if (t.closest("[data-surpriz]")) { if (yeter(p, SURPRIZ_BEDEL)) surprizCek(p, hedefSor); else kuzeyDe("Sürpriz kart için 1 kömür ve 1 bakır gerekiyor."); return; }
     };
     kok.onkeydown = function (e) { if ((e.key === "Enter" || e.key === " ") && e.target.closest("[data-yer]")) { e.preventDefault(); e.target.closest("[data-yer]").dispatchEvent(new MouseEvent("click", { bubbles: true })); } };
@@ -489,7 +482,7 @@
     ".mk-bedel{display:inline-flex;flex-wrap:wrap;gap:3px;vertical-align:middle}.mk-cip{display:inline-flex;align-items:center;gap:1px;background:rgba(0,0,0,.06);border-radius:8px;padding:1px 5px 1px 2px;font-size:.85rem}" +
     ".mk-giris-sahne{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:1000/400}.mk-giris-sahne>svg{position:absolute;inset:0;width:100%;height:auto;transform:translateY(-12%)}" +
     ".mk-giris-baslik{position:absolute;left:4%;bottom:8%;right:4%;display:flex;gap:14px;align-items:flex-end;background:rgba(15,20,30,.72);color:#fff;padding:14px 18px;border-radius:14px}.mk-giris-baslik h2{margin:0;font-family:var(--serif);font-size:clamp(1.3rem,4vw,2rem)}.mk-giris-baslik p{margin:4px 0 0;color:#e8edf3}" +
-    ".mk-kuzey-svg{width:48px;height:56px;flex:0 0 48px}.mk-giris h3{margin:20px 0 8px}.mk-giris h3 small{font-weight:400;color:var(--muted);font-size:.8rem}.mk-devam{margin-top:14px}" +
+    "@media(max-width:640px){.mk-giris-sahne{aspect-ratio:auto;min-height:210px}.mk-giris-sahne>svg{transform:none;width:100%;height:100%}.mk-giris-baslik{padding:10px 12px;gap:10px}.mk-giris-baslik p{font-size:.88rem}}.mk-kuzey-svg{width:48px;height:56px;flex:0 0 48px}.mk-giris h3{margin:20px 0 8px}.mk-giris h3 small{font-weight:400;color:var(--muted);font-size:.8rem}.mk-devam{margin-top:14px}" +
     ".mk-koltuklar{display:grid;gap:8px;margin-bottom:8px}.mk-koltuk{display:grid;grid-template-columns:14px 1fr auto 40px;gap:8px;align-items:center}.mk-koltuk i{width:14px;height:14px;border-radius:50%;background:var(--r)}" +
     ".mk-koltuk input,.mk-koltuk select{padding:9px 10px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);font:inherit;min-width:0}.mk-hedef{display:flex;gap:8px;flex-wrap:wrap}.mk-basla{font-size:1.05rem;padding:11px 20px}" +
     ".mk-ust{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:8px;margin-bottom:10px}.mk-oy{border:2px solid var(--border);border-radius:12px;padding:8px 10px;background:var(--surface)}.mk-oy.sira{border-color:var(--r);box-shadow:0 0 0 3px color-mix(in srgb,var(--r) 25%,transparent)}" +
@@ -508,6 +501,7 @@
     ".mk-kartlar{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}.mk-kart{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 6px 10px;border-radius:12px;border:2px solid transparent;color:#2a2116;font:inherit;cursor:pointer;background:linear-gradient(160deg,#fff7e6,#f3dfb8);box-shadow:0 2px 6px rgba(0,0,0,.15);text-align:center}" +
     ".mk-kart.t2{background:linear-gradient(160deg,#eef6ff,#c9ddf5)}.mk-kart.t3{background:linear-gradient(160deg,#f3ecff,#d6c5f3)}.mk-kart.t4{background:linear-gradient(160deg,#fff0f0,#f2c2c2)}.mk-kart.t5{background:linear-gradient(160deg,#fffbe0,#f2d36b)}" +
     ".mk-kart:disabled{cursor:default;opacity:.92}.mk-kart.ok{border-color:#2f9e64}.mk-kart.sec{border-color:#1f4e8c;transform:translateY(-3px)}.mk-kart strong{font-size:.86rem;line-height:1.15}.mk-kart-sim{font-size:2rem;line-height:1.1}.mk-kart-ust{position:absolute;top:4px;left:6px;display:flex;align-items:center;font-size:1rem}.mk-kart .mk-cip{background:rgba(255,255,255,.6);font-size:.78rem}" +
+    ".mk-elmas-kart{cursor:default;background:linear-gradient(160deg,#e9fbff,#b9ebf7)}.mk-elmas-kart .mk-ik.buyuk{width:46px;height:46px}.mk-elmas-btn{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.mk-elmas-btn .btn{padding:6px 10px;font-size:.85rem}.mk-elmas-kart small{font-size:.7rem;color:#3b5560}.mk-kartlar{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))!important}" +
     ".mk-surpriz{background:linear-gradient(160deg,#2b3550,#121828);color:#fff}.mk-surpriz small{font-size:.7rem;color:#c8d2e6}.mk-surpriz .mk-cip{background:rgba(255,255,255,.15)}" +
     ".mk-gunluk ol{margin:0;padding-left:18px;font-size:.84rem;color:var(--muted);display:grid;gap:3px}.mk-gunluk li:first-child{color:var(--text);font-weight:600}.mk-alt-dugme{text-align:center;margin:14px 0 0}" +
     ".mk-perde{position:fixed;inset:0;background:rgba(10,14,22,.62);display:flex;align-items:center;justify-content:center;z-index:60;padding:16px}.mk-perde-ic{background:var(--surface);color:var(--text);border-radius:18px;padding:20px;max-width:440px;width:100%;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.35);max-height:90dvh;overflow:auto}" +
@@ -519,6 +513,6 @@
   sp.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg">' + SEMBOL + "</svg>";
   document.body.insertBefore(sp, document.body.firstChild);
   ZEMIN = haritaZemin();
-  window.KK_MADEN = { durum: function () { return O; }, botOyna: botOyna, YAPI: YAPI, MADEN: MADEN, yeniOyun: yeniOyun, elmas: elmas };
+  window.KK_MADEN = { durum: function () { return O; }, botOyna: botOyna, MADEN: MADEN, yeniOyun: yeniOyun, elmas: elmas };
   giris();
 })();
