@@ -666,6 +666,7 @@
       { m: 'Yeni: <a href="madenler.html">⛏️ Kuzey\'in Madenleri</a>: madenleri al, ürettir, 💎 elmas topla. Bilgisayara ya da arkadaşlarına karşı strateji oyunu!', sakla: "madenler" },
       { m: 'Yeni: <a href="bulmaca.html">🧩 Bulmacalar</a> sayfasında 13 oyun var: 🔢 Sudoku ve 🐧 Kuzey\'in Sudokusu (işlemli, kafesli), kafesler, tuğla-havuz-yol, yüzde, terazi, mutlak değer, fonksiyon makinesi. Her gün bir 📅 Günün Bulmacası!', sakla: "bulmaca" },
       { m: 'Yeni: <a href="macera.html">⚔️ Matematik Macerası</a>: beş bölgede 25 canavar, köylü görevleri ve Karanlık Büyücü ile son savaş: soruları çöz, Kuzey Diyarı\'nı kurtar!', sakla: "macera" },
+      { m: 'Yeni: <a href="obur.html">🐛 Obur</a>: yeraltında kaz, üstünde sayı yazan böcekleri ye. Midesi tam 1 olunca doyar ve büyür; beş katta beş boss!', sakla: "obur" },
       { m: 'Yeni: <a href="kule.html">🧱 Kesir Kulesi</a>: düşen blokların boyu üstündeki sayı kadar. Satırı tam doldur, toplam 1 olunca satır patlasın!', sakla: "kule" },
       { m: 'Yeni: <a href="yilan.html">🐍 Sayı Yılanı</a>: sorunun cevabını bul, yılanı doğru sayıya götür. Yanlış sayılar duvar!', sakla: "yilan" },
       { m: 'Yeni: <a href="masa.html">🎲 Masa Oyunları</a>: Mangala, Satranç, Go, Reversi, Dokuz Taş, Viking Satrancı… 10 oyun, bilgisayara karşı ya da arkadaşınla!', sakla: "masa" },
