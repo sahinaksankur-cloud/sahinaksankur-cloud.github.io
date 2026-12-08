@@ -524,6 +524,52 @@ window.KK_KITAPLAR = {
               { no: "8.3.4", ad: "Toplam Sembolü" }
             ] }
           ]
+        },
+        {
+          id: "sayma-olasilik", ad: "Sayma ve Olasılık", klasor: "lise/sayma-olasilik",
+          bolumler: [
+            { no: "9.1", ad: "Saymanın Temel İlkesi", testler: 2, dersler: [
+              { no: "9.1.1", ad: "Çarpma ve Toplama" },
+              { no: "9.1.2", ad: "Şehirler Arası Yollar" },
+              { no: "9.1.3", ad: "Her Biri İçin Seçenek" },
+              { no: "9.1.4", ad: "Sıraya Dizme" },
+              { no: "9.1.5", ad: "Rakamlarla Sayı Yazma" },
+              { no: "9.1.6", ad: "Sayı Yazmada Zor Sorular" }
+            ] },
+            { no: "9.2", ad: "Permütasyon ve Sıralama Problemleri", testler: 2, dersler: [
+              { no: "9.2.1", ad: "Permütasyon Nedir?" },
+              { no: "9.2.2", ad: "Yan Yana Olanlar" },
+              { no: "9.2.3", ad: "Yan Yana Olmayanlar" },
+              { no: "9.2.4", ad: "Belirli Yer ve Sıra" },
+              { no: "9.2.5", ad: "Özdeş Nesneler" },
+              { no: "9.2.6", ad: "En Kısa Yol ve Boyama" },
+              { no: "9.2.7", ad: "Fonksiyon Sayısı" }
+            ] },
+            { no: "9.3", ad: "Kombinasyon", testler: 2, dersler: [
+              { no: "9.3.1", ad: "Kombinasyon Nedir?" },
+              { no: "9.3.2", ad: "Eleman Var mı, Yok mu?" },
+              { no: "9.3.3", ad: "Seçme Problemleri" },
+              { no: "9.3.4", ad: "Seç ve Sırala" },
+              { no: "9.3.5", ad: "Özdeş Nesneleri Dağıtma" },
+              { no: "9.3.6", ad: "Doğru ve Üçgen Sayısı" },
+              { no: "9.3.7", ad: "Dörtgen Sayısı" }
+            ] },
+            { no: "9.4", ad: "Binom Açılımı", testler: 1, dersler: [
+              { no: "9.4.1", ad: "Pascal Üçgeni" },
+              { no: "9.4.2", ad: "Binom Açılımı" }
+            ] },
+            { no: "9.5", ad: "Olasılık", testler: 3, dersler: [
+              { no: "9.5.1", ad: "Olasılık Nedir?" },
+              { no: "9.5.2", ad: "Zar ve Kart" },
+              { no: "9.5.3", ad: "Olasılıkları Çarp" },
+              { no: "9.5.4", ad: "Torbadan Çekme" },
+              { no: "9.5.5", ad: "Tümleyen" },
+              { no: "9.5.6", ad: "Ayrık ve Bağımsız Olaylar" },
+              { no: "9.5.7", ad: "Koşullu Olasılık" },
+              { no: "9.5.8", ad: "Tekrarlı Deneyler" },
+              { no: "9.5.9", ad: "Şekillerle Olasılık" }
+            ] }
+          ]
         }
       ]
     },
