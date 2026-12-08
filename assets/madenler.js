@@ -245,8 +245,8 @@
     var z = p.bot, ben = O.sira, hiz = uretimHizi(ben), madenSay = O.yerler.filter(function (y) { return y.s === ben; }).length;
     // 1) Elmas madeni (oyunun başında)
     if (z > 1) { for (var e = 0; e < O.yerler.length; e++) if (O.yerler[e].t === "elmas" && O.yerler[e].s < 0 && yeter(p, MADEN.elmas.bedel) && O.el <= (O.tur === "uzun" ? 16 : 11) && Math.random() < (z === 3 ? 0.9 : 0.5)) return madenAl(p, e); }
-    // 1b) Bazı botlar elmas madeni için ürün biriktirir
-    if (p.hm === undefined) p.hm = z > 1 && Math.random() < (z === 3 ? 0.5 : 0.3);
+    // 1b) Elmas madeni için ürün biriktirme: Zor uzun oyunda hep (denemelerde en güçlü yol), Orta bazen; kısa oyunda maden pek kazandırmaz
+    if (p.hm === undefined) p.hm = (z === 3 && O.tur === "uzun") || (z === 2 && Math.random() < 0.3) && Math.random() < 0.3;
     var bosElmas = -1; O.yerler.forEach(function (y, j) { if (y.t === "elmas" && y.s < 0 && bosElmas < 0) bosElmas = j; });
     if (p.hm && bosElmas >= 0 && O.el <= (O.tur === "uzun" ? 16 : 11) && madenSay >= 3) {
       var eb = MADEN.elmas.bedel, ist = [];
@@ -258,13 +258,20 @@
       var eks = ["bakir", "komur", "tugla"].filter(function (t) { return !hiz[t]; });
       for (var a2 = 0; a2 < eks.length; a2++) if (yeter(p, bedel(eks[a2]))) for (var j2 = 0; j2 < O.yerler.length; j2++) if (O.yerler[j2].t === eks[a2] && O.yerler[j2].s < 0) return madenAl(p, j2);
     }
+    // Zor, uzun oyunda: elmas ürünlerini veren madenleri toplar (rakiplere az kalır; geliştirmek yerine)
+    if (z === 3 && O.tur === "uzun" && madenSay < 8 && O.el <= 15) {
+      var gir = ["tugla", "komur", "bakir"].sort(function (a5, b5) { return hiz[a5] - hiz[b5]; });
+      for (var a5 = 0; a5 < gir.length; a5++) if (yeter(p, bedel(gir[a5]))) for (var j5 = 0; j5 < O.yerler.length; j5++) if (O.yerler[j5].t === gir[a5] && O.yerler[j5].s < 0) return madenAl(p, j5);
+    }
     // Zor/Orta: elmas ürünlerini veren madeni geliştir (üretim 2 olsun)
-    if (z > 1 && O.el <= 12 && (z === 3 || Math.random() < 0.4)) {
+    if (z > 1 && O.el <= 12 && (z === 3 ? O.tur !== "uzun" : Math.random() < 0.4)) {
       for (var g0 = 0; g0 < O.yerler.length; g0++) { var y0 = O.yerler[g0]; if (y0.s === ben && y0.sv === 1 && ELMAS_BEDEL[y0.t] && yeter(p, gelBedel(y0.t))) return madenGel(p, g0); }
     }
     // 3) Elmas alınabiliyorsa al
     var n = kacElmas(p);
-    if (n && (z > 1 || Math.random() < 0.7)) return elmasAl(p, n);
+    // Zor hamle boşa gitmesin diye elmasları ikişer alır (sona yaklaşınca ya da çanta dolarken tek de alır)
+    var zorBekle = z === 3 && n === 1 && elmas(p) < O.hedef - 2 && urunSay(p) < 12;
+    if (n && !zorBekle && (z > 1 || Math.random() < 0.7)) return elmasAl(p, n);
     // Sürpriz: önde giden rakibi yavaşlat
     var lider = -1, le = -1;
     O.oyuncular.forEach(function (r, i) { if (i !== ben && elmas(r) > le) { le = elmas(r); lider = i; } });
@@ -295,6 +302,11 @@
     Object.keys(ihtiyac).forEach(function (t2) { for (var a = p.u[t2]; a < ihtiyac[t2]; a++) isteK.push(t2); });
     if (z > 1 && isteK.length < 2 && !hiz.bakir) isteK.push("bakir", "tas");
     if (z === 1 && Math.random() < 0.4) isteK = [rs(URUN), rs(URUN)];
+    // Zor: gelecek el üretimle birlikte 2 elmas alabilmek için en eksik iki ürünü seçer
+    if (z === 3 && madenSay >= 3) {
+      var ac = Object.keys(ELMAS_BEDEL).map(function (t6) { return [t6, 2 * ELMAS_BEDEL[t6] - p.u[t6] - hiz[t6]]; }).filter(function (x) { return x[1] > 0; }).sort(function (a6, b6) { return b6[1] - a6[1]; });
+      if (ac.length) isteK = ac.map(function (x) { return x[0]; }).concat(isteK);
+    }
     pazarAl(p, isteK);
   }
 
