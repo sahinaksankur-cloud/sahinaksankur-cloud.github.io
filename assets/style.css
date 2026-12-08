@@ -1916,3 +1916,37 @@ body[data-kitle="dil"] .kitle-kart[aria-pressed="false"] { opacity: 0.8; }
 /* Bulmacalar sayfasındaki şerit */
 .masa-serit { background: linear-gradient(120deg, #5b3a1e, #8a5a2b 55%, #2f5d8a); }
 .masa-serit .macera-serit-ok { color: #5b3a1e; }
+
+/* 🧱 Kesir Kulesi (kule.html, assets/kule.js) */
+.ku { padding: 14px; max-width: 500px; margin: 0 auto; }
+.ku-konu { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-bottom: 8px; }
+.ku-konu button, .ku-sv button { padding: 7px 2px; border: 2px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); font: 600 .85rem var(--font); cursor: pointer; }
+.ku-konu button.secili, .ku-sv button.secili { border-color: var(--accent); background: var(--accent-soft); }
+.ku-ust { display: flex; align-items: center; gap: 6px; }
+.ku-sv { display: flex; gap: 5px; flex: 1; }
+.ku-sv button { flex: 1; }
+.ku-ikon { background: none; border: 1px solid var(--border); border-radius: 10px; font-size: 1.1rem; padding: 5px 8px; cursor: pointer; color: var(--text); }
+.ku-svad { font-size: .85rem; color: var(--muted); margin: 8px 2px 4px; }
+.ku-svad b { color: var(--text); }
+.ku-durum { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin: 4px 2px 8px; font-size: .9rem; color: var(--muted); }
+.ku-durum #ku-puan { color: var(--text); font-weight: 700; }
+.ku-sira b { display: inline-block; min-width: 2.4em; padding: 1px 8px; border-radius: 6px; background: #3d7dd8; color: #fff; text-align: center; }
+.ku-sira b.tas { background: #7d8592; }
+.ku-alan { position: relative; display: flex; justify-content: center; }
+.ku-alan canvas { display: block; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,.15); touch-action: none; }
+.ku-perde { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 16px; }
+.ku-perde[hidden] { display: none; }
+.ku-sonuc { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; padding: 18px 20px; max-width: 320px; border-radius: 16px; background: var(--surface); color: var(--text); box-shadow: 0 6px 24px rgba(0,0,0,.3); }
+.ku-sonuc b { font-size: 1.15rem; }
+.ku-sonuc span, .ku-sonuc small { color: var(--muted); }
+.ku-sonuc span b { font-size: inherit; color: var(--text); }
+.ku-sonuc .btn.birincil { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+.ku-mesaj { min-height: 1.4em; margin: 6px 2px 0; font-size: .9rem; font-weight: 600; text-align: center; }
+.ku-tuslar { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 8px; }
+.ku-tuslar button { height: 48px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); font-size: 1.2rem; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.ku-tuslar button:active { background: var(--accent-soft); }
+@media (hover: hover) and (pointer: fine) and (min-width: 700px) { .ku-tuslar [data-is="sol"], .ku-tuslar [data-is="sag"], .ku-tuslar [data-is="asagi"], .ku-tuslar [data-is="indir"] { display: none; } .ku-tuslar { grid-template-columns: repeat(2, 1fr); } }
+.ku-not { font-size: .8rem; color: var(--muted); margin: 10px 0 0; }
+@media (max-width: 420px) { .ku-konu button { font-size: .75rem; } }
+.kule-serit { background: linear-gradient(120deg, #3a1f5c, #c0392b 55%, #f0a020); }
+.kule-serit .macera-serit-ok { color: #3a1f5c; }
