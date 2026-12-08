@@ -45,12 +45,12 @@ window.KK_KITAPLAR = {
           ]
         },
         {
-          id: "temel-kavramlar", ad: "Temel Kavramlar", klasor: "lise/temel-kavramlar", hizliDosya: "data/yks-sorular.js",
+          id: "temel-kavramlar", ad: "Temel Kavramlar", klasor: "lise/temel-kavramlar", hizliDosya: "data/yks-tyt-ek.js",
           bolumler: [
             { no: "2.1", ad: "Tek ve Çift Sayılar", testler: 1, hizliTest: "yks-tekcift", dersler: [
               { no: "2.1.1", ad: "Tek ve Çift Sayılar" }
             ] },
-            { no: "2.2", ad: "Pozitif ve Negatif Sayılar", testler: 1, dersler: [
+            { no: "2.2", ad: "Pozitif ve Negatif Sayılar", testler: 1, hizliTest: "yks-pozneg", dersler: [
               { no: "2.2.1", ad: "Pozitif ve Negatif Sayılar" }
             ] },
             { no: "2.3", ad: "İşlem Yeteneği", testler: 1, hizliTest: "yks-islem", dersler: [
@@ -202,7 +202,7 @@ window.KK_KITAPLAR = {
           ]
         },
         {
-          id: "problemler", ad: "Problemler", klasor: "lise/problemler", hizliDosya: "data/yks-sorular.js",
+          id: "problemler", ad: "Problemler", klasor: "lise/problemler", hizliDosya: "data/yks-tyt-ek.js",
           bolumler: [
             { no: "12.1", ad: "Denklem Kurma", testler: 1, hizliTest: "yks-denklemkurma", dersler: [
               { no: "12.1.1", ad: "Denklem Kurma" }
@@ -238,7 +238,7 @@ window.KK_KITAPLAR = {
               { no: "12.11.1", ad: "Tek Aracın Hareketi" },
               { no: "12.11.2", ad: "İki Araç ve Tren" }
             ] },
-            { no: "12.12", ad: "Grafik Problemleri", testler: 4, dersler: [
+            { no: "12.12", ad: "Grafik Problemleri", testler: 4, hizliTest: "yks-grafikprob", dersler: [
               { no: "12.12.1", ad: "Sütun ve Çizgi Grafikleri" },
               { no: "12.12.2", ad: "Daire Grafiği ve Dönüştürme" },
               { no: "12.12.3", ad: "Hareket Grafikleri" },
@@ -247,14 +247,14 @@ window.KK_KITAPLAR = {
           ]
         },
         {
-          id: "mantik", ad: "Mantık", klasor: "lise/mantik", hizliDosya: "data/yks-sorular.js",
+          id: "mantik", ad: "Mantık", klasor: "lise/mantik", hizliDosya: "data/yks-tyt-ek.js",
           bolumler: [
-            { no: "13.1", ad: "Önermeler", testler: 1, dersler: [
+            { no: "13.1", ad: "Önermeler", testler: 1, hizliTest: "yks-mantik-1", dersler: [
               { no: "13.1.1", ad: "Önerme ve Değili" },
               { no: "13.1.2", ad: "Bağlaçlar" },
               { no: "13.1.3", ad: "Koşullu Önermeler" }
             ] },
-            { no: "13.2", ad: "Kurallar ve Niceleyiciler", testler: 1, dersler: [
+            { no: "13.2", ad: "Kurallar ve Niceleyiciler", testler: 1, hizliTest: "yks-mantik-2", dersler: [
               { no: "13.2.1", ad: "Doğruluk Tablosu, Totoloji, Çelişki" },
               { no: "13.2.2", ad: "Mantık Kuralları" },
               { no: "13.2.3", ad: "Açık Önerme ve Niceleyiciler" }
@@ -262,13 +262,13 @@ window.KK_KITAPLAR = {
           ]
         },
         {
-          id: "kumeler", ad: "Kümeler", klasor: "lise/kumeler", hizliDosya: "data/yks-sorular.js",
+          id: "kumeler", ad: "Kümeler", klasor: "lise/kumeler", hizliDosya: "data/yks-tyt-ek.js",
           bolumler: [
-            { no: "14.1", ad: "Kümelerde Temel Kavramlar", testler: 1, dersler: [
+            { no: "14.1", ad: "Kümelerde Temel Kavramlar", testler: 1, hizliTest: "yks-kume-1", dersler: [
               { no: "14.1.1", ad: "Küme ve Gösterimi" },
               { no: "14.1.2", ad: "Alt Küme" }
             ] },
-            { no: "14.2", ad: "Kümelerde İşlemler", testler: 2, dersler: [
+            { no: "14.2", ad: "Kümelerde İşlemler", testler: 2, hizliTest: "yks-kume-2", dersler: [
               { no: "14.2.1", ad: "Birleşim ve Kesişim" },
               { no: "14.2.2", ad: "Fark ve Tümleyen" },
               { no: "14.2.3", ad: "Küme Problemleri 1" },
@@ -282,7 +282,7 @@ window.KK_KITAPLAR = {
       id: "ayt", ust: "lise", ad: "AYT · İleri Matematik", kisa: "AYT", ikon: "📘",
       kitaplar: [
         {
-          id: "fonksiyonlar", ad: "Fonksiyonlar", klasor: "lise/fonksiyonlar", hizliDosya: "data/yks-fonksiyonlar.js",
+          id: "fonksiyonlar", ad: "Fonksiyonlar", klasor: "lise/fonksiyonlar", hizliDosya: ["data/yks-fonksiyonlar.js", "data/yks-fonksiyon-grafikleri.js"],
           bolumler: [
             { no: "1.1", ad: "Fonksiyonlara Giriş", testler: 2, hizliTest: "yks-fonk-1", dersler: [
               { no: "1.1.1", ad: "Fonksiyon Kavramı ve Tanımı" },
@@ -309,7 +309,7 @@ window.KK_KITAPLAR = {
               { no: "1.4.2", ad: "Bileşke Fonksiyon" },
               { no: "1.4.3", ad: "Ters Fonksiyon" }
             ] },
-            { no: "1.5", ad: "Fonksiyon Grafikleri", testler: 7, dersler: [
+            { no: "1.5", ad: "Fonksiyon Grafikleri", testler: 7, hizliTest: "yks-fonk-5", dersler: [
               { no: "1.5.1", ad: "Grafik Çizmenin Temelleri" },
               { no: "1.5.2", ad: "Temel Grafikler" },
               { no: "1.5.3", ad: "Öteleme" },
@@ -379,47 +379,47 @@ window.KK_KITAPLAR = {
           ]
         },
         {
-          id: "parabol", ad: "Parabol", klasor: "lise/parabol",
+          id: "parabol", ad: "Parabol", klasor: "lise/parabol", hizliDosya: "data/yks-parabol.js",
           bolumler: [
-            { no: "4.1", ad: "Parabol Nedir?", testler: 2, dersler: [
+            { no: "4.1", ad: "Parabol Nedir?", testler: 2, hizliTest: "yks-parabol-1", dersler: [
               { no: "4.1.1", ad: "y = ax² Grafikleri" },
               { no: "4.1.2", ad: "Parabolde Öteleme" },
               { no: "4.1.3", ad: "Tepe Noktası ve Tam Kareye Tamamlama" }
             ] },
-            { no: "4.2", ad: "Parabolün Grafiği", testler: 2, dersler: [
+            { no: "4.2", ad: "Parabolün Grafiği", testler: 2, hizliTest: "yks-parabol-2", dersler: [
               { no: "4.2.1", ad: "Eksenleri Kestiği Noktalar" },
               { no: "4.2.2", ad: "Grafik Çizme ve Okuma" }
             ] },
-            { no: "4.3", ad: "Parabolün Denklemini Yazma", testler: 1, dersler: [
+            { no: "4.3", ad: "Parabolün Denklemini Yazma", testler: 1, hizliTest: "yks-parabol-3", dersler: [
               { no: "4.3.1", ad: "Parabolün Denklemini Yazma" }
             ] },
-            { no: "4.4", ad: "Parabol ve Doğru", testler: 1, dersler: [
+            { no: "4.4", ad: "Parabol ve Doğru", testler: 1, hizliTest: "yks-parabol-4", dersler: [
               { no: "4.4.1", ad: "Parabol ile Doğrunun Durumu" }
             ] },
-            { no: "4.5", ad: "En Büyük ve En Küçük Değer", testler: 1, dersler: [
+            { no: "4.5", ad: "En Büyük ve En Küçük Değer", testler: 1, hizliTest: "yks-parabol-5", dersler: [
               { no: "4.5.1", ad: "En Büyük ve En Küçük Değer Problemleri" }
             ] }
           ]
         },
         {
-          id: "esitsizlikler", ad: "Eşitsizlikler", klasor: "lise/esitsizlikler",
+          id: "esitsizlikler", ad: "Eşitsizlikler", klasor: "lise/esitsizlikler", hizliDosya: "data/yks-esitsizlikler.js",
           bolumler: [
-            { no: "5.1", ad: "İşaret Tablosu", testler: 1, dersler: [
+            { no: "5.1", ad: "İşaret Tablosu", testler: 1, hizliTest: "yks-esit-1", dersler: [
               { no: "5.1.1", ad: "Hatırlayalım ve Tek Çarpan" },
               { no: "5.1.2", ad: "Çarpım ve Bölüm" },
               { no: "5.1.3", ad: "Daha Çok Çarpan" }
             ] },
-            { no: "5.2", ad: "Özel Çarpanlar", testler: 1, dersler: [
+            { no: "5.2", ad: "Özel Çarpanlar", testler: 1, hizliTest: "yks-esit-2", dersler: [
               { no: "5.2.1", ad: "Çift ve Tek Katlı Kökler" },
               { no: "5.2.2", ad: "Kökü Olmayan Çarpanlar" },
               { no: "5.2.3", ad: "Mutlak Değerli Çarpanlar" }
             ] },
-            { no: "5.3", ad: "Eşitsizlik Çözme", testler: 1, dersler: [
+            { no: "5.3", ad: "Eşitsizlik Çözme", testler: 1, hizliTest: "yks-esit-3", dersler: [
               { no: "5.3.1", ad: "İkinci Dereceden Eşitsizlikler" },
               { no: "5.3.2", ad: "Kesirli Eşitsizlikler" },
               { no: "5.3.3", ad: "Eşitsizlik Sistemleri" }
             ] },
-            { no: "5.4", ad: "Uygulamalar", testler: 1, dersler: [
+            { no: "5.4", ad: "Uygulamalar", testler: 1, hizliTest: "yks-esit-4", dersler: [
               { no: "5.4.1", ad: "Köklü İfadeler" },
               { no: "5.4.2", ad: "Grafikten Eşitsizlik" },
               { no: "5.4.3", ad: "Köklerin İşareti" }
@@ -427,51 +427,51 @@ window.KK_KITAPLAR = {
           ]
         },
         {
-          id: "trigonometri", ad: "Trigonometri", klasor: "lise/trigonometri",
+          id: "trigonometri", ad: "Trigonometri", klasor: "lise/trigonometri", hizliDosya: "data/yks-trigonometri.js",
           bolumler: [
-            { no: "6.1", ad: "Açı ve Birim Çember", testler: 1, dersler: [
+            { no: "6.1", ad: "Açı ve Birim Çember", testler: 1, hizliTest: "yks-trig-1", dersler: [
               { no: "6.1.1", ad: "Açı Ölçü Birimleri ve Yönlü Açı" },
               { no: "6.1.2", ad: "Birim Çember" },
               { no: "6.1.3", ad: "Esas Ölçü" }
             ] },
-            { no: "6.2", ad: "Trigonometrik Fonksiyonlar", testler: 1, dersler: [
+            { no: "6.2", ad: "Trigonometrik Fonksiyonlar", testler: 1, hizliTest: "yks-trig-2", dersler: [
               { no: "6.2.1", ad: "Sinüs Fonksiyonu" },
               { no: "6.2.2", ad: "Kosinüs Fonksiyonu" },
               { no: "6.2.3", ad: "Tanjant Fonksiyonu" },
               { no: "6.2.4", ad: "Kotanjant Fonksiyonu" }
             ] },
-            { no: "6.3", ad: "Dik Üçgen ve Özel Açılar", testler: 1, dersler: [
+            { no: "6.3", ad: "Dik Üçgen ve Özel Açılar", testler: 1, hizliTest: "yks-trig-3", dersler: [
               { no: "6.3.1", ad: "Dar Açıların Oranları ve Özel Açılar" },
               { no: "6.3.2", ad: "Dik Üçgen Soruları" },
               { no: "6.3.3", ad: "Eksenler Üzerindeki Noktalar" }
             ] },
-            { no: "6.4", ad: "Büyük Açılar ve İndirgeme", testler: 1, dersler: [
+            { no: "6.4", ad: "Büyük Açılar ve İndirgeme", testler: 1, hizliTest: "yks-trig-4", dersler: [
               { no: "6.4.1", ad: "Büyük Açıların Değerleri" },
               { no: "6.4.2", ad: "İndirgeme Bağıntıları" }
             ] },
-            { no: "6.5", ad: "Üçgende Trigonometri", testler: 1, dersler: [
+            { no: "6.5", ad: "Üçgende Trigonometri", testler: 1, hizliTest: "yks-trig-5", dersler: [
               { no: "6.5.1", ad: "Kosinüs ve Sinüs Teoremleri" }
             ] },
-            { no: "6.6", ad: "Trigonometrik Özdeşlikler", testler: 1, dersler: [
+            { no: "6.6", ad: "Trigonometrik Özdeşlikler", testler: 1, hizliTest: "yks-trig-6", dersler: [
               { no: "6.6.1", ad: "Trigonometrik Özdeşlikler" }
             ] },
-            { no: "6.7", ad: "Periyot", testler: 1, dersler: [
+            { no: "6.7", ad: "Periyot", testler: 1, hizliTest: "yks-trig-7", dersler: [
               { no: "6.7.1", ad: "Periyot" }
             ] },
-            { no: "6.8", ad: "Grafikler", testler: 1, dersler: [
+            { no: "6.8", ad: "Grafikler", testler: 1, hizliTest: "yks-trig-8", dersler: [
               { no: "6.8.1", ad: "Sinüs ve Kosinüs Grafikleri" },
               { no: "6.8.2", ad: "Tanjant ve Kotanjant Grafikleri" }
             ] },
-            { no: "6.9", ad: "Ters Trigonometrik Fonksiyonlar", testler: 1, dersler: [
+            { no: "6.9", ad: "Ters Trigonometrik Fonksiyonlar", testler: 1, hizliTest: "yks-trig-9", dersler: [
               { no: "6.9.1", ad: "arcsin, arccos ve arctan" }
             ] },
-            { no: "6.10", ad: "Toplam ve Fark Formülleri", testler: 1, dersler: [
+            { no: "6.10", ad: "Toplam ve Fark Formülleri", testler: 1, hizliTest: "yks-trig-10", dersler: [
               { no: "6.10.1", ad: "Toplam ve Fark Formülleri" }
             ] },
-            { no: "6.11", ad: "İki Kat ve Yarım Açı", testler: 1, dersler: [
+            { no: "6.11", ad: "İki Kat ve Yarım Açı", testler: 1, hizliTest: "yks-trig-11", dersler: [
               { no: "6.11.1", ad: "İki Kat ve Yarım Açı Formülleri" }
             ] },
-            { no: "6.12", ad: "Trigonometrik Denklemler", testler: 1, dersler: [
+            { no: "6.12", ad: "Trigonometrik Denklemler", testler: 1, hizliTest: "yks-trig-12", dersler: [
               { no: "6.12.1", ad: "sin x = a ve cos x = a" },
               { no: "6.12.2", ad: "tan x = a, cot x = a ve Karışık Denklemler" }
             ] }

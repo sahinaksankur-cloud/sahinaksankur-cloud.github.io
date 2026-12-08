@@ -279,7 +279,11 @@
     // Sıra önemli: soru dosyaları oyun.js'ten önce (oyun.js açılırken onları okur).
     // yks-sorular.js her zaman önce (KK_YKS'yi kurar); kitabın kendi dosyası (ör. yks-fonksiyonlar.js) ona ekler — oyun.html ile aynı sıra.
     return betik("data/sorular.js").then(function () { return betik("data/yks-sorular.js"); })
-      .then(function () { return kitap.hizliDosya === "data/yks-sorular.js" ? null : betik(kitap.hizliDosya); })
+      .then(function () {  // hizliDosya tek dosya ya da dizi (ör. Fonksiyonlar: yks-fonksiyonlar.js + yks-fonksiyon-grafikleri.js)
+        return [].concat(kitap.hizliDosya).reduce(function (p, d) {
+          return p.then(function () { return d === "data/yks-sorular.js" ? null : betik(d); });
+        }, Promise.resolve());
+      })
       .then(function () { return betik("assets/oyun.js"); })
       .then(function () { if (!window.KK_ARAC || !window.KK_OYUN) throw new Error("yok"); });
   }
@@ -294,7 +298,12 @@
     var durum = function (q) { var x = c[A.anahtar(q)]; return !x ? 0 : x[0] === 0 ? 1 : 2; };  // 0 yeni, 1 kaçırılmış, 2 çözülmüş
     var sirala = function (l) { return karistir(l).sort(function (a, b) { return durum(a) - durum(b); }); };
     var konular = [].concat(ders.konu);  // bölümde bir konu ya da birkaç konu (ör. 1.6: irrasyonel, reel, tanımsız)
-    var mc = sirala(konular.reduce(function (t, k) { return t.concat(O.sorular[k] || []); }, []).filter(function (q) { return q.ders === ders.no; }));
+    // oyun.js ilk açılan kitabın dosyasıyla kurulur; sonradan yüklenen kitabın soruları KK_YKS'den alınır.
+    var konuSoru = function (k) {
+      if (O.sorular[k] && O.sorular[k].length) return O.sorular[k];
+      return (O.sorular[k] = ((Y.sorular || {})[k] || []).map(function (q) { q.b = q.b || "yks"; q.k = k; return q; }));
+    };
+    var mc = sirala(konular.reduce(function (t, k) { return t.concat(konuSoru(k)); }, []).filter(function (q) { return q.ders === ders.no; }));
     var dy = sirala((Y.dogruYanlis || []).filter(function (q) { return konular.indexOf(q.k) >= 0 && q.ders === ders.no; }))
       .map(function (q) { return { s: q.s, c: q.d ? ["Doğru", "Yanlış"] : ["Yanlış", "Doğru"], a: q.n || "", dy: true, k: q.k }; });
     var nDy = Math.min(HIZLI_DY, dy.length), nMc = Math.min(HIZLI_SAYI - nDy, mc.length);
