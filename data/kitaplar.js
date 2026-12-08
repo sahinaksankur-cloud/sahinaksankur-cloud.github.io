@@ -245,6 +245,21 @@ window.KK_KITAPLAR = {
               { no: "12.12.4", ad: "Havuz ve Para Grafikleri" }
             ] }
           ]
+        },
+        {
+          id: "mantik", ad: "Mantık", klasor: "lise/mantik", hizliDosya: "data/yks-sorular.js",
+          bolumler: [
+            { no: "13.1", ad: "Önermeler", testler: 1, dersler: [
+              { no: "13.1.1", ad: "Önerme ve Değili" },
+              { no: "13.1.2", ad: "Bağlaçlar" },
+              { no: "13.1.3", ad: "Koşullu Önermeler" }
+            ] },
+            { no: "13.2", ad: "Kurallar ve Niceleyiciler", testler: 1, dersler: [
+              { no: "13.2.1", ad: "Doğruluk Tablosu, Totoloji, Çelişki" },
+              { no: "13.2.2", ad: "Mantık Kuralları" },
+              { no: "13.2.3", ad: "Açık Önerme ve Niceleyiciler" }
+            ] }
+          ]
         }
       ]
     },
