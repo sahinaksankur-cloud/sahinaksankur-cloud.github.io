@@ -157,26 +157,83 @@
   function dusVur(c) { return c.vur + 3 * K.tur; }
 
   // ---- Ses (Web Audio, dosya yok) ----
+  // Doğru/yanlış/kutlama sesleri Hızlı Test'tekilerle aynı (oyun.js → SESLER).
   var ses = null;
-  function cal(tur) {
-    if (!K.ses) return;
+  function ton(c, frekans, bas, sure, tip, siddet) {
+    var o = c.createOscillator(), g = c.createGain(), t0 = c.currentTime + bas;
+    o.type = tip || "sine"; o.frequency.setValueAtTime(frekans, t0);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(siddet || 0.2, t0 + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + sure);
+    o.connect(g); g.connect(c.destination); o.start(t0); o.stop(t0 + sure + 0.05);
+  }
+  var SESLER = {
+    // Doğru cevap: kısa, neşeli yükselen iki nota ve hafif bir parıltı (Hızlı Test ile aynı)
+    dogru: function (c) { ton(c, 784, 0, 0.16, "triangle", 0.22); ton(c, 1175, 0.09, 0.28, "triangle", 0.2); ton(c, 2349, 0.12, 0.2, "sine", 0.04); },
+    // ⚡ Hızlı vuruş: doğru sesi + parıltı
+    hizli: function (c) { SESLER.dogru(c); for (var i = 0; i < 4; i++) ton(c, 1800 + i * 400, 0.2 + i * 0.06, 0.1, "sine", 0.06); },
+    // Yanlış cevap: alçalan, boğuk bir "küt" ve kısa bir gürültü darbesi (Hızlı Test ile aynı)
+    yanlis: function (c) {
+      var t0 = c.currentTime, o = c.createOscillator(), f = c.createBiquadFilter(), g = c.createGain();
+      o.type = "sawtooth"; o.frequency.setValueAtTime(190, t0); o.frequency.exponentialRampToValueAtTime(55, t0 + 0.28);
+      f.type = "lowpass"; f.frequency.setValueAtTime(900, t0);
+      g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.35, t0 + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.32);
+      o.connect(f); f.connect(g); g.connect(c.destination); o.start(t0); o.stop(t0 + 0.35);
+      var n = Math.floor(c.sampleRate * 0.09), buf = c.createBuffer(1, n, c.sampleRate), d = buf.getChannelData(0);
+      for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3);
+      var src = c.createBufferSource(), f2 = c.createBiquadFilter(), g2 = c.createGain();
+      src.buffer = buf; f2.type = "lowpass"; f2.frequency.value = 600; g2.gain.value = 0.6;
+      src.connect(f2); f2.connect(g2); g2.connect(c.destination); src.start(t0);
+    },
+    iksir: function (c) { ton(c, 600, 0, 0.12, "triangle", 0.18); ton(c, 900, 0.08, 0.18, "triangle", 0.16); ton(c, 1350, 0.16, 0.22, "sine", 0.08); },
+    // Zafer: Hızlı Test'teki kutlama melodisi
+    zafer: function (c) {
+      [523, 659, 784, 1047].forEach(function (fr, i) { ton(c, fr, i * 0.11, 0.3, "triangle", 0.22); });
+      [1047, 1319, 1568].forEach(function (fr) { ton(c, fr, 0.5, 0.9, "triangle", 0.12); });
+      for (var i = 0; i < 8; i++) ton(c, 2000 + Math.random() * 2000, 0.7 + i * 0.12, 0.12, "sine", 0.05);
+    },
+    yenilgi: function (c) { [392, 330, 262].forEach(function (fr, i) { ton(c, fr, i * 0.2, 0.3, "triangle", 0.18); }); }
+  };
+  function cal(ad) {
+    if (!K.ses || !SESLER[ad]) return;
     try {
       if (!ses) ses = new (window.AudioContext || window.webkitAudioContext)();
       if (ses.state === "suspended") ses.resume();
-      var notalar = { vur: [[520, 0, .08], [780, .07, .1]], hizli: [[520, 0, .06], [780, .05, .06], [1040, .1, .12]], acı: [[180, 0, .18], [120, .12, .2]],
-        iksir: [[600, 0, .08], [900, .08, .12]], zafer: [[523, 0, .12], [659, .12, .12], [784, .24, .12], [1047, .36, .3]], yenilgi: [[392, 0, .2], [330, .2, .2], [262, .4, .35]] }[tur] || [];
-      var t0 = ses.currentTime;
-      notalar.forEach(function (n) {
-        var o = ses.createOscillator(), g = ses.createGain();
-        o.type = tur === "acı" ? "sawtooth" : "triangle";
-        o.frequency.value = n[0];
-        g.gain.setValueAtTime(0.0001, t0 + n[1]);
-        g.gain.exponentialRampToValueAtTime(0.18, t0 + n[1] + 0.02);
-        g.gain.exponentialRampToValueAtTime(0.0001, t0 + n[1] + n[2]);
-        o.connect(g); g.connect(ses.destination);
-        o.start(t0 + n[1]); o.stop(t0 + n[1] + n[2] + 0.05);
-      });
-    } catch (e) {}
+      SESLER[ad](ses);
+    } catch (e) { /* ses çalmazsa oyun devam eder */ }
+  }
+
+  // Zaferde ana sayfadaki karşılama gibi uçuşan yıldızlar ve üstte kısa yazı (style.css → .karsila-yildizlar, .karsila-yazi)
+  function yildizYagmuru(metin, buyuk) {
+    if (!AZ_HAREKET) {
+      var kat = document.createElement("div");
+      kat.className = "karsila-yildizlar";
+      kat.setAttribute("aria-hidden", "true");
+      var adet = buyuk ? 45 : 28;
+      for (var i = 0; i < adet; i++) {
+        var y = document.createElement("span");
+        y.textContent = i % 3 ? "✦" : "⭐";
+        y.style.left = (3 + Math.random() * 94) + "%";
+        y.style.top = (15 + Math.random() * 65) + "%";
+        y.style.fontSize = (12 + Math.random() * (buyuk ? 22 : 16)) + "px";
+        y.style.animationDelay = (Math.random() * (buyuk ? 0.9 : 0.5)) + "s";
+        y.style.setProperty("--dx", (Math.random() * 100 - 50) + "px");
+        kat.appendChild(y);
+      }
+      document.body.appendChild(kat);
+      setTimeout(function () { kat.remove(); }, buyuk ? 2400 : 1900);
+    }
+    var eski = document.querySelector(".karsila-yazi.mc-yazi");
+    if (eski) eski.remove();
+    var yazi = document.createElement("div");
+    yazi.className = "karsila-yazi mc-yazi";
+    yazi.setAttribute("role", "status");
+    yazi.textContent = metin;
+    document.body.appendChild(yazi);
+    var bas = AZ_HAREKET ? 0 : 300;
+    setTimeout(function () { yazi.classList.add("gorun"); }, bas);
+    setTimeout(function () { yazi.classList.remove("gorun"); }, bas + 3000);
+    setTimeout(function () { yazi.remove(); }, bas + 3600);
   }
 
   function say(yol, baslik) { if (window.KK_SAY) window.KK_SAY(yol, baslik); }
@@ -302,7 +359,7 @@
       var hizli = dt <= HIZLI_MS, h = Math.round(guc() * (hizli ? 1.5 : 1));
       S.dcan -= h;
       hasarYaz("mc-dus", "−" + h, hizli ? "hizli" : "");
-      sars("mc-dus"); cal(hizli ? "hizli" : "vur");
+      sars("mc-dus"); cal(hizli ? "hizli" : "dogru");
       not.innerHTML = '<p class="mc-iyi">✓ Doğru! ' + (hizli ? "⚡ Hızlı vuruş: " : "Vuruş: ") + h + '</p>';
       canlar();
       if (S.dcan <= 0) sonra(zafer, 900); else sonra(yeniSoru, 1000);
@@ -310,7 +367,7 @@
       var v = dusVur(S.c);
       S.kcan -= v; S.yanlis++;
       hasarYaz("mc-kah", "−" + v);
-      sars("mc-kah"); cal("acı");
+      sars("mc-kah"); cal("yanlis");
       canlar();
       not.innerHTML = '<p class="mc-kotu">✗ ' + S.c.ad + ' vurdu: −' + v + '. Doğrusu: <b>' + goster(S.q.dogru) + '</b></p>' +
         '<p class="mc-aciklama">' + S.q.a + '</p>' +
@@ -353,6 +410,7 @@
     say("olay/macera/" + c.id, "Macera: " + c.ad);
     if (c.boss) say("olay/macera/kurtardi", "Macera: orman kurtarıldı");
     cal("zafer");
+    yildizYagmuru(c.boss ? "🏆 Sayı Ormanı'nı kurtardın! Harikasın!" : (y === 3 ? "⭐ Hatasız zafer! " : "🎉 Zafer! ") + c.ni + " yendin!", c.boss || y === 3);
     var i = S.i; S = null;
     var sonraki = !c.boss && i + 1 < CANAVAR.length ? '<button type="button" class="btn birincil" data-dovus="' + (i + 1) + '">➡️ Sıradaki: ' + CANAVAR[i + 1].ad + '</button>' : "";
     kok.innerHTML = durumHtml() + '<div class="mc-sonuc">' +
