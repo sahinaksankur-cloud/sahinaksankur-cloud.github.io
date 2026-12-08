@@ -11,11 +11,11 @@
   var RENKLER = ["#e5484d", "#3e8ed0", "#2f9e64", "#8e4ec6"], RENK_AD = ["Kırmızı", "Mavi", "Yeşil", "Mor"];
   var BOT_AD = ["Kunduz", "Kartal", "Tilki", "Baykuş"];
   var MADEN = {
-    odun: { ad: "Kereste Ormanı", bedel: { tas: 1, tugla: 1 } },
-    tas: { ad: "Taş Ocağı", bedel: { odun: 1, komur: 1 } },
-    tugla: { ad: "Tuğla Ocağı", bedel: { odun: 1, tas: 1, komur: 1 } },
-    komur: { ad: "Kömür Madeni", bedel: { odun: 2, tas: 1 } },
-    bakir: { ad: "Bakır Madeni", bedel: { tas: 2, odun: 1, komur: 1 } },
+    odun: { ad: "Kereste Ormanı", bedel: { tas: 1 } },
+    tas: { ad: "Taş Ocağı", bedel: { odun: 1 } },
+    tugla: { ad: "Tuğla Ocağı", bedel: { odun: 1, tas: 1 } },
+    komur: { ad: "Kömür Madeni", bedel: { odun: 1, tas: 1 } },
+    bakir: { ad: "Bakır Madeni", bedel: { tas: 1, odun: 1, komur: 1 } },
     elmas: { ad: "Elmas Madeni", bedel: { bakir: 3, tugla: 3, komur: 3, tas: 3 } }
   };
   var YERLER = [
