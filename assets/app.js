@@ -653,6 +653,7 @@
       { m: 'Yeni: <a href="macera.html">⚔️ Matematik Macerası</a>: beş bölgede 25 canavar, köylü görevleri ve Karanlık Büyücü ile son savaş: soruları çöz, Kuzey Diyarı\'nı kurtar!', sakla: "macera" },
       { m: 'Yeni: <a href="yilan.html">🐍 Sayı Yılanı</a>: sorunun cevabını bul, yılanı doğru sayıya götür. Yanlış sayılar duvar!', sakla: "yilan" },
       { m: 'Yeni: <a href="ralli.html">🚙 Matematik Rallisi</a>: tepeleri aş, altın topla; benzin istasyonunda soruyu bil, depoyu doldur, garajda yeni araba al!', sakla: "ralli" },
+      { m: 'Yeni: <a href="kumsal.html">🏖️ Kumsal Yarışı</a>: rakiplerinle yarış, doğru cevabın kapısından geç, turbo kazan! Altı pist, altı konu.', sakla: "kumsal" },
       { m: 'Her gün sabah, öğle ve akşam <a href="kamp.html">🏕 Ders Çalışma Kampları</a> var: başka öğrencilerle aynı saatte ders çalış, molada zil çalsın.', sakla: "kamp", tam: true },
       { m: 'İngilizce\'de <a href="oyun.html#en-bolume-ozel">🎓 Bölüme Özel İngilizce</a> var: Calculus, Ekonomi, İşletme, Mühendislik, Psikoloji ve Siyaset Bilimi terimleri.' },
       { m: 'Her gün <a href="canli.html">🔴 Canlı Yarışma</a> var: herkes aynı anda aynı soruları çözer. Saatleri Hızlı Test sayfasındaki kırmızı şeritte.', sakla: "canli" },

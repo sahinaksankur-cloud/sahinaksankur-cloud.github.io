@@ -1720,3 +1720,41 @@ body[data-kitle="dil"] .kitle-kart[aria-pressed="false"] { opacity: 0.8; }
 }
 .rl-soru-not p { margin: 0; }
 .rl-alan.soruda .rl-pedal { display: none; }
+/* 🏖️ Kumsal Yarışı (kumsal.html, assets/kumsal.js; Ralli'nin .rl-* sınıflarını da kullanır) */
+.ks-soru { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; min-height: 54px; padding: 8px 12px; margin-bottom: 8px; border-radius: 12px; background: #fff6dc; border: 2px solid #f0c75e; color: #3d2a00; font-weight: 700; }
+.ks-soru.dogru { background: #e6f4ea; border-color: #2e9d5b; color: #1e6b3a; }
+.ks-soru.yanlis { background: #fbe9e9; border-color: #d64545; color: #9b2c2c; }
+.ks-soru-metin { font-size: 1.2rem; flex: 1 1 auto; }
+.ks-soru-metin small { font-weight: 500; font-size: .85rem; }
+.ks-cipler { display: flex; gap: 6px; }
+.ks-cip { padding: 4px 10px; border-radius: 999px; color: #fff; font-weight: 800; white-space: nowrap; }
+.ks-c0 { background: #2f6fd6; } .ks-c1 { background: #e07a2e; } .ks-c2 { background: #8a4fc9; }
+.ks-hud .ks-sira { background: #1d7fa8; color: #fff; border-radius: 999px; padding: 2px 10px; }
+.ks-hud .ks-sure { flex: 1; }
+.rl-pedal.ks-sol { left: 10px; background: rgba(29,127,168,.8); }
+.rl-pedal.ks-sag { right: 10px; background: rgba(29,127,168,.8); }
+.ks-alan .rl-pedal { width: 27%; max-width: 92px; height: 60px; bottom: 8px; }
+.ks-alan .rl-pedal.ks-fren { left: calc(50% - min(10%, 36px)); width: 20%; max-width: 72px; height: 52px; background: rgba(214,69,69,.75); font-size: 1.1rem; }
+.ks-pistler { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; margin: 12px 0; }
+.ks-pist { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding: 12px; border: 2px solid var(--border); border-radius: 14px; background: var(--surface); color: var(--text); text-align: left; font: inherit; cursor: pointer; }
+.ks-pist:hover:not(:disabled) { border-color: #1d7fa8; background: var(--accent-soft); }
+.ks-pist:disabled { opacity: .55; cursor: default; }
+.ks-pist-ikon { font-size: 1.8rem; }
+.ks-pist small { color: var(--muted); font-size: .8rem; }
+.ks-yildiz { color: #e0a52e; letter-spacing: 2px; }
+.ks-yildiz.ks-buyuk { font-size: 1.8rem; margin-top: 4px; }
+.ks-renkler { display: flex; gap: 8px; flex-wrap: wrap; }
+.ks-renk { display: flex; align-items: center; gap: 6px; padding: 6px 12px; border: 2px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text); font: 600 .85rem var(--font); cursor: pointer; }
+.ks-renk i { width: 18px; height: 18px; border-radius: 50%; display: inline-block; border: 1px solid rgba(0,0,0,.2); }
+.ks-renk.secili { border-color: var(--accent); background: var(--accent-soft); }
+.ks-renk:disabled { opacity: .5; cursor: default; }
+.kumsal-serit { background: linear-gradient(120deg, #1d7fa8, #3fb6c9 55%, #e8b84a); }
+.kumsal-serit .macera-serit-ok { color: #1d7fa8; }
+.ks .rl-sonuc { gap: 8px 18px; flex-wrap: wrap; }
+.ks .rl-sonuc span { white-space: nowrap; }
+@media (max-width: 520px) { .ks-soru-metin { font-size: 1.05rem; } .ks-cip { padding: 3px 8px; } .ks-hud { gap: 6px; font-size: .85rem; } .ks-hud .rl-ikon { padding: 3px 6px; } }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .ks-soru { background: #3a3014; border-color: #8a6d1e; color: #f5e2b0; }
+  :root:not([data-theme="light"]) .ks-soru.dogru { background: #1d3527; border-color: #2e9d5b; color: #8fd6a9; }
+  :root:not([data-theme="light"]) .ks-soru.yanlis { background: #3a1f1f; border-color: #d64545; color: #f0a0a0; }
+}
