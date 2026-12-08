@@ -1,5 +1,5 @@
-// 🎲 Masa Oyunları (08.12.2026): Mangala, XOX + Süper XOX, Nim bu dosyada; Satranç ve Go ayrı dosyada (masa-satranc.js,
-// masa-go.js), sekmesi açılınca yüklenir. Çizimler kodla, ses Web Audio; dosya yok.
+// 🎲 Masa Oyunları (08.12.2026): Mangala, XOX + Süper XOX, Nim bu dosyada; Satranç, Go, Reversi, Gomoku, Dokuz Taş, Viking,
+// Amazonlar ayrı dosyada (masa-<id>.js), sekmesi açılınca yüklenir. Çizimler kodla, ses Web Audio; dosya yok.
 // Kayıt sadece cihazda: localStorage → kk-masa-v1 → { sekme, ses, mod: { <oyun>: { mod, sv, ... } }, skor: { <oyun>: { s, b, e } } }
 (function () {
   "use strict";
@@ -533,7 +533,8 @@
   // =====================================================================
   // Sekmeler
   // =====================================================================
-  var SEKMELER = [["mangala", "🫘", "Mangala"], ["xox", "❌", "XOX"], ["satranc", "♞", "Satranç"], ["go", "⚫", "Go"], ["nim", "🪙", "Nim"]];
+  var SEKMELER = [["mangala", "🫘", "Mangala"], ["xox", "❌", "XOX"], ["satranc", "♞", "Satranç"], ["go", "⚫", "Go"], ["reversi", "🔄", "Reversi"],
+    ["gomoku", "🖐️", "Gomoku"], ["dokuz", "🔳", "Dokuz Taş"], ["viking", "🛡️", "Viking"], ["amazon", "🏹", "Amazonlar"], ["nim", "🪙", "Nim"]];
   var surum = "";
   try { var src = (document.currentScript && document.currentScript.src) || ""; var q = src.indexOf("?"); if (q >= 0) surum = src.slice(q); } catch (e) {}
   var yuklenen = {};
