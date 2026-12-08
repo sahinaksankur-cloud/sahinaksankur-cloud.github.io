@@ -1773,6 +1773,8 @@ body[data-kitle="dil"] .kitle-kart[aria-pressed="false"] { opacity: 0.8; }
 .pg-bolumler .ks-pist { align-items: center; text-align: center; }
 .penguen-serit { background: linear-gradient(120deg, #1f2a38, #3c6fb0 55%, #f29a2e); }
 .penguen-serit .macera-serit-ok { color: #1f2a38; }
+.maden-serit { background: linear-gradient(120deg, #3b2a1a, #8a5a2b 50%, #2fa7c9); }
+.maden-serit .macera-serit-ok { color: #3b2a1a; }
 
 /* ===== 🎲 Masa Oyunları (masa.html, assets/masa*.js) ===== */
 .mo { padding: 14px; max-width: 560px; margin: 0 auto; }
