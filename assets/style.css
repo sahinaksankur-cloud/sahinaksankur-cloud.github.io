@@ -1125,10 +1125,11 @@ body.calisiyor .canli-hatirlat { display: none !important; }
 .kitle-yazi { display: flex; flex-direction: column; gap: 6px; }
 @media (max-width: 760px) { .karsilama-foto { aspect-ratio: 5 / 2; } .karsilama-foto > span { font-size: 2.6rem; } }
 /* Ana sayfa fotoğrafları (Unsplash Lisansı; ileride öğrenci fotoğraflarıyla değişecek: dosyayı değiştirmek yeter) */
-.foto-var[data-foto="karsilama"] { background-image: url("foto/karsilama.jpg"); background-position: center 35%; }
-.foto-var[data-foto="lise"] { background-image: url("foto/lise.jpg"); }
-.foto-var[data-foto="sinav"] { background-image: url("foto/sinav.jpg"); }
-.foto-var[data-foto="uni"] { background-image: url("foto/uni.jpg"); }
+.foto-var[data-foto="karsilama"] { background-image: url("foto/amfi.jpg"); background-position: center 30%; }
+.foto-var[data-foto="lise"] { background-image: url("foto/masa.jpg"); }
+.foto-var[data-foto="sinav"] { background-image: url("foto/kitapli-kiz.jpg"); }
+.foto-var[data-foto="uni"] { background-image: url("foto/arkadaslar.jpg"); }
+.foto-var[data-foto="dil"] { background-image: url("foto/kafe-sohbet.jpg"); }
 .foto-kredi { font-size: 0.8rem; opacity: 0.7; }
 /* Kitaplar: kitaplar kapalı gelir, tıklanınca bölümleri açılır (06.12.2026) */
 .kitap > summary::after { content: ""; margin-left: auto; align-self: center; width: 10px; height: 10px; border-right: 2.5px solid var(--muted); border-bottom: 2.5px solid var(--muted); transform: rotate(45deg); transition: transform .2s; }
@@ -1997,3 +1998,6 @@ body[data-kitle="dil"] .kitle-kart[aria-pressed="false"] { opacity: 0.8; }
 .ob-not { font-size: .8rem; color: var(--muted); margin: 10px 0 0; }
 .obur-serit { background: linear-gradient(120deg, #3b2412, #7a4a24 50%, #9b59b6); }
 .obur-serit .macera-serit-ok { color: #3b2412; }
+
+/* Dil kartı fotoğraflı (09.12.2026): fotoğraf varken selam sahnesi gizli */
+.foto-var[data-foto="dil"] > .dil-sahne { display: none; }
