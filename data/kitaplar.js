@@ -577,6 +577,57 @@ window.KK_KITAPLAR = {
       id: "universite", ad: "Üniversite (Calculus)", kisa: "Üniversite", ikon: "🎓",
       kitaplar: [
         {
+          id: "calculus-1", ad: "Chapter 1 – Functions", klasor: "universite/calculus-1",
+          bolumler: [
+            { no: "1.1", ad: "Functions and Their Graphs", dersler: [
+              { no: "1.1.1", ad: "What Is a Function?" },
+              { no: "1.1.2", ad: "Domain and Range" },
+              { no: "1.1.3", ad: "Evaluating Functions" },
+              { no: "1.1.4", ad: "Graphs of Functions" },
+              { no: "1.1.5", ad: "The Vertical Line Test" },
+              { no: "1.1.6", ad: "Piecewise-Defined Functions" },
+              { no: "1.1.7", ad: "The Absolute Value Function" },
+              { no: "1.1.8", ad: "Greatest and Least Integer Functions" },
+              { no: "1.1.9", ad: "Increasing and Decreasing Functions" },
+              { no: "1.1.10", ad: "Even and Odd Functions" },
+              { no: "1.1.11", ad: "Linear Functions" },
+              { no: "1.1.12", ad: "Power Functions" },
+              { no: "1.1.13", ad: "Polynomial Functions" },
+              { no: "1.1.14", ad: "Rational Functions" },
+              { no: "1.1.15", ad: "Algebraic and Transcendental Functions" }
+            ] },
+            { no: "1.2", ad: "Combining Functions; Shifting and Scaling Graphs", dersler: [
+              { no: "1.2.1", ad: "Sums, Differences, Products, Quotients" },
+              { no: "1.2.2", ad: "Composite Functions" },
+              { no: "1.2.3", ad: "Domain of a Composite Function" },
+              { no: "1.2.4", ad: "Vertical Shifts" },
+              { no: "1.2.5", ad: "Horizontal Shifts" },
+              { no: "1.2.6", ad: "Vertical and Horizontal Scaling" },
+              { no: "1.2.7", ad: "Reflections" },
+              { no: "1.2.8", ad: "Combining Transformations" }
+            ] },
+            { no: "1.3", ad: "Trigonometric Functions", dersler: [
+              { no: "1.3.1", ad: "What Is an Angle?" },
+              { no: "1.3.2", ad: "Degrees and Radians" },
+              { no: "1.3.3", ad: "The Unit Circle" },
+              { no: "1.3.4", ad: "Sine and Cosine" },
+              { no: "1.3.5", ad: "Tangent and Cotangent" },
+              { no: "1.3.6", ad: "Secant and Cosecant" },
+              { no: "1.3.7", ad: "Special Angles" },
+              { no: "1.3.8", ad: "Periodicity and Graphs" },
+              { no: "1.3.9", ad: "Trigonometric Identities" },
+              { no: "1.3.10", ad: "The Law of Cosines" },
+              { no: "1.3.11", ad: "Transformations of Trigonometric Graphs" }
+            ] },
+            { no: "1.4", ad: "Inverse Functions", dersler: [
+              { no: "1.4.1", ad: "One-to-One Functions" },
+              { no: "1.4.2", ad: "What Is an Inverse Function?" },
+              { no: "1.4.3", ad: "Finding the Inverse" },
+              { no: "1.4.4", ad: "Graphs of f and f⁻¹" }
+            ] }
+          ]
+        },
+        {
           id: "calculus-2", ad: "Chapter 2 – Limits and Continuity", klasor: "universite/calculus-2",
           bolumler: [
             { no: "2.1", ad: "Fundamentals of Change", dersler: [
