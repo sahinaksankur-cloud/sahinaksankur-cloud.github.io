@@ -18,15 +18,14 @@
     bakir: { ad: "Bakır Madeni", bedel: { tas: 1, odun: 1, komur: 1 } },
     elmas: { ad: "Elmas Madeni", bedel: { bakir: 3, tugla: 3, komur: 3, tas: 3 } }
   };
-  // Oyun türü: Kısa (ucuz madenler) · Orta (madenler 3 ürün) · Uzun (09.12.2026: madenler 5'er ürün, 2 kat geliştirme, çanta 30)
+  // Oyun türü: Kısa (ucuz madenler) · Orta (madenler 3 ürün) · Uzun (09.12.2026: madenler Orta fiyatı, 3 seviye: 2. seviye 2'şer, 3. seviye 5'er ürün; elmas madeni her üründen 5'er; çanta 30)
   var ORTA_BEDEL = { odun: { tas: 1, tugla: 1, komur: 1 }, tas: { odun: 1, komur: 1, tugla: 1 }, tugla: { odun: 1, tas: 1, komur: 1 }, komur: { odun: 1, tas: 1, tugla: 1 }, bakir: { tas: 1, odun: 1, komur: 1 } };
-  function katla(b, n) { var o = {}; Object.keys(b).forEach(function (k) { o[k] = n; }); return o; }
   var UZUN_BEDEL = { elmas: { odun: 5, tas: 5, tugla: 5, komur: 5, bakir: 5 } };
-  Object.keys(ORTA_BEDEL).forEach(function (t) { UZUN_BEDEL[t] = katla(ORTA_BEDEL[t], 5); });
+  Object.keys(ORTA_BEDEL).forEach(function (t) { UZUN_BEDEL[t] = ORTA_BEDEL[t]; });
   var TURLER = {
     kisa: { ad: "Kısa", ikon: "⚡", hedef: 15, not: "ders arasına" },
     orta: { ad: "Orta", ikon: "⛰️", hedef: 20, not: "madenler 3 ürün, elmas madeni önemli", bedel: ORTA_BEDEL },
-    uzun: { ad: "Uzun", ikon: "🏔️", hedef: 20, not: "madenler 5'er ürün, 2 kat geliştirme", bedel: UZUN_BEDEL, ust: 3, canta: 30 }
+    uzun: { ad: "Uzun", ikon: "🏔️", hedef: 20, not: "madenler 3 seviye, elmas madeni pahalı", bedel: UZUN_BEDEL, ust: 3, canta: 30 }
   };
   function bedel(t) { var u = O && TURLER[O.tur] && TURLER[O.tur].bedel; return (u && u[t]) || MADEN[t].bedel; }
   function ustSv() { return (O && TURLER[O.tur].ust) || 2; }
@@ -538,7 +537,7 @@
     d.className = "mk-perde";
     d.innerHTML = '<div class="mk-perde-ic mk-kural">' + KUZEY + "<h2>📖 Nasıl oynanır?</h2><ol>" +
       "<li><b>Amaç:</b> Hedefteki kadar 💎 elmas toplamak. Biri hedefe ulaşınca el tamamlanır, en çok 💎'ı olan kazanır.</li>" +
-      "<li><b>Oyun türü:</b> ⚡ Kısa oyunda madenler ucuzdur (1–3 ürün), hedef 15 💎. ⛰️ Orta oyunda her maden 3 ürün, hedef 20 💎; elmas madeni çok değerlidir. 🏔️ Uzun oyunda maden almak için gereken her üründen 5'er tane gerekir; elmas madeni her üründen 5'er tane ister. Madenler iki kat geliştirilir: 2. seviye için gereken ürünlerden 2'şer, 3. seviye için 5'er tane (3. seviyede maden her el 3 ürün verir). Çanta 30 ürün alır.</li>" +
+      "<li><b>Oyun türü:</b> ⚡ Kısa oyunda madenler ucuzdur (1–3 ürün), hedef 15 💎. ⛰️ Orta oyunda her maden 3 ürün, hedef 20 💎; elmas madeni çok değerlidir. 🏔️ Uzun oyunda madenler Orta fiyatıyla alınır ama 3 seviyelidir: 2. seviyeye geliştirmek için gereken ürünlerden 2'şer, 3. seviyeye geliştirmek için 5'er tane gerekir (3. seviyede maden her el 3 ürün verir). Elmas madeni her üründen 5'er tane ister. Çanta 30 ürün alır.</li>" +
       "<li><b>Üretim:</b> Sıran gelince her madenin kendiliğinden ürün verir: " + ik("odun") + " orman, " + ik("tas") + " taş ocağı, " + ik("tugla") + " tuğla ocağı, " + ik("komur") + " kömür, " + ik("bakir") + " bakır. Elmas madeni pahalıdır ama her 3 elde 1 💎 verir.</li>" +
       "<li><b>Sıranda tek hamle yap:</b> 🛒 Pazar'dan 2 farklı ürün al · ⛏️ boş bir madeni satın al · ⬆️ madenini geliştir (2 üretir; Uzun oyunda 3'e kadar) · 💎 Kuyumcu'dan elmas al (her biri 1 tuğla + 1 kömür + 1 bakır; bir hamlede en çok 2) · ❓ sürpriz kart çek.</li>" +
       "<li><b>Bir elde tek hamle:</b> Ürün aldıysan o el maden alamazsın, maden aldıysan ürün alamazsın. Planını buna göre yap!</li>" +
