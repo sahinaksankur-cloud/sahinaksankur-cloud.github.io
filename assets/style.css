@@ -1125,10 +1125,10 @@ body.calisiyor .canli-hatirlat { display: none !important; }
 .kitle-yazi { display: flex; flex-direction: column; gap: 6px; }
 @media (max-width: 760px) { .karsilama-foto { aspect-ratio: 5 / 2; } .karsilama-foto > span { font-size: 2.6rem; } }
 /* Ana sayfa fotoğrafları (Unsplash Lisansı; ileride öğrenci fotoğraflarıyla değişecek: dosyayı değiştirmek yeter) */
-.foto-var[data-foto="karsilama"] { background-image: url("foto/amfi.jpg"); background-position: center 30%; }
+.foto-var[data-foto="karsilama"] { background-image: url("foto/arkadaslar.jpg"); background-position: center 35%; }
 .foto-var[data-foto="lise"] { background-image: url("foto/masa.jpg"); }
 .foto-var[data-foto="sinav"] { background-image: url("foto/kitapli-kiz.jpg"); }
-.foto-var[data-foto="uni"] { background-image: url("foto/arkadaslar.jpg"); }
+.foto-var[data-foto="uni"] { background-image: url("foto/amfi.jpg"); }
 .foto-var[data-foto="dil"] { background-image: url("foto/kafe-sohbet.jpg"); }
 .foto-kredi { font-size: 0.8rem; opacity: 0.7; }
 /* Kitaplar: kitaplar kapalı gelir, tıklanınca bölümleri açılır (06.12.2026) */
