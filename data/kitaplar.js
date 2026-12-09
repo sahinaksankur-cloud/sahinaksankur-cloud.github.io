@@ -682,7 +682,8 @@ window.KK_KITAPLAR = {
               { no: "3.3.1", ad: "Power Rule" },
               { no: "3.3.2", ad: "Derivatives of Polynomial Functions" },
               { no: "3.3.3", ad: "Product and Quotient Rules" },
-              { no: "3.3.4", ad: "Second and Higher Order Derivatives" }
+              { no: "3.3.4", ad: "Second and Higher Order Derivatives" },
+              { no: "3.3.5", ad: "Straight-Line Motion" }
             ] },
             { no: "3.4", ad: "Derivatives of Trigonometric Functions", dersler: [
               { no: "3.4.1", ad: "Derivatives of Trigonometric Functions" },
