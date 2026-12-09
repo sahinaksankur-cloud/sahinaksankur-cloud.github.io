@@ -108,3 +108,27 @@
   });
   goster(oku());
 })();
+
+// 10.12.2026 kullanıcı: "Sen hangisisin?" yanında tanıtım videosu (YouTube, Kuzey Kampüs kanalı).
+// YouTube ancak düğmeye dokununca yüklenir (youtube-nocookie); pencere Esc, ✕ ya da dışına dokununca kapanır.
+(function () {
+  var btn = document.querySelector("[data-tanitim]");
+  if (!btn) return;
+  var perde;
+  function kapat() { if (perde) { perde.remove(); perde = null; document.removeEventListener("keydown", tus); btn.focus(); } }
+  function tus(e) { if (e.key === "Escape") kapat(); }
+  btn.addEventListener("click", function () {
+    if (perde) return;
+    perde = document.createElement("div");
+    perde.className = "tanitim-perde";
+    perde.setAttribute("role", "dialog"); perde.setAttribute("aria-modal", "true"); perde.setAttribute("aria-label", "Siteyi 1 dakikada tanı");
+    perde.innerHTML = '<div class="tanitim-kutu"><button type="button" class="tanitim-kapat" aria-label="Kapat">✕</button>' +
+      '<div class="tanitim-video"><iframe src="https://www.youtube-nocookie.com/embed/' + btn.getAttribute("data-tanitim") +
+      '?autoplay=1&rel=0&playsinline=1" title="Kuzey Kampüs\'ü 1 dakikada tanı" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div></div>';
+    perde.addEventListener("click", function (e) { if (e.target === perde || e.target.classList.contains("tanitim-kapat")) kapat(); });
+    document.body.appendChild(perde);
+    document.addEventListener("keydown", tus);
+    perde.querySelector(".tanitim-kapat").focus();
+    if (window.KK_SAY) window.KK_SAY("olay/tanitim/izle", "Tanıtım videosu açıldı");
+  });
+})();
