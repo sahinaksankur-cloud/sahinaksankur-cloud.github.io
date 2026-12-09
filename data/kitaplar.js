@@ -577,131 +577,150 @@ window.KK_KITAPLAR = {
       id: "universite", ad: "Üniversite (Calculus)", kisa: "Üniversite", ikon: "🎓",
       kitaplar: [
         {
-          id: "calculus-1", ad: "Chapter 1 – Limits and Continuity", klasor: "universite/calculus-1",
+          id: "calculus-2", ad: "Chapter 2 – Limits and Continuity", klasor: "universite/calculus-2",
           bolumler: [
-            { no: "1.1", ad: "Fundamentals of Change", dersler: [
-              { no: "1.1.1", ad: "Rates of Change" },
-              { no: "1.1.2", ad: "Secant Lines" },
-              { no: "1.1.3", ad: "Tangent Lines" }
+            { no: "2.1", ad: "Fundamentals of Change", dersler: [
+              { no: "2.1.1", ad: "Rates of Change" },
+              { no: "2.1.2", ad: "Secant Lines" },
+              { no: "2.1.3", ad: "Tangent Lines" }
             ] },
-            { no: "1.2", ad: "Introduction to Limits", dersler: [
-              { no: "1.2.1", ad: "What Is a Limit?" },
-              { no: "1.2.2", ad: "Finding Limits from Graphs" },
-              { no: "1.2.3", ad: "One-Sided Limits" }
+            { no: "2.2", ad: "Introduction to Limits", dersler: [
+              { no: "2.2.1", ad: "What Is a Limit?" },
+              { no: "2.2.2", ad: "Finding Limits from Graphs" },
+              { no: "2.2.3", ad: "One-Sided Limits" }
             ] },
-            { no: "1.3", ad: "Evaluating Limits", dersler: [
-              { no: "1.3.1", ad: "Limit Laws" },
-              { no: "1.3.2", ad: "Direct Substitution" },
-              { no: "1.3.3", ad: "Understanding 0⁺ and 0⁻" },
-              { no: "1.3.4", ad: "(Nonzero Number)/0 Limits" },
-              { no: "1.3.5", ad: "Evaluating 0/0 Limits" },
-              { no: "1.3.6", ad: "Evaluating ∞ − ∞ Limits" },
-              { no: "1.3.7", ad: "Evaluating Limits of Absolute Value Functions", calisma: false },
-              { no: "1.3.8", ad: "Limits of Piecewise Functions" },
-              { no: "1.3.9", ad: "The Squeeze Theorem", calisma: false }
+            { no: "2.3", ad: "Evaluating Limits", dersler: [
+              { no: "2.3.1", ad: "Limit Laws" },
+              { no: "2.3.2", ad: "Direct Substitution" },
+              { no: "2.3.3", ad: "Understanding 0⁺ and 0⁻" },
+              { no: "2.3.4", ad: "(Nonzero Number)/0 Limits" },
+              { no: "2.3.5", ad: "Evaluating 0/0 Limits" },
+              { no: "2.3.6", ad: "Evaluating ∞ − ∞ Limits" },
+              { no: "2.3.7", ad: "Evaluating Limits of Absolute Value Functions", calisma: false },
+              { no: "2.3.8", ad: "Limits of Piecewise Functions" },
+              { no: "2.3.9", ad: "The Squeeze Theorem", calisma: false }
             ] },
-            { no: "1.4", ad: "Continuity", dersler: [
-              { no: "1.4.1", ad: "Continuity at a Point" },
-              { no: "1.4.2", ad: "Continuity on an Interval" },
-              { no: "1.4.3", ad: "Types of Discontinuities" },
-              { no: "1.4.4", ad: "Intermediate Value Theorem" }
+            { no: "2.4", ad: "Continuity", dersler: [
+              { no: "2.4.1", ad: "Continuity at a Point" },
+              { no: "2.4.2", ad: "Continuity on an Interval" },
+              { no: "2.4.3", ad: "Types of Discontinuities" },
+              { no: "2.4.4", ad: "Intermediate Value Theorem" }
             ] },
-            { no: "1.5", ad: "Limits at Infinity and Asymptotes", dersler: [
-              { no: "1.5.1", ad: "Limits at Infinity" },
-              { no: "1.5.2", ad: "Vertical Asymptotes" },
-              { no: "1.5.3", ad: "Horizontal Asymptotes" },
-              { no: "1.5.4", ad: "Oblique Asymptotes" }
+            { no: "2.5", ad: "Limits at Infinity and Asymptotes", dersler: [
+              { no: "2.5.1", ad: "Limits at Infinity" },
+              { no: "2.5.2", ad: "Vertical Asymptotes" },
+              { no: "2.5.3", ad: "Horizontal Asymptotes" },
+              { no: "2.5.4", ad: "Oblique Asymptotes" }
             ] }
           ]
         },
         {
-          id: "calculus-2", ad: "Chapter 2 – Derivatives", klasor: "universite/calculus-2",
+          id: "calculus-3", ad: "Chapter 3 – Derivatives", klasor: "universite/calculus-3",
           bolumler: [
-            { no: "2.1", ad: "Tangent Lines and the Derivative at a Point", dersler: [
-              { no: "2.1.1", ad: "The Derivative at a Point" },
-              { no: "2.1.2", ad: "Tangent and Normal Lines" },
-              { no: "2.1.3", ad: "Computing Derivatives from the Definition" }
+            { no: "3.1", ad: "Tangent Lines and the Derivative at a Point", dersler: [
+              { no: "3.1.1", ad: "The Derivative at a Point" },
+              { no: "3.1.2", ad: "Tangent and Normal Lines" },
+              { no: "3.1.3", ad: "Computing Derivatives from the Definition" }
             ] },
-            { no: "2.2", ad: "Differentiability", dersler: [
-              { no: "2.2.1", ad: "One-Sided Derivatives" },
-              { no: "2.2.2", ad: "When Does f′(a) Fail to Exist?" },
-              { no: "2.2.3", ad: "Differentiability and Continuity" }
+            { no: "3.2", ad: "Differentiability", dersler: [
+              { no: "3.2.1", ad: "One-Sided Derivatives" },
+              { no: "3.2.2", ad: "When Does f′(a) Fail to Exist?" },
+              { no: "3.2.3", ad: "Differentiability and Continuity" }
             ] },
-            { no: "2.3", ad: "Differentiation Rules", dersler: [
-              { no: "2.3.1", ad: "Power Rule" },
-              { no: "2.3.2", ad: "Derivatives of Polynomial Functions" },
-              { no: "2.3.3", ad: "Product and Quotient Rules" },
-              { no: "2.3.4", ad: "Second and Higher Order Derivatives" }
+            { no: "3.3", ad: "Differentiation Rules", dersler: [
+              { no: "3.3.1", ad: "Power Rule" },
+              { no: "3.3.2", ad: "Derivatives of Polynomial Functions" },
+              { no: "3.3.3", ad: "Product and Quotient Rules" },
+              { no: "3.3.4", ad: "Second and Higher Order Derivatives" }
             ] },
-            { no: "2.4", ad: "Derivatives of Trigonometric Functions", dersler: [
-              { no: "2.4.1", ad: "Derivatives of Trigonometric Functions" },
-              { no: "2.4.2", ad: "Higher-Order Derivatives of Trigonometric Functions" }
+            { no: "3.4", ad: "Derivatives of Trigonometric Functions", dersler: [
+              { no: "3.4.1", ad: "Derivatives of Trigonometric Functions" },
+              { no: "3.4.2", ad: "Higher-Order Derivatives of Trigonometric Functions" }
             ] },
-            { no: "2.5", ad: "Chain Rule", dersler: [
-              { no: "2.5.1", ad: "The Chain Rule: Change of Variable" },
-              { no: "2.5.2", ad: "Chain Rule with Trigonometric Functions" },
-              { no: "2.5.3", ad: "Chain Rule with Product and Quotient Rules" },
-              { no: "2.5.4", ad: "Repeated Application of the Chain Rule" }
+            { no: "3.5", ad: "Chain Rule", dersler: [
+              { no: "3.5.1", ad: "The Chain Rule: Change of Variable" },
+              { no: "3.5.2", ad: "Chain Rule with Trigonometric Functions" },
+              { no: "3.5.3", ad: "Chain Rule with Product and Quotient Rules" },
+              { no: "3.5.4", ad: "Repeated Application of the Chain Rule" }
             ] },
-            { no: "2.6", ad: "Implicit Differentiation", dersler: [
-              { no: "2.6.1", ad: "What is Implicit Differentiation?" },
-              { no: "2.6.2", ad: "Implicit Differentiation with Product and Chain Rules" },
-              { no: "2.6.3", ad: "Second Derivatives by Implicit Differentiation" },
-              { no: "2.6.4", ad: "Tangent and Normal Lines" }
+            { no: "3.6", ad: "Implicit Differentiation", dersler: [
+              { no: "3.6.1", ad: "What is Implicit Differentiation?" },
+              { no: "3.6.2", ad: "Implicit Differentiation with Product and Chain Rules" },
+              { no: "3.6.3", ad: "Second Derivatives by Implicit Differentiation" },
+              { no: "3.6.4", ad: "Tangent and Normal Lines" }
             ] },
-            { no: "2.7", ad: "Derivatives of Inverse Functions", dersler: [
-              { no: "2.7.1", ad: "The Derivative of an Inverse Function" },
-              { no: "2.7.2", ad: "Finding Derivatives of Inverse Functions" },
-              { no: "2.7.3", ad: "Derivatives of Inverse Trigonometric Functions" }
+            { no: "3.7", ad: "Derivatives of Inverse Functions", dersler: [
+              { no: "3.7.1", ad: "The Derivative of an Inverse Function" },
+              { no: "3.7.2", ad: "Finding Derivatives of Inverse Functions" },
+              { no: "3.7.3", ad: "Derivatives of Inverse Trigonometric Functions" }
             ] },
-            { no: "2.8", ad: "Derivatives of Logarithmic Functions", dersler: [
-              { no: "2.8.1", ad: "Derivative of the Natural Logarithm" },
-              { no: "2.8.2", ad: "Derivatives of Logarithms with Other Bases" }
+            { no: "3.8", ad: "Derivatives of Logarithmic Functions", dersler: [
+              { no: "3.8.1", ad: "Derivative of the Natural Logarithm" },
+              { no: "3.8.2", ad: "Derivatives of Logarithms with Other Bases" }
             ] },
-            { no: "2.9", ad: "Derivatives of Exponential Functions", dersler: [
-              { no: "2.9.1", ad: "The Derivative of eˣ" },
-              { no: "2.9.2", ad: "The Derivative of aˣ" },
-              { no: "2.9.3", ad: "Logarithmic Differentiation" }
+            { no: "3.9", ad: "Derivatives of Exponential Functions", dersler: [
+              { no: "3.9.1", ad: "The Derivative of eˣ" },
+              { no: "3.9.2", ad: "The Derivative of aˣ" },
+              { no: "3.9.3", ad: "Logarithmic Differentiation" }
             ] },
-            { no: "2.10", ad: "Related Rates", dersler: [
-              { no: "2.10.1", ad: "Introduction to Related Rates" },
-              { no: "2.10.2", ad: "Related Rates in Geometry" },
-              { no: "2.10.3", ad: "Related Rates with Moving Objects" },
-              { no: "2.10.4", ad: "Related Rates with Angles" }
+            { no: "3.10", ad: "Related Rates", dersler: [
+              { no: "3.10.1", ad: "Introduction to Related Rates" },
+              { no: "3.10.2", ad: "Related Rates in Geometry" },
+              { no: "3.10.3", ad: "Related Rates with Moving Objects" },
+              { no: "3.10.4", ad: "Related Rates with Angles" }
             ] }
           ]
         },
         {
-          id: "calculus-3", ad: "Chapter 3 – Applications of Derivatives", klasor: "universite/calculus-3",
+          id: "calculus-4", ad: "Chapter 4 – Applications of Derivatives", klasor: "universite/calculus-4",
           bolumler: [
-            { no: "3.1", ad: "Extreme Values of Functions", dersler: [
-              { no: "3.1.1", ad: "Absolute Extreme Values" },
-              { no: "3.1.2", ad: "Local Extreme Values and Critical Points" },
-              { no: "3.1.3", ad: "Finding Absolute Extrema on a Closed Interval" }
+            { no: "4.1", ad: "Extreme Values of Functions", dersler: [
+              { no: "4.1.1", ad: "Absolute Extreme Values" },
+              { no: "4.1.2", ad: "Local Extreme Values and Critical Points" },
+              { no: "4.1.3", ad: "Finding Absolute Extrema on a Closed Interval" }
             ] },
-            { no: "3.2", ad: "The Mean Value Theorem", dersler: [
-              { no: "3.2.1", ad: "Rolle's Theorem" },
-              { no: "3.2.2", ad: "The Mean Value Theorem" },
-              { no: "3.2.3", ad: "Mathematical Consequences of the MVT" }
+            { no: "4.2", ad: "The Mean Value Theorem", dersler: [
+              { no: "4.2.1", ad: "Rolle's Theorem" },
+              { no: "4.2.2", ad: "The Mean Value Theorem" },
+              { no: "4.2.3", ad: "Mathematical Consequences of the MVT" }
             ] },
-            { no: "3.3", ad: "Monotonic Functions and the First Derivative Test", dersler: [
-              { no: "3.3.1", ad: "Monotonic Functions" },
-              { no: "3.3.2", ad: "Increasing and Decreasing Functions" },
-              { no: "3.3.3", ad: "First Derivative Test" }
+            { no: "4.3", ad: "Monotonic Functions and the First Derivative Test", dersler: [
+              { no: "4.3.1", ad: "Monotonic Functions" },
+              { no: "4.3.2", ad: "Increasing and Decreasing Functions" },
+              { no: "4.3.3", ad: "First Derivative Test" }
             ] },
-            { no: "3.4", ad: "Concavity and Curve Sketching", dersler: [
-              { no: "3.4.1", ad: "Concavity" },
-              { no: "3.4.2", ad: "Points of Inflection" },
-              { no: "3.4.3", ad: "Second Derivative Test" },
-              { no: "3.4.4", ad: "Curve Sketching: Polynomials" },
-              { no: "3.4.5", ad: "Curve Sketching: Rational Functions" },
-              { no: "3.4.6", ad: "Curve Sketching: Other Functions" }
+            { no: "4.4", ad: "Concavity and Curve Sketching", dersler: [
+              { no: "4.4.1", ad: "Concavity" },
+              { no: "4.4.2", ad: "Points of Inflection" },
+              { no: "4.4.3", ad: "Second Derivative Test" },
+              { no: "4.4.4", ad: "Curve Sketching: Polynomials" },
+              { no: "4.4.5", ad: "Curve Sketching: Rational Functions" },
+              { no: "4.4.6", ad: "Curve Sketching: Other Functions" }
             ] },
-            { no: "3.5", ad: "Indeterminate Forms and L'Hôpital's Rule", dersler: [
-              { no: "3.5.1", ad: "L'Hôpital's Rule: The Form 0/0" },
-              { no: "3.5.2", ad: "The Form ∞/∞" },
-              { no: "3.5.3", ad: "The Forms 0 · ∞ and ∞ − ∞" },
-              { no: "3.5.4", ad: "Indeterminate Powers" }
+            { no: "4.5", ad: "Indeterminate Forms and L'Hôpital's Rule", dersler: [
+              { no: "4.5.1", ad: "L'Hôpital's Rule: The Form 0/0" },
+              { no: "4.5.2", ad: "The Form ∞/∞" },
+              { no: "4.5.3", ad: "The Forms 0 · ∞ and ∞ − ∞" },
+              { no: "4.5.4", ad: "Indeterminate Powers" }
+            ] },
+            { no: "4.6", ad: "Applied Optimization", dersler: [
+              { no: "4.6.1", ad: "Optimization Strategy" },
+              { no: "4.6.2", ad: "Fences and Rectangles" },
+              { no: "4.6.3", ad: "Inscribed Shapes" },
+              { no: "4.6.4", ad: "Boxes and Cans" },
+              { no: "4.6.5", ad: "Distance and Slope" },
+              { no: "4.6.6", ad: "Physical Applications" },
+              { no: "4.6.7", ad: "Business Applications" }
+            ] },
+            { no: "4.7", ad: "Newton's Method", dersler: [
+              { no: "4.7.1", ad: "Newton's Method" },
+              { no: "4.7.2", ad: "When Newton's Method Fails" }
+            ] },
+            { no: "4.8", ad: "Antiderivatives", dersler: [
+              { no: "4.8.1", ad: "What Is an Antiderivative?" },
+              { no: "4.8.2", ad: "Antiderivative Rules" },
+              { no: "4.8.3", ad: "Indefinite Integrals" },
+              { no: "4.8.4", ad: "Initial Value Problems" }
             ] }
           ]
         },
