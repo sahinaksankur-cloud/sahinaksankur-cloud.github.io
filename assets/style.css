@@ -2079,15 +2079,27 @@ body[data-kitle="dil"] .kitle-kart[aria-pressed="false"] { opacity: 0.8; }
   .kart-oynat { width: 38px; height: 28px; font-size: 0.85rem; }
 }
 
-/* Tanıtım videosu düğmesi ve penceresi (10.12.2026, ana-kitle.js) */
-.kitle-ust { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; margin: 0 0 14px; }
-.kitle-ust h2 { margin: 0; }
-.tanitim-btn {
-  font: inherit; font-size: 0.92rem; font-weight: 600; cursor: pointer; white-space: nowrap;
-  color: var(--accent); background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 7px 16px;
-  box-shadow: var(--shadow); transition: transform .15s, border-color .15s;
+/* Tanıtım videoları (10.12.2026, app.js): büyük düğme (ana sayfada arama kutusunun altında, Dersler'de başlığın altında) + pencere */
+.tanitim-buyuk {
+  display: flex; align-items: center; gap: 16px; width: 100%; max-width: 520px; margin-top: 14px; padding: 14px 20px 14px 14px;
+  font: inherit; text-align: left; cursor: pointer; color: #fff; border: 0; border-radius: 18px;
+  background: linear-gradient(135deg, #1f4e8c 0%, #2f6fbf 55%, #e0632b 130%); box-shadow: 0 6px 20px rgba(31, 78, 140, .35);
+  transition: transform .15s, box-shadow .15s;
 }
-.tanitim-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+.tanitim-buyuk[hidden] { display: none; }
+.tanitim-buyuk:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(31, 78, 140, .45); }
+.tanitim-oynat {
+  flex: none; display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%;
+  background: #fff; color: #e62117; font-size: 1.5rem; padding-left: 4px; box-shadow: 0 2px 8px rgba(0,0,0,.2);
+}
+.tanitim-yazi { display: flex; flex-direction: column; gap: 3px; }
+.tanitim-yazi strong { font-size: 1.3rem; line-height: 1.2; }
+.tanitim-yazi small { font-size: 0.95rem; opacity: .9; }
+.hero .tanitim-buyuk { margin-top: 18px; }
+@media (prefers-reduced-motion: no-preference) {
+  .tanitim-oynat { animation: tanitim-nabiz 2.4s ease-in-out infinite; }
+  @keyframes tanitim-nabiz { 0%, 100% { box-shadow: 0 0 0 0 rgba(255,255,255,.55); } 50% { box-shadow: 0 0 0 10px rgba(255,255,255,0); } }
+}
 .tanitim-perde { position: fixed; inset: 0; z-index: 1000; background: rgba(8, 10, 16, .78); display: flex; align-items: center; justify-content: center; padding: 16px; }
 .tanitim-kutu { position: relative; width: min(960px, 100%); }
 .tanitim-video { position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #000; box-shadow: 0 10px 40px rgba(0,0,0,.5); }
@@ -2097,4 +2109,4 @@ body[data-kitle="dil"] .kitle-kart[aria-pressed="false"] { opacity: 0.8; }
   font-size: 1.1rem; color: #fff; background: rgba(255,255,255,.18);
 }
 .tanitim-kapat:hover { background: rgba(255,255,255,.3); }
-@media (max-width: 560px) { .tanitim-btn { font-size: 0.85rem; padding: 6px 13px; } }
+@media (max-width: 560px) { .tanitim-yazi strong { font-size: 1.15rem; } .tanitim-oynat { width: 50px; height: 50px; } }

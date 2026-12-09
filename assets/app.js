@@ -701,3 +701,41 @@
     if (document.getElementById("course")) renderCourse();
   });
 })();
+
+// 🎥 Tanıtım videoları (10.12.2026 kullanıcı): [data-tanitim="<YouTube kimliği>"] düğmesi videoyu sayfada pencerede açar.
+// YouTube ancak dokununca yüklenir (youtube-nocookie). data-acilis="<ISO tarih>" varsa düğme o andan önce gizli kalır
+// (YouTube'da planlanmış video). data-olay → GoatCounter "olay/tanitim/<olay>".
+(function () {
+  var dugmeler = document.querySelectorAll("[data-tanitim]");
+  if (!dugmeler.length) return;
+  var perde, son;
+  function kapat() { if (perde) { perde.remove(); perde = null; document.removeEventListener("keydown", tus); if (son) son.focus(); } }
+  function tus(e) { if (e.key === "Escape") kapat(); }
+  function ac(btn) {
+    if (perde) return;
+    son = btn;
+    perde = document.createElement("div");
+    perde.className = "tanitim-perde";
+    perde.setAttribute("role", "dialog"); perde.setAttribute("aria-modal", "true");
+    var baslik = (btn.querySelector("strong") || btn).textContent;
+    perde.setAttribute("aria-label", baslik);
+    perde.innerHTML = '<div class="tanitim-kutu"><button type="button" class="tanitim-kapat" aria-label="Kapat">✕</button>' +
+      '<div class="tanitim-video"><iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(btn.getAttribute("data-tanitim")) +
+      '?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div></div>';
+    perde.querySelector("iframe").title = baslik;
+    perde.addEventListener("click", function (e) { if (e.target === perde || e.target.classList.contains("tanitim-kapat")) kapat(); });
+    document.body.appendChild(perde);
+    document.addEventListener("keydown", tus);
+    perde.querySelector(".tanitim-kapat").focus();
+    if (window.KK_SAY) window.KK_SAY("olay/tanitim/" + (btn.getAttribute("data-olay") || "izle"), "Tanıtım videosu: " + baslik);
+  }
+  Array.prototype.forEach.call(dugmeler, function (btn) {
+    var acilis = btn.getAttribute("data-acilis");
+    if (acilis) {
+      var t = Date.parse(acilis);
+      var goster = function () { btn.hidden = false; };
+      if (Date.now() >= t) goster(); else if (t - Date.now() < 864e5) setTimeout(goster, t - Date.now());
+    }
+    btn.addEventListener("click", function () { ac(btn); });
+  });
+})();
