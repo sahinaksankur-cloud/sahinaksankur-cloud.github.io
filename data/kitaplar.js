@@ -15,7 +15,7 @@ window.KK_KITAPLAR = {
       id: "tyt", ust: "lise", ad: "TYT · Temel Matematik", kisa: "TYT", ikon: "📗",
       kitaplar: [
         {
-          id: "sayilar", ad: "Sayılar", klasor: "lise/sayilar", hizliDosya: "data/yks-sorular.js",
+          id: "sayilar", ad: "Fasikül 1 – Sayılar", klasor: "lise/sayilar", hizliDosya: "data/yks-sorular.js",
           bolumler: [
             { no: "1.1", ad: "Rakamlar", testler: 1, hizliTest: "yks-rakam", dersler: [
               { no: "1.1.1", ad: "Rakamlar" }
@@ -45,7 +45,7 @@ window.KK_KITAPLAR = {
           ]
         },
         {
-          id: "temel-kavramlar", ad: "Temel Kavramlar", klasor: "lise/temel-kavramlar", hizliDosya: "data/yks-tyt-ek.js",
+          id: "temel-kavramlar", ad: "Fasikül 2 – Temel Kavramlar", klasor: "lise/temel-kavramlar", hizliDosya: "data/yks-tyt-ek.js",
           bolumler: [
             { no: "2.1", ad: "Tek ve Çift Sayılar", testler: 1, hizliTest: "yks-tekcift", dersler: [
               { no: "2.1.1", ad: "Tek ve Çift Sayılar" }
@@ -72,7 +72,7 @@ window.KK_KITAPLAR = {
           ]
         }
         ,{
-          id: "bolme-bolunebilme", ad: "Bölme ve Bölünebilme", klasor: "lise/bolme-bolunebilme", hizliDosya: "data/yks-sorular.js",
+          id: "bolme-bolunebilme", ad: "Fasikül 3 – Bölme ve Bölünebilme", klasor: "lise/bolme-bolunebilme", hizliDosya: "data/yks-sorular.js",
           bolumler: [
             { no: "3.1", ad: "Bölme", testler: 1, hizliTest: "yks-bolme", dersler: [
               { no: "3.1.1", ad: "Bölme" }
@@ -83,7 +83,7 @@ window.KK_KITAPLAR = {
           ]
         }
         ,{
-          id: "ebob-ekok", ad: "EBOB – EKOK", klasor: "lise/ebob-ekok", hizliDosya: "data/yks-sorular.js",
+          id: "ebob-ekok", ad: "Fasikül 4 – EBOB – EKOK", klasor: "lise/ebob-ekok", hizliDosya: "data/yks-sorular.js",
           bolumler: [
             { no: "4.1", ad: "EBOB", testler: 1, hizliTest: "yks-ebob", dersler: [
               { no: "4.1.1", ad: "Ortak Bölenler ve EBOB" },
@@ -98,7 +98,7 @@ window.KK_KITAPLAR = {
           ]
         }
         ,{
-          id: "uslu-sayilar", ad: "Üslü Sayılar", klasor: "lise/uslu-sayilar", hizliDosya: "data/yks-sorular.js",
+          id: "uslu-sayilar", ad: "Fasikül 5 – Üslü Sayılar", klasor: "lise/uslu-sayilar", hizliDosya: "data/yks-sorular.js",
           bolumler: [
             { no: "5.1", ad: "Üslü Sayılar ve Kuralları", testler: 1, hizliTest: "yks-uslu", dersler: [
               { no: "5.1.1", ad: "Üs Kavramı" },
@@ -113,7 +113,7 @@ window.KK_KITAPLAR = {
           ]
         }
         ,{
-          id: "koklu-sayilar", ad: "Köklü Sayılar", klasor: "lise/koklu-sayilar", hizliDosya: "data/yks-sorular.js",
+          id: "koklu-sayilar", ad: "Fasikül 6 – Köklü Sayılar", klasor: "lise/koklu-sayilar", hizliDosya: "data/yks-sorular.js",
           bolumler: [
             { no: "6.1", ad: "Kökün Tanımı ve Üslü Sayılarla İlişkisi", testler: 1, hizliTest: "yks-koklu", dersler: [
               { no: "6.1.1", ad: "Karekökün Tanımı" },
@@ -128,7 +128,7 @@ window.KK_KITAPLAR = {
           ]
         }
         ,{
-          id: "birinci-derece", ad: "Birinci Dereceden Denklemler", klasor: "lise/birinci-derece", hizliDosya: "data/yks-sorular.js",
+          id: "birinci-derece", ad: "Fasikül 7 – Birinci Dereceden Denklemler", klasor: "lise/birinci-derece", hizliDosya: "data/yks-sorular.js",
           bolumler: [
             { no: "7.1", ad: "Bir Bilinmeyenli Denklemler", testler: 1, hizliTest: "yks-denklem", dersler: [
               { no: "7.1.1", ad: "Denklem Ne Anlatır?" },
@@ -143,7 +143,7 @@ window.KK_KITAPLAR = {
           ]
         }
         ,{
-          id: "basit-esitsizlikler", ad: "Basit Eşitsizlikler", klasor: "lise/basit-esitsizlikler", hizliDosya: "data/yks-sorular.js",
+          id: "basit-esitsizlikler", ad: "Fasikül 8 – Basit Eşitsizlikler", klasor: "lise/basit-esitsizlikler", hizliDosya: "data/yks-sorular.js",
           bolumler: [
             { no: "8.1", ad: "Eşitsizlik ve Sayı Doğrusu", testler: 1, hizliTest: "yks-esitsizlik", dersler: [
               { no: "8.1.1", ad: "Eşitsizlik Ne Anlatır?" },
@@ -158,7 +158,7 @@ window.KK_KITAPLAR = {
         }
         ,
         {
-          id: "mutlak-deger", ad: "Mutlak Değer", klasor: "lise/mutlak-deger", hizliDosya: "data/yks-sorular.js",
+          id: "mutlak-deger", ad: "Fasikül 9 – Mutlak Değer", klasor: "lise/mutlak-deger", hizliDosya: "data/yks-sorular.js",
           bolumler: [
             { no: "9.1", ad: "Mutlak Değerin Anlamı", testler: 1, hizliTest: "yks-mutlak", dersler: [
               { no: "9.1.1", ad: "Mutlak Değer Nedir?" },
@@ -173,7 +173,7 @@ window.KK_KITAPLAR = {
           ]
         },
         {
-          id: "carpanlara-ayirma", ad: "Çarpanlara Ayırma", klasor: "lise/carpanlara-ayirma", hizliDosya: "data/yks-sorular.js",
+          id: "carpanlara-ayirma", ad: "Fasikül 10 – Çarpanlara Ayırma", klasor: "lise/carpanlara-ayirma", hizliDosya: "data/yks-sorular.js",
           bolumler: [
             { no: "10.1", ad: "Ortak Çarpan ve Özdeşlikler", testler: 1, hizliTest: "yks-carpan", dersler: [
               { no: "10.1.1", ad: "Ortak Çarpan ve Gruplandırma" },
@@ -188,7 +188,7 @@ window.KK_KITAPLAR = {
           ]
         },
         {
-          id: "oran-oranti", ad: "Oran – Orantı", klasor: "lise/oran-oranti", hizliDosya: "data/yks-sorular.js",
+          id: "oran-oranti", ad: "Fasikül 11 – Oran – Orantı", klasor: "lise/oran-oranti", hizliDosya: "data/yks-sorular.js",
           bolumler: [
             { no: "11.1", ad: "Oran ve Orantı", testler: 1, hizliTest: "yks-oran", dersler: [
               { no: "11.1.1", ad: "Oran ve Orantı" },
@@ -202,7 +202,7 @@ window.KK_KITAPLAR = {
           ]
         },
         {
-          id: "problemler", ad: "Problemler", klasor: "lise/problemler", hizliDosya: "data/yks-tyt-ek.js",
+          id: "problemler", ad: "Fasikül 12 – Problemler", klasor: "lise/problemler", hizliDosya: "data/yks-tyt-ek.js",
           bolumler: [
             { no: "12.1", ad: "Denklem Kurma", testler: 1, hizliTest: "yks-denklemkurma", dersler: [
               { no: "12.1.1", ad: "Denklem Kurma" }
@@ -247,7 +247,7 @@ window.KK_KITAPLAR = {
           ]
         },
         {
-          id: "mantik", ad: "Mantık", klasor: "lise/mantik", hizliDosya: "data/yks-tyt-ek.js",
+          id: "mantik", ad: "Fasikül 13 – Mantık", klasor: "lise/mantik", hizliDosya: "data/yks-tyt-ek.js",
           bolumler: [
             { no: "13.1", ad: "Önermeler", testler: 1, hizliTest: "yks-mantik-1", dersler: [
               { no: "13.1.1", ad: "Önerme ve Değili" },
@@ -262,7 +262,7 @@ window.KK_KITAPLAR = {
           ]
         },
         {
-          id: "kumeler", ad: "Kümeler", klasor: "lise/kumeler", hizliDosya: "data/yks-tyt-ek.js",
+          id: "kumeler", ad: "Fasikül 14 – Kümeler", klasor: "lise/kumeler", hizliDosya: "data/yks-tyt-ek.js",
           bolumler: [
             { no: "14.1", ad: "Kümelerde Temel Kavramlar", testler: 1, hizliTest: "yks-kume-1", dersler: [
               { no: "14.1.1", ad: "Küme ve Gösterimi" },
@@ -282,7 +282,7 @@ window.KK_KITAPLAR = {
       id: "ayt", ust: "lise", ad: "AYT · İleri Matematik", kisa: "AYT", ikon: "📘",
       kitaplar: [
         {
-          id: "fonksiyonlar", ad: "Fonksiyonlar", klasor: "lise/fonksiyonlar", hizliDosya: ["data/yks-fonksiyonlar.js", "data/yks-fonksiyon-grafikleri.js"],
+          id: "fonksiyonlar", ad: "Fasikül 1 – Fonksiyonlar", klasor: "lise/fonksiyonlar", hizliDosya: ["data/yks-fonksiyonlar.js", "data/yks-fonksiyon-grafikleri.js"],
           bolumler: [
             { no: "1.1", ad: "Fonksiyonlara Giriş", testler: 2, hizliTest: "yks-fonk-1", dersler: [
               { no: "1.1.1", ad: "Fonksiyon Kavramı ve Tanımı" },
@@ -321,7 +321,7 @@ window.KK_KITAPLAR = {
           ]
         },
         {
-          id: "polinomlar", ad: "Polinomlar", klasor: "lise/polinomlar", hizliDosya: "data/yks-polinomlar.js",
+          id: "polinomlar", ad: "Fasikül 2 – Polinomlar", klasor: "lise/polinomlar", hizliDosya: "data/yks-polinomlar.js",
           bolumler: [
             { no: "2.1", ad: "Polinom Kavramı", testler: 2, hizliTest: "yks-polinom-1", dersler: [
               { no: "2.1.1", ad: "Polinom Nedir?" },
@@ -353,7 +353,7 @@ window.KK_KITAPLAR = {
           ]
         },
         {
-          id: "ikinci-derece", ad: "İkinci Dereceden Denklemler", klasor: "lise/ikinci-derece", hizliDosya: "data/yks-ikinci-derece.js",
+          id: "ikinci-derece", ad: "Fasikül 3 – İkinci Dereceden Denklemler", klasor: "lise/ikinci-derece", hizliDosya: "data/yks-ikinci-derece.js",
           bolumler: [
             { no: "3.1", ad: "Denklem Nedir?", testler: 2, hizliTest: "yks-ikinci-1", dersler: [
               { no: "3.1.1", ad: "Denklem, Özdeşlik ve Fonksiyon" },
@@ -379,7 +379,7 @@ window.KK_KITAPLAR = {
           ]
         },
         {
-          id: "parabol", ad: "Parabol", klasor: "lise/parabol", hizliDosya: "data/yks-parabol.js",
+          id: "parabol", ad: "Fasikül 4 – Parabol", klasor: "lise/parabol", hizliDosya: "data/yks-parabol.js",
           bolumler: [
             { no: "4.1", ad: "Parabol Nedir?", testler: 2, hizliTest: "yks-parabol-1", dersler: [
               { no: "4.1.1", ad: "y = ax² Grafikleri" },
@@ -402,7 +402,7 @@ window.KK_KITAPLAR = {
           ]
         },
         {
-          id: "esitsizlikler", ad: "Eşitsizlikler", klasor: "lise/esitsizlikler", hizliDosya: "data/yks-esitsizlikler.js",
+          id: "esitsizlikler", ad: "Fasikül 5 – Eşitsizlikler", klasor: "lise/esitsizlikler", hizliDosya: "data/yks-esitsizlikler.js",
           bolumler: [
             { no: "5.1", ad: "İşaret Tablosu", testler: 1, hizliTest: "yks-esit-1", dersler: [
               { no: "5.1.1", ad: "Hatırlayalım ve Tek Çarpan" },
@@ -427,7 +427,7 @@ window.KK_KITAPLAR = {
           ]
         },
         {
-          id: "trigonometri", ad: "Trigonometri", klasor: "lise/trigonometri", hizliDosya: "data/yks-trigonometri.js",
+          id: "trigonometri", ad: "Fasikül 6 – Trigonometri", klasor: "lise/trigonometri", hizliDosya: "data/yks-trigonometri.js",
           bolumler: [
             { no: "6.1", ad: "Açı ve Birim Çember", testler: 1, hizliTest: "yks-trig-1", dersler: [
               { no: "6.1.1", ad: "Açı Ölçü Birimleri ve Yönlü Açı" },
@@ -478,7 +478,7 @@ window.KK_KITAPLAR = {
           ]
         },
         {
-          id: "logaritma", ad: "Üstel ve Logaritmik Fonksiyonlar", klasor: "lise/logaritma",
+          id: "logaritma", ad: "Fasikül 7 – Üstel ve Logaritmik Fonksiyonlar", klasor: "lise/logaritma",
           bolumler: [
             { no: "7.1", ad: "Üstel Fonksiyon", testler: 1, dersler: [
               { no: "7.1.1", ad: "Üstel Fonksiyon" },
@@ -505,7 +505,7 @@ window.KK_KITAPLAR = {
           ]
         },
         {
-          id: "diziler", ad: "Diziler", klasor: "lise/diziler",
+          id: "diziler", ad: "Fasikül 8 – Diziler", klasor: "lise/diziler",
           bolumler: [
             { no: "8.1", ad: "Dizi Kavramı", testler: 1, dersler: [
               { no: "8.1.1", ad: "Dizi Nedir?" },
@@ -526,7 +526,7 @@ window.KK_KITAPLAR = {
           ]
         },
         {
-          id: "sayma-olasilik", ad: "Sayma ve Olasılık", klasor: "lise/sayma-olasilik",
+          id: "sayma-olasilik", ad: "Fasikül 9 – Sayma ve Olasılık", klasor: "lise/sayma-olasilik",
           bolumler: [
             { no: "9.1", ad: "Saymanın Temel İlkesi", testler: 2, dersler: [
               { no: "9.1.1", ad: "Çarpma ve Toplama" },
