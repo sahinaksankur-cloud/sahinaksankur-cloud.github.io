@@ -95,10 +95,11 @@ def oku(yol):
 
 
 def sayfa(baslik, aciklama, yol, govde, kok="", aktif="makaleler", ek_head=""):
-    nav = [("dersler.html", "Dersler", "dersler"), ("kitaplar.html", "Kitaplar", "kitaplar"), ("oyun.html", '<span class="nav-uzun3">Hızlı Test</span><span class="nav-kisa3">Test</span>', "oyun"), ("kampus.html", '<span class="nav-uzun">Kampüsün İçinden</span><span class="nav-kisa">Kampüs</span>', "kampus"), ("makaleler.html", "Makaleler", "makaleler"),
+    nav = [("dersler.html", "Dersler", "dersler"), ("kitaplar.html", "Kitaplar", "kitaplar"), ("oyun.html", '<span class="nav-uzun3">Hızlı Test</span><span class="nav-kisa3">Test</span>', "oyun"), ("kampus.html", '<span class="nav-uzun">Kampüsün İçinden</span><span class="nav-kisa">Kampüs</span>', "kampus"),
            ("iletisim.html", '<span class="nav-uzun2">Birebir Ders</span><span class="nav-kisa2">Birebir</span>', "iletisim")]
+    AKTIF = ' class="active"'
     linkler = "\n        ".join(
-        f'<a href="{kok}{h}"{" class=\"active\"" if k == aktif else ""}>{ad}</a>' for h, ad, k in nav)
+        f'<a href="{kok}{h}"{AKTIF if k == aktif else ""}>{ad}</a>' for h, ad, k in nav)
     return f"""<!doctype html>
 <html lang="tr">
 <head>
@@ -117,7 +118,7 @@ def sayfa(baslik, aciklama, yol, govde, kok="", aktif="makaleler", ek_head=""):
 {ek_head}  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{kok}assets/style.css?v=202612091322">
+  <link rel="stylesheet" href="{kok}assets/style.css?v=202612091338">
 </head>
 <body>
   <header class="topbar">
@@ -126,6 +127,7 @@ def sayfa(baslik, aciklama, yol, govde, kok="", aktif="makaleler", ek_head=""):
       <nav class="nav">
         {linkler}
         <a data-yt href="#" target="_blank" rel="noopener" class="nav-yt">YouTube</a>
+        <a href="{kok}index.html#ara" class="nav-ara" aria-label="Sitede ara" title="Sitede ara">🔍</a>
       </nav>
     </div>
   </header>
@@ -140,9 +142,9 @@ def sayfa(baslik, aciklama, yol, govde, kok="", aktif="makaleler", ek_head=""):
     </div>
   </footer>
 
-  <script src="{kok}assets/config.js?v=202612091322"></script>
-  <script src="{kok}assets/app.js?v=202612091322"></script>
-  <script src="{kok}assets/canli-takvim.js?v=202612091322"></script>
+  <script src="{kok}assets/config.js?v=202612091338"></script>
+  <script src="{kok}assets/app.js?v=202612091338"></script>
+  <script src="{kok}assets/canli-takvim.js?v=202612091338"></script>
   <!-- Ziyaretçi sayımı: GoatCounter (çerezsiz, kişisel veri yok; yerelde saymaz) -->
   <script data-goatcounter="https://kuzeykampus.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>

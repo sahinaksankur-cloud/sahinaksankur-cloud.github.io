@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=202612091322">
+  <link rel="stylesheet" href="assets/style.css?v=202612091338">
 </head>
 <body>
   <header class="topbar">
@@ -22,9 +22,9 @@
         <a href="kitaplar.html">Kitaplar</a>
         <a href="oyun.html"><span class="nav-uzun3">Hızlı Test</span><span class="nav-kisa3">Test</span></a>
         <a href="kampus.html"><span class="nav-uzun">Kampüsün İçinden</span><span class="nav-kisa">Kampüs</span></a>
-        <a href="makaleler.html">Makaleler</a>
         <a href="iletisim.html"><span class="nav-uzun2">Birebir Ders</span><span class="nav-kisa2">Birebir</span></a>
         <a data-yt href="#" target="_blank" rel="noopener" class="nav-yt">YouTube</a>
+        <a href="index.html#ara" class="nav-ara" aria-label="Sitede ara" title="Sitede ara">🔍</a>
       </nav>
     </div>
   </header>
@@ -34,6 +34,10 @@
       <div class="karsilama-metin">
         <h1 data-karsilama-baslik>Matematiği ezberlemeden,<br>anlayarak öğren.</h1>
         <p data-karsilama-metin>Lisede okuyan, sınava hazırlanan ve üniversitede okuyan öğrenciler için matematik: konu anlatımları, kitaplar, testler ve her gün canlı yarışmalar. Ücretsiz, kayıt yok.</p>
+        <form class="ara" id="ara" role="search" action="#" autocomplete="off">
+          <label class="ara-kutu"><span aria-hidden="true">🔍</span><input type="search" data-ara-giris placeholder="Ne arıyorsun? (türev, EKOK, limit…)" aria-label="Sitede ara" enterkeyhint="search"></label>
+          <div class="ara-sonuc" data-ara-sonuc role="listbox" hidden></div>
+        </form>
       </div>
       <div class="karsilama-foto foto-yer foto-var" data-foto="karsilama" aria-hidden="true"><span>📚✏️🎓</span><span class="dil-sahne" aria-hidden="true">
           <span class="dil-selam" style="--i:0" lang="en">Hello</span>
@@ -44,27 +48,6 @@
           <span class="dil-bayraklar"><i style="--i:0">🇬🇧</i><i style="--i:1">🇩🇪</i><i style="--i:2">🇫🇷</i><i style="--i:3">🇯🇵</i><i style="--i:4">🇷🇺</i></span>
         </span></div>
     </section>
-
-    <a class="oyun-sahne" href="bulmaca.html" data-oyun-sahne>
-      <div class="oyun-sahne-yazi">
-        <span class="oyun-sahne-etiket">YENİ</span>
-        <strong>🧩 Bulmacalar: Oyna, düşün, öğren</strong>
-        <span class="oyun-sahne-alt">13 bulmaca: 🔢 Sudoku · 🐧 Kuzey'in Sudokusu · 🔢 EKOK–EBOB · 🧱 Tuğla · 💧 Havuz · ⚖️ Terazi · ⚙️ Fonksiyon Makinesi … 📅 Günün Bulmacası · ⚔️ Matematik Macerası · 🐍 Sayı Yılanı · 🧱 Kesir Kulesi · 🐛 Obur · 🚙 Matematik Rallisi · 🏖️ Kumsal Yarışı · 🐧 Kuzey'in Macerası · ⛏️ Kuzey'in Madenleri; kayıt yok.</span>
-        <span class="oyun-sahne-btn">Hemen oyna →</span>
-      </div>
-      <div class="oyun-sahne-resim" aria-hidden="true">
-        <div class="os-kafes">
-          <i style="--g:0">4</i><i style="--g:1">6</i><i style="--g:2">3</i><b>EKOK<br>12</b>
-          <i style="--g:3">8</i><i style="--g:4">2</i><i style="--g:5">9</i><b>EKOK<br>72</b>
-          <b>EBOB<br>4</b><b>EBOB<br>2</b><b>EBOB<br>3</b><span></span>
-        </div>
-        <div class="os-duvar">
-          <i style="--g:0"></i><i style="--g:1" class="m"></i><i style="--g:2"></i><i style="--g:3" class="m"></i>
-          <i style="--g:4"></i><i style="--g:5" class="m"></i><i style="--g:6"></i><i style="--g:7" class="m"></i>
-          <i style="--g:8"></i><i style="--g:9" class="m"></i><i style="--g:10"></i><i style="--g:11" class="m"></i>
-        </div>
-      </div>
-    </a>
 
     <section class="kitle-sec" data-kitle-sec aria-label="Sana özel sayfa">
       <h2 data-kitle-soru>Sen hangisisin?</h2>
@@ -100,47 +83,75 @@
       <div class="senin-baglar" data-senin-baglar></div>
     </section>
 
+    <section class="ana-dort" aria-label="Sitede neler var">
+      <div class="ana-bolumler">
+        <section class="ana-kart">
+          <a class="ana-kart-resim kart-kitap" href="kitaplar.html" aria-hidden="true" tabindex="-1">
+            <img src="assets/foto/kitap-tyt.jpg" alt="" loading="lazy"><img src="assets/foto/kitap-ayt.jpg" alt="" loading="lazy"><img src="assets/foto/kitap-calc.jpg" alt="" loading="lazy">
+          </a>
+          <h2><a href="kitaplar.html">📘 Kitaplar</a></h2>
+          <p>Ders ders konu anlatımı, çözümlü örnekler ve tarama testleri. Sitede ücretsiz okunur.</p>
+          <div class="ana-baglar"><a href="kitaplar.html#tyt">📗 TYT</a><a href="kitaplar.html#ayt">📘 AYT</a><a href="kitaplar.html#universite">🎓 Calculus</a></div>
+        </section>
+        <section class="ana-kart">
+          <a class="ana-kart-resim kart-video" href="dersler.html" aria-hidden="true" tabindex="-1">
+            <img src="https://i.ytimg.com/vi/bIExBypymfg/mqdefault.jpg" alt="" loading="lazy"><span class="kart-oynat">▶</span>
+          </a>
+          <h2><a href="dersler.html">📚 Dersler</a></h2>
+          <p>Konu anlatım videoları sırayla, her dersin PDF notu yanında.</p>
+          <div class="ana-baglar" id="ana-dersler"><a href="ders.html?liste=calc1">Calculus 1</a><a href="ders.html?liste=calc2">Calculus 2</a></div>
+        </section>
+        <section class="ana-kart">
+          <a class="ana-kart-resim kart-test" href="oyun.html" aria-hidden="true" tabindex="-1">
+            <span class="kt-soru">EBOB(12, 18) = ?</span>
+            <span class="kt-siklar"><i>3</i><i class="dogru">6 ✓</i><i>36</i></span>
+            <span class="kt-alt">⚡ 5 soru · puanın birikir</span>
+          </a>
+          <h2><a href="oyun.html">⚡ Hızlı Test</a></h2>
+          <p>Kısa, tek adımlı sorularla kendini dene. Önce görmediğin ve çözemediğin sorular gelir. Kayıt yok.</p>
+          <div class="ana-baglar"><a href="oyun.html#yks">📝 YKS</a><a href="oyun.html">🎓 Calculus</a><a href="oyun.html#ingilizce">🌍 Diller</a></div>
+        </section>
+        <section class="ana-kart">
+          <a class="ana-kart-resim kart-yt" data-yt href="#" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
+            <img data-son-video src="https://i.ytimg.com/vi/I_gSzBEIgRI/mqdefault.jpg" alt="" loading="lazy"><span class="kart-oynat yt">▶</span>
+          </a>
+          <h2><a data-yt href="#" target="_blank" rel="noopener">▶️ YouTube kanalımız</a></h2>
+          <p>Kuzey Kampüs kanalı: abone ol, yeni videoları kaçırma.</p>
+          <div class="ana-baglar"><a data-yt href="#" target="_blank" rel="noopener">@kuzeykampus</a></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="bugun" aria-label="Bugün">
+      <h2>Bugün</h2>
+      <a class="canli-serit" href="canli.html" data-canli-serit hidden></a>
+      <a class="kamp-serit" href="kamp.html" data-kamp-serit hidden></a>
+    </section>
+
+    <a class="oyun-sahne" href="bulmaca.html" data-oyun-sahne>
+      <div class="oyun-sahne-yazi">
+        <span class="oyun-sahne-etiket">YENİ</span>
+        <strong>🧩 Bulmacalar: Oyna, düşün, öğren</strong>
+        <span class="oyun-sahne-alt">13 bulmaca: 🔢 Sudoku · 🐧 Kuzey'in Sudokusu · 🔢 EKOK–EBOB · 🧱 Tuğla · 💧 Havuz · ⚖️ Terazi · ⚙️ Fonksiyon Makinesi … 📅 Günün Bulmacası · ⚔️ Matematik Macerası · 🐍 Sayı Yılanı · 🧱 Kesir Kulesi · 🐛 Obur · 🚙 Matematik Rallisi · 🏖️ Kumsal Yarışı · 🐧 Kuzey'in Macerası · ⛏️ Kuzey'in Madenleri; kayıt yok.</span>
+        <span class="oyun-sahne-btn">Hemen oyna →</span>
+      </div>
+      <div class="oyun-sahne-resim" aria-hidden="true">
+        <div class="os-kafes">
+          <i style="--g:0">4</i><i style="--g:1">6</i><i style="--g:2">3</i><b>EKOK<br>12</b>
+          <i style="--g:3">8</i><i style="--g:4">2</i><i style="--g:5">9</i><b>EKOK<br>72</b>
+          <b>EBOB<br>4</b><b>EBOB<br>2</b><b>EBOB<br>3</b><span></span>
+        </div>
+        <div class="os-duvar">
+          <i style="--g:0"></i><i style="--g:1" class="m"></i><i style="--g:2"></i><i style="--g:3" class="m"></i>
+          <i style="--g:4"></i><i style="--g:5" class="m"></i><i style="--g:6"></i><i style="--g:7" class="m"></i>
+          <i style="--g:8"></i><i style="--g:9" class="m"></i><i style="--g:10"></i><i style="--g:11" class="m"></i>
+        </div>
+      </div>
+    </a>
+
     <div class="davet-serit">
       <span>🌱 Yeni açıldık! Beğendiysen sınıf arkadaşlarınla paylaş.</span>
       <button type="button" class="davet-paylas" data-paylas="https://kuzeykampuscalculus.com/" data-paylas-metin="Kuzey Kampüs: matematiği ezberlemeden, anlayarak öğren. Dersler, testler ve her gün canlı yarışma.">📤 Paylaş</button>
-    </div>
-
-    <a class="canli-serit" href="canli.html" data-canli-serit hidden></a>
-    <a class="kamp-serit" href="kamp.html" data-kamp-serit hidden></a>
-
-    <div class="ana-bolumler">
-      <section class="ana-bolum" data-icin="uni sinav lise" style="--renk:#1f4e8c">
-        <h2>📚 Dersler</h2>
-        <p>Konu anlatım videoları, çözümlü çalışma soruları ve her dersin PDF notu: Calculus 1–2 ve lise matematiği. Videolar sırayla, notlar yanında.</p>
-        <div class="ana-baglar" id="ana-dersler">
-          <a href="ders.html?liste=calc1">Calculus 1</a><a href="ders.html?liste=calc2">Calculus 2</a><a href="ders.html?liste=calc1-soru">Çalışma Soruları</a>
-        </div>
-        <a class="btn primary" href="dersler.html">Derslere git →</a>
-      </section>
-      <section class="ana-bolum" data-icin="lise sinav uni" style="--renk:#2c3e73">
-        <h2>📘 Kitaplar</h2>
-        <p>Ders ders konu anlatımı, çözümlü örnekler, çalışma soruları ve tarama testleri; her dersin yanında Hızlı Test. Sitede ücretsiz okunur.</p>
-        <div class="ana-baglar"><a href="kitaplar.html#tyt">📗 TYT</a><a href="kitaplar.html#ayt">📘 AYT</a><a href="kitaplar.html#universite">🎓 Üniversite (Calculus)</a></div>
-        <a class="btn primary" href="kitaplar.html">Kitaplara git →</a>
-      </section>
-      <section class="ana-bolum" data-icin="uni" style="--renk:#7a4fb5">
-        <h2>🏛 Kampüsün İçinden</h2>
-        <p>Okuluna özel vize–final hazırlığı ve kampüsten paylaşımlar. Bu bölümü öğrencilerle birlikte büyütüyoruz.</p>
-        <div class="ana-baglar"><a href="kampus.html">ODTÜ</a><a href="kampus.html">Boğaziçi</a><a href="kampus.html">İTÜ</a></div>
-        <a class="btn primary" href="kampus.html">Kampüse gir →</a>
-      </section>
-      <section class="ana-bolum" data-icin="lise sinav uni dil" style="--renk:#2e7d5b">
-        <h2>⚡ Hızlı Test</h2>
-        <p>Kısa, tek adımlı sorularla kendini test et: Calculus, YKS ve kitaplardaki dersler. Önce görmediğin ve çözemediğin sorular gelir; puanın kitap çalışırken de birikir. Kayıt yok.</p>
-        <div class="ana-baglar"><a href="oyun.html">🧭 Calculus'a Hazır mısın?</a><a href="oyun.html">📝 Sınava Hazır mısın?</a><a href="oyun.html">🎯 Konu Turları</a><a href="oyun.html#dy-tum">✅ Doğru / Yanlış</a></div>
-        <a class="btn primary" href="oyun.html">Hızlı Test'e başla →</a>
-      </section>
-      <section class="ana-bolum" data-icin="" style="--renk:#c96a10">
-        <h2>✍️ Makaleler</h2>
-        <p>Matematik ve bilim tarihinden yola çıkarak düşünmenin kendisi üzerine yazılar: Düşünen İnsan, Eğitimde Ezber Paradoksu.</p>
-        <p class="ana-son">Son yazı: <a href="makaleler/dusunen-insan-13.html">Yanılabilir Olmak: Bilimin En Büyük Gücü</a></p>
-        <a class="btn primary" href="makaleler.html">Okumaya başla →</a>
-      </section>
     </div>
 
     <p class="ipucu" data-ipucu hidden></p>
@@ -168,11 +179,12 @@
     </div>
   </footer>
 
-  <script src="assets/config.js?v=202612091322"></script>
-  <script src="assets/app.js?v=202612091322"></script>
-  <script src="assets/canli-takvim.js?v=202612091322"></script>
-  <script src="assets/ana-kitle.js?v=202612091322"></script>
-  <script src="assets/kamp-takvim.js?v=202612091322"></script>
+  <script src="assets/config.js?v=202612091338"></script>
+  <script src="assets/app.js?v=202612091338"></script>
+  <script src="assets/canli-takvim.js?v=202612091338"></script>
+  <script src="assets/ana-kitle.js?v=202612091338"></script>
+  <script src="assets/ara.js?v=202612091338"></script>
+  <script src="assets/kamp-takvim.js?v=202612091338"></script>
   <!-- Ziyaretçi sayımı: GoatCounter (çerezsiz, kişisel veri yok; yerelde saymaz) -->
   <script data-goatcounter="https://kuzeykampus.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
