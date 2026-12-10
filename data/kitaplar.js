@@ -986,6 +986,32 @@ window.KK_KITAPLAR = {
               { no: "16.8.3", ad: "Gauss's Law and a Unified Theory" }
             ] }
           ]
+        },
+        {
+          id: "calculus-17", ad: "Chapter 17 – Second-Order Differential Equations", klasor: "universite/calculus-17",
+          bolumler: [
+            { no: "17.1", ad: "Second-Order Linear Equations", dersler: [
+              { no: "17.1.1", ad: "Linear Equations and Their Solutions" },
+              { no: "17.1.2", ad: "The Characteristic Equation" },
+              { no: "17.1.3", ad: "Complex Roots" }
+            ] },
+            { no: "17.2", ad: "Nonhomogeneous Linear Equations", dersler: [
+              { no: "17.2.1", ad: "Undetermined Coefficients" },
+              { no: "17.2.2", ad: "When the Guess Fails" },
+              { no: "17.2.3", ad: "Variation of Parameters" }
+            ] },
+            { no: "17.3", ad: "Applications", dersler: [
+              { no: "17.3.1", ad: "Vibrating Springs" },
+              { no: "17.3.2", ad: "Damped and Forced Vibrations" },
+              { no: "17.3.3", ad: "Electric Circuits" }
+            ] },
+            { no: "17.4", ad: "Euler Equations", dersler: [
+              { no: "17.4.1", ad: "Euler Equations" }
+            ] },
+            { no: "17.5", ad: "Power-Series Solutions", dersler: [
+              { no: "17.5.1", ad: "Power-Series Solutions" }
+            ] }
+          ]
         }
       ]
     }
