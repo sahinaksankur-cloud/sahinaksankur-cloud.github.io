@@ -900,6 +900,48 @@ window.KK_KITAPLAR = {
               { no: "14.10.1", ad: "Constrained Variables" }
             ] }
           ]
+        },
+        {
+          id: "calculus-15", ad: "Chapter 15 – Multiple Integrals", klasor: "universite/calculus-15",
+          bolumler: [
+            { no: "15.1", ad: "Double and Iterated Integrals over Rectangles", dersler: [
+              { no: "15.1.1", ad: "Double Integrals as Volumes" },
+              { no: "15.1.2", ad: "Fubini's Theorem" }
+            ] },
+            { no: "15.2", ad: "Double Integrals over General Regions", dersler: [
+              { no: "15.2.1", ad: "Volumes over General Regions" },
+              { no: "15.2.2", ad: "Finding Limits of Integration" },
+              { no: "15.2.3", ad: "Reversing the Order" }
+            ] },
+            { no: "15.3", ad: "Area by Double Integration", dersler: [
+              { no: "15.3.1", ad: "Area of a Plane Region" },
+              { no: "15.3.2", ad: "Average Value" }
+            ] },
+            { no: "15.4", ad: "Double Integrals in Polar Form", dersler: [
+              { no: "15.4.1", ad: "Polar Double Integrals" },
+              { no: "15.4.2", ad: "From Cartesian to Polar" }
+            ] },
+            { no: "15.5", ad: "Triple Integrals in Rectangular Coordinates", dersler: [
+              { no: "15.5.1", ad: "Triple Integrals and Volume" },
+              { no: "15.5.2", ad: "Finding Limits in Space" },
+              { no: "15.5.3", ad: "Average Value in Space" }
+            ] },
+            { no: "15.6", ad: "Applications", dersler: [
+              { no: "15.6.1", ad: "Mass and Center of Mass" },
+              { no: "15.6.2", ad: "Moments of Inertia" },
+              { no: "15.6.3", ad: "Probability and Expected Value" }
+            ] },
+            { no: "15.7", ad: "Triple Integrals in Cylindrical and Spherical Coordinates", dersler: [
+              { no: "15.7.1", ad: "Cylindrical Coordinates" },
+              { no: "15.7.2", ad: "Spherical Coordinates" },
+              { no: "15.7.3", ad: "Integrating in Spherical Coordinates" }
+            ] },
+            { no: "15.8", ad: "Substitutions in Multiple Integrals", dersler: [
+              { no: "15.8.1", ad: "The Jacobian" },
+              { no: "15.8.2", ad: "Substitutions in Double Integrals" },
+              { no: "15.8.3", ad: "Substitutions in Triple Integrals" }
+            ] }
+          ]
         }
       ]
     }
