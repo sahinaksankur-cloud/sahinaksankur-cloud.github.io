@@ -2163,3 +2163,24 @@ body[data-kitle="dil"] .kitle-kart[aria-pressed="false"] { opacity: 0.8; }
   .ana-bag-yazi small { font-size: 0.82rem; }
 }
 @media (prefers-reduced-motion: reduce) { .ana-bag, .ana-bag-ok { transition: none; } .ana-bag:hover { transform: none; } }
+
+/* ===== Ana sayfa üst şerit: arama + tanıtım (11.12.2026 kullanıcı: büyük başlık ve fotoğraf kalktı, ikisi yan yana ince şerit) ===== */
+.gorunmez { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.ust-serit { display: flex; align-items: center; gap: 12px; padding: 18px 0 20px; }
+.ust-serit .ara { flex: 1 1 auto; margin: 0; max-width: none; }
+.ust-serit .ara-kutu input { padding: 10px 0; }
+.tanitim-ince { flex: none; display: inline-flex; align-items: center; gap: 10px; padding: 6px 18px 6px 6px; font: inherit; font-weight: 700; font-size: 0.95rem; color: #fff; cursor: pointer; border: 0; border-radius: 999px; background: linear-gradient(135deg, #1f4e8c 0%, #2f6fbf 60%, #e0632b 140%); box-shadow: 0 4px 14px rgba(31, 78, 140, .3); transition: transform .15s, box-shadow .15s; white-space: nowrap; }
+.tanitim-ince:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(31, 78, 140, .4); }
+.tanitim-ince:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.tanitim-ince-oynat { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #fff; color: #e62117; font-size: 0.95rem; padding-left: 2px; }
+.tanitim-ince-kisa { display: none; }
+@media (prefers-reduced-motion: no-preference) { .tanitim-ince-oynat { animation: tanitim-nabiz 2.4s ease-in-out infinite; } }
+@media (max-width: 560px) {
+  .ust-serit { gap: 8px; padding: 12px 0 14px; }
+  .ust-serit .ara-kutu { padding: 0 10px; }
+  .ust-serit .ara-kutu input { font-size: 0.95rem; }
+  .tanitim-ince { padding-right: 12px; gap: 6px; font-size: 0.85rem; }
+  .tanitim-ince-oynat { width: 30px; height: 30px; }
+  .tanitim-ince-uzun { display: none; }
+  .tanitim-ince-kisa { display: inline; }
+}

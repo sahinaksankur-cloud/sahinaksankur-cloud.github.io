@@ -61,8 +61,9 @@
   var $ = function (s) { return document.querySelector(s); };
   var sec = $("[data-kitle-sec]"), senin = $("[data-senin-icin]");
   var hBaslik = $("[data-karsilama-baslik]"), hMetin = $("[data-karsilama-metin]"), hFoto = $(".karsilama-foto"), soru = $("[data-kitle-soru]");
-  if (!sec || !senin || !hBaslik) return;
-  var ilkBaslik = hBaslik.innerHTML, ilkMetin = hMetin.innerHTML;
+  if (!sec || !senin) return;
+  // 11.12.2026 kullanıcı: büyük başlık ve fotoğraf kalktı; varsa (eski sayfa) yine değişir.
+  var ilkBaslik = hBaslik ? hBaslik.innerHTML : "", ilkMetin = hMetin ? hMetin.innerHTML : "";
 
   function oku() { try { return localStorage.getItem(DEPO) || ""; } catch (e) { return ""; } }
   function yaz(k) { try { if (k) localStorage.setItem(DEPO, k); else localStorage.removeItem(DEPO); } catch (e) {} }
@@ -74,8 +75,8 @@
     var K = KITLE[k];
     document.body.setAttribute("data-kitle", K ? k : "");
     senin.hidden = !K;
-    hBaslik.innerHTML = K ? esc(K.hero) : ilkBaslik;
-    hMetin.innerHTML = K ? esc(K.metin) : ilkMetin;
+    if (hBaslik) hBaslik.innerHTML = K ? esc(K.hero) : ilkBaslik;
+    if (hMetin) hMetin.innerHTML = K ? esc(K.metin) : ilkMetin;
     if (hFoto) hFoto.setAttribute("data-foto", K ? k : "karsilama");
     if (soru) soru.innerHTML = K ? 'Sen hangisisin? <small>Değiştirmek için başka karta dokun.</small>' : "Sen hangisisin?";
     sec.querySelectorAll("[data-kitle]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-kitle") === k ? "true" : "false"); });
