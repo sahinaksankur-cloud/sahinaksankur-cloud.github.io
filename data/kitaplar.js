@@ -848,6 +848,58 @@ window.KK_KITAPLAR = {
               { no: "13.6.2", ad: "Kepler's Laws" }
             ] }
           ]
+        },
+        {
+          id: "calculus-14", ad: "Chapter 14 – Partial Derivatives", klasor: "universite/calculus-14",
+          bolumler: [
+            { no: "14.1", ad: "Functions of Several Variables", dersler: [
+              { no: "14.1.1", ad: "Domain and Range" },
+              { no: "14.1.2", ad: "Graphs and Level Curves" },
+              { no: "14.1.3", ad: "Level Surfaces" }
+            ] },
+            { no: "14.2", ad: "Limits and Continuity in Higher Dimensions", dersler: [
+              { no: "14.2.1", ad: "Limits in Two Variables" },
+              { no: "14.2.2", ad: "The Two-Path Test" },
+              { no: "14.2.3", ad: "Continuity" }
+            ] },
+            { no: "14.3", ad: "Partial Derivatives", dersler: [
+              { no: "14.3.1", ad: "What Is a Partial Derivative?" },
+              { no: "14.3.2", ad: "Calculating Partial Derivatives" },
+              { no: "14.3.3", ad: "Second-Order Partials" },
+              { no: "14.3.4", ad: "Differentiability" }
+            ] },
+            { no: "14.4", ad: "The Chain Rule", dersler: [
+              { no: "14.4.1", ad: "Chain Rule Along a Path" },
+              { no: "14.4.2", ad: "Chain Rule on Surfaces" },
+              { no: "14.4.3", ad: "Implicit Differentiation" }
+            ] },
+            { no: "14.5", ad: "Directional Derivatives and Gradient Vectors", dersler: [
+              { no: "14.5.1", ad: "Directional Derivatives" },
+              { no: "14.5.2", ad: "The Gradient Vector" },
+              { no: "14.5.3", ad: "Gradients and Level Curves" }
+            ] },
+            { no: "14.6", ad: "Tangent Planes and Differentials", dersler: [
+              { no: "14.6.1", ad: "Tangent Planes and Normal Lines" },
+              { no: "14.6.2", ad: "Linearization" },
+              { no: "14.6.3", ad: "Differentials" }
+            ] },
+            { no: "14.7", ad: "Extreme Values and Saddle Points", dersler: [
+              { no: "14.7.1", ad: "Critical Points" },
+              { no: "14.7.2", ad: "The Second Derivative Test" },
+              { no: "14.7.3", ad: "Absolute Extrema" }
+            ] },
+            { no: "14.8", ad: "Lagrange Multipliers", dersler: [
+              { no: "14.8.1", ad: "Constrained Extrema" },
+              { no: "14.8.2", ad: "Lagrange Multipliers" },
+              { no: "14.8.3", ad: "Two Constraints" }
+            ] },
+            { no: "14.9", ad: "Taylor's Formula for Two Variables", dersler: [
+              { no: "14.9.1", ad: "Taylor's Formula" }
+            ] },
+            { no: "14.10", ad: "Partial Derivatives with Constrained Variables", dersler: [
+              { no: "14.10.1", ad: "Constrained Variables" }
+            ] }
+          ]
         }
       ]
     }
