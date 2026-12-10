@@ -942,6 +942,50 @@ window.KK_KITAPLAR = {
               { no: "15.8.3", ad: "Substitutions in Triple Integrals" }
             ] }
           ]
+        },
+        {
+          id: "calculus-16", ad: "Chapter 16 – Integrals and Vector Fields", klasor: "universite/calculus-16",
+          bolumler: [
+            { no: "16.1", ad: "Line Integrals of Scalar Functions", dersler: [
+              { no: "16.1.1", ad: "Line Integrals" },
+              { no: "16.1.2", ad: "Mass and Moments on Curves" }
+            ] },
+            { no: "16.2", ad: "Vector Fields and Line Integrals: Work, Circulation, and Flux", dersler: [
+              { no: "16.2.1", ad: "Vector Fields" },
+              { no: "16.2.2", ad: "Work Along a Curve" },
+              { no: "16.2.3", ad: "Circulation and Flux" }
+            ] },
+            { no: "16.3", ad: "Path Independence, Conservative Fields, and Potential Functions", dersler: [
+              { no: "16.3.1", ad: "Conservative Fields" },
+              { no: "16.3.2", ad: "Finding Potentials" },
+              { no: "16.3.3", ad: "Exact Differential Forms" }
+            ] },
+            { no: "16.4", ad: "Green's Theorem in the Plane", dersler: [
+              { no: "16.4.1", ad: "Circulation Density and Divergence" },
+              { no: "16.4.2", ad: "Green's Theorem" },
+              { no: "16.4.3", ad: "Using Green's Theorem" }
+            ] },
+            { no: "16.5", ad: "Surfaces and Area", dersler: [
+              { no: "16.5.1", ad: "Parametrized Surfaces" },
+              { no: "16.5.2", ad: "Surface Area" },
+              { no: "16.5.3", ad: "Implicit Surfaces" }
+            ] },
+            { no: "16.6", ad: "Surface Integrals", dersler: [
+              { no: "16.6.1", ad: "Surface Integrals" },
+              { no: "16.6.2", ad: "Flux Across a Surface" },
+              { no: "16.6.3", ad: "Mass of Thin Shells" }
+            ] },
+            { no: "16.7", ad: "Stokes' Theorem", dersler: [
+              { no: "16.7.1", ad: "The Curl" },
+              { no: "16.7.2", ad: "Stokes' Theorem" },
+              { no: "16.7.3", ad: "Curl and Conservative Fields" }
+            ] },
+            { no: "16.8", ad: "The Divergence Theorem and a Unified Theory", dersler: [
+              { no: "16.8.1", ad: "Divergence in Space" },
+              { no: "16.8.2", ad: "The Divergence Theorem" },
+              { no: "16.8.3", ad: "Gauss's Law and a Unified Theory" }
+            ] }
+          ]
         }
       ]
     }
