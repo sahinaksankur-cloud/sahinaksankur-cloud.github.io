@@ -777,6 +777,34 @@ window.KK_KITAPLAR = {
           ]
         },
         {
+          id: "calculus-9", ad: "Chapter 9 – First-Order Differential Equations", klasor: "universite/calculus-9",
+          bolumler: [
+            { no: "9.1", ad: "Solutions, Slope Fields, and Euler's Method", dersler: [
+              { no: "9.1.1", ad: "Differential Equations and Their Solutions" },
+              { no: "9.1.2", ad: "Slope Fields" },
+              { no: "9.1.3", ad: "Euler's Method" }
+            ] },
+            { no: "9.2", ad: "First-Order Linear Equations", dersler: [
+              { no: "9.2.1", ad: "The Integrating Factor" },
+              { no: "9.2.2", ad: "RL Circuits" }
+            ] },
+            { no: "9.3", ad: "Applications", dersler: [
+              { no: "9.3.1", ad: "Motion with Resistance" },
+              { no: "9.3.2", ad: "Orthogonal Trajectories" },
+              { no: "9.3.3", ad: "Mixture Problems" }
+            ] },
+            { no: "9.4", ad: "Graphical Solutions of Autonomous Equations", dersler: [
+              { no: "9.4.1", ad: "Equilibria and Phase Lines" },
+              { no: "9.4.2", ad: "Cooling and Falling Bodies" },
+              { no: "9.4.3", ad: "Logistic Population Growth" }
+            ] },
+            { no: "9.5", ad: "Systems of Equations and Phase Planes", dersler: [
+              { no: "9.5.1", ad: "Phase Planes" },
+              { no: "9.5.2", ad: "Competing Species" }
+            ] }
+          ]
+        },
+        {
           id: "calculus-12", ad: "Chapter 12 – Vectors and the Geometry of Space", klasor: "universite/calculus-12",
           bolumler: [
             { no: "12.1", ad: "Three-Dimensional Coordinate Systems", dersler: [
