@@ -813,6 +813,41 @@ window.KK_KITAPLAR = {
               { no: "12.6.3", ad: "Identifying Quadric Surfaces" }
             ] }
           ]
+        },
+        {
+          id: "calculus-13", ad: "Chapter 13 – Vector-Valued Functions and Motion in Space", klasor: "universite/calculus-13",
+          bolumler: [
+            { no: "13.1", ad: "Curves in Space and Their Tangents", dersler: [
+              { no: "13.1.1", ad: "Space Curves" },
+              { no: "13.1.2", ad: "Velocity and Acceleration" },
+              { no: "13.1.3", ad: "Differentiation Rules" }
+            ] },
+            { no: "13.2", ad: "Integrals of Vector Functions; Projectile Motion", dersler: [
+              { no: "13.2.1", ad: "Vector Integrals" },
+              { no: "13.2.2", ad: "Projectile Motion" },
+              { no: "13.2.3", ad: "Height, Flight Time, Range" },
+              { no: "13.2.4", ad: "Wind and Launch Height" }
+            ] },
+            { no: "13.3", ad: "Arc Length in Space", dersler: [
+              { no: "13.3.1", ad: "Arc Length" },
+              { no: "13.3.2", ad: "Unit Tangent Vector" }
+            ] },
+            { no: "13.4", ad: "Curvature and Normal Vectors of a Curve", dersler: [
+              { no: "13.4.1", ad: "Curvature" },
+              { no: "13.4.2", ad: "Unit Normal Vector" },
+              { no: "13.4.3", ad: "Circle of Curvature" }
+            ] },
+            { no: "13.5", ad: "Tangential and Normal Components of Acceleration", dersler: [
+              { no: "13.5.1", ad: "The TNB Frame" },
+              { no: "13.5.2", ad: "Acceleration Components" },
+              { no: "13.5.3", ad: "Torsion" },
+              { no: "13.5.4", ad: "Computing κ and τ" }
+            ] },
+            { no: "13.6", ad: "Velocity and Acceleration in Polar Coordinates", dersler: [
+              { no: "13.6.1", ad: "Polar Motion" },
+              { no: "13.6.2", ad: "Kepler's Laws" }
+            ] }
+          ]
         }
       ]
     }
