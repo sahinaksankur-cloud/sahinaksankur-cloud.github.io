@@ -111,8 +111,8 @@
   setInterval(hatirlat, 1000);
 
   // ---- Şerit: [data-canli-serit] (ana sayfa, Testler) ----
-  var seritler = document.querySelectorAll("[data-canli-serit]");
-  if (!seritler.length) return;
+  var seritler = document.querySelectorAll("[data-canli-serit]"), kisalar = document.querySelectorAll("[data-canli-kisa]");
+  if (!seritler.length && !kisalar.length) return;
   function ciz() {
     var simdi = Date.now(), bugun = gunun(gunAnahtar(simdi));
     var canli = aralik(simdi - GUN, simdi).filter(function (y) { return y.bas <= simdi && simdi < y.bas + tahminiSure(); })[0];
@@ -130,6 +130,14 @@
         '<span class="canli-serit-ic"><strong>Canlı Yarışma</strong>' +
         '<span class="canli-serit-program">Bugün · ' + (bugun.length ? programYazi(bugun) : "Bugün yarışma yok") + "</span></span>" +
         '<span class="canli-serit-durum">' + durum + "</span>";
+    });
+    // Ana sayfa butonunun alt satırı (kısa hâl)
+    var kisa = canli ? "🔴 Şimdi canlı: " + canli.ad + " " + canli.saat + " · Katıl"
+      : sira ? "Sıradaki: " + sira.ad + " " + sira.saat + (sira.gun !== gunAnahtar(simdi) ? " (yarın)" : "") + " · " + saat(sira.bas - simdi) : "";
+    Array.prototype.forEach.call(kisalar, function (el) {
+      if (kisa) el.textContent = kisa;
+      var a = el.closest(".ana-bag");
+      if (a) { a.classList.toggle("simdi", !!canli); a.classList.toggle("yakin", !!yakin); }
     });
   }
   ciz();

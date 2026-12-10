@@ -1,6 +1,6 @@
 // Ana sayfa: kişiye özel karşılama (SITE-MASTER-PLAN 4, kullanıcı 06.12.2026).
 // İlk girişte "Sen hangisisin?" (lise · sınav · üniversite · dil). Seçim cihazda: localStorage "kk-kitle-v1".
-// Seçince: "Senin için" kutuları gelir, o kitlenin bölümleri (data-icin) öne alınır; diğerleri kaybolmaz, aşağıda kalır.
+// Seçince: "Buradan başla" kutuları gelir. (Alttaki bölüm butonlarının sırası ana-liste.js'te, tıklamaya göre.)
 (function () {
   var DEPO = "kk-kitle-v1";
   var KITLE = {
@@ -60,10 +60,8 @@
   };
   var $ = function (s) { return document.querySelector(s); };
   var sec = $("[data-kitle-sec]"), senin = $("[data-senin-icin]");
-  var kutu = $(".ana-bolumler");
   var hBaslik = $("[data-karsilama-baslik]"), hMetin = $("[data-karsilama-metin]"), hFoto = $(".karsilama-foto"), soru = $("[data-kitle-soru]");
-  if (!sec || !senin || !kutu || !hBaslik) return;
-  var ilkSira = Array.prototype.slice.call(kutu.children);
+  if (!sec || !senin || !hBaslik) return;
   var ilkBaslik = hBaslik.innerHTML, ilkMetin = hMetin.innerHTML;
 
   function oku() { try { return localStorage.getItem(DEPO) || ""; } catch (e) { return ""; } }
@@ -81,19 +79,12 @@
     if (hFoto) hFoto.setAttribute("data-foto", K ? k : "karsilama");
     if (soru) soru.innerHTML = K ? 'Sen hangisisin? <small>Değiştirmek için başka karta dokun.</small>' : "Sen hangisisin?";
     sec.querySelectorAll("[data-kitle]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-kitle") === k ? "true" : "false"); });
-    if (!K) {
-      ilkSira.forEach(function (e) { kutu.appendChild(e); });
-      return;
-    }
+    if (!K) return;
     $("[data-senin-baslik]").textContent = K.baslik;
     $("[data-senin-baglar]").innerHTML = K.baglar.map(function (b) {
       return '<a class="senin-bag" href="' + b[3] + '"><span class="senin-ikon">' + b[0] + '</span><span><strong>' + esc(b[1]) +
         '</strong><small>' + esc(b[2]) + "</small></span></a>";
     }).join("");
-    // Bu kitlenin bölümleri öne (ilk sırayı koruyarak), diğerleri arkaya
-    var on = [], arka = [];
-    ilkSira.forEach(function (e) { ((e.getAttribute("data-icin") || "").split(" ").indexOf(k) >= 0 ? on : arka).push(e); });
-    on.concat(arka).forEach(function (e) { kutu.appendChild(e); });
   }
 
   sec.addEventListener("click", function (e) {

@@ -58,8 +58,8 @@
 
   if (CFG.aktif === false) return;
   // ---- Şerit: [data-kamp-serit] (ana sayfa) ----
-  var seritler = document.querySelectorAll("[data-kamp-serit]");
-  if (!seritler.length) return;
+  var seritler = document.querySelectorAll("[data-kamp-serit]"), kisalar = document.querySelectorAll("[data-kamp-kisa]");
+  if (!seritler.length && !kisalar.length) return;
   var saatler = (CFG.liste || []).map(function (k) { return k.bas; }).filter(function (x, i, l) { return l.indexOf(x) === i; }).join(" · ");
   function ciz() {
     var s = Date.now(), d = durum(s), yazi;
@@ -78,6 +78,16 @@
         '<span class="canli-serit-ic"><strong>Ders Çalışma Kampları</strong>' +
         '<span class="canli-serit-program">Birlikte çalış · Her gün ' + saatler + "</span></span>" +
         '<span class="kamp-serit-durum">' + yazi + "</span>";
+    });
+    // Ana sayfa butonunun alt satırı (kısa hâl)
+    var kisa = d.kamp && d.blok
+      ? "Şimdi: " + d.kamp.ad + " · " + (d.blok.tur === "ders" ? d.blok.no + ". ders" : "molada") + " · Katıl"
+      : d.sira ? "Sıradaki: " + d.sira.ad + " " + d.sira.saat + (d.sira.gun !== gunAnahtar(s) ? " (yarın)" : "") + " · " + saat(d.sira.bas - s)
+      : "Birlikte çalış · Her gün " + saatler;
+    Array.prototype.forEach.call(kisalar, function (el) {
+      el.textContent = kisa;
+      var a = el.closest(".ana-bag");
+      if (a) a.classList.toggle("simdi", !!d.kamp);
     });
   }
   ciz();

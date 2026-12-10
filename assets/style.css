@@ -2110,3 +2110,56 @@ body[data-kitle="dil"] .kitle-kart[aria-pressed="false"] { opacity: 0.8; }
 }
 .tanitim-kapat:hover { background: rgba(255,255,255,.3); }
 @media (max-width: 560px) { .tanitim-yazi strong { font-size: 1.15rem; } .tanitim-oynat { width: 50px; height: 50px; } }
+
+/* ===== Ana sayfa: alt alta bölüm butonları (11.12.2026 kullanıcı; sıra ana-liste.js, tıklamaya göre) ===== */
+.ana-liste { display: flex; flex-direction: column; gap: 12px; max-width: 680px; margin: 8px auto 28px; }
+.ana-bag { display: flex; align-items: center; gap: 16px; padding: 14px 18px; border: 1px solid var(--border); border-radius: 18px; background: var(--surface); color: var(--text); box-shadow: var(--shadow); transition: transform .12s ease, border-color .12s ease, box-shadow .12s ease; }
+.ana-bag[hidden] { display: none !important; }
+.ana-bag:hover { text-decoration: none; border-color: var(--accent); transform: translateY(-1px); }
+.ana-bag:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.ana-bag-ikon { flex: 0 0 48px; height: 48px; display: grid; place-items: center; font-size: 1.55rem; border-radius: 14px; background: var(--accent-soft); }
+.ana-bag-yazi { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ana-bag-yazi strong { font-size: 1.1rem; line-height: 1.25; }
+.ana-bag-yazi small { color: var(--muted); font-size: 0.9rem; line-height: 1.35; font-variant-numeric: tabular-nums; }
+.ana-bag-ok { flex: 0 0 auto; font-size: 1.3rem; color: var(--muted); transition: transform .12s ease; }
+.ana-bag:hover .ana-bag-ok { transform: translateX(3px); color: var(--accent); }
+/* Renkli olanlar */
+.ana-bag.ana-canli { border-color: #e7b1ab; }
+.ana-bag.ana-canli .ana-bag-ikon { background: #fdeceb; }
+.ana-bag.ana-canli small { color: #b0392b; font-weight: 600; }
+.ana-bag.ana-canli.yakin { border-color: #e67e22; background: #fff4e5; }
+.ana-bag.ana-canli.simdi { background: #c0392b; border-color: #c0392b; color: #fff; }
+.ana-bag.ana-canli.simdi small, .ana-bag.ana-canli.simdi .ana-bag-ok { color: #fff; }
+.ana-bag.ana-kamp { border-color: #a9d8bd; }
+.ana-bag.ana-kamp .ana-bag-ikon { background: #e4f4ea; }
+.ana-bag.ana-kamp small { color: #23794e; font-weight: 600; }
+.ana-bag.ana-kamp.simdi { background: #2e7d5b; border-color: #2e7d5b; color: #fff; }
+.ana-bag.ana-kamp.simdi small, .ana-bag.ana-kamp.simdi .ana-bag-ok { color: #fff; }
+.ana-bag.ana-bulmaca { border-color: #cdb8f0; }
+.ana-bag.ana-bulmaca .ana-bag-ikon { background: linear-gradient(135deg, #efe6ff, #ffe8d6); }
+.ana-bag.ana-yt { background: linear-gradient(100deg, #e5202b, #c4111c); border-color: #c4111c; color: #fff; }
+.ana-bag.ana-yt .ana-bag-ikon { background: rgba(255, 255, 255, 0.18); }
+.ana-bag.ana-yt small, .ana-bag.ana-yt .ana-bag-ok { color: rgba(255, 255, 255, 0.9); }
+.ana-bag.ana-wa { border-color: #8fd3a8; }
+.ana-bag.ana-wa .ana-bag-ikon { background: #e2f6e9; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .ana-bag.ana-canli { border-color: #6b2c28; }
+  :root:not([data-theme="light"]) .ana-bag.ana-canli .ana-bag-ikon { background: #3a1d1b; }
+  :root:not([data-theme="light"]) .ana-bag.ana-canli small { color: #ff8a80; }
+  :root:not([data-theme="light"]) .ana-bag.ana-canli.yakin { background: #3a2a14; }
+  :root:not([data-theme="light"]) .ana-bag.ana-kamp { border-color: #2f5e47; }
+  :root:not([data-theme="light"]) .ana-bag.ana-kamp .ana-bag-ikon { background: #1c3528; }
+  :root:not([data-theme="light"]) .ana-bag.ana-kamp small { color: #7ee0a8; }
+  :root:not([data-theme="light"]) .ana-bag.ana-bulmaca { border-color: #4b3d6e; }
+  :root:not([data-theme="light"]) .ana-bag.ana-bulmaca .ana-bag-ikon { background: linear-gradient(135deg, #2e2547, #3a2a1f); }
+  :root:not([data-theme="light"]) .ana-bag.ana-wa { border-color: #2f5e47; }
+  :root:not([data-theme="light"]) .ana-bag.ana-wa .ana-bag-ikon { background: #1c3528; }
+}
+@media (max-width: 560px) {
+  .ana-liste { gap: 10px; margin-bottom: 22px; }
+  .ana-bag { gap: 12px; padding: 12px 14px; border-radius: 16px; }
+  .ana-bag-ikon { flex-basis: 42px; height: 42px; font-size: 1.35rem; border-radius: 12px; }
+  .ana-bag-yazi strong { font-size: 1rem; }
+  .ana-bag-yazi small { font-size: 0.82rem; }
+}
+@media (prefers-reduced-motion: reduce) { .ana-bag, .ana-bag-ok { transition: none; } .ana-bag:hover { transform: none; } }
