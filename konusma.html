@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Konuşma Köşesi – Kuzey Kampüs</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="description" content="İngilizce konuşma ve telaffuz çalışması: günlük konuşmaları dinle, rolünü seç ve söyle; kısa hikâyeleri sesli oku. Doğru söylediğin kelimeler yeşil yanar. Ücretsiz, kayıt yok.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css?v=202612112104">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="index.html">Kuzey <span>Kampüs</span></a>
+      <nav class="nav">
+        <a href="dersler.html">Dersler</a>
+        <a href="kitaplar.html">Kitaplar</a>
+        <a href="oyun.html"><span class="nav-uzun3">Hızlı Test</span><span class="nav-kisa3">Test</span></a>
+        <a href="kampus.html"><span class="nav-uzun">Kampüsün İçinden</span><span class="nav-kisa">Kampüs</span></a>
+        <a href="iletisim.html"><span class="nav-uzun2">Birebir Ders</span><span class="nav-kisa2">Birebir</span></a>
+        <a data-yt href="#" target="_blank" rel="noopener" class="nav-yt">YouTube</a>
+        <a href="index.html#ara" class="nav-ara" aria-label="Sitede ara" title="Sitede ara">🔍</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>🗣 Konuşma Köşesi</h1>
+      <p>Dinle, tekrar et, sesli oku: İngilizce telaffuzunu geliştir. Cümleyi tarayıcının sesi okur, sonra sen söylersin; doğru söylediğin kelimeler yeşil yanar.</p>
+    </section>
+
+    <div id="kn-giris">
+      <p class="kn-uyari" id="kn-mik-yok" hidden>🎤 Bu tarayıcı konuşmayı tanıyamıyor (ör. Firefox). Dinleyip kendin tekrar edebilirsin; söylediklerinin kontrolü için Chrome, Edge ya da Safari'de aç.</p>
+      <p class="kn-uyari" id="kn-ses-yok" hidden>🔇 Bu tarayıcı sesli okuyamıyor; cümleleri yazıdan okuyabilirsin.</p>
+      <div class="sekmeler kn-sekmeler" role="tablist">
+        <button type="button" role="tab" data-kn-sekme="diyalog">💬 Günlük Konuşmalar</button>
+        <button type="button" role="tab" data-kn-sekme="hikaye">📖 Hikâyeler</button>
+      </div>
+      <div class="kn-seviyeler" id="kn-seviyeler" role="group" aria-label="Seviye"></div>
+      <p class="kn-sv-yazi" id="kn-sv-yazi"></p>
+      <div class="kn-liste" id="kn-liste"></div>
+      <p class="kn-not">🔒 Sesini tarayıcın tanır; site sesini kaydetmez, hiçbir yere göndermez. İlk seferde tarayıcı mikrofon izni ister.</p>
+    </div>
+
+    <section class="card kn-oyna" id="kn-oyna" hidden>
+      <a class="oyun-geri" id="kn-geri" href="#">← Bütün konuşmalar</a>
+      <h2 id="kn-baslik" lang="en"></h2>
+      <p class="kn-alt" id="kn-alt"></p>
+      <div class="kn-ayarlar">
+        <div class="kn-rol" id="kn-rol" role="group" aria-label="Rolün"></div>
+        <div class="kn-ayar-satir">
+          <span class="kn-etiket">Hız:</span>
+          <button type="button" class="btn" data-kn-hiz="yavas">🐢 Yavaş</button>
+          <button type="button" class="btn" data-kn-hiz="normal">Normal</button>
+          <button type="button" class="btn" data-kn-hiz="hizli">🐇 Hızlı</button>
+        </div>
+        <div class="kn-ayar-satir">
+          <button type="button" class="btn" id="kn-once"></button>
+          <button type="button" class="btn" id="kn-tr"></button>
+        </div>
+      </div>
+      <div class="kn-satirlar" id="kn-satirlar"></div>
+      <div class="kn-durum" id="kn-durum" aria-live="polite">
+        <p id="kn-durum-yazi"></p>
+        <div class="kn-durum-dugmeler">
+          <button type="button" class="btn primary" id="kn-basla">▶ Başla</button>
+          <button type="button" class="btn" id="kn-hepsi">🔈 Hepsini dinle</button>
+          <button type="button" class="btn primary" id="kn-bir">🎤 Bir daha dene</button>
+          <button type="button" class="btn" id="kn-dinle">🔈 Yavaşça dinle</button>
+          <button type="button" class="btn" id="kn-devam">Devam →</button>
+          <button type="button" class="btn" id="kn-durdur">⏸ Durdur</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© Kuzey Kampüs – Şahin Aksankur</span>
+      <a href="iletisim.html">İletişim</a>
+      <a data-yt href="#" target="_blank" rel="noopener">YouTube kanalı</a>
+      <a data-wa-kanal href="#" target="_blank" rel="noopener" hidden>WhatsApp kanalı</a>
+    </div>
+  </footer>
+
+  <script src="assets/config.js?v=202612112104"></script>
+  <script src="assets/app.js?v=202612112104"></script>
+  <script src="assets/canli-takvim.js?v=202612112104"></script>
+  <!-- Ziyaretçi sayımı: GoatCounter (çerezsiz, kişisel veri yok; yerelde saymaz) -->
+  <script data-goatcounter="https://kuzeykampus.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <script src="data/konusma-en.js?v=202612112104"></script>
+  <script src="assets/konus.js?v=202612112104"></script>
+  <script src="assets/konusma.js?v=202612112104"></script>
+</body>
+</html>

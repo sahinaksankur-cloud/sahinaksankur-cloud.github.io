@@ -1586,6 +1586,7 @@
   function kartCiz() {
     var q = kart.deste[0];
     kart.cevrildi = false;
+    soyle.deneme = 0; soyleKapat(); mikDugme();
     var tur = EN_TUR[q.tur] || "";
     $("kart-tur").textContent = tur; $("kart-tur2").textContent = tur;
     var lang = q.dil ? q.dil.split("-")[0] : "en";
@@ -1629,7 +1630,88 @@
     $("kart-teste").focus();
   }
   $("kelime-kart").addEventListener("click", kartCevir);
-  $("kart-bil").addEventListener("click", function () { kartIlerle(true); });
+  $("kart-bil").addEventListener("click", kartBiliyorum);
+  // ---- 🎤 Söyleyerek geç (11.12.2026) ----
+  // "Biliyorum"a basınca mikrofon açılır, öğrenci kelimeyi söyler; tarayıcı doğru duyarsa kart geçer. Yanlışta kelime yavaşça okunur,
+  // 3 denemeden sonra "Yine de geç" çıkar. Tanıma yoksa (Firefox) ya da izin verilmezse kart eskisi gibi geçer.
+  // Açık / kapalı seçimi kk-oyun-v1 → soyle (varsayılan açık). Konuşma kodu assets/konus.js (KK_KONUS).
+  var KONUS = window.KK_KONUS, mikVar = !!(KONUS && KONUS.var);
+  var soyle = { acik: false, deneme: 0, izinYok: false };
+  function mikAcik() { return mikVar && !soyle.izinYok && oku().soyle !== false; }
+  function mikDugme() {
+    var b = $("kart-mik"), a = oku().soyle !== false;
+    b.hidden = !mikVar || soyle.izinYok;
+    b.textContent = "🎤 Söyleyerek geç: " + (a ? "Açık" : "Kapalı");
+    b.setAttribute("aria-pressed", String(a));
+  }
+  function kartKilit(k) { $("kart-bil").disabled = k; $("kart-tekrar").disabled = k; }
+  function soyleKapat() {
+    if (KONUS) KONUS.durdur();
+    soyle.acik = false;
+    $("kart-soyle").hidden = true;
+    kartKilit(false);
+  }
+  // parcalar: düz yazı ya da [yazı, "b"] (kalın)
+  function soyleYaz(parcalar, tur) {
+    var p = $("kart-soyle-yazi");
+    p.textContent = "";
+    parcalar.forEach(function (x) {
+      if (typeof x === "string") p.appendChild(document.createTextNode(x));
+      else { var b = document.createElement("strong"); b.textContent = x[0]; if (x[1]) b.setAttribute("lang", x[1]); p.appendChild(b); }
+    });
+    $("kart-soyle").className = "kart-soyle" + (tur ? " " + tur : "");
+  }
+  function kelimeOku(q, hiz) { if (KONUS) KONUS.oku(q.kana || q.w, q.dil || "en-US", hiz || 0.7); }
+  function kartBiliyorum() {
+    if (!kart.deste[0] || soyle.acik) return;
+    if (mikAcik()) soyleBasla(); else kartIlerle(true);
+  }
+  function soyleBasla() {
+    var q = kart.deste[0], dil = q.dil || "en-US", lang = dil.split("-")[0];
+    if (!q) return;
+    soyle.acik = true;
+    $("kart-soyle").hidden = false;
+    kartKilit(true);
+    $("kart-soyle-tekrar").hidden = true;
+    $("kart-soyle-dinle").hidden = true;
+    $("kart-soyle-gec").hidden = true;
+    soyleYaz(["🎤 Dinliyorum… Şimdi söyle: ", [q.w, lang]], "dinliyor");
+    if (KONUS.okuVar) window.speechSynthesis.cancel();
+    KONUS.dinle(dil, function (r) {
+      if (!soyle.acik || kart.deste[0] !== q) return;
+      if (r.ok && (KONUS.kelimeAyni(q.w, r.metinler, dil) || (q.kana && KONUS.kelimeAyni(q.kana, r.metinler, dil)))) {
+        soyleYaz(["✓ Harika, doğru söyledin!"], "dogru");
+        cal("dogru");
+        setTimeout(function () { if (soyle.acik && kart.deste[0] === q) { soyleKapat(); kartIlerle(true); } }, 900);
+        return;
+      }
+      $("kart-soyle-dinle").hidden = false;
+      if (!r.ok && (r.hata === "izin" || r.hata === "yok")) {
+        soyle.izinYok = true; mikDugme();
+        soyleYaz(["Mikrofona izin verilmedi. Kartlar mikrofonsuz devam eder."], "hata");
+        $("kart-soyle-gec").hidden = false;
+        return;
+      }
+      soyle.deneme++;
+      $("kart-soyle-tekrar").hidden = false;
+      $("kart-soyle-gec").hidden = soyle.deneme < 3;
+      if (!r.ok) soyleYaz([r.hata === "sessiz" ? "Sesini duyamadım. Mikrofona yakın ve net söyle." : "Mikrofon şu an çalışmadı. Bir daha dene."], "hata");
+      else {
+        soyleYaz(["Duyduğum: “", [r.metinler[0], lang], "”. Dinle ve bir daha dene."], "yanlis");
+        cal("yanlis");
+        setTimeout(function () { if (soyle.acik && kart.deste[0] === q) kelimeOku(q); }, 500);
+      }
+    });
+  }
+  $("kart-soyle-tekrar").addEventListener("click", soyleBasla);
+  $("kart-soyle-dinle").addEventListener("click", function () { if (kart.deste[0]) kelimeOku(kart.deste[0]); });
+  $("kart-soyle-gec").addEventListener("click", function () { if (!kart.deste[0]) return; soyleKapat(); kartIlerle(true); });
+  $("kart-soyle-vazgec").addEventListener("click", soyleKapat);
+  $("kart-mik").addEventListener("click", function () {
+    var k = oku(); k.soyle = k.soyle === false; yaz(k);
+    if (k.soyle === false) soyleKapat();
+    mikDugme();
+  });
   $("kart-tekrar").addEventListener("click", function () { kartIlerle(false); });
   $("kart-dinle").addEventListener("click", function () {
     if (!konusma || !kart.deste[0]) return;
@@ -1639,13 +1721,14 @@
     window.speechSynthesis.cancel();
     window.speechSynthesis.speak(u);
   });
-  $("kart-kapat").addEventListener("click", girisCiz);
+  $("kart-kapat").addEventListener("click", function () { soyleKapat(); girisCiz(); });
   $("kart-don").addEventListener("click", girisCiz);
   $("kart-yeni").addEventListener("click", function () { kartBasla(kart.id); });
   $("kart-teste").addEventListener("click", function () { ozelListe = kart.calisilan.slice(); seviyeSor(kart.id); });
   document.addEventListener("keydown", function (e) {
     if ($("kart-ekran").hidden || $("kart-alan").hidden || !$("seviye-perde").hidden) return;
-    if (e.key === "ArrowRight") kartIlerle(true);
+    if (soyle.acik) { if (e.key === "Escape") soyleKapat(); return; }
+    if (e.key === "ArrowRight") kartBiliyorum();
     else if (e.key === "ArrowLeft") kartIlerle(false);
     else if ((e.key === " " || e.key === "Enter") && e.target === document.body) { e.preventDefault(); kartCevir(); }
   });

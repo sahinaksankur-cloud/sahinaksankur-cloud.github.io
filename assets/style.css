@@ -2214,3 +2214,69 @@ body[data-kitle="dil"] .kitle-kart[aria-pressed="false"] { opacity: 0.8; }
 #kitap-sekmeler button:focus-visible , #oyun-giris > .sekmeler button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 @media (max-width: 460px) { #kitap-sekmeler , #oyun-giris > .sekmeler { gap: 10px; } #kitap-sekmeler button , #oyun-giris > .sekmeler button { padding: 14px 10px; font-size: 1.12rem; } }
 @media (prefers-reduced-motion: reduce) { #kitap-sekmeler button , #oyun-giris > .sekmeler button { transition: none; } #kitap-sekmeler button:hover , #oyun-giris > .sekmeler button:hover { transform: none; } }
+
+/* 🎤 Kelime kartlarında söyleyerek geç (assets/konus.js + oyun.js → soyleBasla) */
+.kart-araclar { gap: 8px; flex-wrap: wrap; }
+.kart-soyle { margin-top: 12px; padding: 12px 14px; border-radius: 14px; border: 2px solid var(--border); background: var(--surface); text-align: center; }
+.kart-soyle p { margin: 0 0 10px; font-size: 1.05rem; line-height: 1.45; }
+.kart-soyle.dinliyor { border-color: #6c4ab6; animation: soyle-nabiz 1.2s ease-in-out infinite; }
+.kart-soyle.dogru { border-color: #2e8b57; background: color-mix(in srgb, #2e8b57 10%, var(--surface)); }
+.kart-soyle.yanlis, .kart-soyle.hata { border-color: #c0392b; background: color-mix(in srgb, #c0392b 8%, var(--surface)); }
+.kart-soyle-dugmeler { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.kart-soyle-dugmeler .btn[hidden] { display: none; }
+.kart-soyle.dogru .kart-soyle-dugmeler { display: none; }
+.kart-dugmeler button:disabled { opacity: 0.45; cursor: default; }
+@keyframes soyle-nabiz { 50% { box-shadow: 0 0 0 6px color-mix(in srgb, #6c4ab6 20%, transparent); } }
+@media (prefers-reduced-motion: reduce) { .kart-soyle.dinliyor { animation: none; } }
+
+/* 🗣 Konuşma Köşesi (konusma.html, assets/konusma.js) */
+.kn-sekmeler { margin-bottom: 14px; }
+.kn-seviyeler { display: flex; flex-wrap: wrap; gap: 8px; }
+.kn-sv[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+.kn-sv.kn-yakinda { opacity: 0.55; }
+.kn-sv-yazi { color: var(--muted); margin: 8px 0 12px; }
+.kn-liste { display: grid; gap: 10px; }
+.kn-oge { display: flex; align-items: center; gap: 14px; width: 100%; padding: 14px 16px; font: inherit; text-align: left; color: var(--text); background: var(--surface); border: 2px solid var(--border); border-left: 6px solid #0e8f7e; border-radius: 14px; cursor: pointer; box-shadow: var(--shadow); }
+.kn-oge:hover { border-color: #0e8f7e; }
+.kn-oge-ikon { font-size: 1.8rem; }
+.kn-oge-yazi { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.kn-oge-yazi strong { font-size: 1.1rem; }
+.kn-oge-yazi small { color: var(--muted); }
+.kn-oge-puan { font-weight: 700; color: #0e8f7e; white-space: nowrap; }
+.kn-oge-puan.tam { color: #2e8b57; }
+.kn-bos, .kn-not, .kn-uyari { color: var(--muted); font-size: 0.92rem; line-height: 1.5; }
+.kn-uyari { background: var(--surface-2); padding: 10px 12px; border-radius: 10px; color: var(--text); }
+.kn-oyna h2 { margin: 6px 0 0; }
+.kn-alt { color: var(--muted); margin: 2px 0 12px; }
+.kn-ayarlar { display: grid; gap: 8px; margin-bottom: 14px; }
+.kn-rol, .kn-ayar-satir { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.kn-rol[hidden] { display: none; }
+.kn-etiket { font-weight: 600; color: var(--muted); font-size: 0.92rem; }
+.kn-ayarlar .btn[aria-pressed="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--surface)); }
+.kn-satirlar { display: grid; gap: 10px; padding-bottom: 8px; }
+.kn-satir { max-width: 85%; padding: 10px 14px; border-radius: 16px; background: var(--surface-2); border: 2px solid transparent; transition: border-color 0.2s, opacity 0.2s; }
+.kn-satir.k1 { justify-self: end; background: color-mix(in srgb, #0e8f7e 12%, var(--surface)); }
+.kn-satir.sen { border-style: dashed; border-color: color-mix(in srgb, #0e8f7e 45%, transparent); }
+.kn-satirlar.hikaye .kn-satir { max-width: none; justify-self: stretch; background: var(--surface-2); }
+.kn-satir.simdi { border-style: solid; border-color: var(--accent); box-shadow: var(--shadow); }
+.kn-kim { display: block; font-size: 0.8rem; font-weight: 700; color: var(--muted); margin-bottom: 2px; }
+.kn-en-satir { display: flex; gap: 8px; align-items: flex-start; }
+.kn-en { font-size: 1.15rem; line-height: 1.5; flex: 1; }
+.kn-dinle-tek { font: inherit; background: none; border: 0; cursor: pointer; padding: 0 2px; opacity: 0.6; }
+.kn-dinle-tek:hover { opacity: 1; }
+.kn-tr { display: block; color: var(--muted); font-size: 0.9rem; margin-top: 2px; }
+.kn-oyna.tr-gizli .kn-tr { display: none; }
+.kn-ok { color: #2e8b57; font-weight: 600; }
+.kn-hata { color: #c0392b; font-weight: 700; text-decoration: underline wavy; text-underline-offset: 4px; }
+.kn-durum { position: sticky; bottom: 0; margin: 10px -4px 0; padding: 12px 14px; background: var(--surface); border: 2px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); text-align: center; z-index: 5; }
+.kn-durum p { margin: 0 0 10px; line-height: 1.45; font-size: 1.02rem; }
+.kn-durum.dinliyor { border-color: #6c4ab6; animation: soyle-nabiz 1.2s ease-in-out infinite; }
+.kn-durum.tamam, .kn-durum.bitti { border-color: #2e8b57; background: color-mix(in srgb, #2e8b57 9%, var(--surface)); }
+.kn-durum.sonuc { border-color: #d68910; }
+.kn-durum-dugmeler { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.kn-durum-dugmeler .btn[hidden] { display: none; }
+.kn-durum.tamam .kn-durum-dugmeler, .kn-durum.okuyor p:empty { display: none; }
+@media (prefers-reduced-motion: reduce) { .kn-durum.dinliyor { animation: none; } }
+@media (max-width: 600px) { .kn-satir { max-width: 94%; } .kn-en { font-size: 1.05rem; } }
+.konusma-serit { background: linear-gradient(120deg, #0b5e55, #0e8f7e 50%, #f2a93b); margin-bottom: 14px; }
+.konusma-serit .macera-serit-ok { color: #0b5e55; }
