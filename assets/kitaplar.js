@@ -31,6 +31,12 @@
   var ustSira = [];
   V.raflar.forEach(function (raf) { if (ustSira.indexOf(ustId(raf)) < 0) ustSira.push(ustId(raf)); });
 
+  // "Sen hangisisin?" (ana sayfa, kk-kitle-v1) seçimine göre o grup en başta durur ve her girişte açık gelir
+  // (11.12.2026 kullanıcı): lise / sınav → Lise, üniversite → Üniversite. Seçim yoksa son açılan raf.
+  var kitle = ""; try { kitle = localStorage.getItem("kk-kitle-v1") || ""; } catch (e) {}
+  var kitleUst = { lise: "lise", sinav: "lise", uni: "universite" }[kitle];
+  if (kitleUst && ustSira.indexOf(kitleUst) > 0) { ustSira.splice(ustSira.indexOf(kitleUst), 1); ustSira.unshift(kitleUst); }
+
   ustSira.forEach(function (u) {
     var ilk = V.raflar.filter(function (r) { return ustId(r) === u; })[0];
     var bilgi = USTLER[u] || { ad: ilk.kisa || ilk.ad, ikon: ilk.ikon };
@@ -416,6 +422,11 @@
     if (h.indexOf("/") < 0 || !ac(h)) rafSec(h.split("/")[0], false);
   } else {
     var son = kayitOku().raf;
+    if (kitleUst && ustSira.indexOf(kitleUst) >= 0 && !(rafVar(son) && ustId(rafBul(son)) === kitleUst)) {
+      var altSon = (kayitOku().alt || {})[kitleUst];
+      son = altSon && rafVar(altSon) && ustId(rafBul(altSon)) === kitleUst ? altSon
+        : V.raflar.filter(function (r) { return ustId(r) === kitleUst; })[0].id;
+    }
     rafSec(rafVar(son) ? son : V.raflar[0].id, false);
   }
 })();

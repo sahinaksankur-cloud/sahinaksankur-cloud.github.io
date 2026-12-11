@@ -1738,7 +1738,15 @@
   var hedef = decodeURIComponent((location.hash || "").slice(1));
   var kartHedef = /^kart-((?:en|de|fr|ja|ru)-.+)$/.exec(hedef);
   var hedefDil = { almanca: "de", fransizca: "fr", japonca: "ja", rusca: "ru" }[hedef] || dilKod(kartHedef ? kartHedef[1] : hedef);
-  sekmeAc(hedef === "yks" || yksMi(hedef) ? "yks" : hedefDil ? hedefDil : hedef === "ingilizce" || enMi(hedef) || kartHedef ? "en" : hedef ? "uni" : (oku().sekme || "uni"));
+  // "Sen hangisisin?" (ana sayfa, kk-kitle-v1) seçimine göre o sekme en başta durur ve her girişte açık gelir
+  // (11.12.2026 kullanıcı): lise / sınav → YKS, üniversite → Üniversite, dil → Diller. Seçim yoksa son açılan sekme.
+  var kitle = ""; try { kitle = localStorage.getItem("kk-kitle-v1") || ""; } catch (e) {}
+  var kitleSekme = { lise: "yks", sinav: "yks", uni: "uni", dil: "en" }[kitle];
+  if (kitleSekme && $("sekme-" + kitleSekme)) {
+    var sb = $("sekme-" + kitleSekme); sb.parentNode.insertBefore(sb, sb.parentNode.firstChild);
+  }
+  var acilis = kitleSekme === "en" ? (oku().dil || "en") : kitleSekme || oku().sekme || "uni";
+  sekmeAc(hedef === "yks" || yksMi(hedef) ? "yks" : hedefDil ? hedefDil : hedef === "ingilizce" || enMi(hedef) || kartHedef ? "en" : hedef ? "uni" : acilis);
   var rota = function () {
     if (kartHedef && havuz(kartHedef[1]).length) kartBasla(kartHedef[1]);
     else if (hedef && havuz(hedef).length) { if (dyId(hedef)) dyBasla(hedef); else seviyeSor(hedef); }
