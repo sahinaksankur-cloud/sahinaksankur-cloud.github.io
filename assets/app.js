@@ -218,8 +218,15 @@
 
   function renderHome() {
     var box = document.getElementById("courses");
+    // "Sen hangisisin?" (kk-kitle-v1) lise / sınav ise YKS dersleri önce gelir (11.12.2026 kullanıcı)
+    var kitle = ""; try { kitle = localStorage.getItem("kk-kitle-v1") || ""; } catch (e) {}
+    var dersler = CFG.dersler.slice();
+    if (kitle === "lise" || kitle === "sinav") {
+      dersler = dersler.filter(function (d) { return /^yks-/.test(d.id); })
+        .concat(dersler.filter(function (d) { return !/^yks-/.test(d.id); }));
+    }
     loadVideos().then(function (videos) {
-      box.innerHTML = CFG.dersler.map(function (d) {
+      box.innerHTML = dersler.map(function (d) {
         var n = videos.filter(function (v) { return v.liste === d.id; }).length;
         // Ortak klasör linki "PDF'li ders" sayısına katılmaz; sadece derse özel PDF'ler sayılır.
         var withPdf = videos.filter(function (v) {
