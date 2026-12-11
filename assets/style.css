@@ -118,6 +118,22 @@ a.card:hover { text-decoration: none; border-color: var(--accent); }
 @media (max-width: 600px) { .pdf-view { padding: 6px; height: 70vh; min-height: 360px; } }
 .pdf-page { background: #fff; margin: 0 auto 12px; max-width: 900px; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
 .pdf-page canvas { display: block; width: 100%; height: auto; }
+/* PDF içi bağlantılar ve gizli çözümler (11.12.2026; app.js renderPdf) */
+.pdf-page { position: relative; container-type: inline-size; }
+.pdf-bag { position: absolute; z-index: 2; border-radius: 6px; cursor: pointer; }
+.pdf-bag:hover, .pdf-bag:focus-visible { outline: 2px solid rgba(31, 78, 140, .55); outline-offset: 1px; }
+.pdf-gizli { position: absolute; z-index: 1; display: flex; align-items: center; justify-content: center; min-height: 26px;
+  background: repeating-linear-gradient(135deg, #f3f6fb 0 14px, #e9eef6 14px 28px); border: 2px dashed #9db3d3; border-radius: 10px; cursor: pointer; overflow: hidden; min-width: 34px; }
+.pdf-gizli.buyuk { align-items: flex-start; padding-top: 6cqw; }
+.pdf-gizli button { font: inherit; cursor: pointer; border: 0; border-radius: 999px; background: #1f4e8c; color: #fff;
+  padding: .45em 1.1em; font-size: clamp(11px, 2.2cqw, 17px); font-weight: 700; display: flex; flex-direction: column; align-items: center; line-height: 1.25; box-shadow: 0 2px 6px rgba(0,0,0,.18); }
+.pdf-gizli button small { font-weight: 400; font-size: .78em; opacity: .9; }
+.pdf-gizli:not(.buyuk) button { white-space: nowrap; padding: .25em .9em; font-size: clamp(9px, 1.9cqw, 16px); }
+.pdf-gizli.ince { border-width: 1px; }
+.pdf-gizli:not(.buyuk) { container-type: inline-size; }
+@container (max-width: 125px) { .pdf-gizli .yazi { display: none; } }
+.pdf-gizli.ince button { padding: .1em .8em; font-size: clamp(9px, 1.5cqw, 13px); }
+.pdf-gizli:hover button { background: #173d6e; }
 .pdf-loading { padding: 24px 16px; color: var(--muted); }
 .pdf-empty { padding: 24px 16px; color: var(--muted); }
 .tab { border: 1px solid var(--border); background: transparent; color: var(--muted); border-radius: 8px; padding: 4px 10px; font: inherit; font-size: 0.85rem; cursor: pointer; }

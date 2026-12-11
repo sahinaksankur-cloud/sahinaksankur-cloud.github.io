@@ -20,6 +20,17 @@
   }
   function dosya(kitap, ad) { return V.taban + kitap.klasor + "/" + ad + ".pdf"; }
   function tire(no) { return no.replace(/\./g, "-"); }
+  // Gizli çözümler (11.12.2026): kitapta gizle: true ise klasördeki gizle.json okunur (site-bol.py yazar).
+  var gizleler = {};
+  function pdfAc(el, kitap, ad) {
+    var hata = '<div class="pdf-loading">PDF açılamadı. Sayfayı yenilemeyi dene.</div>';
+    if (!kitap.gizle) { window.KK_renderPdf(el, dosya(kitap, ad), hata); return; }
+    if (!gizleler[kitap.id]) {
+      gizleler[kitap.id] = fetch(V.taban + kitap.klasor + "/gizle.json?v=" + (kitap.gizle === true ? "" : kitap.gizle))
+        .then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
+    }
+    gizleler[kitap.id].then(function (g) { window.KK_renderPdf(el, dosya(kitap, ad), hata, { gizle: g[ad + ".pdf"] || [] }); });
+  }
 
   var YAKINDA = {
     universite: "Calculus kitabı hazırlanıyor. Şimdilik Calculus derslerine <a href=\"dersler.html\">Dersler</a> sayfasından ulaşabilirsin."
@@ -169,8 +180,7 @@
         sonra.innerHTML = sonraCiz(tur);
       } else if (tur === "anlatim" || tur === "calisma") {
         alan.innerHTML = '<div class="pdf-view kitap-pdf"></div>';
-        var url = dosya(kitap, tire(ders.no) + "-" + tur);
-        window.KK_renderPdf(alan.firstChild, url, '<div class="pdf-loading">PDF açılamadı. Sayfayı yenilemeyi dene.</div>');
+        pdfAc(alan.firstChild, kitap, tire(ders.no) + "-" + tur);
         sonra.innerHTML = sonraCiz(tur);
       } else if (tur === "test") {
         sonra.innerHTML = sonraCiz(tur);
@@ -246,7 +256,7 @@
       });
       var alan = govde.querySelector(".kders-alan");
       alan.innerHTML = '<div class="pdf-view kitap-pdf"></div>';
-      window.KK_renderPdf(alan.firstChild, dosya(kitap, tire(b.no) + "-test-" + n), '<div class="pdf-loading">PDF açılamadı. Sayfayı yenilemeyi dene.</div>');
+      pdfAc(alan.firstChild, kitap, tire(b.no) + "-test-" + n);
     }
 
     d.addEventListener("toggle", function () {

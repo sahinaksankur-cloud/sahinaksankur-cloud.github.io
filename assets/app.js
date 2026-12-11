@@ -121,8 +121,11 @@
   }
 
   // PDF'i sayfa sayfa, ekrana geldikçe çizer. Her cihazda (telefon dahil) çalışır.
+  // PDF içi bağlantılar (ÖRNEK → / ← ANLATIMA DÖN) tıklanır: hedef sayfaya kaydırır.
+  // secenek.gizle: [{ s: sayfa, x, y, w, h: sayfaya oranla, t: düğme yazısı }] → o alan "Önce kendin dene" perdesiyle kapalı gelir.
   var pdfRenderToken = 0;
-  function renderPdf(el, url, fallbackHtml) {
+  function renderPdf(el, url, fallbackHtml, secenek) {
+    var gizle = (secenek && secenek.gizle) || [];
     var token = ++pdfRenderToken;
     el.innerHTML = '<div class="pdf-loading">PDF yükleniyor…</div>';
     loadPdfjs().then(function (pdfjsLib) {
@@ -136,6 +139,16 @@
         holder.className = "pdf-page";
         holder.setAttribute("data-page", i);
         holder.style.aspectRatio = "612 / 792";
+        gizle.forEach(function (g) {
+          if (g.s !== i) return;
+          var o = document.createElement("div");
+          o.className = "pdf-gizli" + (g.h > 0.2 ? " buyuk" : g.h < 0.04 ? " ince" : "");
+          o.style.left = g.x * 100 + "%"; o.style.top = g.y * 100 + "%";
+          o.style.width = g.w * 100 + "%"; o.style.height = g.h * 100 + "%";
+          o.innerHTML = '<button type="button" aria-label="' + esc(g.t) + '"><span>👀<span class="yazi"> ' + esc(g.t) + "</span></span>" + (g.h > 0.2 ? "<small>Önce kendin dene</small>" : "") + "</button>";
+          o.addEventListener("click", function () { o.remove(); });
+          holder.appendChild(o);
+        });
         el.appendChild(holder);
         pages.push(holder);
       }
@@ -154,7 +167,35 @@
           holder.style.aspectRatio = base.width + " / " + base.height;
           holder.appendChild(canvas);
           page.render({ canvasContext: canvas.getContext("2d"), viewport: vp });
+          page.getAnnotations().then(function (anns) {
+            var v = page.view, W = v[2] - v[0], H = v[3] - v[1];
+            anns.forEach(function (a) {
+              if (a.subtype !== "Link" || (!a.dest && !a.url)) return;
+              var r = a.rect, l = document.createElement("a");
+              l.className = "pdf-bag";
+              l.style.left = (r[0] - v[0]) / W * 100 + "%"; l.style.top = (v[3] - r[3]) / H * 100 + "%";
+              l.style.width = (r[2] - r[0]) / W * 100 + "%"; l.style.height = (r[3] - r[1]) / H * 100 + "%";
+              if (a.url) { l.href = a.url; l.target = "_blank"; l.rel = "noopener"; }
+              else {
+                l.href = "#";
+                l.setAttribute("aria-label", "Sayfaya git");
+                l.addEventListener("click", function (e) { e.preventDefault(); sayfayaGit(a.dest); });
+              }
+              holder.appendChild(l);
+            });
+          }).catch(function () {});
         });
+      }
+      function sayfayaGit(dest) {
+        (typeof dest === "string" ? doc.getDestination(dest) : Promise.resolve(dest)).then(function (d) {
+          if (!d) return;
+          return (typeof d[0] === "object" ? doc.getPageIndex(d[0]) : Promise.resolve(d[0])).then(function (i) {
+            var h = pages[i];
+            if (!h) return;
+            draw(h);
+            el.scrollTop += h.getBoundingClientRect().top - el.getBoundingClientRect().top - 6;
+          });
+        }).catch(function () {});
       }
       if ("IntersectionObserver" in window) {
         var io = new IntersectionObserver(function (entries) {

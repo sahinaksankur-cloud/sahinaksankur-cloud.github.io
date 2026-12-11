@@ -15,7 +15,7 @@ window.KK_KITAPLAR = {
       id: "tyt", ust: "lise", ad: "TYT · Temel Matematik", kisa: "TYT", ikon: "📗",
       kitaplar: [
         {
-          id: "sayilar", ad: "Fasikül 1 – Sayılar", klasor: "lise/sayilar", hizliDosya: "data/yks-sorular.js",
+          id: "sayilar", ad: "Fasikül 1 – Sayılar", klasor: "lise/sayilar", hizliDosya: "data/yks-sorular.js", gizle: "20261211",
           bolumler: [
             { no: "1.1", ad: "Rakamlar", testler: 1, hizliTest: "yks-rakam", dersler: [
               { no: "1.1.1", ad: "Rakamlar" }
