@@ -329,7 +329,7 @@
 
   // ---------- Akış ----------
   function yeniOyun() {
-    O = { v: 1, id: Date.now(), t: harita(), yol: [], oy: OYUNCU.map(() => ({ h: { tugla: 0, tas: 0, demir: 0, odun: 0, altin: 0 }, isci: 2 })), faz: "kur", kur: [0, 1, 2, 3, 3, 2, 1, 0], sira: 0, zar: null, log: [], kazanan: -1, tur: 1, kaz: null };
+    O = { v: 2, id: Date.now(), t: harita(), yol: [], oy: OYUNCU.map(() => ({ h: { tugla: 0, tas: 0, demir: 0, odun: 0, altin: 0 }, isci: 2 })), faz: "kur", kur: [0, 1, 2, 3, 3, 2, 1, 0], sira: 0, zar: null, log: [], kazanan: -1, tur: 1, kaz: null };
     sec = -1; bekle = false;
     log("Oyun başladı. Herkes 2 barınağının yerini seçiyor.");
     say("olay/olasilik/basla", "Olasılık Adası başladı");
@@ -537,7 +537,7 @@
   function oyuncularHTML() {
     return O.oy.map((o, p) => {
       const yer = O.t.filter(x => x.sahip === p).length;
-      return `<div class="oa-oy${O.sira === p && O.faz === "oyun" ? " aktif" : ""}"><span class="oa-nokta" style="background:${OYUNCU[p].renk}"></span><b>${ad(p)}</b>${p === 0 ? RES.concat("altin").map(k => `<span title="${AD[k]}">${EM[k]}${o.h[k]}</span>`).join(" ") + ` <span title="İşçi (en çok ${DEPO})">${EM.isci}${o.isci}/${DEPO}</span>` : ""} <span title="Toprak sayısı">🏠${yer}</span></div>`;
+      return `<div class="oa-oy${O.sira === p && O.faz === "oyun" ? " aktif" : ""}"><span class="oa-nokta" style="background:${OYUNCU[p].renk}"></span><b>${ad(p)}</b>${p === 0 ? RES.concat("altin").map(k => `<span title="${AD[k]}">${EM[k]}${o.h[k]}</span>`).join(" ") + ` <span title="İşçi (en çok ${DEPO})">${EM.isci}${o.isci}/${DEPO}</span>` : ""} <span title="Toprak sayısı">🏠${yer}</span> <span title="Boş arazideki şehir sayısı (wonder arazisi için ${SEHIR_SART} gerekir)">🏙️${sehirSay(p)}/${SEHIR_SART}</span></div>`;
     }).join("");
   }
   function secHTML() {
@@ -635,7 +635,7 @@
 <li>Merkezdeki wonder arazisinden birini al, şehre çevir, sonra 15🪙 + 5👷 ile wonder kur: <b>ilk kuran kazanır.</b></li>
 <li>Saldırı yok. Rakiplerin elinde ne olduğu görünmez. Ticaret teklifle olur: kendi turunda teklifini herkese yaparsın, kabul eden olursa takas onunla yapılır. Rakipler de sana teklif edebilir.</li></ul>`;
   function girisCiz() {
-    const k = oku(), devam = k.oyun && k.oyun.v === 1 && k.oyun.faz !== "bitti";
+    const k = oku(), devam = k.oyun && k.oyun.v === 2 && k.oyun.faz !== "bitti";
     zeminId = null;
     kok.innerHTML = `<div class="oa-giris"><h2 style="margin:0 0 4px">🎲 Olasılık Adası</h2><p>Zar at, madenleri ele geçir, yollarla merkeze ulaş ve <b>wonder</b>'ı ilk sen kur. Sen ve 3 bilgisayar · yaklaşık 10 dakika.</p>
 <button class="oa-btn ana" data-a="yeni">Yeni oyun</button>${devam ? ` <button class="oa-btn" data-a="devam">▶ Devam et</button>` : ""}
