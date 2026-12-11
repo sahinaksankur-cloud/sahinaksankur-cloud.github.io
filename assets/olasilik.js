@@ -35,6 +35,7 @@
   const yaz = k => { try { localStorage.setItem(KAYIT, JSON.stringify(k)); } catch (e) {} };
 
   let O = null, sec = -1, bekle = false, zeminId = null, perde = null;
+  let kasaV = "tugla", kasaA = "altin"; // kasadaki seçim, takastan sonra da kalır
 
   // ---------- Sesler (11.12.2026, kullanıcı: "oyunda ses de olmalı") — dosya yok, Web Audio ile üretilir ----------
   // Kayıt: kk-olasilik-v1 → ses: { efekt, dalga }. Ses bağlamı ilk dokunuşta açılır (iPhone). Bilgisayarın hamleleri daha kısık.
@@ -533,10 +534,19 @@
     else if (x.sahip === 0 && x.sv === 3 && x.tip !== "w") s += `<p class="oa-not">Şehir en üst seviye. Wonder yalnız merkezdeki wonder arazilerinde kurulur.</p>`;
     return s;
   }
+  // Toplu takas (11.12.2026 kullanıcı: tek tek değil, verdiğin kadarının hepsi bir seferde)
+  const kasaOran = (v, al) => al === "altin" && komsu(0, "darp") ? 2 : oran(0);
+  function kasaBilgi() {
+    if (kasaV === kasaA) return `<p class="oa-not">Farklı iki ürün seç.</p>`;
+    const r = kasaOran(kasaV, kasaA), var_ = O.oy[0].h[kasaV], en = Math.floor(var_ / r);
+    return `<p class="oa-not" style="margin:4px 0">${r}${EM[kasaV]} → 1${EM[kasaA]} · Elinde ${var_}${EM[kasaV]}: en çok <b>${en}${EM[kasaA]}</b> alırsın.</p>`
+      + `<button class="oa-btn ana" data-a="kasa-hep" ${en ? "" : "disabled"}>Hepsini çevir: ${en * r}${EM[kasaV]} → ${en}${EM[kasaA]}</button>`
+      + (en > 1 ? ` <button class="oa-btn" data-a="kasa">Yalnız 1${EM[kasaA]}</button>` : "");
+  }
   function kasaHTML() {
     if (O.faz !== "oyun" || O.sira !== 0 || bekle || O.teklif) return "";
-    const sel = (id, ek) => `<select id="${id}">${RES.concat(ek ? ["altin"] : []).map(k => `<option value="${k}">${EM[k]} ${AD[k]}</option>`).join("")}</select>`;
-    return `<div class="oa-kutu oa-sec"><h3>🏦 Kasa</h3>Ver ${sel("oa-kv")} Al ${sel("oa-ka", 1)}<br><button class="oa-btn" data-a="kasa">Takas et</button><span id="oa-ko" class="oa-not"></span>
+    const sel = (id, ek, d) => `<select id="${id}">${RES.concat(ek ? ["altin"] : []).map(k => `<option value="${k}"${k === d ? " selected" : ""}>${EM[k]} ${AD[k]}</option>`).join("")}</select>`;
+    return `<div class="oa-kutu oa-sec"><h3>🏦 Kasa</h3>Ver ${sel("oa-kv", 0, kasaV)} Al ${sel("oa-ka", 1, kasaA)}<div id="oa-kb">${kasaBilgi()}</div><span id="oa-ko" class="oa-not"></span>
 <p class="oa-not">Kasa: 4 aynı ürün → 1 istediğin (altın dahil).${komsu(0, "pazar") ? " Pazar'a komşusun: 3'e 1." : ""}${komsu(0, "darp") ? " Darphane'ye komşusun: 2 aynı → 1🪙." : ""}</p></div>
 <div class="oa-kutu oa-sec"><h3>🤝 Teklif et</h3>Ver <select id="oa-tn"><option>1</option><option>2</option></select> ${sel("oa-tv")} Al 1 ${sel("oa-ta")}<br><button class="oa-btn" data-a="teklif">Teklif et</button>
 <p class="oa-not">Teklifin herkese gider; rakiplerin elinde ne olduğunu göremezsin. Kabul eden olursa takas onunla yapılır.</p></div>`;
@@ -628,12 +638,11 @@
     if (O.faz !== "oyun" || O.sira !== 0 || bekle || O.teklif) return;
     if (a === "bitir") { turBitir(); return; }
     if (a.startsWith("e-") && sec >= 0) { if (eylem(0, a.slice(2), sec, 0)) { kaydet(); render(); } return; }
-    if (a === "kasa") {
-      const v = document.getElementById("oa-kv").value, al = document.getElementById("oa-ka").value;
-      const r = al === "altin" && komsu(0, "darp") ? 2 : oran(0), h = O.oy[0].h, out = document.getElementById("oa-ko");
-      if (v === al) { out.textContent = " Farklı iki ürün seç."; return; }
-      if (h[v] < r) { out.textContent = ` ${r}${EM[v]} gerekiyor.`; return; }
-      h[v] -= r; h[al]++; SES.cal("takas"); log(`Sen kasada ${r}${EM[v]} → 1${EM[al]} takas yaptın`); kaydet(); render(); return;
+    if (a === "kasa" || a === "kasa-hep") {
+      const v = kasaV, al = kasaA, r = kasaOran(v, al), h = O.oy[0].h;
+      const n = a === "kasa" ? 1 : Math.floor(h[v] / r);
+      if (v === al || n < 1 || h[v] < n * r) return;
+      h[v] -= n * r; h[al] += n; SES.cal("takas"); log(`Sen kasada ${n * r}${EM[v]} → ${n}${EM[al]} takas yaptın`); kaydet(); render(); return;
     }
     if (a === "teklif") {
       const n = +document.getElementById("oa-tn").value, v = document.getElementById("oa-tv").value, al = document.getElementById("oa-ta").value, h = O.oy[0].h;
@@ -645,6 +654,11 @@
       h[v] -= n; O.oy[q].h[v] += n; O.oy[q].h[al]--; h[al]++; SES.cal("takas");
       log(`${ad(q)} teklifini kabul etti: ${n}${EM[v]} verdin, 1${EM[al]} aldın`); kaydet(); render();
     }
+  });
+  kok.addEventListener("change", e => {
+    if (e.target.id !== "oa-kv" && e.target.id !== "oa-ka") return;
+    if (e.target.id === "oa-kv") kasaV = e.target.value; else kasaA = e.target.value;
+    document.getElementById("oa-kb").innerHTML = kasaBilgi();
   });
   window.KK_OLASILIK = { yeni: yeniOyun };
   render();
