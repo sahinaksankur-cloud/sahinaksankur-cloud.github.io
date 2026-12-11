@@ -17,7 +17,7 @@
   const NUMS = [2, 3, 3, 3, 4, 4, 4, 5, 5, 5, 6, 6, 6, 6, 7, 7, 7, 7, 8, 8, 8, 8, 9, 9, 9, 10, 10, 10, 11, 11, 11, 12];
   const MAL = { yol: { tugla: 1, odun: 1 }, arazi: { tugla: 1, odun: 1, tas: 1 }, koy: { tas: 2, tugla: 1, odun: 1 }, sehir: { demir: 2, tas: 2, altin: 1 } };
   const ISCI = { yol: 0, arazi: 1, maden: 2, koy: 2, sehir: 3, wonder: 5 };
-  const WONDER_ALTIN = 10, DEPO = 5;
+  const WONDER_ALTIN = 15, DEPO = 5, BOT_TAKAS = 3; // 11.12.2026 kullanıcı: zorlaştır → wonder 15🪙, bilgisayar turda en çok 3 kasa takası
   const OYUNCU = [{ ad: "Sen", renk: "#2f6fd0" }, { ad: "Kartal", renk: "#d9453b" }, { ad: "Tilki", renk: "#2f9e64" }, { ad: "Baykuş", renk: "#8e4ec6" }];
   const N = ROWS * COLS;
   const rc = i => [Math.floor(i / COLS), i % COLS];
@@ -254,15 +254,19 @@
   const oran = p => komsu(p, "pazar") ? 3 : 4;
   const yolVar = (p, i) => O.yol.some(y => y.p === p && y.b === i);
   const verim = i => NB[i].reduce((a, j) => a + (O.t[j].tip === "m" ? PROB(O.t[j].num) : 0), 0);
+  // Wonder arazisine yol ve satın alma için önce 3 şehir (11.12.2026 kullanıcı: bilgisayar hemen wonder yapıyordu)
+  const SEHIR_SART = 3;
+  const sehirSay = p => O.t.filter(x => x.tip === "l" && x.sahip === p && x.sv === 3).length;
+  const wonderKapali = (p, x) => x.tip === "w" && sehirSay(p) < SEHIR_SART;
   function yolKaynak(p, i) {
     const x = O.t[i];
-    if (!insa(x) || x.sahip >= 0 || yolVar(p, i)) return -1;
+    if (!insa(x) || x.sahip >= 0 || yolVar(p, i) || wonderKapali(p, x)) return -1;
     const u = NB[i].find(j => benim(p, j));
     return u === undefined ? -1 : u;
   }
   function alinir(p, i) {
     const x = O.t[i];
-    if (!insa(x) || x.sahip >= 0 || !yolVar(p, i)) return false;
+    if (!insa(x) || x.sahip >= 0 || !yolVar(p, i) || wonderKapali(p, x)) return false;
     return !(x.tip === "w" && O.t.some(y => y.tip === "w" && y.sahip === p));
   }
   const alBedel = i => O.t[i].tip === "m" ? [{ altin: FIYAT(O.t[i].num) }, ISCI.maden] : [MAL.arazi, ISCI.arazi];
@@ -296,6 +300,8 @@
       if (!src || mx < rr) return false;
       fazla[src] -= rr; takas.push([src, rr, k]);
     }
+    if ((O.btk || 0) + takas.length > BOT_TAKAS) return false;
+    O.btk = (O.btk || 0) + takas.length;
     takas.forEach(([s, rr, k]) => { h[s] -= rr; h[k] += 1; });
     if (takas.length) { const say_ = {}; takas.forEach(([s, rr, k]) => { const a = `${rr}${EM[s]}→1${EM[k]}`; say_[a] = (say_[a] || 0) + 1; }); log(`${ad(p)} kasada ${Object.keys(say_).map(a => say_[a] > 1 ? `${a} ×${say_[a]}` : a).join(", ")} takas yaptı`); }
     ode(p, c, w);
@@ -355,7 +361,7 @@
   }
   function turBasla() {
     const p = O.sira, d1 = zar(), d2 = zar(), s = d1 + d2;
-    O.zar = [d1, d2];
+    O.zar = [d1, d2]; O.btk = 0;
     const kaz = OYUNCU.map(() => ({}));
     const ekle = (k, r, n) => { k[r] = (k[r] || 0) + n; };
     O.t.forEach((x, i) => { if (x.tip === "m" && x.num === s) NB[i].forEach(j => { const y = O.t[j]; if (y.sahip >= 0) ekle(kaz[y.sahip], x.res, y.tip === "m" ? 1 : y.sv); }); });
@@ -415,9 +421,16 @@
   function botPlan(p) {
     for (let g = 0; g < 30 && O.faz === "oyun"; g++) {
       const wt = O.t.findIndex(x => x.tip === "w" && x.sahip === p);
-      if (wt >= 0 && O.t[wt].sv === 3) { eylem(p, "wonder", wt, 1); return; }
+      if (wt >= 0 && O.t[wt].sv === 3) { if (!eylem(p, "wonder", wt, 1)) botAltin(p); return; }
+      const az = sehirSay(p) < SEHIR_SART;
       if (wt >= 0) { if (eylem(p, O.t[wt].sv === 1 ? "koy" : "sehir", wt, 1)) continue; }
-      else { const a = yolAdim(p); if (a && genis(p, a[1])) continue; }
+      else if (!az) { const a = yolAdim(p); if (a && genis(p, a[1])) continue; }
+      else {
+        const ks = [...Array(N).keys()].filter(i => benim(p, i) && O.t[i].tip === "l" && O.t[i].sv === 2).sort((a, b) => verim(b) - verim(a));
+        if (ks.length && eylem(p, "sehir", ks[0], 1)) continue;
+        const bs = [...Array(N).keys()].filter(i => benim(p, i) && O.t[i].tip === "l" && O.t[i].sv === 1).sort((a, b) => verim(b) - verim(a));
+        if (bs.length && ks.length + bs.length + sehirSay(p) >= SEHIR_SART && eylem(p, "koy", bs[0], 1)) continue;
+      }
       const mo = [...Array(N).keys()].filter(i => O.t[i].tip === "m" && O.t[i].sahip < 0 && NB[i].some(j => benim(p, j)));
       mo.sort((a, b) => PROB(O.t[b].num) / FIYAT(O.t[b].num) - PROB(O.t[a].num) / FIYAT(O.t[a].num));
       if (mo.length && genis(p, mo[0])) continue;
@@ -425,8 +438,20 @@
       if (ls.length && eylem(p, "koy", ls[0], 1)) continue;
       const la = [...Array(N).keys()].filter(i => O.t[i].tip === "l" && O.t[i].sahip < 0 && NB[i].some(j => benim(p, j))).sort((a, b) => verim(b) - verim(a));
       if (la.length && genis(p, la[0])) continue;
+      if (az && wt < 0) { const a = yolAdim(p); if (a && genis(p, a[1])) continue; }
       return;
     }
+  }
+  // Wonder için altın biriktir: turda kalan takas hakkıyla fazlayı altına çevir
+  function botAltin(p) {
+    const h = O.oy[p].h, rr = komsu(p, "darp") ? 2 : oran(p), say_ = {};
+    while ((O.btk || 0) < BOT_TAKAS) {
+      const k = RES.filter(x => h[x] >= rr).sort((a, b) => h[b] - h[a])[0];
+      if (!k) break;
+      h[k] -= rr; h.altin++; O.btk = (O.btk || 0) + 1; say_[k] = (say_[k] || 0) + 1;
+    }
+    const l = Object.keys(say_);
+    if (l.length) log(`${ad(p)} kasada ${l.map(k => `${rr * say_[k]}${EM[k]}→${say_[k]}${EM.altin}`).join(", ")} takas yaptı`);
   }
   function botTeklif(p) {
     if (Math.random() > .45) return null;
@@ -507,7 +532,7 @@
     return k("🛤️ Yol", MAL.yol, 0, yeter(0, MAL.yol, 0)) + k("🏕️ Barınak", MAL.arazi, ISCI.arazi, yeter(0, MAL.arazi, ISCI.arazi))
       + `<span class="${al >= 1 && w >= ISCI.maden ? "yeter" : ""}" title="Madenin fiyatı numarasının olasılığına göre">⛏️ Maden 1–5${EM.altin} · ${ISCI.maden}${EM.isci} <small>(madende yalnız barınak)</small></span>`
       + k("🏘️ Köy", MAL.koy, ISCI.koy, yeter(0, MAL.koy, ISCI.koy)) + k("🏙️ Şehir", MAL.sehir, ISCI.sehir, yeter(0, MAL.sehir, ISCI.sehir))
-      + `<span class="${al >= WONDER_ALTIN && w >= ISCI.wonder ? "yeter" : ""}">🏛️ Wonder ${WONDER_ALTIN}${EM.altin} · ${ISCI.wonder}${EM.isci} <small>(wonder arazisindeki şehre)</small></span>`;
+      + `<span class="${al >= WONDER_ALTIN && w >= ISCI.wonder ? "yeter" : ""}">🏛️ Wonder ${WONDER_ALTIN}${EM.altin} · ${ISCI.wonder}${EM.isci} <small>(3 şehirden sonra, wonder arazisindeki şehre)</small></span>`;
   }
   function oyuncularHTML() {
     return O.oy.map((o, p) => {
@@ -529,7 +554,7 @@
       tus.push(`<button class="oa-btn${tur === "al" || tur === "wonder" ? " ana" : ""}" data-a="e-${tur}" ${yeter(0, c, w) ? "" : "disabled"}>${et} <small>(${fmt(c, w)})</small></button>`);
     });
     if (tus.length) s += tus.join("");
-    else if (insa(x) && x.sahip < 0) s += `<p class="oa-not">${x.tip === "w" && O.t.some(y => y.tip === "w" && y.sahip === 0) ? "En fazla bir wonder arazin olabilir." : "Buraya yol yapmak için kendi toprağına komşu olmalı."}</p>`;
+    else if (insa(x) && x.sahip < 0) s += `<p class="oa-not">${x.tip === "w" && O.t.some(y => y.tip === "w" && y.sahip === 0) ? "En fazla bir wonder arazin olabilir." : wonderKapali(0, x) ? `Wonder arazisine yol yapmak ve satın almak için ${SEHIR_SART} şehrin olmalı (şu an ${sehirSay(0)}).` : "Buraya yol yapmak için kendi toprağına komşu olmalı."}</p>`;
     else if (x.sahip === 0 && x.tip === "m") s += `<p class="oa-not">Madende yalnız barınak olur. Her turunda sana 1${EM[x.res]} verir.</p>`;
     else if (x.sahip === 0 && x.sv === 3 && x.tip !== "w") s += `<p class="oa-not">Şehir en üst seviye. Wonder yalnız merkezdeki wonder arazilerinde kurulur.</p>`;
     return s;
@@ -552,7 +577,7 @@
 <p class="oa-not">Teklifin herkese gider; rakiplerin elinde ne olduğunu göremezsin. Kabul eden olursa takas onunla yapılır.</p></div>`;
   }
   function lejantHTML() {
-    const L = [["m", "tugla", "Tuğla ocağı", "tuğla verir"], ["m", "tas", "Taş ocağı", "taş verir"], ["m", "demir", "Demir madeni", "demir verir"], ["m", "odun", "Orman", "odun verir"], ["l", 0, "Boş arazi", "işçi üretir; köy ve şehir kurulur"], ["w", 0, "Wonder arazisi", "şehir + 10🪙 + 5👷 → kazanırsın"], ["pazar", 0, "Pazar", "komşuysan kasada 3'e 1"], ["darp", 0, "Darphane", "komşuysan 2 aynı → 1🪙"], ["gol", 0, "Göl", "geçilmez"]];
+    const L = [["m", "tugla", "Tuğla ocağı", "tuğla verir"], ["m", "tas", "Taş ocağı", "taş verir"], ["m", "demir", "Demir madeni", "demir verir"], ["m", "odun", "Orman", "odun verir"], ["l", 0, "Boş arazi", "işçi üretir; köy ve şehir kurulur"], ["w", 0, "Wonder arazisi", "3 şehirden sonra; şehir + 15🪙 + 5👷 → kazanırsın"], ["pazar", 0, "Pazar", "komşuysan kasada 3'e 1"], ["darp", 0, "Darphane", "komşuysan 2 aynı → 1🪙"], ["gol", 0, "Göl", "geçilmez"]];
     return L.map(([t, r, a, n], i) => `<div class="oa-lg">${mini(t, r, i)}<div><b>${a}</b><br><small>${n}</small></div></div>`).join("") +
       `<p class="oa-not">Pulun altındaki noktalar: 36 atışta o numara kaç kez gelir. 6, 7, 8 kırmızı (en sık).</p>`;
   }
@@ -606,7 +631,8 @@
 <li>Genişlemek için önce kendi toprağından komşu altıgene <b>yol</b> yap, sonra orayı <b>satın al</b> (otomatik barınak). Aynı yere başkası da yol yapabilir; satın alan olunca diğer yollar düşer.</li>
 <li>Köy ve şehir yalnız boş arazide. Madende yalnız barınak olur; madenin fiyatı numarasının olasılığına göre 1–5🪙.</li>
 <li>Altın madeni yok: altını kasada ürün satarak alırsın.</li>
-<li>Merkezdeki wonder arazisinden birini al, şehre çevir, sonra 10🪙 + 5👷 ile wonder kur: <b>ilk kuran kazanır.</b></li>
+<li>Wonder arazisine yol yapmak ve onu satın almak için önce <b>3 şehrin</b> olmalı (boş arazide).</li>
+<li>Merkezdeki wonder arazisinden birini al, şehre çevir, sonra 15🪙 + 5👷 ile wonder kur: <b>ilk kuran kazanır.</b></li>
 <li>Saldırı yok. Rakiplerin elinde ne olduğu görünmez. Ticaret teklifle olur: kendi turunda teklifini herkese yaparsın, kabul eden olursa takas onunla yapılır. Rakipler de sana teklif edebilir.</li></ul>`;
   function girisCiz() {
     const k = oku(), devam = k.oyun && k.oyun.v === 1 && k.oyun.faz !== "bitti";
