@@ -1,7 +1,7 @@
 // 🎲 Olasılık Adası (11.12.2026): altıgen haritada zar ve olasılık oyunu. Saldırı yok, ticaret var.
 // Kurallar kullanıcıyla birlikte yazıldı; hiçbir kutu oyununun kopyası değil (harita, kurallar, çizimler bizim).
-// Resim/ses dosyası yok; harita SVG ile kodla çizilir. Sen + 3 bilgisayar. Sunucu yok.
-// Kayıt: kk-olasilik-v1 → { oyun (süren oyun), istat: { oyun, kazanma } }
+// Resim/ses dosyası yok; harita SVG ile, sesler Web Audio ile kodla üretilir. Sen + 3 bilgisayar. Sunucu yok.
+// Kayıt: kk-olasilik-v1 → { oyun (süren oyun), istat: { oyun, kazanma }, ses: { efekt, dalga } }
 (function () {
   "use strict";
   const kok = document.getElementById("oa");
@@ -35,6 +35,65 @@
   const yaz = k => { try { localStorage.setItem(KAYIT, JSON.stringify(k)); } catch (e) {} };
 
   let O = null, sec = -1, bekle = false, zeminId = null, perde = null;
+
+  // ---------- Sesler (11.12.2026, kullanıcı: "oyunda ses de olmalı") — dosya yok, Web Audio ile üretilir ----------
+  // Kayıt: kk-olasilik-v1 → ses: { efekt, dalga }. Ses bağlamı ilk dokunuşta açılır (iPhone). Bilgisayarın hamleleri daha kısık.
+  const SES = (() => {
+    let c = null, ana = null, dalga = null;
+    const ayar = () => oku().ses || { efekt: true, dalga: true };
+    function ac() {
+      if (!c) { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; c = new AC(); ana = c.createGain(); ana.gain.value = 0.5; ana.connect(c.destination); try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {} }
+      if (c.state === "suspended" && !document.hidden) c.resume();
+      return c;
+    }
+    let kis = 1;
+    function ton(f, f2, bas, sure, ses, tip) {
+      const o = c.createOscillator(), g = c.createGain(), t = c.currentTime + bas;
+      o.type = tip || "sine"; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + sure);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(ses * kis, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + sure);
+      o.connect(g); g.connect(ana); o.start(t); o.stop(t + sure + 0.05);
+    }
+    function gur(bas, sure, ses, frek, q) {
+      const n = Math.floor(c.sampleRate * sure), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
+      for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
+      const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+      f.type = "bandpass"; f.frequency.value = frek; f.Q.value = q || 1.2; g.gain.value = ses * kis;
+      s.buffer = b; s.connect(f); f.connect(g); g.connect(ana); s.start(c.currentTime + bas);
+    }
+    const nota = (l, ad, sure, ses, tip) => l.forEach((f, i) => ton(f, 0, i * ad, sure, ses, tip || "triangle"));
+    const EF = {
+      tik: () => ton(1300, 900, 0, 0.05, 0.1, "triangle"),
+      // zar: bardakta sallanma + masaya iki zarın düşüşü
+      zar: () => { for (let k = 0; k < 7; k++) gur(k * 0.045 + Math.random() * 0.02, 0.03, 0.35, 2200 + Math.random() * 1500, 4); gur(0.38, 0.05, 0.6, 900, 2); gur(0.47, 0.04, 0.45, 1100, 2); ton(220, 140, 0.38, 0.08, 0.15); },
+      urun: () => nota([988, 1319], 0.07, 0.25, 0.1, "sine"),
+      yol: () => { [0, 0.16].forEach(b => { gur(b, 0.06, 0.55, 700, 3); ton(260, 160, b, 0.09, 0.2); }); },
+      al: () => { gur(0, 0.08, 0.5, 400, 2); ton(150, 90, 0, 0.16, 0.25); nota([659, 880], 0.09, 0.22, 0.12); },
+      kur: () => { gur(0, 0.07, 0.45, 450, 2); ton(170, 100, 0, 0.14, 0.22); },
+      koy: () => nota([523, 659, 784], 0.08, 0.25, 0.13),
+      sehir: () => { nota([392, 523, 659, 784, 1047], 0.07, 0.3, 0.12); gur(0, 0.1, 0.3, 500, 2); },
+      takas: () => { ton(1568, 0, 0, 0.25, 0.08); ton(2093, 0, 0.08, 0.35, 0.08); gur(0, 0.05, 0.2, 5000, 3); },
+      teklif: () => { [0, 0.18].forEach(b => { gur(b, 0.05, 0.6, 350, 2); ton(140, 100, b, 0.07, 0.2); }); },
+      sira: () => { ton(784, 0, 0, 0.18, 0.09); ton(1175, 0, 0.12, 0.3, 0.09); },
+      kazan: () => { nota([523, 659, 784, 1047, 784, 1047, 1319], 0.12, 0.35, 0.14); nota([262, 330, 392], 0.36, 0.5, 0.08, "sine"); },
+      kaybet: () => nota([523, 466, 415, 349], 0.2, 0.4, 0.11)
+    };
+    function cal(ad, bot) { if (!ayar().efekt || !ac()) return; kis = bot ? 0.45 : 1; try { EF[ad](); } catch (e) {} kis = 1; }
+    // Ada: arkada çok hafif deniz dalgası (yavaşça kabarıp çekilen gürültü)
+    function dalgaBasla() {
+      if (dalga || !ayar().dalga || !ac()) return;
+      const n = c.sampleRate * 4, b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
+      let son = 0; for (let i = 0; i < n; i++) { son = (son + 0.04 * (Math.random() * 2 - 1)) / 1.04; d[i] = son * 3; }
+      const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(), l = c.createOscillator(), lg = c.createGain();
+      s.buffer = b; s.loop = true; f.type = "lowpass"; f.frequency.value = 700; g.gain.value = 0.06;
+      l.frequency.value = 0.11; lg.gain.value = 0.05; l.connect(lg); lg.connect(g.gain);
+      s.connect(f); f.connect(g); g.connect(ana); s.start(); l.start(); dalga = [s, l];
+    }
+    function dalgaDur() { if (dalga) { dalga.forEach(x => { try { x.stop(); } catch (e) {} }); dalga = null; } }
+    document.addEventListener("visibilitychange", () => { if (!c) return; if (document.hidden) c.suspend(); else c.resume(); });
+    const dugmeler = () => { const a = ayar(); return `<button class="oa-btn" data-a="ses-efekt" aria-pressed="${a.efekt}">${a.efekt ? "🔊 Ses açık" : "🔇 Ses kapalı"}</button> <button class="oa-btn" data-a="ses-dalga" aria-pressed="${a.dalga}">🌊 Dalga ${a.dalga ? "açık" : "kapalı"}</button>`; };
+    function degis(ne) { const k = oku(), a = ayar(); a[ne] = !a[ne]; k.ses = a; yaz(k); if (ne === "dalga") { if (a.dalga) dalgaBasla(); else dalgaDur(); } else if (a.efekt) cal("tik"); }
+    return { cal, ac, dalgaBasla, dugmeler, degis };
+  })();
 
   // ---------- Stil ----------
   const st = document.createElement("style");
@@ -254,6 +313,7 @@
     }
     else if (tur === "koy" || tur === "sehir") { x.sv = tur === "koy" ? 2 : 3; log(kim(p, `${tur === "koy" ? "köy" : "şehir"} kurdu`, `${tur === "koy" ? "köy" : "şehir"} kurdun`)); }
     else if (tur === "wonder") { x.sv = 4; O.kazanan = p; O.faz = "bitti"; log("🏛️ " + kim(p, "wonder'ı kurdu!", "Wonder'ı kurdun!")); bitir(); }
+    if (tur !== "wonder") SES.cal(tur, p !== 0);
     return true;
   }
   function log(s) { O.log.push(s); if (O.log.length > 40) O.log.shift(); }
@@ -270,7 +330,7 @@
   const kurAday = i => O.t[i].tip === "l" && O.t[i].sahip < 0 && !NB[i].some(j => O.t[j].sahip >= 0);
   function kurYerlestir(p, i) {
     O.t[i].sahip = p; O.t[i].sv = 1; O.kur.shift();
-    log(kim(p, "barınağını kurdu", "Barınağını kurdun"));
+    log(kim(p, "barınağını kurdu", "Barınağını kurdun")); SES.cal("kur", p !== 0);
     if (!O.kur.length) {
       O.oy.forEach(o => { o.h.tugla += 1; o.h.odun += 1; o.h.tas += 1; });
       O.faz = "oyun"; O.sira = 0;
@@ -303,6 +363,9 @@
     const once = O.oy[p].isci;
     O.oy[p].isci = Math.min(DEPO, once + isc);
     O.kaz = kaz;
+    SES.cal("zar", p !== 0);
+    if (Object.keys(kaz[0]).length) setTimeout(() => SES.cal("urun"), 600);
+    if (p === 0) setTimeout(() => SES.cal("sira"), 1000);
     const ozet = kaz.map((k, q) => Object.keys(k).length ? `${ad(q)} ${Object.keys(k).map(r => k[r] + EM[r]).join(" ")}` : "").filter(Boolean).join(" · ");
     log(`${p === 0 ? "Senin zarın" : ad(p) + " zarı"}: ${d1} + ${d2} = ${s} (olasılık ${PROB(s)}/36)` + (ozet ? ` → ${ozet}` : " → kimse ürün almadı") + (O.oy[p].isci > once ? ` · +${O.oy[p].isci - once}👷` : ""));
     kaydet();
@@ -320,7 +383,7 @@
     bekle = true; render();
     setTimeout(() => {
       const t = botTeklif(p);
-      if (t) { O.teklif = t; kaydet(); render(); return; }
+      if (t) { O.teklif = t; kaydet(); render(); SES.cal("teklif"); return; }
       botDevam(p);
     }, 1100);
   }
@@ -377,7 +440,7 @@
     O.teklif = null;
     if (kabul && O.oy[0].h[t.al] > 0 && O.oy[t.p].h[t.ver] > 0) {
       O.oy[0].h[t.al]--; O.oy[t.p].h[t.al]++; O.oy[t.p].h[t.ver]--; O.oy[0].h[t.ver]++;
-      log(`Sen ${ad(t.p)} ile takas yaptın: 1${EM[t.al]} verdin, 1${EM[t.ver]} aldın`);
+      log(`Sen ${ad(t.p)} ile takas yaptın: 1${EM[t.al]} verdin, 1${EM[t.ver]} aldın`); SES.cal("takas");
     } else log(`${ad(t.p)} teklifini reddettin`);
     botDevam(t.p);
   }
@@ -385,6 +448,7 @@
     const k = oku(), is = k.istat || { oyun: 0, kazanma: 0 };
     is.oyun++; if (O.kazanan === 0) is.kazanma++;
     k.istat = is; k.oyun = O; yaz(k);
+    SES.cal(O.kazanan === 0 ? "kazan" : "kaybet");
     say("olay/olasilik/bitti-" + (O.kazanan === 0 ? "kazandi" : "kaybetti"), "Olasılık Adası bitti");
   }
 
@@ -477,7 +541,7 @@
       kok.innerHTML = `<div class="oa-ust"><span class="oa-zar" id="oa-zar"></span><div class="oa-mesaj" id="oa-msj"></div></div>
 <div class="oa-izgara"><div class="oa-harita"><svg viewBox="0 0 ${VW} ${VH}" role="img" aria-label="Olasılık Adası haritası"><g id="oa-zemin">${zeminCiz()}</g><g id="oa-katman" pointer-events="none"></g></svg></div>
 <div class="oa-kutu oa-logk"><h3>📜 Olanlar</h3><ul class="oa-log" id="oa-log"></ul></div>
-<aside><div class="oa-kutu" id="oa-sec"></div><div class="oa-kutu"><button class="oa-btn ana" data-a="bitir" id="oa-bitir">Turu bitir ▶</button> <button class="oa-btn" data-a="yeni">Yeni oyun</button></div>
+<aside><div class="oa-kutu" id="oa-sec"></div><div class="oa-kutu"><button class="oa-btn ana" data-a="bitir" id="oa-bitir">Turu bitir ▶</button> <button class="oa-btn" data-a="yeni">Yeni oyun</button><div id="oa-ses"></div></div>
 <div class="oa-kutu"><h3>Oyuncular · Tur <span id="oa-tur"></span></h3><div id="oa-oy"></div></div><div id="oa-kasa"></div>
 <details class="oa-kutu"><summary><b>Haritadaki yerler</b></summary>${lejantHTML()}</details>
 <details class="oa-kutu"><summary><b>Nasıl oynanır?</b></summary>${KURAL}</details></aside></div>`;
@@ -492,6 +556,7 @@
     $("oa-oy").innerHTML = oyuncularHTML();
     $("oa-sec").innerHTML = secHTML();
     $("oa-kasa").innerHTML = kasaHTML();
+    $("oa-ses").innerHTML = SES.dugmeler();
     $("oa-bitir").disabled = !(O.faz === "oyun" && O.sira === 0 && !bekle && !O.teklif);
     $("oa-log").innerHTML = O.log.slice(-8).reverse().map(s => `<li>${s}</li>`).join("");
     perdeCiz();
@@ -526,20 +591,23 @@
     zeminId = null;
     kok.innerHTML = `<div class="oa-giris"><h2 style="margin:0 0 4px">🎲 Olasılık Adası</h2><p>Zar at, madenleri ele geçir, yollarla merkeze ulaş ve <b>wonder</b>'ı ilk sen kur. Sen ve 3 bilgisayar · yaklaşık 10 dakika.</p>
 <button class="oa-btn ana" data-a="yeni">Yeni oyun</button>${devam ? ` <button class="oa-btn" data-a="devam">▶ Devam et</button>` : ""}
+<div>${SES.dugmeler()}</div>
 <details style="margin-top:12px"><summary><b>Nasıl oynanır?</b></summary>${KURAL}</details>${k.istat ? `<p class="oa-not">Bu cihazda ${k.istat.oyun} oyun, ${k.istat.kazanma} galibiyet.</p>` : ""}</div>`;
   }
 
   // ---------- Dokunuşlar ----------
   kok.addEventListener("click", e => {
+    SES.ac(); SES.dalgaBasla();
     const g = e.target.closest("[data-i]");
     if (g && O) {
       const i = +g.dataset.i;
       if (O.faz === "kur" && O.kur[0] === 0 && !bekle) { if (kurAday(i)) { sec = -1; kurYerlestir(0, i); akis(); } return; }
-      sec = sec === i ? -1 : i; render(); return;
+      sec = sec === i ? -1 : i; SES.cal("tik"); render(); return;
     }
     const b = e.target.closest("[data-a]");
     if (!b) return;
     const a = b.dataset.a;
+    if (a === "ses-efekt" || a === "ses-dalga") { SES.degis(a.slice(4)); if (O) render(); else girisCiz(); return; }
     if (a === "yeni") { if (O && O.faz !== "bitti" && !confirm("Yeni oyun başlasın mı? Bu oyun silinir.")) return; perde = null; yeniOyun(); return; }
     if (a === "devam") { O = oku().oyun; sec = -1; bekle = false; perde = null; if (O.teklif) { const p = O.teklif.p; O.teklif = null; O.sira = p; } akis(); return; }
     if (a === "kapat") { perde = "kapali"; render(); return; }
@@ -553,7 +621,7 @@
       const r = al === "altin" && komsu(0, "darp") ? 2 : oran(0), h = O.oy[0].h, out = document.getElementById("oa-ko");
       if (v === al) { out.textContent = " Farklı iki ürün seç."; return; }
       if (h[v] < r) { out.textContent = ` ${r}${EM[v]} gerekiyor.`; return; }
-      h[v] -= r; h[al]++; log(`Sen kasada ${r}${EM[v]} → 1${EM[al]} takas yaptın`); kaydet(); render(); return;
+      h[v] -= r; h[al]++; SES.cal("takas"); log(`Sen kasada ${r}${EM[v]} → 1${EM[al]} takas yaptın`); kaydet(); render(); return;
     }
     if (a === "teklif") {
       const n = +document.getElementById("oa-tn").value, v = document.getElementById("oa-tv").value, al = document.getElementById("oa-ta").value, h = O.oy[0].h;
@@ -561,7 +629,7 @@
       if (h[v] < n) { log(`Teklif için ${n}${EM[v]} gerekiyor`); render(); return; }
       const q = [1, 2, 3].find(p => O.oy[p].h[al] >= 2 && (n >= 2 || O.oy[p].h[v] <= 1));
       if (q === undefined) { log(`Teklifin (${n}${EM[v]} → 1${EM[al]}) kimseye uymadı`); render(); return; }
-      h[v] -= n; O.oy[q].h[v] += n; O.oy[q].h[al]--; h[al]++;
+      h[v] -= n; O.oy[q].h[v] += n; O.oy[q].h[al]--; h[al]++; SES.cal("takas");
       log(`${ad(q)} teklifini kabul etti: ${n}${EM[v]} verdin, 1${EM[al]} aldın`); kaydet(); render();
     }
   });
