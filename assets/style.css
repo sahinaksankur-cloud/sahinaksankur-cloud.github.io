@@ -2280,3 +2280,4 @@ body[data-kitle="dil"] .kitle-kart[aria-pressed="false"] { opacity: 0.8; }
 @media (max-width: 600px) { .kn-satir { max-width: 94%; } .kn-en { font-size: 1.05rem; } }
 .konusma-serit { background: linear-gradient(120deg, #0b5e55, #0e8f7e 50%, #f2a93b); margin-bottom: 14px; }
 .konusma-serit .macera-serit-ok { color: #0b5e55; }
+.kn-durum.dokun { border-color: var(--accent); }

@@ -1686,16 +1686,16 @@
         return;
       }
       $("kart-soyle-dinle").hidden = false;
-      if (!r.ok && (r.hata === "izin" || r.hata === "yok")) {
+      if (!r.ok && (r.hata === "izin" || r.hata === "servis" || r.hata === "yok")) {
         soyle.izinYok = true; mikDugme();
-        soyleYaz(["Mikrofona izin verilmedi. Kartlar mikrofonsuz devam eder."], "hata");
+        soyleYaz([KONUS.hataYazi(r) + " Şimdilik kartlar mikrofonsuz devam eder."], "hata");
         $("kart-soyle-gec").hidden = false;
         return;
       }
       soyle.deneme++;
       $("kart-soyle-tekrar").hidden = false;
       $("kart-soyle-gec").hidden = soyle.deneme < 3;
-      if (!r.ok) soyleYaz([r.hata === "sessiz" ? "Sesini duyamadım. Mikrofona yakın ve net söyle." : "Mikrofon şu an çalışmadı. Bir daha dene."], "hata");
+      if (!r.ok) soyleYaz([KONUS.hataYazi(r)], "hata");
       else {
         soyleYaz(["Duyduğum: “", [r.metinler[0], lang], "”. Dinle ve bir daha dene."], "yanlis");
         cal("yanlis");

@@ -21,6 +21,9 @@
     var liste = iyi.length > 1 ? iyi : uy;
     return liste[ikinci ? Math.min(1, liste.length - 1) : 0];
   }
+  // Safari notları: cancel() hemen ardından speak() bazen sesi yutar (yalnız konuşuyorsa iptal), onend bazen hiç gelmez
+  // (kelime sayısından tahmini süreyle yedek bitiş).
+  var okuSaat = null;
   function oku(metin, dil, hiz, bitince, ikinci) {
     if (!sesVar) { if (bitince) bitince(); return; }
     var u = new SpeechSynthesisUtterance(metin);
@@ -28,36 +31,80 @@
     var v = sesSec(u.lang, ikinci); if (v) u.voice = v;
     if (ikinci && !v) u.pitch = 0.8;
     var bitti = false;
-    function son() { if (bitti) return; bitti = true; if (bitince) bitince(); }
+    clearTimeout(okuSaat);
+    function son() { if (bitti) return; bitti = true; clearTimeout(okuSaat); if (bitince) setTimeout(bitince, 0); }
     u.onend = son; u.onerror = son;
-    window.speechSynthesis.cancel();
-    window.speechSynthesis.speak(u);
+    var ss = window.speechSynthesis;
+    if (ss.speaking || ss.pending) ss.cancel();
+    if (ss.paused) ss.resume();
+    ss.speak(u);
+    var kelime = String(metin).split(/\s+/).length;
+    okuSaat = setTimeout(son, 2500 + kelime * 650 / u.rate);
   }
-  function sus() { if (sesVar) window.speechSynthesis.cancel(); }
+  function sus() { clearTimeout(okuSaat); if (sesVar && (window.speechSynthesis.speaking || window.speechSynthesis.pending)) window.speechSynthesis.cancel(); }
 
   // ---- Dinleme ----
-  // sonuc({ ok: true, metinler: [olasılıklar] }) ya da sonuc({ ok: false, hata: "izin" | "sessiz" | "yok" | "hata" })
+  // sonuc({ ok: true, metinler: [olasılıklar], sure }) ya da sonuc({ ok: false, hata, kod })
+  // hata: "izin" (mikrofon izni yok ya da dokunmadan başlatılamadı), "servis" (Safari: Dikte/Siri kapalı), "mikrofon" (mikrofon yok),
+  //       "sessiz" (ses duyulmadı), "yok" (tarayıcıda tanıma yok), "hata"; kod: tarayıcının hata adı
+  // Safari'de sonuç bazen "isFinal" olmadan biter: ara sonuçlar da tutulur, bitişte en son duyulan kullanılır.
   function dinle(dil, sonuc) {
     durdur();
     if (!Tanima) { sonuc({ ok: false, hata: "yok" }); return; }
     var r = new Tanima();
-    r.lang = dil || "en-US"; r.maxAlternatives = 5; r.interimResults = false; r.continuous = false;
-    var bitti = false, t0 = 0;
-    function bit(v) { if (bitti) return; bitti = true; if (aktif === r) aktif = null; sonuc(v); }
-    r.onspeechstart = function () { t0 = Date.now(); };
+    r.lang = dil || "en-US"; r.maxAlternatives = 5; r.interimResults = true; r.continuous = false;
+    var bitti = false, t0 = 0, sonDuyulan = null, sonSaat = 0, bekci = null;
+    function bit(v) {
+      if (bitti) return; bitti = true; clearTimeout(bekci);
+      if (aktif === r) aktif = null;
+      if (v.ok && t0) v.sure = (sonSaat || Date.now()) - t0;
+      try { r.abort(); } catch (e) { /* zaten durmuş */ }
+      sonuc(v);
+    }
+    r.onspeechstart = function () { if (!t0) t0 = Date.now(); };
     r.onresult = function (e) {
-      var m = [], res = e.results[e.results.length - 1];
-      for (var i = 0; i < res.length; i++) if (res[i].transcript) m.push(res[i].transcript);
-      // sure: konuşmaya başladığı andan sonuca kadar (ms, yaklaşık; tanıma sonucu sessizlikten biraz sonra gelir)
-      bit(m.length ? { ok: true, metinler: m, sure: t0 ? Date.now() - t0 : 0 } : { ok: false, hata: "sessiz" });
+      if (!t0) t0 = Date.now();
+      var tum = [], son = true;
+      for (var i = 0; i < e.results.length; i++) {
+        var res = e.results[i], m = [];
+        for (var j = 0; j < res.length; j++) if (res[j].transcript) m.push(res[j].transcript);
+        tum.push(m);
+        if (!res.isFinal) son = false;
+      }
+      // birden çok parça varsa en iyi olasılıkları birleştir
+      var metinler = tum.length === 1 ? tum[0] : [tum.map(function (m) { return m[0] || ""; }).join(" ")];
+      if (!metinler.length || !metinler[0].trim()) return;
+      sonDuyulan = metinler; sonSaat = Date.now();
+      if (son) { bit({ ok: true, metinler: metinler }); return; }
+      // Safari ara sonuçta takılırsa: 1,6 sn yeni bir şey gelmezse son duyulanı kullan
+      clearTimeout(bekci);
+      bekci = setTimeout(function () { if (sonDuyulan) bit({ ok: true, metinler: sonDuyulan }); }, 1600);
     };
     r.onerror = function (e) {
-      var h = e.error === "not-allowed" || e.error === "service-not-allowed" ? "izin" : e.error === "no-speech" ? "sessiz" : "hata";
-      bit({ ok: false, hata: h });
+      if (e.error === "aborted" && sonDuyulan) { bit({ ok: true, metinler: sonDuyulan }); return; }
+      var h = e.error === "not-allowed" ? "izin" : e.error === "service-not-allowed" ? "servis" : e.error === "no-speech" ? "sessiz"
+        : e.error === "audio-capture" ? "mikrofon" : "hata";
+      bit(sonDuyulan && h !== "izin" ? { ok: true, metinler: sonDuyulan } : { ok: false, hata: h, kod: e.error });
     };
-    r.onend = function () { bit({ ok: false, hata: "sessiz" }); };
+    r.onend = function () { bit(sonDuyulan ? { ok: true, metinler: sonDuyulan } : { ok: false, hata: "sessiz" }); };
     aktif = r;
-    try { r.start(); } catch (e) { bit({ ok: false, hata: "hata" }); }
+    try { r.start(); } catch (e) { bit({ ok: false, hata: "izin", kod: e.name || "start" }); }
+    // hiç ses gelmezse 9 sn sonra kapat
+    setTimeout(function () { if (!bitti && !sonDuyulan) { try { r.stop(); } catch (e) { /* */ } } }, 9000);
+  }
+  // Hata için öğrenciye gösterilecek kısa açıklama
+  function hataYazi(r) {
+    var safari = /Safari/.test(navigator.userAgent) && !/Chrome|CriOS|Edg|Firefox|FxiOS/.test(navigator.userAgent);
+    if (r.hata === "servis") return safari
+      ? "Safari'de konuşma tanıma kapalı. iPhone/iPad: Ayarlar → Genel → Klavye → \"Dikte\"yi aç. Mac: Sistem Ayarları → Klavye → Dikte'yi aç. Sonra sayfayı yenile."
+      : "Bu tarayıcıda konuşma tanıma kapalı.";
+    if (r.hata === "izin") return safari
+      ? "Mikrofon izni yok. Safari'de adres çubuğundaki \"aA\" (Mac'te Safari → Ayarlar → Web Siteleri → Mikrofon) bölümünden bu siteye izin ver, sonra sayfayı yenile."
+      : "Mikrofon izni yok. Adres çubuğundaki kilit simgesinden bu siteye mikrofon izni ver, sonra sayfayı yenile.";
+    if (r.hata === "mikrofon") return "Mikrofon bulunamadı. Mikrofonun bağlı ve açık mı?";
+    if (r.hata === "sessiz") return "Sesini duyamadım. Mikrofona yakın ve net söyle.";
+    if (r.hata === "yok") return "Bu tarayıcı konuşmayı tanıyamıyor. Chrome, Edge ya da Safari'de dene.";
+    return "Mikrofon şu an çalışmadı" + (r.kod ? " (" + r.kod + ")" : "") + ". Bir daha dene.";
   }
   function durdur() {
     if (!aktif) return;
@@ -130,7 +177,7 @@
   }
 
   window.KK_KONUS = {
-    var: !!Tanima, okuVar: sesVar, oku: oku, sus: sus, dinle: dinle, durdur: durdur,
+    var: !!Tanima, okuVar: sesVar, oku: oku, sus: sus, dinle: dinle, durdur: durdur, hataYazi: hataYazi,
     kelimeAyni: kelimeAyni, cumleKarsilastir: cumleKarsilastir, sade: sade
   };
 })();

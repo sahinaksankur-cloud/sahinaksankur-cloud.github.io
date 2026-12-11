@@ -184,6 +184,7 @@
     } else if (tur === "okuyor" || tur === "dinliyor") g.dur = true;
     else if (tur === "sonuc") { g.bir = K.var; g.dinle = true; g.devam = true; }
     else if (tur === "kendin") { g.dinle = true; g.devam = true; }
+    else if (tur === "dokun") { g.soyle = true; g.dinle = true; g.devam = true; }
     $("kn-basla").hidden = !g.basla;
     $("kn-basla").textContent = d.hikaye ? "📖 Okumaya başla" : "▶ Başla";
     $("kn-hepsi").hidden = !g.hepsi;
@@ -192,6 +193,7 @@
     $("kn-dinle").hidden = !g.dinle;
     $("kn-devam").hidden = !g.devam;
     $("kn-durdur").hidden = !g.dur;
+    $("kn-soyle").hidden = !g.soyle;
   }
 
   function basla(sadeceDinle) {
@@ -218,7 +220,8 @@
       K.oku(s.en, DIL, HIZ[ayar.hiz], function () { if (d && d.calisiyor) bekle = setTimeout(soyle, 250); }, s.k === 1);
     } else soyle();
   }
-  function soyle() {
+  // elle: öğrenci düğmeye dokunarak başlattı (Safari dokunmadan mikrofonu açmayabilir; o zaman "🎤 Söylemek için dokun" çıkar)
+  function soyle(elle) {
     if (!d || !d.calisiyor) return;
     var i = d.i, s = d.satirlar[i];
     isaretle(i);
@@ -227,8 +230,9 @@
     K.dinle(DIL, function (r) {
       if (!d || !d.calisiyor || d.i !== i) return;
       if (!r.ok) {
-        if (r.hata === "izin" || r.hata === "yok") { K.var = false; durum("kendin", "Mikrofona izin verilmedi. Cümleyi kendin tekrar et, sonra Devam'a bas."); return; }
-        durum("sonuc", r.hata === "sessiz" ? "Sesini duyamadım. Mikrofona yakın ve net söyle." : "Mikrofon şu an çalışmadı. Bir daha dene.");
+        if (r.hata === "izin" && elle !== true) { durum("dokun", "🎤 Sıra sende! Söylemek için düğmeye dokun."); return; }
+        if (r.hata === "izin" || r.hata === "servis" || r.hata === "yok") { K.var = false; durum("kendin", K.hataYazi(r) + " Şimdilik cümleyi kendin tekrar et, sonra Devam'a bas."); return; }
+        durum("sonuc", K.hataYazi(r));
         return;
       }
       // olasılıklardan en çok kelimesi tutanı al
@@ -286,7 +290,8 @@
     if (d.oburRol) { d.oburRol = false; d.rol = 1 - d.rol; ayar.rol[d.oge.id] = d.rol; kaydet(); ayarCiz(); basla(false); return; }
     basla(true);
   });
-  $("kn-bir").addEventListener("click", function () { if (d) { d.calisiyor = true; soyle(); } });
+  $("kn-bir").addEventListener("click", function () { if (d) { d.calisiyor = true; soyle(true); } });
+  $("kn-soyle").addEventListener("click", function () { if (d) { d.calisiyor = true; soyle(true); } });
   $("kn-dinle").addEventListener("click", function () {
     if (!d || d.i < 0) return;
     var s = d.satirlar[d.i];
