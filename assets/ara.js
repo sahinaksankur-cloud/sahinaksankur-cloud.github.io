@@ -44,6 +44,7 @@
     ["🏖️", "Oyun", "Kumsal Yarışı", "oyun araba yarış", "kumsal.html"],
     ["🐧", "Oyun", "Kuzey'in Macerası", "oyun penguen platform", "penguen.html"],
     ["⛏️", "Oyun", "Kuzey'in Madenleri", "oyun strateji", "madenler.html"],
+    ["🎲", "Oyun", "Olasılık Adası", "oyun strateji zar olasılık maden wonder", "olasilik.html"],
     ["🎲", "Oyun", "Masa Oyunları", "satranç go mangala xox reversi gomoku dokuz taş", "masa.html"],
     ["🇬🇧", "Dil", "İngilizce kelimeler", "ingilizce english a1 a2 b1 b2 c1", "oyun.html#ingilizce"],
     ["🎯", "Dil", "IELTS · TOEFL", "ingilizce sınav", "oyun.html#en-sinav"],
