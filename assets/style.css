@@ -2187,14 +2187,14 @@ body[data-kitle="dil"] .kitle-kart[aria-pressed="false"] { opacity: 0.8; }
   .tanitim-ince-kisa { display: inline; }
 }
 
-/* 📘 Kitaplar: Lise · Üniversite seçimi büyük, göze çarpan düğmeler (11.12.2026 kullanıcı) */
-#kitap-sekmeler { border-bottom: 0; gap: 14px; margin: 4px 0 22px; overflow: visible; }
-#kitap-sekmeler button { flex: 1 1 0; display: flex; align-items: center; justify-content: center; gap: 10px;
+/* Büyük seçim düğmeleri: Kitaplar (Lise · Üniversite) ve Hızlı Test (Üniversite · YKS · Diller) (11.12.2026 kullanıcı) */
+#kitap-sekmeler , #oyun-giris > .sekmeler { border-bottom: 0; gap: 14px; margin: 4px 0 22px; overflow: visible; }
+#kitap-sekmeler button , #oyun-giris > .sekmeler button { flex: 1 1 0; display: flex; align-items: center; justify-content: center; gap: 10px;
   padding: 18px 20px; font-size: 1.35rem; font-weight: 700; color: var(--text); background: var(--surface);
   border: 2px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); margin: 0;
   transition: border-color 0.15s, background 0.15s, transform 0.15s; }
-#kitap-sekmeler button:hover { border-color: var(--accent); transform: translateY(-1px); color: var(--text); }
-#kitap-sekmeler button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
-#kitap-sekmeler button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-@media (max-width: 460px) { #kitap-sekmeler { gap: 10px; } #kitap-sekmeler button { padding: 14px 10px; font-size: 1.12rem; } }
-@media (prefers-reduced-motion: reduce) { #kitap-sekmeler button { transition: none; } #kitap-sekmeler button:hover { transform: none; } }
+#kitap-sekmeler button:hover , #oyun-giris > .sekmeler button:hover { border-color: var(--accent); transform: translateY(-1px); color: var(--text); }
+#kitap-sekmeler button[aria-selected="true"] , #oyun-giris > .sekmeler button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+#kitap-sekmeler button:focus-visible , #oyun-giris > .sekmeler button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 460px) { #kitap-sekmeler , #oyun-giris > .sekmeler { gap: 10px; } #kitap-sekmeler button , #oyun-giris > .sekmeler button { padding: 14px 10px; font-size: 1.12rem; } }
+@media (prefers-reduced-motion: reduce) { #kitap-sekmeler button , #oyun-giris > .sekmeler button { transition: none; } #kitap-sekmeler button:hover , #oyun-giris > .sekmeler button:hover { transform: none; } }
