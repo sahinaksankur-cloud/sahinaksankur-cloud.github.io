@@ -114,6 +114,7 @@
 .oa-btn:disabled{opacity:.45;cursor:default}
 .oa-ust{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px;font-size:14px}
 .oa-zar{font-size:34px;line-height:1;letter-spacing:2px}
+.oa-fiyat{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px;font-size:13px}.oa-fiyat span{background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:4px 8px;white-space:nowrap}@media(max-width:600px){.oa-fiyat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px;font-size:12px}.oa-fiyat span{padding:3px 6px;white-space:normal}.oa-fiyat small{display:none}}.oa-fiyat span.yeter{border-color:#2f9e64;box-shadow:inset 0 0 0 1px #2f9e64}.oa-fiyat small{color:var(--muted)}
 .oa-mesaj{flex:1;min-width:220px;background:var(--accent-soft);border-radius:10px;padding:8px 12px}
 .oa-lg{display:flex;align-items:center;gap:8px;font-size:12.5px;margin:3px 0}
 .oa-lg small{color:var(--muted)}
@@ -498,10 +499,19 @@
     if (O.sira !== 0) return `${ad(O.sira)} oynuyor…`;
     return "Sıra sende. Bir altıgene dokun: yol yap, satın al, köy ya da şehir kur. Kasa ve ticaret yan panelde. Bitince “Turu bitir”.";
   }
+  // Haritanın hemen üstünde masraflar (11.12.2026 kullanıcı); yetenler yeşil çerçeveli
+  function fiyatHTML() {
+    const ben = O.oy[0], al = ben.h.altin, w = ben.isci;
+    const k = (et, c, i, ok) => `<span class="${ok ? "yeter" : ""}">${et} ${fmt(c, i)}</span>`;
+    return k("🛤️ Yol", MAL.yol, 0, yeter(0, MAL.yol, 0)) + k("🏕️ Barınak", MAL.arazi, ISCI.arazi, yeter(0, MAL.arazi, ISCI.arazi))
+      + `<span class="${al >= 1 && w >= ISCI.maden ? "yeter" : ""}" title="Madenin fiyatı numarasının olasılığına göre">⛏️ Maden 1–5${EM.altin} · ${ISCI.maden}${EM.isci} <small>(madende yalnız barınak)</small></span>`
+      + k("🏘️ Köy", MAL.koy, ISCI.koy, yeter(0, MAL.koy, ISCI.koy)) + k("🏙️ Şehir", MAL.sehir, ISCI.sehir, yeter(0, MAL.sehir, ISCI.sehir))
+      + `<span class="${al >= WONDER_ALTIN && w >= ISCI.wonder ? "yeter" : ""}">🏛️ Wonder ${WONDER_ALTIN}${EM.altin} · ${ISCI.wonder}${EM.isci} <small>(wonder arazisindeki şehre)</small></span>`;
+  }
   function oyuncularHTML() {
     return O.oy.map((o, p) => {
       const yer = O.t.filter(x => x.sahip === p).length;
-      return `<div class="oa-oy${O.sira === p && O.faz === "oyun" ? " aktif" : ""}"><span class="oa-nokta" style="background:${OYUNCU[p].renk}"></span><b>${ad(p)}</b>${RES.concat("altin").map(k => `<span title="${AD[k]}">${EM[k]}${o.h[k]}</span>`).join(" ")} <span title="İşçi (en çok ${DEPO})">${EM.isci}${o.isci}/${DEPO}</span> <span title="Toprak sayısı">🏠${yer}</span></div>`;
+      return `<div class="oa-oy${O.sira === p && O.faz === "oyun" ? " aktif" : ""}"><span class="oa-nokta" style="background:${OYUNCU[p].renk}"></span><b>${ad(p)}</b>${p === 0 ? RES.concat("altin").map(k => `<span title="${AD[k]}">${EM[k]}${o.h[k]}</span>`).join(" ") + ` <span title="İşçi (en çok ${DEPO})">${EM.isci}${o.isci}/${DEPO}</span>` : ""} <span title="Toprak sayısı">🏠${yer}</span></div>`;
     }).join("");
   }
   function secHTML() {
@@ -528,7 +538,8 @@
     const sel = (id, ek) => `<select id="${id}">${RES.concat(ek ? ["altin"] : []).map(k => `<option value="${k}">${EM[k]} ${AD[k]}</option>`).join("")}</select>`;
     return `<div class="oa-kutu oa-sec"><h3>🏦 Kasa</h3>Ver ${sel("oa-kv")} Al ${sel("oa-ka", 1)}<br><button class="oa-btn" data-a="kasa">Takas et</button><span id="oa-ko" class="oa-not"></span>
 <p class="oa-not">Kasa: 4 aynı ürün → 1 istediğin (altın dahil).${komsu(0, "pazar") ? " Pazar'a komşusun: 3'e 1." : ""}${komsu(0, "darp") ? " Darphane'ye komşusun: 2 aynı → 1🪙." : ""}</p></div>
-<div class="oa-kutu oa-sec"><h3>🤝 Rakiplere teklif</h3>Ver <select id="oa-tn"><option>1</option><option>2</option></select> ${sel("oa-tv")} Al 1 ${sel("oa-ta")}<br><button class="oa-btn" data-a="teklif">Teklif et</button></div>`;
+<div class="oa-kutu oa-sec"><h3>🤝 Teklif et</h3>Ver <select id="oa-tn"><option>1</option><option>2</option></select> ${sel("oa-tv")} Al 1 ${sel("oa-ta")}<br><button class="oa-btn" data-a="teklif">Teklif et</button>
+<p class="oa-not">Teklifin herkese gider; rakiplerin elinde ne olduğunu göremezsin. Kabul eden olursa takas onunla yapılır.</p></div>`;
   }
   function lejantHTML() {
     const L = [["m", "tugla", "Tuğla ocağı", "tuğla verir"], ["m", "tas", "Taş ocağı", "taş verir"], ["m", "demir", "Demir madeni", "demir verir"], ["m", "odun", "Orman", "odun verir"], ["l", 0, "Boş arazi", "işçi üretir; köy ve şehir kurulur"], ["w", 0, "Wonder arazisi", "şehir + 10🪙 + 5👷 → kazanırsın"], ["pazar", 0, "Pazar", "komşuysan kasada 3'e 1"], ["darp", 0, "Darphane", "komşuysan 2 aynı → 1🪙"], ["gol", 0, "Göl", "geçilmez"]];
@@ -539,7 +550,7 @@
     if (!O) return girisCiz();
     if (zeminId !== O.id) {
       kok.innerHTML = `<div class="oa-ust"><span class="oa-zar" id="oa-zar"></span><div class="oa-mesaj" id="oa-msj"></div></div>
-<div class="oa-izgara"><div class="oa-harita"><svg viewBox="0 0 ${VW} ${VH}" role="img" aria-label="Olasılık Adası haritası"><g id="oa-zemin">${zeminCiz()}</g><g id="oa-katman" pointer-events="none"></g></svg></div>
+<div class="oa-izgara"><div class="oa-harita"><div class="oa-fiyat" id="oa-fiyat"></div><svg viewBox="0 0 ${VW} ${VH}" role="img" aria-label="Olasılık Adası haritası"><g id="oa-zemin">${zeminCiz()}</g><g id="oa-katman" pointer-events="none"></g></svg></div>
 <div class="oa-kutu oa-logk"><h3>📜 Olanlar</h3><ul class="oa-log" id="oa-log"></ul></div>
 <aside><div class="oa-kutu" id="oa-sec"></div><div class="oa-kutu"><button class="oa-btn ana" data-a="bitir" id="oa-bitir">Turu bitir ▶</button> <button class="oa-btn" data-a="yeni">Yeni oyun</button><div id="oa-ses"></div></div>
 <div class="oa-kutu"><h3>Oyuncular · Tur <span id="oa-tur"></span></h3><div id="oa-oy"></div></div><div id="oa-kasa"></div>
@@ -554,6 +565,7 @@
     $("oa-msj").innerHTML = (O.zar && O.faz === "oyun" ? `<b>${O.sira === 0 ? "Zarı attın" : ad(O.sira) + " attı"}: ${O.zar[0]} + ${O.zar[1]} = ${O.zar[0] + O.zar[1]}</b> <small>(gelme olasılığı ${PROB(O.zar[0] + O.zar[1])}/36)</small><br>` : "") + mesaj();
     $("oa-tur").textContent = O.tur;
     $("oa-oy").innerHTML = oyuncularHTML();
+    $("oa-fiyat").innerHTML = fiyatHTML();
     $("oa-sec").innerHTML = secHTML();
     $("oa-kasa").innerHTML = kasaHTML();
     $("oa-ses").innerHTML = SES.dugmeler();
@@ -585,7 +597,7 @@
 <li>Köy ve şehir yalnız boş arazide. Madende yalnız barınak olur; madenin fiyatı numarasının olasılığına göre 1–5🪙.</li>
 <li>Altın madeni yok: altını kasada ürün satarak alırsın.</li>
 <li>Merkezdeki wonder arazisinden birini al, şehre çevir, sonra 10🪙 + 5👷 ile wonder kur: <b>ilk kuran kazanır.</b></li>
-<li>Saldırı yok. Rakipler sana takas teklif edebilir; sen de kendi turunda teklif edebilirsin.</li></ul>`;
+<li>Saldırı yok. Rakiplerin elinde ne olduğu görünmez. Ticaret teklifle olur: kendi turunda teklifini herkese yaparsın, kabul eden olursa takas onunla yapılır. Rakipler de sana teklif edebilir.</li></ul>`;
   function girisCiz() {
     const k = oku(), devam = k.oyun && k.oyun.v === 1 && k.oyun.faz !== "bitti";
     zeminId = null;
@@ -627,8 +639,9 @@
       const n = +document.getElementById("oa-tn").value, v = document.getElementById("oa-tv").value, al = document.getElementById("oa-ta").value, h = O.oy[0].h;
       if (v === al || al === "altin" && false) return;
       if (h[v] < n) { log(`Teklif için ${n}${EM[v]} gerekiyor`); render(); return; }
-      const q = [1, 2, 3].find(p => O.oy[p].h[al] >= 2 && (n >= 2 || O.oy[p].h[v] <= 1));
-      if (q === undefined) { log(`Teklifin (${n}${EM[v]} → 1${EM[al]}) kimseye uymadı`); render(); return; }
+      const kabul = [1, 2, 3].filter(p => O.oy[p].h[al] >= 2 && (n >= 2 || O.oy[p].h[v] <= 1));
+      if (!kabul.length) { log(`Teklifini (${n}${EM[v]} → 1${EM[al]}) kimse kabul etmedi`); render(); return; }
+      const q = kabul[Math.random() * kabul.length | 0];
       h[v] -= n; O.oy[q].h[v] += n; O.oy[q].h[al]--; h[al]++; SES.cal("takas");
       log(`${ad(q)} teklifini kabul etti: ${n}${EM[v]} verdin, 1${EM[al]} aldın`); kaydet(); render();
     }
