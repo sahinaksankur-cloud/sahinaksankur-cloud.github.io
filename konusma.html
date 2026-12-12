@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=202612122047">
+  <link rel="stylesheet" href="assets/style.css?v=202612122122">
 </head>
 <body>
   <header class="topbar">
@@ -32,19 +32,27 @@
   <main class="wrap">
     <section class="hero">
       <h1>🗣 Konuşma Köşesi</h1>
-      <p>Dinle, tekrar et, sesli oku: İngilizce telaffuzunu geliştir. Cümleyi tarayıcının sesi okur, sonra sen söylersin; doğru söylediğin kelimeler yeşil yanar.</p>
+      <p>Dinle, tekrar et, sesli oku: İngilizce telaffuzunu ve diksiyonunu geliştir. Cümleyi tarayıcının sesi okur, sonra sen söylersin; doğru söylediğin kelimeler yeşil yanar.</p>
     </section>
 
     <div id="kn-giris">
       <p class="kn-uyari" id="kn-mik-yok" hidden>🎤 Bu tarayıcı konuşmayı tanıyamıyor (ör. Firefox). Dinleyip kendin tekrar edebilirsin; söylediklerinin kontrolü için Chrome, Edge ya da Safari'de aç.</p>
       <p class="kn-uyari" id="kn-ses-yok" hidden>🔇 Bu tarayıcı sesli okuyamıyor; cümleleri yazıdan okuyabilirsin.</p>
       <div class="sekmeler kn-sekmeler" role="tablist">
+        <button type="button" role="tab" data-kn-sekme="yol">📈 Okuma Yolu</button>
         <button type="button" role="tab" data-kn-sekme="diyalog">💬 Günlük Konuşmalar</button>
         <button type="button" role="tab" data-kn-sekme="hikaye">📖 Hikâyeler</button>
       </div>
       <div class="kn-seviyeler" id="kn-seviyeler" role="group" aria-label="Seviye"></div>
       <p class="kn-sv-yazi" id="kn-sv-yazi"></p>
       <div class="kn-liste" id="kn-liste"></div>
+      <div class="oy-giris" id="oy-giris" hidden>
+        <p class="oy-tanitim">Her gün bir seviye: metni cümle cümle <strong>sesli oku</strong>. Bir cümle %100 doğru okununca yeşil olur; bütün cümleler yeşil olunca sonraki seviye açılır. Bir seviyede birkaç gün kalabilirsin, yeşil cümlelerin kaydedilir.</p>
+        <div class="oy-yollar" id="oy-yollar" role="group" aria-label="Okuma yolu"></div>
+        <p class="kn-sv-yazi" id="oy-yol-aciklama"></p>
+        <div class="oy-ozet" id="oy-ozet"></div>
+        <div class="oy-harita" id="oy-harita"></div>
+      </div>
       <p class="kn-not">🔒 Sesini tarayıcın tanır; site sesini kaydetmez, hiçbir yere göndermez. İlk seferde tarayıcı mikrofon izni ister.</p>
     </div>
 
@@ -79,6 +87,38 @@
         </div>
       </div>
     </section>
+    <section class="card kn-oyna oy-oyna" id="oy-oyna" hidden>
+      <a class="oyun-geri" id="oy-geri" href="#">← Okuma Yolu</a>
+      <h2 id="oy-baslik" lang="en"></h2>
+      <p class="kn-alt" id="oy-alt"></p>
+      <div class="oy-ilerleme"><div class="oy-ilerleme-iz"><div class="oy-ilerleme-cubuk" id="oy-ilerleme-cubuk"></div></div><span id="oy-ilerleme-yazi"></span></div>
+      <div class="oy-yeni" id="oy-yeni"></div>
+      <div class="kn-ayarlar">
+        <div class="kn-ayar-satir">
+          <span class="kn-etiket">Okuma hızı:</span>
+          <button type="button" class="btn" data-oy-hiz="yavas">🐢 Yavaş</button>
+          <button type="button" class="btn" data-oy-hiz="normal">Normal</button>
+          <button type="button" class="btn" data-oy-hiz="hizli">🐇 Hızlı</button>
+          <button type="button" class="btn" id="oy-tr"></button>
+        </div>
+      </div>
+      <p class="oy-ipucu">💡 Bir cümleye dokunarak onu okumaya başlayabilirsin. 🔈 ile tek cümleyi dinle.</p>
+      <div class="kn-satirlar hikaye" id="oy-satirlar"></div>
+      <div class="kn-durum" id="oy-durum" aria-live="polite">
+        <p id="oy-durum-yazi"></p>
+        <div class="kn-durum-dugmeler">
+          <button type="button" class="btn primary" id="oy-basla">🎤 Okumaya başla</button>
+          <button type="button" class="btn" id="oy-hepsi">🔈 Önce metni dinle</button>
+          <button type="button" class="btn primary" id="oy-soyle" hidden>🎤 Şimdi oku</button>
+          <button type="button" class="btn primary" id="oy-bir">🎤 Bir daha oku</button>
+          <button type="button" class="btn" id="oy-dinle">🔈 Yavaşça dinle</button>
+          <button type="button" class="btn" id="oy-sonraki">Sonraki cümle →</button>
+          <button type="button" class="btn" id="oy-durdur">⏸ Durdur</button>
+          <button type="button" class="btn primary" id="oy-ileri" hidden>Sonraki seviye →</button>
+          <button type="button" class="btn" id="oy-harita-don" hidden>🗺 Yola dön</button>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -90,13 +130,14 @@
     </div>
   </footer>
 
-  <script src="assets/config.js?v=202612122047"></script>
-  <script src="assets/app.js?v=202612122047"></script>
-  <script src="assets/canli-takvim.js?v=202612122047"></script>
+  <script src="assets/config.js?v=202612122122"></script>
+  <script src="assets/app.js?v=202612122122"></script>
+  <script src="assets/canli-takvim.js?v=202612122122"></script>
   <!-- Ziyaretçi sayımı: GoatCounter (çerezsiz, kişisel veri yok; yerelde saymaz) -->
   <script data-goatcounter="https://kuzeykampus.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-  <script src="data/konusma-en.js?v=202612122047"></script>
-  <script src="assets/konus.js?v=202612122047"></script>
-  <script src="assets/konusma.js?v=202612122047"></script>
+  <script src="data/konusma-en.js?v=202612122122"></script>
+  <script src="assets/konus.js?v=202612122122"></script>
+  <script src="assets/konusma.js?v=202612122122"></script>
+  <script src="assets/okuma-yolu.js?v=202612122122"></script>
 </body>
 </html>

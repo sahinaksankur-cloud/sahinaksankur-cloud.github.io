@@ -50,6 +50,7 @@
       baglar: [
         ["🇬🇧", "İngilizce", "A1–C1, 1.500 kelime", "oyun.html#ingilizce"],
         ["🗣", "Konuşma Köşesi", "İngilizce dinle, tekrar et, sesli oku; telaffuzun yeşil–kırmızı görünür", "konusma.html"],
+        ["📈", "Günlük Okuma Yolu", "Her gün bir metni sesli oku: masallar ya da matematik İngilizcesi, 50 seviye", "konusma.html#yol"],
         ["🎯", "IELTS · TOEFL", "Akademik kelimeler, grafik anlatma, kampüs ve ders dili", "oyun.html#en-sinav"],
         ["🇩🇪", "Almanca", "A1–C1, 1.500 kelime", "oyun.html#almanca"],
         ["🇫🇷", "Fransızca", "A1–C1, 1.500 kelime", "oyun.html#fransizca"],

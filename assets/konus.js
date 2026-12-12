@@ -162,7 +162,44 @@
     if (n < 20) return BIR[n];
     if (n < 100) return ON[Math.floor(n / 10)] + (n % 10 ? " " + BIR[n % 10] : "");
     if (n < 1000) return BIR[Math.floor(n / 100)] + " hundred" + (n % 100 ? " " + sayiYazi(n % 100) : "");
+    if (n < 1000000) return sayiYazi(Math.floor(n / 1000)) + " thousand" + (n % 1000 ? " " + sayiYazi(n % 1000) : "");
     return String(n);
+  }
+  // İngilizce: tanımanın farklı yazabildiği sesteş kelimeler ve harf adları tek biçime indirilir (iki taraf da aynı çevrilir)
+  var ESDEG = {};
+  [["to", "two", "too"], ["there", "their", "they're"], ["right", "write"], ["for", "four", "fore"], ["one", "won"], ["here", "hear"],
+   ["no", "know"], ["c", "see", "sea"], ["by", "buy", "bye"], ["eight", "ate"], ["would", "wood"], ["our", "hour"], ["whole", "hole"],
+   ["new", "knew"], ["sun", "son"], ["weather", "whether"], ["its", "it's"], ["your", "you're"], ["ok", "okay"], ["x", "ex", "eggs"],
+   ["y", "why"], ["i", "eye"], ["r", "are"], ["u", "you"], ["b", "be", "bee"], ["t", "tea", "tee"], ["p", "pee", "pea"], ["d", "dee"],
+   ["g", "gee"], ["m", "em"], ["n", "en"], ["s", "es"], ["f", "ef"], ["k", "kay"], ["q", "cue", "queue"], ["z", "zee", "zed"],
+   ["v", "vee"], ["sine", "sign"], ["pi", "pie"], ["piece", "peace"], ["meet", "meat"], ["week", "weak"], ["road", "rode"],
+   ["tail", "tale"], ["flower", "flour"], ["night", "knight"], ["not", "knot"], ["mail", "male"], ["plain", "plane"],
+   ["pear", "pair", "pare"], ["sale", "sail"], ["steal", "steel"], ["wait", "weight"], ["way", "weigh"], ["blew", "blue"],
+   ["threw", "through"], ["dear", "deer"], ["made", "maid"], ["grate", "great"], ["break", "brake"]].forEach(function (g) { g.forEach(function (w) { ESDEG[w] = g[0]; }); });
+  var KISA = { "i'm": "i am", "you're": "you are", "we're": "we are", "they're": "they are", "can't": "can not", "cannot": "can not",
+    "won't": "will not", "don't": "do not", "doesn't": "does not", "didn't": "did not", "isn't": "is not", "aren't": "are not",
+    "wasn't": "was not", "weren't": "were not", "haven't": "have not", "hasn't": "has not", "couldn't": "could not",
+    "wouldn't": "would not", "shouldn't": "should not", "i'll": "i will", "you'll": "you will", "we'll": "we will", "they'll": "they will",
+    "he'll": "he will", "she'll": "she will", "it'll": "it will", "i've": "i have", "we've": "we have", "you've": "you have",
+    "they've": "they have", "i'd": "i would", "let's": "let us", "it's": "it is", "that's": "that is", "he's": "he is",
+    "she's": "she is", "what's": "what is", "there's": "there is", "here's": "here is", "who's": "who is", "where's": "where is" };
+  var SIRA = { "1st": "first", "2nd": "second", "3rd": "third", "4th": "fourth", "5th": "fifth", "6th": "sixth", "7th": "seventh",
+    "8th": "eighth", "9th": "ninth", "10th": "tenth", "11th": "eleventh", "12th": "twelfth", "20th": "twentieth" };
+  function ingilizceSade(s) {
+    s = s.replace(/\b([a-z])\s?\(\s?([a-z0-9]+)\s?\)/g, "$1 of $2").replace(/(\d),(\d{3})/g, "$1$2")
+      .replace(/(\d+)(st|nd|rd|th)\b/g, function (x) { return SIRA[x] ? " " + SIRA[x] + " " : x; })
+      .replace(/(\d+):00\b/g, "$1 o'clock").replace(/(\d+):(\d+)/g, "$1 $2")
+      .replace(/(\d+)\.(\d+)/g, function (x, a, b) { return a + " point " + b.split("").join(" "); })
+      .replace(/²/g, " squared ").replace(/³/g, " cubed ").replace(/\^\s*2\b/g, " squared ").replace(/\^\s*3\b/g, " cubed ")
+      .replace(/\^/g, " to the power of ").replace(/π/g, " pi ").replace(/√/g, " square root of ").replace(/∞/g, " infinity ")
+      .replace(/=/g, " equals ").replace(/\+/g, " plus ").replace(/[−–]/g, " minus ").replace(/×/g, " times ").replace(/÷/g, " divided by ")
+      .replace(/%/g, " percent ").replace(/(\S)\/(\S)/g, "$1 over $2").replace(/\bd(x|y|t|u)\b/g, "d $1");
+    s = s.replace(/\d+/g, function (x) { return " " + sayiYazi(+x) + " "; });
+    s = s.replace(/-/g, " ");
+    return s;
+  }
+  function ingilizceKelime(w) {
+    return (KISA[w] || w).split(" ").map(function (x) { return ESDEG[x] || x; }).join(" ");
   }
   function kataHira(s) { return s.replace(/[ァ-ヶ]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0x60); }); }
   // Karşılaştırma için sade yazı: küçük harf, aksanlar ve noktalama yok, rakamlar (İngilizcede) yazıyla
@@ -173,8 +210,9 @@
     s = s.replace(/[’‘`´]/g, "'").replace(/́/g, "").replace(/ё/g, "е");
     s = s.normalize("NFD").replace(/[̀-ͯ]/g, "");
     s = s.replace(/ß/g, "ss");
-    if (d === "en") s = s.replace(/\d+/g, function (x) { return " " + sayiYazi(+x) + " "; });
+    if (d === "en") s = ingilizceSade(s);
     s = s.replace(/[^\p{L}\p{N}' ]+/gu, " ").replace(/\s+/g, " ").trim();
+    if (d === "en") s = s.split(" ").map(ingilizceKelime).join(" ").replace(/'s\b/g, "s").replace(/'/g, "");
     return s;
   }
   function kelimeler(s, dil) { var x = sade(s, dil); return x ? x.split(" ") : []; }
