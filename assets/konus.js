@@ -9,6 +9,26 @@
   var sesVar = "speechSynthesis" in window && typeof window.SpeechSynthesisUtterance === "function";
   var aktif = null;
 
+  // 🔍 Tanı ekranı: adrese ?tani=1 eklenirse tanımanın olayları sayfanın altında küçük bir kutuda yazılır (Safari sorunları için)
+  var taniAcik = /[?&]tani=1/.test(location.search), izler = [], t00 = Date.now(), taniKutu = null;
+  function iz(s) {
+    if (!taniAcik) return;
+    izler.push(((Date.now() - t00) / 1000).toFixed(1) + " " + s);
+    if (izler.length > 24) izler.shift();
+    if (!taniKutu) {
+      taniKutu = document.createElement("pre");
+      taniKutu.style.cssText = "position:fixed;left:6px;bottom:6px;z-index:99999;max-width:94vw;max-height:45vh;overflow:auto;margin:0;" +
+        "padding:6px 8px;font:12px/1.35 monospace;white-space:pre-wrap;background:#111;color:#9f9;border-radius:6px;opacity:.92";
+      document.body.appendChild(taniKutu);
+    }
+    taniKutu.textContent = "TANI · " + navigator.userAgent.replace(/^Mozilla\/5\.0 /, "") + "\n" + izler.join("\n");
+    taniKutu.scrollTop = 1e6;
+  }
+  if (taniAcik) window.addEventListener("load", function () {
+    iz("Tanima=" + (window.SpeechRecognition ? "SpeechRecognition" : window.webkitSpeechRecognition ? "webkit" : "YOK") +
+      " ses=" + sesVar + " sesSayisi=" + (sesVar ? speechSynthesis.getVoices().length : 0));
+  });
+
   // ---- Okuma ----
   var sesler = [];
   function sesleriAl() { if (sesVar) sesler = window.speechSynthesis.getVoices() || []; }
@@ -52,16 +72,24 @@
     durdur();
     if (!Tanima) { sonuc({ ok: false, hata: "yok" }); return; }
     var r = new Tanima();
+    iz("dinle " + (dil || "en-US"));
+    r.onstart = function () { iz("onstart"); };
+    r.onaudiostart = function () { iz("onaudiostart"); };
+    r.onsoundstart = function () { iz("onsoundstart"); };
+    r.onspeechend = function () { iz("onspeechend"); };
+    r.onaudioend = function () { iz("onaudioend"); };
+    r.onnomatch = function () { iz("onnomatch"); };
     r.lang = dil || "en-US"; r.maxAlternatives = 5; r.interimResults = true; r.continuous = false;
     var bitti = false, t0 = 0, sonDuyulan = null, sonSaat = 0, bekci = null;
     function bit(v) {
       if (bitti) return; bitti = true; clearTimeout(bekci);
+      iz("SONUÇ " + JSON.stringify(v));
       if (aktif === r) aktif = null;
       if (v.ok && t0) v.sure = (sonSaat || Date.now()) - t0;
       try { r.abort(); } catch (e) { /* zaten durmuş */ }
       sonuc(v);
     }
-    r.onspeechstart = function () { if (!t0) t0 = Date.now(); };
+    r.onspeechstart = function () { iz("onspeechstart"); if (!t0) t0 = Date.now(); };
     r.onresult = function (e) {
       if (!t0) t0 = Date.now();
       var tum = [], son = true;
@@ -73,6 +101,7 @@
       }
       // birden çok parça varsa en iyi olasılıkları birleştir
       var metinler = tum.length === 1 ? tum[0] : [tum.map(function (m) { return m[0] || ""; }).join(" ")];
+      iz("onresult " + (son ? "SON" : "ara") + " " + JSON.stringify(metinler));
       if (!metinler.length || !metinler[0].trim()) return;
       sonDuyulan = metinler; sonSaat = Date.now();
       if (son) { bit({ ok: true, metinler: metinler }); return; }
@@ -81,16 +110,17 @@
       bekci = setTimeout(function () { if (sonDuyulan) bit({ ok: true, metinler: sonDuyulan }); }, 1600);
     };
     r.onerror = function (e) {
+      iz("onerror " + e.error + (e.message ? " / " + e.message : ""));
       if (e.error === "aborted" && sonDuyulan) { bit({ ok: true, metinler: sonDuyulan }); return; }
       var h = e.error === "not-allowed" ? "izin" : e.error === "service-not-allowed" ? "servis" : e.error === "no-speech" ? "sessiz"
         : e.error === "audio-capture" ? "mikrofon" : "hata";
       bit(sonDuyulan && h !== "izin" ? { ok: true, metinler: sonDuyulan } : { ok: false, hata: h, kod: e.error });
     };
-    r.onend = function () { bit(sonDuyulan ? { ok: true, metinler: sonDuyulan } : { ok: false, hata: "sessiz" }); };
+    r.onend = function () { iz("onend"); bit(sonDuyulan ? { ok: true, metinler: sonDuyulan } : { ok: false, hata: "sessiz" }); };
     aktif = r;
-    try { r.start(); } catch (e) { bit({ ok: false, hata: "izin", kod: e.name || "start" }); }
+    try { r.start(); iz("start() çağrıldı"); } catch (e) { iz("start() HATA " + e.name + " " + e.message); bit({ ok: false, hata: "izin", kod: e.name || "start" }); }
     // hiç ses gelmezse 9 sn sonra kapat
-    setTimeout(function () { if (!bitti && !sonDuyulan) { try { r.stop(); } catch (e) { /* */ } } }, 9000);
+    setTimeout(function () { if (!bitti && !sonDuyulan) { iz("9 sn: stop()"); try { r.stop(); } catch (e) { /* */ } } }, 9000);
   }
   // Hata için öğrenciye gösterilecek kısa açıklama
   function hataYazi(r) {
