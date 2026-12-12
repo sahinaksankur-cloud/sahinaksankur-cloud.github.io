@@ -112,7 +112,9 @@
     r.onerror = function (e) {
       iz("onerror " + e.error + (e.message ? " / " + e.message : ""));
       if (e.error === "aborted" && sonDuyulan) { bit({ ok: true, metinler: sonDuyulan }); return; }
-      var h = e.error === "not-allowed" ? "izin" : e.error === "service-not-allowed" ? "servis" : e.error === "no-speech" ? "sessiz"
+      // Safari (Mac): Dikte hizmeti çalışmazsa hemen "aborted" gelir (kAFAssistantErrorDomain); bunu "servis" say
+      var h = e.error === "not-allowed" ? "izin" : e.error === "service-not-allowed" ? "servis"
+        : e.error === "aborted" ? "servis" : e.error === "no-speech" ? "sessiz"
         : e.error === "audio-capture" ? "mikrofon" : "hata";
       bit(sonDuyulan && h !== "izin" ? { ok: true, metinler: sonDuyulan } : { ok: false, hata: h, kod: e.error });
     };
@@ -126,7 +128,7 @@
   function hataYazi(r) {
     var safari = /Safari/.test(navigator.userAgent) && !/Chrome|CriOS|Edg|Firefox|FxiOS/.test(navigator.userAgent);
     if (r.hata === "servis") return safari
-      ? "Safari'de konuşma tanıma kapalı. iPhone/iPad: Ayarlar → Genel → Klavye → \"Dikte\"yi aç. Mac: Sistem Ayarları → Klavye → Dikte'yi aç. Sonra sayfayı yenile."
+      ? "Safari'de konuşma tanıma çalışmadı. Mac: Sistem Ayarları → Klavye → Dikte'yi aç ve Dikte dillerine İngilizce (ABD) ekle; sonra Safari'yi kapatıp yeniden aç. iPhone/iPad: Ayarlar → Genel → Klavye → \"Dikte\"yi aç. Olmazsa Chrome'da dene."
       : "Bu tarayıcıda konuşma tanıma kapalı.";
     if (r.hata === "izin") return safari
       ? "Mikrofon izni yok. Safari'de adres çubuğundaki \"aA\" (Mac'te Safari → Ayarlar → Web Siteleri → Mikrofon) bölümünden bu siteye izin ver, sonra sayfayı yenile."
