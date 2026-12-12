@@ -68,18 +68,20 @@
   // hata: "izin" (mikrofon izni yok ya da dokunmadan başlatılamadı), "servis" (Safari: Dikte/Siri kapalı), "mikrofon" (mikrofon yok),
   //       "sessiz" (ses duyulmadı), "yok" (tarayıcıda tanıma yok), "hata"; kod: tarayıcının hata adı
   // Safari'de sonuç bazen "isFinal" olmadan biter: ara sonuçlar da tutulur, bitişte en son duyulan kullanılır.
-  function dinle(dil, sonuc) {
+  function dinle(dil, sonuc, sade) {
     durdur();
     if (!Tanima) { sonuc({ ok: false, hata: "yok" }); return; }
     var r = new Tanima();
-    iz("dinle " + (dil || "en-US"));
+    iz("dinle " + (dil || "en-US") + (sade ? " (sade ayar)" : ""));
     r.onstart = function () { iz("onstart"); };
     r.onaudiostart = function () { iz("onaudiostart"); };
     r.onsoundstart = function () { iz("onsoundstart"); };
     r.onspeechend = function () { iz("onspeechend"); };
     r.onaudioend = function () { iz("onaudioend"); };
     r.onnomatch = function () { iz("onnomatch"); };
-    r.lang = dil || "en-US"; r.maxAlternatives = 5; r.interimResults = true; r.continuous = false;
+    r.lang = dil || "en-US"; r.continuous = false;
+    // Safari bazı Mac'lerde hemen "aborted" veriyor: ikinci denemede tek olasılık, ara sonuç yok (sade ayar)
+    if (!sade) { r.maxAlternatives = 5; r.interimResults = true; } else { r.maxAlternatives = 1; r.interimResults = false; }
     var bitti = false, t0 = 0, sonDuyulan = null, sonSaat = 0, bekci = null;
     function bit(v) {
       if (bitti) return; bitti = true; clearTimeout(bekci);
@@ -112,6 +114,13 @@
     r.onerror = function (e) {
       iz("onerror " + e.error + (e.message ? " / " + e.message : ""));
       if (e.error === "aborted" && sonDuyulan) { bit({ ok: true, metinler: sonDuyulan }); return; }
+      if (e.error === "aborted" && !sade && !bitti) {
+        bitti = true; clearTimeout(bekci); if (aktif === r) aktif = null;
+        r.onresult = r.onerror = r.onend = r.onspeechstart = null;
+        iz("aborted → sade ayarla yeniden");
+        setTimeout(function () { dinle(dil, sonuc, true); }, 350);
+        return;
+      }
       // Safari (Mac): Dikte hizmeti çalışmazsa hemen "aborted" gelir (kAFAssistantErrorDomain); bunu "servis" say
       var h = e.error === "not-allowed" ? "izin" : e.error === "service-not-allowed" ? "servis"
         : e.error === "aborted" ? "servis" : e.error === "no-speech" ? "sessiz"

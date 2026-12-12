@@ -1676,7 +1676,7 @@
     $("kart-soyle-dinle").hidden = true;
     $("kart-soyle-gec").hidden = true;
     soyleYaz(["🎤 Dinliyorum… Şimdi söyle: ", [q.w, lang]], "dinliyor");
-    if (KONUS.okuVar) window.speechSynthesis.cancel();
+    KONUS.sus();
     KONUS.dinle(dil, function (r) {
       if (!soyle.acik || kart.deste[0] !== q) return;
       if (r.ok && (KONUS.kelimeAyni(q.w, r.metinler, dil) || (q.kana && KONUS.kelimeAyni(q.kana, r.metinler, dil)))) {
