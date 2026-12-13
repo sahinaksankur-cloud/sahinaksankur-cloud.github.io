@@ -1,0 +1,250 @@
+// 🎧 İngilizce Dilbilgisi · Sesli Çalışma (14.12.2026, kullanıcı: kitaptaki kelimeleri dinle ve söyle, alıştırmaları sesle çöz).
+// Kitabın kendisi sitede YOK (yalnız iCloud); bu sayfa kitaptaki bağlantı ve QR kodlarıyla açılır, menüde ve aramada yok.
+// Adres: dilbilgisi.html#u1-kelime · #u1-alistirma · #u1-1.3 (o alıştırmadan başlar).
+// Veri data/dilbilgisi/uNN.js (window.KK_DB[n]; gizli depoda kitaplar/dilbilgisi/calisma/siteye.py üretir).
+// Konuşma assets/konus.js (KK_KONUS). Kayıt cihazda: kk-dilbilgisi-v1 = { "1": { k: { kelime: 1|0 }, a: { "1.1-0": 1|0 } } }.
+(function () {
+  "use strict";
+  var UNITELER = [[1, "Kişi zamirleri"]];
+  var K = window.KK_KONUS || {}, MIK = !!K.var;
+  var kutu = document.getElementById("dbc");
+  if (!kutu) return;
+  var surum = (function () { var s = document.querySelector('script[src*="dilbilgisi.js"]'); var m = s && s.src.match(/v=([\w-]+)/); return m ? m[1] : ""; })();
+  var KAYIT = "kk-dilbilgisi-v1", kayit = {};
+  try { kayit = JSON.parse(localStorage.getItem(KAYIT)) || {}; } catch (e) { kayit = {}; }
+  function kaydet() { try { localStorage.setItem(KAYIT, JSON.stringify(kayit)); } catch (e) { /* */ } }
+  function uk(n) { return kayit[n] || (kayit[n] = { k: {}, a: {} }); }
+  function say(y) { if (window.KK_SAY) window.KK_SAY("dilbilgisi/" + y); }
+  function h(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function iki(n) { return n < 10 ? "0" + n : "" + n; }
+  var ses = { ac: null };
+  function bip(iyi) {
+    try {
+      var A = window.AudioContext || window.webkitAudioContext; if (!A) return;
+      if (!ses.ac) ses.ac = new A();
+      var c = ses.ac, t = c.currentTime;
+      (iyi ? [660, 880] : [220, 165]).forEach(function (f, i) {
+        var o = c.createOscillator(), g = c.createGain(); o.frequency.value = f; o.type = iyi ? "sine" : "triangle";
+        g.gain.setValueAtTime(0.0001, t + i * 0.12); g.gain.exponentialRampToValueAtTime(0.18, t + i * 0.12 + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.12 + 0.2); o.connect(g); g.connect(c.destination); o.start(t + i * 0.12); o.stop(t + i * 0.12 + 0.22);
+      });
+    } catch (e) { /* */ }
+  }
+
+  // ---- Veri ----
+  function yukle(n, cb) {
+    if (window.KK_DB && window.KK_DB[n]) { cb(window.KK_DB[n]); return; }
+    var s = document.createElement("script");
+    s.src = "data/dilbilgisi/u" + iki(n) + ".js" + (surum ? "?v=" + surum : "");
+    s.onload = function () { if (window.KK_DB && window.KK_DB[n]) cb(window.KK_DB[n]); else kutu.innerHTML = "<p>Bu ünitenin sesli çalışması yakında.</p>"; };
+    s.onerror = function () { kutu.innerHTML = "<p>Bu ünitenin sesli çalışması yakında.</p>" + geriHtml(); };
+    document.head.appendChild(s);
+  }
+  function hedefMi(U, cevap, metinler) {
+    var hs = [cevap].concat((U.kabul && U.kabul[cevap.toLowerCase()]) || []);
+    return hs.some(function (x) { return K.kelimeAyni(x, metinler, "en-US"); });
+  }
+  function yaziAyni(U, cevap, yazilan) {
+    var y = K.sade ? K.sade(yazilan, "en") : yazilan.trim().toLowerCase();
+    return [cevap].concat((U.kabul && U.kabul[cevap.toLowerCase()]) || []).some(function (x) {
+      var c = K.sade ? K.sade(x, "en") : x.toLowerCase();
+      return (" " + y + " ").indexOf(" " + c + " ") >= 0;
+    });
+  }
+  function yalin(s) { return String(s).replace(/\s*\([^)]*\)/g, "").trim(); }
+
+  // ---- Giriş ----
+  function geriHtml() { return '<p class="dbc-geri"><a href="#">← Üniteler</a></p>'; }
+  function giris() {
+    K.sus && K.sus(); K.durdur && K.durdur();
+    kutu.innerHTML = '<h2 class="dbc-baslik">Üniteler</h2><div class="dbc-liste">' + UNITELER.map(function (u) {
+      var r = uk(u[0]), kb = Object.keys(r.k).filter(function (x) { return r.k[x]; }).length;
+      return '<div class="dbc-unite"><div><strong>Ünite ' + u[0] + '</strong> · ' + h(u[1]) +
+        (kb ? '<br><small>✓ ' + kb + ' kelime doğru söylendi</small>' : "") + '</div>' +
+        '<a class="btn" href="#u' + u[0] + '-kelime">📇 Kelimeler</a> <a class="btn" href="#u' + u[0] + '-alistirma">🎤 Alıştırmalar</a></div>';
+    }).join("") + "</div>";
+  }
+
+  // Ünite başlığı + sekmeler + "Başla" (ses ve mikrofon dokunuşla açılır)
+  function ust(U, mod) {
+    return '<div class="dbc-ust"><div class="dbc-ad">Ünite ' + U.no + ' · ' + h(U.ad) + '</div>' +
+      '<div class="dbc-sekme"><a href="#u' + U.no + '-kelime"' + (mod === "kelime" ? ' class="sec"' : "") + '>📇 Kelimeler</a>' +
+      '<a href="#u' + U.no + '-alistirma"' + (mod === "alistirma" ? ' class="sec"' : "") + '>🎤 Alıştırmalar</a></div></div>';
+  }
+  function basla(U, mod, ilk) {
+    var yazi = mod === "kelime"
+      ? "Her kelime önce okunur, sonra sen söylersin. Doğru söyleyince kelime öğrenildi sayılır. İstersen söylemeden de geçebilirsin."
+      : "Cevabı söyle, sistem kontrol etsin. İstersen yazarak cevapla ya da okumadan geç.";
+    kutu.innerHTML = ust(U, mod) + '<div class="dbc-kart dbc-basla"><p>' + yazi + '</p>' +
+      (MIK ? "" : '<p class="kn-uyari">🎤 Bu tarayıcı konuşmayı tanıyamıyor (ör. Firefox). Dinleyebilir, ' + (mod === "kelime" ? "kendin tekrar edebilirsin" : "yazarak cevaplayabilirsin") + '; sesle çalışmak için Chrome, Edge ya da telefonda aç.</p>') +
+      '<button class="btn primary" id="dbc-basla">▶ Başla</button></div>' + geriHtml();
+    document.getElementById("dbc-basla").onclick = function () { say("u" + U.no + "-" + mod); if (mod === "kelime") kelime(U, 0); else alistirma(U, ilk || 0); };
+  }
+
+  // ---- Kelimeler ----
+  function kelime(U, i, deneme) {
+    K.sus && K.sus(); K.durdur && K.durdur();
+    var L = U.kelimeler;
+    if (i >= L.length) return kelimeSon(U);
+    deneme = deneme || 0;
+    var w = L[i];
+    kutu.innerHTML = ust(U, "kelime") + '<div class="dbc-kart"><div class="dbc-sira">' + (i + 1) + " / " + L.length + '</div>' +
+      '<img class="dbc-resim" src="assets/dilbilgisi/resim/' + w[2] + '.svg' + (surum ? "?v=" + surum : "") + '" alt="">' +
+      '<div class="dbc-kelime">' + h(w[0]) + '</div><div class="dbc-tr">' + h(w[1]) + '</div>' +
+      '<div class="kn-durum" id="dbc-durum"><p id="dbc-yazi"></p><div class="kn-durum-dugmeler" id="dbc-dug"></div></div></div>' + geriHtml();
+    function dug(liste) {
+      var d = document.getElementById("dbc-dug"); d.innerHTML = "";
+      liste.forEach(function (b) { var e = document.createElement("button"); e.className = "btn" + (b[2] ? " primary" : ""); e.textContent = b[0]; e.onclick = b[1]; d.appendChild(e); });
+    }
+    function durum(s, sinif) { var d = document.getElementById("dbc-durum"); if (!d) return; d.className = "kn-durum" + (sinif ? " " + sinif : ""); document.getElementById("dbc-yazi").innerHTML = s; }
+    var sonra = function () { kelime(U, i + 1); };
+    var gec = ["Söylemeden geç →", sonra];
+    function dinle() {
+      if (!MIK) { durum("Dinle ve kendin tekrar et."); dug([["🔈 Bir daha dinle", oku], ["Sonraki →", sonra, true]]); return; }
+      durum("🎤 Dinliyorum… <strong>" + h(w[0]) + "</strong> de.", "dinliyor"); dug([gec]);
+      K.dinle("en-US", function (r) {
+        if (!document.getElementById("dbc-durum")) return;
+        if (r.ok && hedefMi(U, w[0], r.metinler)) {
+          uk(U.no).k[w[0]] = 1; kaydet(); bip(true);
+          durum("✓ Harika, doğru söyledin!", "tamam"); setTimeout(function () { if (document.getElementById("dbc-durum")) sonra(); }, 1100);
+          return;
+        }
+        if (!r.ok && r.hata !== "sessiz") { durum(K.hataYazi(r)); dug([["🎤 Tekrar", dinle, true], ["🔈 Dinle", oku], gec]); return; }
+        deneme++; bip(false);
+        if (uk(U.no).k[w[0]] !== 1) { uk(U.no).k[w[0]] = 0; kaydet(); }
+        durum((r.ok ? "Duyduğum: <em>" + h(r.metinler[0]) + "</em>. " : "Sesini duyamadım. ") + "Dinle ve bir daha söyle.", "sonuc");
+        var b = [["🎤 Bir daha dene", dinle, true], ["🔈 Yavaşça dinle", function () { K.oku(w[0], "en-US", 0.6); }]];
+        b.push(deneme >= 3 ? ["Yine de geç →", sonra] : gec);
+        dug(b);
+        K.oku(w[0], "en-US", 0.6);
+      });
+    }
+    function oku() { durum("🔈 Dinle…", "okuyor"); dug([gec]); K.oku(w[0], "en-US", 0.8, function () { if (document.getElementById("dbc-durum")) dinle(); }); }
+    if (K.okuVar === false) dinle(); else oku();
+  }
+  function kelimeSon(U) {
+    var r = uk(U.no), d = U.kelimeler.filter(function (w) { return r.k[w[0]] === 1; }).length;
+    say("bitti-u" + U.no + "-kelime");
+    kutu.innerHTML = ust(U, "kelime") + '<div class="dbc-kart dbc-son"><p class="dbc-buyuk">' + (d === U.kelimeler.length ? "🎉 " : "") +
+      U.kelimeler.length + " kelimeden " + d + " tanesini doğru söyledin.</p>" +
+      '<p><a class="btn primary" href="#u' + U.no + '-alistirma">🎤 Alıştırmalara geç</a> <button class="btn" id="dbc-yine">↻ Yeniden</button></p></div>' + geriHtml();
+    document.getElementById("dbc-yine").onclick = function () { kelime(U, 0); };
+  }
+
+  // ---- Alıştırmalar ----
+  function sira(U) { var s = []; U.alistirmalar.forEach(function (e, ei) { e.maddeler.forEach(function (m, mi) { s.push([ei, mi]); }); }); return s; }
+  function alistirma(U, j) {
+    K.sus && K.sus(); K.durdur && K.durdur();
+    var S = sira(U);
+    if (j >= S.length) return alistirmaSon(U);
+    var e = U.alistirmalar[S[j][0]], mi = S[j][1], m = e.maddeler[mi], anahtar = e.no + "-" + mi;
+    var sec = e.tur === "sec", deneme = 0, adim = sec ? "oku" : "cevap";
+    var soru = sec ? h(m[0]) : h(m[0]).replace(/→/g, "→") + (m[0].indexOf("→") >= 0 ? "" : " → <span class='dbc-bos'>___</span>");
+    kutu.innerHTML = ust(U, "alistirma") + '<div class="dbc-kart"><div class="dbc-alis"><span class="dbc-no">' + h(e.no) + '</span> ' + h(e.yonerge) + '</div>' +
+      (e.ornek && mi === 0 ? '<div class="dbc-ornek">Örnek: ' + h(e.ornek[0]) + (sec ? " → " : (e.ornek[0].indexOf("→") >= 0 ? " · doğrusu: " : " → ")) + "<strong>" + h(e.ornek[1]) + "</strong></div>" : "") +
+      '<div class="dbc-sira">' + (mi + 1) + " / " + e.maddeler.length + '</div>' +
+      '<div class="dbc-soru" id="dbc-soru">' + soru + (m[0].indexOf("→") >= 0 && !sec ? '<div class="dbc-alt">Doğru zamir: <span class="dbc-bos">___</span></div>' : "") + '</div>' +
+      '<div class="dbc-secenek" id="dbc-sec" hidden></div>' +
+      '<div class="dbc-yaz" id="dbc-yazkutu" hidden><input id="dbc-girdi" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Cevabını yaz"><button class="btn primary" id="dbc-kontrol">Kontrol et</button></div>' +
+      '<div class="kn-durum" id="dbc-durum"><p id="dbc-yazi"></p><div class="kn-durum-dugmeler" id="dbc-dug"></div></div></div>' + geriHtml();
+    function dug(liste) {
+      var d = document.getElementById("dbc-dug"); d.innerHTML = "";
+      liste.forEach(function (b) { var x = document.createElement("button"); x.className = "btn" + (b[2] ? " primary" : ""); x.textContent = b[0]; x.onclick = b[1]; d.appendChild(x); });
+    }
+    function durum(s, sinif) { var d = document.getElementById("dbc-durum"); if (!d) return; d.className = "kn-durum" + (sinif ? " " + sinif : ""); document.getElementById("dbc-yazi").innerHTML = s; }
+    var sonraki = function () { alistirma(U, j + 1); };
+    function sonuc(dogru, gosterildi) {
+      var r = uk(U.no).a; if (r[anahtar] !== 1) r[anahtar] = dogru ? 1 : 0; kaydet();
+      document.getElementById("dbc-yazkutu").hidden = true;
+      var bos = document.querySelectorAll("#dbc-soru .dbc-bos"); var b = bos[bos.length - 1];
+      if (b) { b.textContent = m[1]; b.className = "dbc-bos " + (dogru ? "iyi" : "kotu"); }
+      if (dogru) {
+        bip(true); durum("✓ Doğru! <strong>" + h(m[1]) + "</strong>", "tamam");
+        K.oku(m[1], "en-US", 0.85); setTimeout(function () { if (document.getElementById("dbc-durum")) sonraki(); }, 1500);
+      } else {
+        durum((gosterildi ? "" : "Doğrusu: ") + "<strong>" + h(m[1]) + "</strong>" + (MIK ? " · Dinle, sonra sen de söyle." : ""), "sonuc");
+        K.oku(m[1], "en-US", 0.8);
+        dug((MIK ? [["🎤 Söyle", function () { dinle(m[1], function (ok) { if (ok) { bip(true); durum("✓ Güzel! Şimdi doğru söyledin.", "tamam"); setTimeout(sonraki, 1100); } }); }]] : []).concat([["Sonraki →", sonraki, true]]));
+      }
+    }
+    // Dinle: hedefi duyarsa ok(true); değilse ekranda söyler
+    function dinle(hedef, ok) {
+      durum("🎤 Dinliyorum… söyle.", "dinliyor"); dug([["Vazgeç", function () { K.durdur(); cevapDugmeleri(); }]]);
+      K.dinle("en-US", function (r) {
+        if (!document.getElementById("dbc-durum")) return;
+        if (r.ok && hedefMi(U, hedef, r.metinler)) { ok(true); return; }
+        if (!r.ok && r.hata !== "sessiz") { durum(K.hataYazi(r)); cevapDugmeleri(); return; }
+        ok(false, r);
+      });
+    }
+    function yanlis(r) {
+      deneme++; bip(false);
+      durum((r && r.ok ? "Duyduğum: <em>" + h(r.metinler[0]) + "</em>. " : "Sesini duyamadım. ") + "Doğru değil, bir daha dene.", "sonuc");
+      cevapDugmeleri();
+    }
+    function cevapDugmeleri() {
+      var b = [];
+      if (adim === "oku") {
+        if (MIK) b.push(["🎤 Oku", function () { dinle(yalin(m[0]), function (ok, r) { if (ok) { bip(true); secimeGec("✓ Doğru okudun! Şimdi Türkçesini seç."); } else yanlis(r); }); }, true]);
+        b.push(["🔈 Dinle", function () { K.oku(yalin(m[0]), "en-US", 0.75); }]);
+        b.push(["Okumadan geç →", function () { secimeGec("Türkçesini seç."); }]);
+      } else {
+        if (MIK) b.push(["🎤 Söyle", function () { dinle(m[1], function (ok, r) { if (ok) sonuc(true); else yanlis(r); }); }, true]);
+        b.push(["⌨️ Yazarak", yazAc]);
+        if (deneme >= 2) b.push(["👀 Cevabı göster", function () { sonuc(false, true); }]);
+        b.push(["Okumadan geç →", function () { sonuc(false, true); }]);
+      }
+      dug(b);
+    }
+    function yazAc() {
+      var k = document.getElementById("dbc-yazkutu"), g = document.getElementById("dbc-girdi"); k.hidden = false; g.focus();
+      var kontrol = function () { if (!g.value.trim()) return; if (yaziAyni(U, m[1], g.value)) sonuc(true); else { g.value = ""; yanlis(null); durum("Doğru değil, bir daha dene.", "sonuc"); } };
+      document.getElementById("dbc-kontrol").onclick = kontrol;
+      g.onkeydown = function (ev) { if (ev.key === "Enter") kontrol(); };
+    }
+    function secimeGec(yazi) {
+      adim = "sec"; durum(yazi); dug([]);
+      var d = document.getElementById("dbc-sec"); d.hidden = false;
+      d.innerHTML = e.secenek.map(function (s) { return '<button class="btn">' + h(s) + "</button>"; }).join("");
+      Array.prototype.forEach.call(d.children, function (b) {
+        b.onclick = function () {
+          var dogru = b.textContent === m[1];
+          Array.prototype.forEach.call(d.children, function (x) { x.disabled = true; if (x.textContent === m[1]) x.classList.add("iyi"); });
+          if (!dogru) b.classList.add("kotu");
+          var r = uk(U.no).a; if (r[anahtar] !== 1) r[anahtar] = dogru ? 1 : 0; kaydet();
+          bip(dogru); durum(dogru ? "✓ Doğru!" : "Doğrusu: <strong>" + h(m[1]) + "</strong>", dogru ? "tamam" : "sonuc");
+          if (dogru) setTimeout(function () { if (document.getElementById("dbc-durum")) sonraki(); }, 1100); else dug([["Sonraki →", sonraki, true]]);
+        };
+      });
+    }
+    if (sec) { durum(MIK ? "Önce zamiri sesli oku." : "Zamiri dinle, sonra Türkçesini seç."); K.oku(yalin(m[0]), "en-US", 0.8); }
+    else durum(MIK ? "Cevabı söyle." : "Cevabı yaz.");
+    cevapDugmeleri();
+    if (!MIK && !sec) yazAc();
+  }
+  function alistirmaSon(U) {
+    var r = uk(U.no).a;
+    say("bitti-u" + U.no + "-alistirma");
+    kutu.innerHTML = ust(U, "alistirma") + '<div class="dbc-kart dbc-son"><p class="dbc-buyuk">Alıştırmalar bitti.</p><ul class="dbc-ozet">' +
+      U.alistirmalar.map(function (e) {
+        var d = e.maddeler.filter(function (_, i) { return r[e.no + "-" + i] === 1; }).length;
+        return "<li><strong>" + h(e.no) + "</strong> · " + e.maddeler.length + " sorudan " + d + " doğru</li>";
+      }).join("") + '</ul><p><button class="btn primary" id="dbc-yine">↻ Baştan çöz</button> <a class="btn" href="#u' + U.no + '-kelime">📇 Kelimeler</a></p></div>' + geriHtml();
+    document.getElementById("dbc-yine").onclick = function () { alistirma(U, 0); };
+  }
+
+  // ---- Adres ----
+  function ac() {
+    var m = (location.hash || "").match(/^#u(\d+)-(kelime|alistirma|[\d.]+)$/);
+    if (!m) { giris(); return; }
+    var n = +m[1];
+    yukle(n, function (U) {
+      if (m[2] === "kelime" || m[2] === "alistirma") { basla(U, m[2], 0); return; }
+      var S = sira(U), j = 0;
+      for (var i = 0; i < S.length; i++) if (U.alistirmalar[S[i][0]].no === m[2]) { j = i; break; }
+      basla(U, "alistirma", j);
+    });
+  }
+  window.addEventListener("hashchange", ac);
+  ac();
+})();

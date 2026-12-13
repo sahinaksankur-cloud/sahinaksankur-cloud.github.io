@@ -2346,3 +2346,41 @@ body[data-kitle="dil"] .kitle-kart[aria-pressed="false"] { opacity: 0.8; }
 /* Konuşma sayfası · Reading Aloud içindeki kısa hikâyeler */
 .kn-hikaye-baslik { margin: 28px 0 10px; font-size: 1.1rem; }
 .kn-sekmeler button small { font-weight: 400; font-size: 0.78em; opacity: 0.8; margin-left: 2px; }
+
+/* ---------- 🎧 İngilizce Dilbilgisi · Sesli Çalışma (dilbilgisi.html, assets/dilbilgisi.js) ---------- */
+#dbc { max-width: 720px; margin: 0 auto; }
+.dbc-baslik { margin: 6px 0 12px; }
+.dbc-liste { display: grid; gap: 10px; }
+.dbc-unite { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 14px; border: 2px solid var(--border); border-radius: 14px; background: var(--surface); }
+.dbc-unite > div { flex: 1 1 220px; }
+.dbc-ust { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 4px 0 12px; }
+.dbc-ad { font-weight: 700; font-size: 1.1rem; color: #1f5e6e; }
+.dbc-sekme { display: flex; gap: 6px; }
+.dbc-sekme a { padding: 7px 12px; border-radius: 999px; border: 2px solid var(--border); text-decoration: none; color: var(--text); font-weight: 600; font-size: .95rem; }
+.dbc-sekme a.sec { background: #1f5e6e; border-color: #1f5e6e; color: #fff; }
+.dbc-kart { border: 2px solid var(--border); border-radius: 18px; background: var(--surface); padding: 16px; text-align: center; }
+.dbc-basla p { line-height: 1.5; }
+.dbc-sira { color: var(--muted, #6b7280); font-size: .9rem; margin-bottom: 6px; }
+.dbc-resim { width: 100%; max-width: 360px; height: 190px; object-fit: contain; background: #fff; border-radius: 14px; }
+.dbc-kelime { font-size: 2.6rem; font-weight: 700; color: #1f5e6e; margin-top: 6px; }
+:root[data-theme="dark"] .dbc-kelime, :root[data-theme="dark"] .dbc-ad { color: #7fc4d4; }
+.dbc-tr { color: var(--muted, #6b7280); font-size: 1.1rem; margin-bottom: 12px; }
+.dbc-alis { text-align: left; font-weight: 600; line-height: 1.45; margin-bottom: 6px; }
+.dbc-no { display: inline-block; background: #5b2a4e; color: #fff; border-radius: 6px; padding: 1px 8px; font-weight: 700; margin-right: 4px; }
+.dbc-ornek { text-align: left; color: var(--muted, #6b7280); margin-bottom: 10px; }
+.dbc-soru { font-size: 2rem; font-weight: 700; margin: 14px 0 16px; line-height: 1.3; }
+.dbc-alt { font-size: 1.15rem; font-weight: 600; color: var(--muted, #6b7280); margin-top: 8px; }
+.dbc-bos { display: inline-block; min-width: 2.4em; border-bottom: 3px solid currentColor; }
+.dbc-bos.iyi { color: #2e8b57; border-color: #2e8b57; }
+.dbc-bos.kotu { color: #c8603f; border-color: #c8603f; }
+.dbc-secenek { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 12px; }
+.dbc-secenek .btn { min-width: 5.5em; font-size: 1.1rem; }
+.dbc-secenek .btn.iyi { background: #2e8b57; border-color: #2e8b57; color: #fff; }
+.dbc-secenek .btn.kotu { background: #c8603f; border-color: #c8603f; color: #fff; }
+.dbc-yaz { display: flex; gap: 8px; justify-content: center; margin-bottom: 12px; }
+.dbc-yaz input { font-size: 1.1rem; padding: 8px 12px; border-radius: 10px; border: 2px solid var(--border); min-width: 0; flex: 0 1 240px; background: var(--surface); color: var(--text); }
+.dbc-yaz[hidden], .dbc-secenek[hidden] { display: none; }
+.dbc-buyuk { font-size: 1.3rem; font-weight: 700; }
+.dbc-ozet { text-align: left; display: inline-block; margin: 0 0 12px; }
+.dbc-geri { margin-top: 12px; }
+.dbc-not { color: var(--muted, #6b7280); font-size: .88rem; text-align: center; margin-top: 18px; }
