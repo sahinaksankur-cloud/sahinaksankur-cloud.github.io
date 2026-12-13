@@ -46,6 +46,7 @@
     ["⛏️", "Oyun", "Kuzey'in Madenleri", "oyun strateji", "madenler.html"],
     ["🗣", "Sayfa", "Konuşma Köşesi", "ingilizce konuşma telaffuz pronunciation listening dinleme tekrar repeat hikaye okuma diyalog speaking", "konusma.html"],
     ["📈", "Sayfa", "Günlük Okuma Yolu", "ingilizce sesli okuma diksiyon telaffuz pronunciation reading masal hikaye matematik ingilizcesi math english 50 seviye ielts toefl", "konusma.html#yol"],
+    ["🇬🇧", "Sayfa", "Kendin Söyle (Türkçeden İngilizce konuşma)", "ingilizce konuşma speaking cümle kurma çeviri türkçe ingilizce kalıp dilbilgisi grammar akıcılık fluency 50 seviye", "konusma.html#kendin"],
     ["🎲", "Oyun", "Masa Oyunları", "satranç go mangala xox reversi gomoku dokuz taş", "masa.html"],
     ["🇬🇧", "Dil", "İngilizce kelimeler", "ingilizce english a1 a2 b1 b2 c1", "oyun.html#ingilizce"],
     ["🎯", "Dil", "IELTS · TOEFL", "ingilizce sınav", "oyun.html#en-sinav"],

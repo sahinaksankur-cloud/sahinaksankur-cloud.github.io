@@ -38,16 +38,18 @@
 
   // ---- Giriş: sekme, seviye, liste ----
   // sekme: "yol" (📈 Okuma Yolu, assets/okuma-yolu.js), "diyalog", "hikaye"; ilk açılışta Okuma Yolu
-  var sekme = ayar.sekme === "hikaye" || ayar.sekme === "diyalog" ? ayar.sekme : "yol";
+  var sekme = ayar.sekme === "hikaye" || ayar.sekme === "diyalog" || ayar.sekme === "kendin" ? ayar.sekme : "yol";
   var sv = V.seviyeler.some(function (s) { return s.id === ayar.sv; }) ? ayar.sv : "a1";
   function liste() { return (sekme === "diyalog" ? V.diyaloglar : V.hikayeler)[sv] || []; }
   function girisCiz() {
     Array.prototype.forEach.call(document.querySelectorAll("[data-kn-sekme]"), function (b) {
       b.setAttribute("aria-selected", String(b.getAttribute("data-kn-sekme") === sekme));
     });
-    var yol = sekme === "yol";
-    $("kn-seviyeler").hidden = yol; $("kn-sv-yazi").hidden = yol; $("kn-liste").hidden = yol; $("oy-giris").hidden = !yol;
+    var yol = sekme === "yol", ks = sekme === "kendin";
+    $("kn-seviyeler").hidden = yol || ks; $("kn-sv-yazi").hidden = yol || ks; $("kn-liste").hidden = yol || ks;
+    $("oy-giris").hidden = !yol; $("ks-giris").hidden = !ks;
     if (yol) { if (window.KK_YOL) window.KK_YOL.giris(); return; }
+    if (ks) { if (window.KK_KS) window.KK_KS.giris(); return; }
     var sd = $("kn-seviyeler"); sd.textContent = "";
     V.seviyeler.forEach(function (s) {
       var dolu = ((sekme === "diyalog" ? V.diyaloglar : V.hikayeler)[s.id] || []).length;
@@ -105,7 +107,7 @@
   function kapat() {
     dur();
     d = null;
-    $("kn-oyna").hidden = true; $("oy-oyna").hidden = true; $("kn-giris").hidden = false;
+    $("kn-oyna").hidden = true; $("oy-oyna").hidden = true; $("ks-oyna").hidden = true; $("kn-giris").hidden = false;
     if (location.hash) history.replaceState(null, "", location.pathname);
     girisCiz();
   }

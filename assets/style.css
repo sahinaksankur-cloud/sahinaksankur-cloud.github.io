@@ -2317,3 +2317,24 @@ body[data-kitle="dil"] .kitle-kart[aria-pressed="false"] { opacity: 0.8; }
 :root[data-theme="dark"] .oy-mat { color: #8fb6ee; }
 .oy-oyna.tr-gizli .kn-tr { display: none; }
 @media (max-width: 600px) { .oy-harita { grid-template-columns: repeat(5, 1fr); } }
+
+/* 🇹🇷→🇬🇧 Kendin Söyle (konusma.html, assets/kendin-soyle.js) */
+.ks-kalip { margin: 0 0 12px; padding: 8px 12px; border-radius: 10px; background: color-mix(in srgb, #6c4ab6 10%, var(--surface)); border: 1px solid color-mix(in srgb, #6c4ab6 30%, transparent); font-size: 0.95rem; }
+.ks-noktalar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.ks-nokta { width: 34px; height: 34px; border-radius: 50%; font: inherit; font-size: 0.85rem; font-weight: 700; color: var(--text); background: var(--surface); border: 2px solid var(--border); cursor: pointer; padding: 0; }
+.ks-nokta.yesil { background: color-mix(in srgb, #2e8b57 18%, var(--surface)); border-color: #2e8b57; color: #2e8b57; }
+.ks-nokta.simdi { box-shadow: 0 0 0 3px color-mix(in srgb, #0e8f7e 40%, transparent); border-color: #0e8f7e; }
+.ks-kart { position: relative; padding: 22px 18px 16px; border: 2px solid var(--border); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); text-align: center; margin-bottom: 10px; }
+.ks-no { position: absolute; top: 8px; right: 12px; color: var(--muted); font-size: 0.8rem; }
+.ks-tr { font-size: 1.35rem; font-weight: 600; margin: 4px 0 14px; line-height: 1.4; }
+.ks-tr::before { content: "🇹🇷 "; }
+.ks-cevap { font-size: 1.25rem; min-height: 1.6em; margin: 0 0 6px; line-height: 1.6; word-spacing: 2px; }
+.ks-cevap .kn-ok { color: #2e8b57; font-weight: 600; }
+.ks-cevap .kn-hata { color: #c0392b; font-weight: 600; text-decoration: underline wavy; }
+.ks-bos { color: var(--muted); letter-spacing: 1px; }
+.ks-ipucu-kelime { color: #b9770e; font-weight: 600; }
+.ks-duydum { color: var(--muted); font-size: 0.9rem; margin: 0; min-height: 1.2em; }
+.ks-yaz { display: flex; gap: 8px; margin-bottom: 10px; }
+.ks-yaz[hidden] { display: none; }
+.ks-yaz input { flex: 1; min-width: 0; font: inherit; font-size: 1.05rem; padding: 10px 12px; border-radius: 10px; border: 2px solid var(--border); background: var(--surface); color: var(--text); }
+@media (max-width: 520px) { .ks-tr { font-size: 1.15rem; } .ks-cevap { font-size: 1.08rem; } }

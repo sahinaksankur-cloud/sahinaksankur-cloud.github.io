@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=202612122122">
+  <link rel="stylesheet" href="assets/style.css?v=202612130702">
 </head>
 <body>
   <header class="topbar">
@@ -40,6 +40,7 @@
       <p class="kn-uyari" id="kn-ses-yok" hidden>🔇 Bu tarayıcı sesli okuyamıyor; cümleleri yazıdan okuyabilirsin.</p>
       <div class="sekmeler kn-sekmeler" role="tablist">
         <button type="button" role="tab" data-kn-sekme="yol">📈 Okuma Yolu</button>
+        <button type="button" role="tab" data-kn-sekme="kendin">🇹🇷→🇬🇧 Kendin Söyle</button>
         <button type="button" role="tab" data-kn-sekme="diyalog">💬 Günlük Konuşmalar</button>
         <button type="button" role="tab" data-kn-sekme="hikaye">📖 Hikâyeler</button>
       </div>
@@ -52,6 +53,11 @@
         <p class="kn-sv-yazi" id="oy-yol-aciklama"></p>
         <div class="oy-ozet" id="oy-ozet"></div>
         <div class="oy-harita" id="oy-harita"></div>
+      </div>
+      <div class="oy-giris" id="ks-giris" hidden>
+        <p class="oy-tanitim">Ekranda <strong>Türkçe</strong> cümle çıkar; İngilizcesini <strong>kendin kurup söyle</strong>. Doğru kelimeler yeşil yanar, eksikler boş kalır. Her seviye bir kalıp çalıştırır; 10 cümlenin hepsi %100 olunca sonraki seviye açılır.</p>
+        <div class="oy-ozet" id="ks-ozet"></div>
+        <div class="oy-harita" id="ks-harita"></div>
       </div>
       <p class="kn-not">🔒 Sesini tarayıcın tanır; site sesini kaydetmez, hiçbir yere göndermez. İlk seferde tarayıcı mikrofon izni ister.</p>
     </div>
@@ -87,6 +93,38 @@
         </div>
       </div>
     </section>
+    <section class="card kn-oyna ks-oyna" id="ks-oyna" hidden>
+      <a class="oyun-geri" id="ks-geri" href="#">← Kendin Söyle</a>
+      <h2 id="ks-baslik"></h2>
+      <p class="kn-alt" id="ks-alt"></p>
+      <p class="ks-kalip" id="ks-kalip"></p>
+      <div class="oy-ilerleme"><div class="oy-ilerleme-iz"><div class="oy-ilerleme-cubuk" id="ks-ilerleme-cubuk"></div></div><span id="ks-ilerleme-yazi"></span></div>
+      <div class="ks-noktalar" id="ks-noktalar" role="group" aria-label="Cümleler"></div>
+      <div class="ks-kart" id="ks-kart">
+        <span class="ks-no" id="ks-no"></span>
+        <p class="ks-tr" id="ks-tr"></p>
+        <p class="ks-cevap" id="ks-cevap" lang="en" aria-live="polite"></p>
+        <p class="ks-duydum" id="ks-duydum"></p>
+      </div>
+      <form class="ks-yaz" id="ks-yaz" hidden autocomplete="off">
+        <input type="text" id="ks-yaz-kutu" lang="en" placeholder="İngilizcesini yaz…" aria-label="İngilizcesini yaz" autocapitalize="off" spellcheck="false">
+        <button type="submit" class="btn primary">Kontrol et</button>
+      </form>
+      <div class="kn-durum" id="ks-durum" aria-live="polite">
+        <p id="ks-durum-yazi"></p>
+        <div class="kn-durum-dugmeler">
+          <button type="button" class="btn primary" id="ks-soyle">🎤 Söyle</button>
+          <button type="button" class="btn" id="ks-ipucu">💡 İpucu</button>
+          <button type="button" class="btn" id="ks-goster" hidden>👀 Cevabı göster</button>
+          <button type="button" class="btn" id="ks-dinle" hidden>🔈 Dinle</button>
+          <button type="button" class="btn" id="ks-sonraki">Sonraki →</button>
+          <button type="button" class="btn" id="ks-durdur" hidden>⏸ Durdur</button>
+          <button type="button" class="btn primary" id="ks-ileri" hidden>Sonraki seviye →</button>
+          <button type="button" class="btn" id="ks-harita-don" hidden>🗺 Seviyelere dön</button>
+        </div>
+      </div>
+    </section>
+
     <section class="card kn-oyna oy-oyna" id="oy-oyna" hidden>
       <a class="oyun-geri" id="oy-geri" href="#">← Okuma Yolu</a>
       <h2 id="oy-baslik" lang="en"></h2>
@@ -130,14 +168,15 @@
     </div>
   </footer>
 
-  <script src="assets/config.js?v=202612122122"></script>
-  <script src="assets/app.js?v=202612122122"></script>
-  <script src="assets/canli-takvim.js?v=202612122122"></script>
+  <script src="assets/config.js?v=202612130702"></script>
+  <script src="assets/app.js?v=202612130702"></script>
+  <script src="assets/canli-takvim.js?v=202612130702"></script>
   <!-- Ziyaretçi sayımı: GoatCounter (çerezsiz, kişisel veri yok; yerelde saymaz) -->
   <script data-goatcounter="https://kuzeykampus.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-  <script src="data/konusma-en.js?v=202612122122"></script>
-  <script src="assets/konus.js?v=202612122122"></script>
-  <script src="assets/konusma.js?v=202612122122"></script>
-  <script src="assets/okuma-yolu.js?v=202612122122"></script>
+  <script src="data/konusma-en.js?v=202612130702"></script>
+  <script src="assets/konus.js?v=202612130702"></script>
+  <script src="assets/konusma.js?v=202612130702"></script>
+  <script src="assets/okuma-yolu.js?v=202612130702"></script>
+  <script src="assets/kendin-soyle.js?v=202612130702"></script>
 </body>
 </html>
