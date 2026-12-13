@@ -2338,3 +2338,11 @@ body[data-kitle="dil"] .kitle-kart[aria-pressed="false"] { opacity: 0.8; }
 .ks-yaz[hidden] { display: none; }
 .ks-yaz input { flex: 1; min-width: 0; font: inherit; font-size: 1.05rem; padding: 10px 12px; border-radius: 10px; border: 2px solid var(--border); background: var(--surface); color: var(--text); }
 @media (max-width: 520px) { .ks-tr { font-size: 1.15rem; } .ks-cevap { font-size: 1.08rem; } }
+
+/* Ana sayfa · Dil kartı ikinci adımı (13.12.2026): "← Diller" düğmesi başlığın yanında */
+.senin-geri { font: inherit; font-size: 0.9rem; font-weight: 600; padding: 6px 12px; margin-right: 8px; vertical-align: middle;
+  border-radius: 999px; border: 1px solid var(--line, #d0d7de); background: transparent; color: var(--accent); cursor: pointer; }
+.senin-geri:hover { border-color: var(--accent); }
+/* Konuşma sayfası · Reading Aloud içindeki kısa hikâyeler */
+.kn-hikaye-baslik { margin: 28px 0 10px; font-size: 1.1rem; }
+.kn-sekmeler button small { font-weight: 400; font-size: 0.78em; opacity: 0.8; margin-left: 2px; }

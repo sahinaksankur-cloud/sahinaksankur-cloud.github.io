@@ -37,8 +37,11 @@
   function bitisSes() { [523, 659, 784, 1047].forEach(function (f, i) { ton(f, i * 0.11, 0.3, "triangle", 0.18); }); }
 
   // ---- Giriş: sekme, seviye, liste ----
-  // sekme: "yol" (📈 Okuma Yolu, assets/okuma-yolu.js), "diyalog", "hikaye"; ilk açılışta Okuma Yolu
-  var sekme = ayar.sekme === "hikaye" || ayar.sekme === "diyalog" || ayar.sekme === "kendin" ? ayar.sekme : "yol";
+  // 13.12.2026 kullanıcı: beceri adları. sekme: "kendin" (🗣 Speaking), "diyalog" (💬 Conversation), "yol" (📖 Reading Aloud:
+  // Okuma Yolu + altında kısa hikâyeler). Eski "hikaye" sekmesi Reading Aloud'a katıldı. İlk açılışta Speaking.
+  var sekme = ayar.sekme === "diyalog" || ayar.sekme === "yol" ? ayar.sekme : ayar.sekme === "hikaye" ? "yol" : "kendin";
+  var hs = (location.hash || "").slice(1);
+  if (hs === "diyalog" || hs === "kendin" || hs === "yol" || hs === "hikaye") { sekme = hs === "hikaye" ? "yol" : hs; if (hs !== "kendin" && hs !== "yol") history.replaceState(null, "", location.pathname); }
   var sv = V.seviyeler.some(function (s) { return s.id === ayar.sv; }) ? ayar.sv : "a1";
   function liste() { return (sekme === "diyalog" ? V.diyaloglar : V.hikayeler)[sv] || []; }
   function girisCiz() {
@@ -47,8 +50,13 @@
     });
     var yol = sekme === "yol", ks = sekme === "kendin";
     $("kn-seviyeler").hidden = yol || ks; $("kn-sv-yazi").hidden = yol || ks; $("kn-liste").hidden = yol || ks;
-    $("oy-giris").hidden = !yol; $("ks-giris").hidden = !ks;
-    if (yol) { if (window.KK_YOL) window.KK_YOL.giris(); return; }
+    $("oy-giris").hidden = !yol; $("ks-giris").hidden = !ks; $("kn-hikayeler").hidden = !yol;
+    if (yol) {
+      var hl = $("kn-hikaye-liste"); hl.textContent = "";
+      V.seviyeler.forEach(function (s) { (V.hikayeler[s.id] || []).forEach(function (o) { hl.appendChild(ogeDugme(o)); }); });
+      if (window.KK_YOL) window.KK_YOL.giris();
+      return;
+    }
     if (ks) { if (window.KK_KS) window.KK_KS.giris(); return; }
     var sd = $("kn-seviyeler"); sd.textContent = "";
     V.seviyeler.forEach(function (s) {
@@ -65,7 +73,9 @@
     var l = $("kn-liste"); l.textContent = "";
     var ogeler = liste();
     if (!ogeler.length) { l.appendChild(el("p", "kn-bos", "Bu seviyenin " + (sekme === "diyalog" ? "konuşmaları" : "hikâyeleri") + " yakında geliyor. Şimdilik A1'i dene!")); return; }
-    ogeler.forEach(function (o) {
+    ogeler.forEach(function (o) { l.appendChild(ogeDugme(o)); });
+  }
+  function ogeDugme(o) {
       var a = el("button", "kn-oge"); a.type = "button";
       a.appendChild(el("span", "kn-oge-ikon", o.ikon));
       var m = el("span", "kn-oge-yazi");
@@ -76,8 +86,7 @@
       var enIyi = ayar.en[o.id];
       a.appendChild(el("span", "kn-oge-puan" + (enIyi === 100 ? " tam" : ""), enIyi != null ? (enIyi === 100 ? "✓ %100" : "%" + enIyi) : "Başla →"));
       a.addEventListener("click", function () { ac(o); });
-      l.appendChild(a);
-    });
+      return a;
   }
   Array.prototype.forEach.call(document.querySelectorAll("[data-kn-sekme]"), function (b) {
     b.addEventListener("click", function () { sekme = b.getAttribute("data-kn-sekme"); ayar.sekme = sekme; kaydet(); girisCiz(); });
@@ -94,7 +103,7 @@
       satirlar: hikaye ? o.cumleler.map(function (c) { return { k: 0, en: c[0], tr: c[1] }; }) : o.satirlar.map(function (c) { return { k: c[0], en: c[1], tr: c[2] }; }),
       rol: hikaye ? 0 : (ayar.rol[o.id] != null ? ayar.rol[o.id] : 1), i: -1, calisiyor: false, sonuc: {}, kelime: 0, sure: 0
     };
-    say("konusma/" + o.id, "Konuşma Köşesi: " + o.ad);
+    say("konusma/" + o.id, "Speaking & Pronunciation: " + o.ad);
     $("kn-giris").hidden = true; $("kn-oyna").hidden = false;
     $("kn-baslik").textContent = o.ikon + " " + o.ad;
     $("kn-alt").textContent = o.tr;
@@ -273,7 +282,7 @@
     if (d.dinleModu) { durum("bekle"); return; }
     var benim = d.satirlar.map(function (s, i) { return senin(s) ? i : -1; }).filter(function (i) { return i >= 0; });
     var olculen = benim.filter(function (i) { return d.sonuc[i] != null; });
-    say("konusma/bitti-" + d.oge.id, "Konuşma Köşesi bitti: " + d.oge.ad);
+    say("konusma/bitti-" + d.oge.id, "Speaking & Pronunciation bitti: " + d.oge.ad);
     bitisSes();
     if (!olculen.length) { durum("bitti", "🎉 Bitti! Bir daha dene ya da öbür rolü oyna."); sonDugmeler(); return; }
     var ort = Math.round(olculen.reduce(function (t, i) { return t + d.sonuc[i]; }, 0) / benim.length);
@@ -317,7 +326,7 @@
   if (h) {
     ["diyaloglar", "hikayeler"].forEach(function (t) {
       Object.keys(V[t]).forEach(function (s) {
-        V[t][s].forEach(function (o) { if (o.id === h) { sekme = t === "diyaloglar" ? "diyalog" : "hikaye"; sv = s; girisCiz(); ac(o); } });
+        V[t][s].forEach(function (o) { if (o.id === h) { sekme = t === "diyaloglar" ? "diyalog" : "yol"; sv = s; girisCiz(); ac(o); } });
       });
     });
   }

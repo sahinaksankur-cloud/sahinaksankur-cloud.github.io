@@ -44,21 +44,27 @@
     },
     // 07.12.2026 kullanıcı: dil seçenekleri de ana sayfada bir kart olsun, resmi canlı ve renkli
     dil: {
+      // 13.12.2026 kullanıcı: önce yalnız diller; İngilizceye dokununca aynı boyutta beceri kutuları (Vocabulary, Speaking …).
       ad: "🌍 Diller", baslik: "Buradan başla",
-      hero: "Dil öğrenenler için kelime çalışması.",
-      metin: "İngilizce, Almanca, Fransızca, Japonca ve Rusça: kelime kartları, testler ve zorlandığın kelimeler. Ücretsiz, kayıt yok.",
+      hero: "Dil öğrenenler için kelime ve konuşma çalışması.",
+      metin: "İngilizce, Almanca, Fransızca, Japonca ve Rusça: kelime kartları, testler, İngilizcede konuşma ve sesli okuma. Ücretsiz, kayıt yok.",
       baglar: [
-        ["🇬🇧", "İngilizce", "A1–C1, 1.500 kelime", "oyun.html#ingilizce"],
-        ["🗣", "Konuşma Köşesi", "İngilizce dinle, tekrar et, sesli oku; telaffuzun yeşil–kırmızı görünür", "konusma.html"],
-        ["📈", "Günlük Okuma Yolu", "Her gün bir metni sesli oku: masallar ya da matematik İngilizcesi, 50 seviye", "konusma.html#yol"],
-        ["🇹🇷", "Kendin Söyle", "Türkçe cümleyi gör, İngilizcesini kendin kur ve söyle: 50 seviye, 500 cümle", "konusma.html#kendin"],
-        ["🎯", "IELTS · TOEFL", "Akademik kelimeler, grafik anlatma, kampüs ve ders dili", "oyun.html#en-sinav"],
+        ["🇬🇧", "İngilizce", "Kelime, konuşma, sesli okuma, IELTS · TOEFL", "oyun.html#ingilizce", "en"],
         ["🇩🇪", "Almanca", "A1–C1, 1.500 kelime", "oyun.html#almanca"],
         ["🇫🇷", "Fransızca", "A1–C1, 1.500 kelime", "oyun.html#fransizca"],
         ["🇯🇵", "Japonca", "N5–N1, 1.850 kelime, hiragana ve okunuşuyla", "oyun.html#japonca"],
-        ["🇷🇺", "Rusça", "A1–A2, 600 kelime, okunuşuyla", "oyun.html#rusca"],
-        ["🎓", "Bölüme Özel İngilizce", "Calculus, Ekonomi, İşletme, Mühendislik, Psikoloji, Siyaset Bilimi", "oyun.html#en-bolume-ozel"]
-      ]
+        ["🇷🇺", "Rusça", "A1–C1, 1.500 kelime, okunuşuyla", "oyun.html#rusca"]
+      ],
+      alt: {
+        en: { baslik: "🇬🇧 İngilizce", baglar: [
+          ["📇", "Vocabulary · Kelime", "A1–C1, 1.500 kelime: kartlar, testler, zorlandığın kelimeler", "oyun.html#ingilizce"],
+          ["🗣", "Speaking · Konuşma", "Türkçe cümleyi gör, İngilizcesini kendin kur ve söyle: 50 seviye", "konusma.html#kendin"],
+          ["💬", "Conversation · Karşılıklı Konuşma", "Kafede, tanışırken…: rolünü seç, karşılıklı konuş", "konusma.html#diyalog"],
+          ["📖", "Reading Aloud · Sesli Okuma", "Her gün bir metni sesli oku, telaffuzun yeşil–kırmızı görünür: masallar ya da matematik", "konusma.html#yol"],
+          ["🎯", "IELTS · TOEFL", "Akademik kelimeler, grafik anlatma, kampüs ve ders dili", "oyun.html#en-sinav"],
+          ["🎓", "English for Your Major · Bölüme Özel", "Calculus, Ekonomi, İşletme, Mühendislik, Psikoloji, Siyaset Bilimi", "oyun.html#en-bolume-ozel"]
+        ] }
+      }
     }
   };
   var $ = function (s) { return document.querySelector(s); };
@@ -84,12 +90,32 @@
     if (soru) soru.innerHTML = K ? 'Sen hangisisin? <small>Değiştirmek için başka karta dokun.</small>' : "Sen hangisisin?";
     sec.querySelectorAll("[data-kitle]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-kitle") === k ? "true" : "false"); });
     if (!K) return;
-    $("[data-senin-baslik]").textContent = K.baslik;
-    $("[data-senin-baglar]").innerHTML = K.baglar.map(function (b) {
-      return '<a class="senin-bag" href="' + b[3] + '"><span class="senin-ikon">' + b[0] + '</span><span><strong>' + esc(b[1]) +
-        '</strong><small>' + esc(b[2]) + "</small></span></a>";
+    altAc(K, null);
+  }
+
+  // İkinci adım (yalnız dil kartında: İngilizce → beceri kutuları). Kutunun 5. elemanı alt listenin adı.
+  function altAc(K, a) {
+    var A = a && K.alt && K.alt[a];
+    var bas = $("[data-senin-baslik]");
+    if (A) bas.innerHTML = '<button type="button" class="senin-geri" data-senin-geri>← Diller</button> ' + esc(A.baslik);
+    else bas.textContent = K.baslik;
+    $("[data-senin-baglar]").innerHTML = (A ? A.baglar : K.baglar).map(function (b) {
+      var ic = '<span class="senin-ikon">' + b[0] + '</span><span><strong>' + esc(b[1]) + '</strong><small>' + esc(b[2]) + "</small></span>";
+      return b[4] && K.alt && K.alt[b[4]] ? '<a class="senin-bag" href="' + b[3] + '" data-senin-alt="' + b[4] + '">' + ic + "</a>"
+        : '<a class="senin-bag" href="' + b[3] + '">' + ic + "</a>";
     }).join("");
   }
+  senin.addEventListener("click", function (e) {
+    var K = KITLE[oku()];
+    if (!K) return;
+    var g = e.target.closest("[data-senin-geri]"), b = e.target.closest("[data-senin-alt]");
+    if (g) { altAc(K, null); return; }
+    if (b) {
+      e.preventDefault();
+      if (window.KK_SAY) window.KK_SAY("dil-alt/" + b.getAttribute("data-senin-alt"), "Ana sayfa dil: " + b.getAttribute("data-senin-alt"));
+      altAc(K, b.getAttribute("data-senin-alt"));
+    }
+  });
 
   sec.addEventListener("click", function (e) {
     var b = e.target.closest("[data-kitle]");
