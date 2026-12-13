@@ -9,6 +9,8 @@
   var K = window.KK_KONUS || {}, MIK = !!K.var;
   var kutu = document.getElementById("dbc");
   if (!kutu) return;
+  // Kart başka pencereye (📌 kitabın üstünde) taşınabildiği için öğeler kutunun içinde aranır
+  function $(id) { return kutu.querySelector("#" + id); }
   var surum = (function () { var s = document.querySelector('script[src*="dilbilgisi.js"]'); var m = s && s.src.match(/v=([\w-]+)/); return m ? m[1] : ""; })();
   var KAYIT = "kk-dilbilgisi-v1", kayit = {};
   try { kayit = JSON.parse(localStorage.getItem(KAYIT)) || {}; } catch (e) { kayit = {}; }
@@ -77,12 +79,14 @@
       : (tek != null ? "<strong>Alıştırma " + h(U.alistirmalar[tek].no) + "</strong> · " + h(U.alistirmalar[tek].yonerge) + "<br>" : "") + "Cevabı söyle, sistem kontrol etsin. İstersen yazarak cevapla ya da okumadan geç.";
     kutu.innerHTML = ust(U, mod) + '<div class="dbc-kart dbc-basla"><p>' + yazi + '</p>' +
       (MIK ? "" : '<p class="kn-uyari">🎤 Bu tarayıcı konuşmayı tanıyamıyor (ör. Firefox). Dinleyebilir, ' + (mod === "kelime" ? "kendin tekrar edebilirsin" : "yazarak cevaplayabilirsin") + '; sesle çalışmak için Chrome, Edge ya da telefonda aç.</p>') +
+      (pinOlur() ? '<p><button class="btn primary" id="dbc-pin">📌 Kitabın üstünde aç</button><br><small class="dbc-pin-not">Kart küçük bir pencerede kitabının yanında durur.</small></p>' : "") +
       (mod === "alistirma" && tek == null ? '<p class="dbc-secin">Hangi alıştırmayı çözmek istersin?</p><div class="dbc-alis-liste">' + U.alistirmalar.map(function (e, ei) {
         var r = uk(U.no).a, d = e.maddeler.filter(function (_, i) { return r[e.no + "-" + i] === 1; }).length;
         return '<button class="btn" data-ei="' + ei + '"><strong>' + h(e.no) + '</strong> · ' + e.maddeler.length + ' soru' + (d ? ' <small>✓ ' + d + '</small>' : "") + '</button>';
       }).join("") + '</div>' : '<button class="btn primary" id="dbc-basla">▶ Başla</button>') + '</div>' + geriHtml();
     function git(ei) { say("u" + U.no + "-" + mod); if (mod === "kelime") kelime(U, 0); else alistirma(U, ilkSoru(U, ei), ei); }
-    var bb = document.getElementById("dbc-basla"); if (bb) bb.onclick = function () { git(tek); };
+    var pb = $("dbc-pin"); if (pb) pb.onclick = function () { ustteAc(); };
+    var bb = $("dbc-basla"); if (bb) bb.onclick = function () { git(tek); };
     Array.prototype.forEach.call(kutu.querySelectorAll("[data-ei]"), function (b) { b.onclick = function () { git(+b.getAttribute("data-ei")); }; });
   }
 
@@ -98,20 +102,20 @@
       '<div class="dbc-kelime">' + h(w[0]) + '</div><div class="dbc-tr">' + h(w[1]) + '</div>' +
       '<div class="kn-durum" id="dbc-durum"><p id="dbc-yazi"></p><div class="kn-durum-dugmeler" id="dbc-dug"></div></div></div>' + geriHtml();
     function dug(liste) {
-      var d = document.getElementById("dbc-dug"); d.innerHTML = "";
+      var d = $("dbc-dug"); d.innerHTML = "";
       liste.forEach(function (b) { var e = document.createElement("button"); e.className = "btn" + (b[2] ? " primary" : ""); e.textContent = b[0]; e.onclick = b[1]; d.appendChild(e); });
     }
-    function durum(s, sinif) { var d = document.getElementById("dbc-durum"); if (!d) return; d.className = "kn-durum" + (sinif ? " " + sinif : ""); document.getElementById("dbc-yazi").innerHTML = s; }
+    function durum(s, sinif) { var d = $("dbc-durum"); if (!d) return; d.className = "kn-durum" + (sinif ? " " + sinif : ""); $("dbc-yazi").innerHTML = s; }
     var sonra = function () { kelime(U, i + 1); };
     var gec = ["Söylemeden geç →", sonra];
     function dinle() {
       if (!MIK) { durum("Dinle ve kendin tekrar et."); dug([["🔈 Bir daha dinle", oku], ["Sonraki →", sonra, true]]); return; }
       durum("🎤 Dinliyorum… <strong>" + h(w[0]) + "</strong> de.", "dinliyor"); dug([gec]);
       K.dinle("en-US", function (r) {
-        if (!document.getElementById("dbc-durum")) return;
+        if (!$("dbc-durum")) return;
         if (r.ok && hedefMi(U, w[0], r.metinler)) {
           uk(U.no).k[w[0]] = 1; kaydet(); bip(true);
-          durum("✓ Harika, doğru söyledin!", "tamam"); setTimeout(function () { if (document.getElementById("dbc-durum")) sonra(); }, 1100);
+          durum("✓ Harika, doğru söyledin!", "tamam"); setTimeout(function () { if ($("dbc-durum")) sonra(); }, 1100);
           return;
         }
         if (!r.ok && r.hata !== "sessiz") { durum(K.hataYazi(r)); dug([["🎤 Tekrar", dinle, true], ["🔈 Dinle", oku], gec]); return; }
@@ -124,7 +128,7 @@
         K.oku(w[0], "en-US", 0.6);
       });
     }
-    function oku() { durum("🔈 Dinle…", "okuyor"); dug([gec]); K.oku(w[0], "en-US", 0.8, function () { if (document.getElementById("dbc-durum")) dinle(); }); }
+    function oku() { durum("🔈 Dinle…", "okuyor"); dug([gec]); K.oku(w[0], "en-US", 0.8, function () { if ($("dbc-durum")) dinle(); }); }
     if (K.okuVar === false) dinle(); else oku();
   }
   function kelimeSon(U) {
@@ -133,7 +137,7 @@
     kutu.innerHTML = ust(U, "kelime") + '<div class="dbc-kart dbc-son"><p class="dbc-buyuk">' + (d === U.kelimeler.length ? "🎉 " : "") +
       U.kelimeler.length + " kelimeden " + d + " tanesini doğru söyledin.</p>" +
       '<p><a class="btn primary" href="#u' + U.no + '-alistirma">🎤 Alıştırmalara geç</a> <button class="btn" id="dbc-yine">↻ Yeniden</button></p></div>' + geriHtml();
-    document.getElementById("dbc-yine").onclick = function () { kelime(U, 0); };
+    $("dbc-yine").onclick = function () { kelime(U, 0); };
   }
 
   // ---- Alıştırmalar ----
@@ -154,19 +158,19 @@
       '<div class="dbc-yaz" id="dbc-yazkutu" hidden><input id="dbc-girdi" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Cevabını yaz"><button class="btn primary" id="dbc-kontrol">Kontrol et</button></div>' +
       '<div class="kn-durum" id="dbc-durum"><p id="dbc-yazi"></p><div class="kn-durum-dugmeler" id="dbc-dug"></div></div></div>' + geriHtml();
     function dug(liste) {
-      var d = document.getElementById("dbc-dug"); d.innerHTML = "";
+      var d = $("dbc-dug"); d.innerHTML = "";
       liste.forEach(function (b) { var x = document.createElement("button"); x.className = "btn" + (b[2] ? " primary" : ""); x.textContent = b[0]; x.onclick = b[1]; d.appendChild(x); });
     }
-    function durum(s, sinif) { var d = document.getElementById("dbc-durum"); if (!d) return; d.className = "kn-durum" + (sinif ? " " + sinif : ""); document.getElementById("dbc-yazi").innerHTML = s; }
+    function durum(s, sinif) { var d = $("dbc-durum"); if (!d) return; d.className = "kn-durum" + (sinif ? " " + sinif : ""); $("dbc-yazi").innerHTML = s; }
     var sonraki = function () { alistirma(U, j + 1, tek); };
     function sonuc(dogru, gosterildi) {
       var r = uk(U.no).a; if (r[anahtar] !== 1) r[anahtar] = dogru ? 1 : 0; kaydet();
-      document.getElementById("dbc-yazkutu").hidden = true;
-      var bos = document.querySelectorAll("#dbc-soru .dbc-bos"); var b = bos[bos.length - 1];
+      $("dbc-yazkutu").hidden = true;
+      var bos = kutu.querySelectorAll("#dbc-soru .dbc-bos"); var b = bos[bos.length - 1];
       if (b) { b.textContent = m[1]; b.className = "dbc-bos " + (dogru ? "iyi" : "kotu"); }
       if (dogru) {
         bip(true); durum("✓ Doğru! <strong>" + h(m[1]) + "</strong>", "tamam");
-        K.oku(m[1], "en-US", 0.85); setTimeout(function () { if (document.getElementById("dbc-durum")) sonraki(); }, 1500);
+        K.oku(m[1], "en-US", 0.85); setTimeout(function () { if ($("dbc-durum")) sonraki(); }, 1500);
       } else {
         durum((gosterildi ? "" : "Doğrusu: ") + "<strong>" + h(m[1]) + "</strong>" + (MIK ? " · Dinle, sonra sen de söyle." : ""), "sonuc");
         K.oku(m[1], "en-US", 0.8);
@@ -177,7 +181,7 @@
     function dinle(hedef, ok) {
       durum("🎤 Dinliyorum… söyle.", "dinliyor"); dug([["Vazgeç", function () { K.durdur(); cevapDugmeleri(); }]]);
       K.dinle("en-US", function (r) {
-        if (!document.getElementById("dbc-durum")) return;
+        if (!$("dbc-durum")) return;
         if (r.ok && hedefMi(U, hedef, r.metinler)) { ok(true); return; }
         if (!r.ok && r.hata !== "sessiz") { durum(K.hataYazi(r)); cevapDugmeleri(); return; }
         ok(false, r);
@@ -203,14 +207,14 @@
       dug(b);
     }
     function yazAc() {
-      var k = document.getElementById("dbc-yazkutu"), g = document.getElementById("dbc-girdi"); k.hidden = false; g.focus();
+      var k = $("dbc-yazkutu"), g = $("dbc-girdi"); k.hidden = false; g.focus();
       var kontrol = function () { if (!g.value.trim()) return; if (yaziAyni(U, m[1], g.value)) sonuc(true); else { g.value = ""; yanlis(null); durum("Doğru değil, bir daha dene.", "sonuc"); } };
-      document.getElementById("dbc-kontrol").onclick = kontrol;
+      $("dbc-kontrol").onclick = kontrol;
       g.onkeydown = function (ev) { if (ev.key === "Enter") kontrol(); };
     }
     function secimeGec(yazi) {
       adim = "sec"; durum(yazi); dug([]);
-      var d = document.getElementById("dbc-sec"); d.hidden = false;
+      var d = $("dbc-sec"); d.hidden = false;
       d.innerHTML = e.secenek.map(function (s) { return '<button class="btn">' + h(s) + "</button>"; }).join("");
       Array.prototype.forEach.call(d.children, function (b) {
         b.onclick = function () {
@@ -219,7 +223,7 @@
           if (!dogru) b.classList.add("kotu");
           var r = uk(U.no).a; if (r[anahtar] !== 1) r[anahtar] = dogru ? 1 : 0; kaydet();
           bip(dogru); durum(dogru ? "✓ Doğru!" : "Doğrusu: <strong>" + h(m[1]) + "</strong>", dogru ? "tamam" : "sonuc");
-          if (dogru) setTimeout(function () { if (document.getElementById("dbc-durum")) sonraki(); }, 1100); else dug([["Sonraki →", sonraki, true]]);
+          if (dogru) setTimeout(function () { if ($("dbc-durum")) sonraki(); }, 1100); else dug([["Sonraki →", sonraki, true]]);
         };
       });
     }
@@ -239,8 +243,49 @@
         return "<li><strong>" + h(e.no) + "</strong> · " + e.maddeler.length + " sorudan " + d + " doğru</li>";
       }).join("") + '</ul><p>' + (sonr != null ? '<button class="btn primary" id="dbc-sonr">Sonraki alıştırma: ' + h(L[sonr].no) + ' →</button> ' : "") +
       '<button class="btn" id="dbc-yine">↻ Yeniden çöz</button> <a class="btn" href="#u' + U.no + '-alistirma">📋 Alıştırma listesi</a></p></div>' + geriHtml();
-    document.getElementById("dbc-yine").onclick = function () { alistirma(U, tek != null ? ilkSoru(U, tek) : 0, tek); };
-    if (sonr != null) document.getElementById("dbc-sonr").onclick = function () { location.hash = "#u" + U.no + "-" + L[sonr].no; };
+    $("dbc-yine").onclick = function () { alistirma(U, tek != null ? ilkSoru(U, tek) : 0, tek); };
+    if (sonr != null) $("dbc-sonr").onclick = function () { location.hash = "#u" + U.no + "-" + L[sonr].no; };
+  }
+
+  // ---- 📌 Kitabın üstünde (14.12.2026 kullanıcı: yalnız kart, PDF'in üstünde küçük pencere) ----
+  // Chrome/Edge masaüstü: Document Picture-in-Picture (her zaman üstte). Öbürleri (Safari): sağ üstte küçük açılır pencere.
+  // Dokunmatik cihazlarda yok (iPad'de Slide Over). Zaten küçük penceredeyse düğme yok.
+  var PIP = null, kucukPencere = window.name === "kk-dilbilgisi";
+  function pinOlur() {
+    if (PIP || kucukPencere) return false;
+    if (window.matchMedia && !matchMedia("(hover: hover) and (pointer: fine)").matches) return false;
+    return true;
+  }
+  // Küçük penceredeki iç bağlantılar (#u1-kelime …) ana sayfanın adresini değiştirir
+  kutu.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (PIP && a) { e.preventDefault(); location.hash = a.getAttribute("href"); }
+  });
+  function ustteAc() {
+    var adres = location.href;
+    if (window.documentPictureInPicture) {
+      documentPictureInPicture.requestWindow({ width: 460, height: 420 }).then(function (w) {
+        PIP = w;
+        Array.prototype.forEach.call(document.querySelectorAll('link[rel="stylesheet"], style'), function (n) { w.document.head.appendChild(n.cloneNode(true)); });
+        var th = document.documentElement.getAttribute("data-theme"); if (th) w.document.documentElement.setAttribute("data-theme", th);
+        w.document.title = document.title;
+        w.document.body.className = "dbc-mini dbc-pip";
+        var yer = document.createComment("dbc"); kutu.parentNode.insertBefore(yer, kutu);
+        var m = w.document.createElement("main"); m.className = "wrap"; m.appendChild(kutu); w.document.body.appendChild(m);
+        var bilgi = document.createElement("div"); bilgi.className = "dbc-kart dbc-pip-bilgi";
+        bilgi.innerHTML = "<p>📌 Kart küçük pencerede açık. Kapatınca buraya geri gelir.</p>";
+        yer.parentNode.insertBefore(bilgi, yer);
+        ac();
+        w.addEventListener("pagehide", function () { K.sus && K.sus(); K.durdur && K.durdur(); bilgi.remove(); yer.parentNode.insertBefore(kutu, yer); yer.remove(); PIP = null; ac(); });
+      }).catch(function () { pencereAc(adres); });
+      return;
+    }
+    pencereAc(adres);
+  }
+  function pencereAc(adres) {
+    var g = 460, y = 440, x = Math.max(0, (screen.availLeft || 0) + screen.availWidth - g - 20), t = (screen.availTop || 0) + 40;
+    var w = window.open(adres, "kk-dilbilgisi", "popup=yes,width=" + g + ",height=" + y + ",left=" + x + ",top=" + t);
+    if (w) { kutu.innerHTML = '<div class="dbc-kart"><p>📌 Kart küçük pencerede açıldı. Bu sekmeyi kapatabilirsin.</p></div>'; try { w.focus(); } catch (e) { /* */ } }
   }
 
   // ---- Adres ----

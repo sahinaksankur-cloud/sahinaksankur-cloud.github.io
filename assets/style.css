@@ -2403,3 +2403,7 @@ body.dbc-mini .kn-durum { position: static; margin-top: 6px; }
   body.dbc-mini .dbc-resim { height: 110px; }
   body.dbc-mini .dbc-kelime { font-size: 1.7rem; }
 }
+.dbc-pin-not { color: var(--muted, #6b7280); }
+body.dbc-pip { margin: 0; background: var(--bg); }
+body.dbc-pip main.wrap { padding: 8px; max-width: none; }
+body.dbc-pip .dbc-resim { height: 120px; }
