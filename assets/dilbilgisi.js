@@ -71,14 +71,19 @@
       '<div class="dbc-sekme"><a href="#u' + U.no + '-kelime"' + (mod === "kelime" ? ' class="sec"' : "") + '>📇 Kelimeler</a>' +
       '<a href="#u' + U.no + '-alistirma"' + (mod === "alistirma" ? ' class="sec"' : "") + '>🎤 Alıştırmalar</a></div></div>';
   }
-  function basla(U, mod, ilk) {
+  function basla(U, mod, tek) {
     var yazi = mod === "kelime"
       ? "Her kelime önce okunur, sonra sen söylersin. Doğru söyleyince kelime öğrenildi sayılır. İstersen söylemeden de geçebilirsin."
-      : "Cevabı söyle, sistem kontrol etsin. İstersen yazarak cevapla ya da okumadan geç.";
+      : (tek != null ? "<strong>Alıştırma " + h(U.alistirmalar[tek].no) + "</strong> · " + h(U.alistirmalar[tek].yonerge) + "<br>" : "") + "Cevabı söyle, sistem kontrol etsin. İstersen yazarak cevapla ya da okumadan geç.";
     kutu.innerHTML = ust(U, mod) + '<div class="dbc-kart dbc-basla"><p>' + yazi + '</p>' +
       (MIK ? "" : '<p class="kn-uyari">🎤 Bu tarayıcı konuşmayı tanıyamıyor (ör. Firefox). Dinleyebilir, ' + (mod === "kelime" ? "kendin tekrar edebilirsin" : "yazarak cevaplayabilirsin") + '; sesle çalışmak için Chrome, Edge ya da telefonda aç.</p>') +
-      '<button class="btn primary" id="dbc-basla">▶ Başla</button></div>' + geriHtml();
-    document.getElementById("dbc-basla").onclick = function () { say("u" + U.no + "-" + mod); if (mod === "kelime") kelime(U, 0); else alistirma(U, ilk || 0); };
+      (mod === "alistirma" && tek == null ? '<p class="dbc-secin">Hangi alıştırmayı çözmek istersin?</p><div class="dbc-alis-liste">' + U.alistirmalar.map(function (e, ei) {
+        var r = uk(U.no).a, d = e.maddeler.filter(function (_, i) { return r[e.no + "-" + i] === 1; }).length;
+        return '<button class="btn" data-ei="' + ei + '"><strong>' + h(e.no) + '</strong> · ' + e.maddeler.length + ' soru' + (d ? ' <small>✓ ' + d + '</small>' : "") + '</button>';
+      }).join("") + '</div>' : '<button class="btn primary" id="dbc-basla">▶ Başla</button>') + '</div>' + geriHtml();
+    function git(ei) { say("u" + U.no + "-" + mod); if (mod === "kelime") kelime(U, 0); else alistirma(U, ilkSoru(U, ei), ei); }
+    var bb = document.getElementById("dbc-basla"); if (bb) bb.onclick = function () { git(tek); };
+    Array.prototype.forEach.call(kutu.querySelectorAll("[data-ei]"), function (b) { b.onclick = function () { git(+b.getAttribute("data-ei")); }; });
   }
 
   // ---- Kelimeler ----
@@ -133,10 +138,11 @@
 
   // ---- Alıştırmalar ----
   function sira(U) { var s = []; U.alistirmalar.forEach(function (e, ei) { e.maddeler.forEach(function (m, mi) { s.push([ei, mi]); }); }); return s; }
-  function alistirma(U, j) {
+  function ilkSoru(U, ei) { var S = sira(U); for (var i = 0; i < S.length; i++) if (S[i][0] === ei) return i; return 0; }
+  function alistirma(U, j, tek) {
     K.sus && K.sus(); K.durdur && K.durdur();
     var S = sira(U);
-    if (j >= S.length) return alistirmaSon(U);
+    if (j >= S.length || (tek != null && S[j][0] !== tek)) return alistirmaSon(U, tek);
     var e = U.alistirmalar[S[j][0]], mi = S[j][1], m = e.maddeler[mi], anahtar = e.no + "-" + mi;
     var sec = e.tur === "sec", deneme = 0, adim = sec ? "oku" : "cevap";
     var soru = sec ? h(m[0]) : h(m[0]).replace(/→/g, "→") + (m[0].indexOf("→") >= 0 ? "" : " → <span class='dbc-bos'>___</span>");
@@ -152,7 +158,7 @@
       liste.forEach(function (b) { var x = document.createElement("button"); x.className = "btn" + (b[2] ? " primary" : ""); x.textContent = b[0]; x.onclick = b[1]; d.appendChild(x); });
     }
     function durum(s, sinif) { var d = document.getElementById("dbc-durum"); if (!d) return; d.className = "kn-durum" + (sinif ? " " + sinif : ""); document.getElementById("dbc-yazi").innerHTML = s; }
-    var sonraki = function () { alistirma(U, j + 1); };
+    var sonraki = function () { alistirma(U, j + 1, tek); };
     function sonuc(dogru, gosterildi) {
       var r = uk(U.no).a; if (r[anahtar] !== 1) r[anahtar] = dogru ? 1 : 0; kaydet();
       document.getElementById("dbc-yazkutu").hidden = true;
@@ -222,15 +228,19 @@
     cevapDugmeleri();
     if (!MIK && !sec) yazAc();
   }
-  function alistirmaSon(U) {
-    var r = uk(U.no).a;
-    say("bitti-u" + U.no + "-alistirma");
-    kutu.innerHTML = ust(U, "alistirma") + '<div class="dbc-kart dbc-son"><p class="dbc-buyuk">Alıştırmalar bitti.</p><ul class="dbc-ozet">' +
-      U.alistirmalar.map(function (e) {
+  function alistirmaSon(U, tek) {
+    var r = uk(U.no).a, L = U.alistirmalar;
+    var liste = tek != null ? [L[tek]] : L;
+    say("bitti-u" + U.no + "-" + (tek != null ? L[tek].no : "alistirma"));
+    var sonr = tek != null && tek + 1 < L.length ? tek + 1 : null;
+    kutu.innerHTML = ust(U, "alistirma") + '<div class="dbc-kart dbc-son"><p class="dbc-buyuk">' + (tek != null ? "Alıştırma " + h(L[tek].no) + " bitti." : "Alıştırmalar bitti.") + '</p><ul class="dbc-ozet">' +
+      liste.map(function (e) {
         var d = e.maddeler.filter(function (_, i) { return r[e.no + "-" + i] === 1; }).length;
         return "<li><strong>" + h(e.no) + "</strong> · " + e.maddeler.length + " sorudan " + d + " doğru</li>";
-      }).join("") + '</ul><p><button class="btn primary" id="dbc-yine">↻ Baştan çöz</button> <a class="btn" href="#u' + U.no + '-kelime">📇 Kelimeler</a></p></div>' + geriHtml();
-    document.getElementById("dbc-yine").onclick = function () { alistirma(U, 0); };
+      }).join("") + '</ul><p>' + (sonr != null ? '<button class="btn primary" id="dbc-sonr">Sonraki alıştırma: ' + h(L[sonr].no) + ' →</button> ' : "") +
+      '<button class="btn" id="dbc-yine">↻ Yeniden çöz</button> <a class="btn" href="#u' + U.no + '-alistirma">📋 Alıştırma listesi</a></p></div>' + geriHtml();
+    document.getElementById("dbc-yine").onclick = function () { alistirma(U, tek != null ? ilkSoru(U, tek) : 0, tek); };
+    if (sonr != null) document.getElementById("dbc-sonr").onclick = function () { location.hash = "#u" + U.no + "-" + L[sonr].no; };
   }
 
   // ---- Adres ----
@@ -239,10 +249,10 @@
     if (!m) { giris(); return; }
     var n = +m[1];
     yukle(n, function (U) {
-      if (m[2] === "kelime" || m[2] === "alistirma") { basla(U, m[2], 0); return; }
-      var S = sira(U), j = 0;
-      for (var i = 0; i < S.length; i++) if (U.alistirmalar[S[i][0]].no === m[2]) { j = i; break; }
-      basla(U, "alistirma", j);
+      if (m[2] === "kelime" || m[2] === "alistirma") { basla(U, m[2], null); return; }
+      var ei = 0;
+      U.alistirmalar.forEach(function (e, i) { if (e.no === m[2]) ei = i; });
+      basla(U, "alistirma", ei);
     });
   }
   window.addEventListener("hashchange", ac);
