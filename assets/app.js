@@ -186,17 +186,63 @@
           }).catch(function () {});
         });
       }
+      function sayfayaKay(i) {
+        var h = pages[i];
+        if (!h) return;
+        draw(h);
+        el.scrollTop += h.getBoundingClientRect().top - el.getBoundingClientRect().top - 6;
+      }
       function sayfayaGit(dest) {
         (typeof dest === "string" ? doc.getDestination(dest) : Promise.resolve(dest)).then(function (d) {
           if (!d) return;
           return (typeof d[0] === "object" ? doc.getPageIndex(d[0]) : Promise.resolve(d[0])).then(function (i) {
-            var h = pages[i];
-            if (!h) return;
-            draw(h);
-            el.scrollTop += h.getBoundingClientRect().top - el.getBoundingClientRect().top - 6;
+            // Hedef, çözümü gizli bir örnek sayfasıysa (gizle'de büyük perde): sayfaya gitme, sorusunu üstte kutuda göster
+            var g = gizle.filter(function (x) { return x.s === i + 1 && x.h > 0.2; })[0];
+            if (g) ornekKutu(i, g); else sayfayaKay(i);
           });
         }).catch(function () {});
       }
+      // 📌 Örnek kutusu (14.12.2026 kullanıcı, önce Rakamlar): anlatımdan "ÖRNEK n →" → örneğin yalnız soru kısmı
+      // (sayfanın üstünden çözüm perdesine kadar) PDF'in üstünde yapışkan kutuda; ✕ Geç ya da anlatıma dokununca kapanır.
+      var kutu = null;
+      // Kutu akışın başına eklenir; okunan yer kaymasın diye kutunun yüksekliği kadar kaydırma düzeltilir
+      var kutuBoy = 0;
+      function boyAyarla() { if (!kutu) return; var b = kutu.offsetHeight + 8; el.scrollTop += b - kutuBoy; kutuBoy = b; }
+      function kutuKapat() { if (kutu) { kutu.remove(); kutu = null; el.scrollTop -= kutuBoy; kutuBoy = 0; } }
+      function ornekKutu(i, g) {
+        kutuKapat();
+        var k = kutu = document.createElement("div");
+        k.className = "pdf-ornek";
+        k.innerHTML = '<div class="pdf-ornek-ust"><strong>📌 Örnek · önce kendin dene</strong><button type="button" class="pdf-ornek-x">✕ Geç</button></div><div class="pdf-ornek-resim"><span class="pdf-loading">Yükleniyor…</span></div>' +
+          '<div class="pdf-ornek-alt"><button type="button" class="btn pdf-ornek-coz">Çözümüne git →</button></div>';
+        el.style.overflowAnchor = "none"; // Chrome'un kendi kaydırma düzeltmesi bizimkiyle üst üste binmesin (Safari'de zaten yok)
+        el.insertBefore(k, el.firstChild);
+        boyAyarla();
+        k.querySelector(".pdf-ornek-x").onclick = kutuKapat;
+        k.querySelector(".pdf-ornek-coz").onclick = function () { kutuKapat(); sayfayaKay(i); };
+        doc.getPage(i + 1).then(function (page) {
+          if (kutu !== k) return;
+          var base = page.getViewport({ scale: 1 });
+          var ratio = Math.min(window.devicePixelRatio || 1, 2);
+          var gen = (el.clientWidth || base.width) - 24;
+          var vp = page.getViewport({ scale: gen / base.width * ratio });
+          var tam = document.createElement("canvas");
+          tam.width = Math.floor(vp.width); tam.height = Math.floor(vp.height);
+          return page.render({ canvasContext: tam.getContext("2d"), viewport: vp }).promise.then(function () {
+            if (kutu !== k) return;
+            var yuk = Math.floor(tam.height * g.y), c = document.createElement("canvas");
+            c.width = tam.width; c.height = yuk;
+            c.getContext("2d").drawImage(tam, 0, 0, tam.width, yuk, 0, 0, tam.width, yuk);
+            var r = k.querySelector(".pdf-ornek-resim"); r.innerHTML = ""; r.appendChild(c);
+            boyAyarla();
+          });
+        }).catch(function () {});
+      }
+      // Anlatıma (kutunun dışına) dokununca kutu kapanır; başka bir ÖRNEK bağlantısı yeni kutuyu açar
+      el.addEventListener("click", function (e) {
+        if (!kutu || kutu.contains(e.target) || (e.target.closest && e.target.closest(".pdf-bag"))) return;
+        kutuKapat();
+      });
       if ("IntersectionObserver" in window) {
         var io = new IntersectionObserver(function (entries) {
           entries.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); draw(e.target); } });
