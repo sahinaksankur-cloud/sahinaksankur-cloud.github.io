@@ -5,7 +5,9 @@
 // Konuşma assets/konus.js (KK_KONUS). Kayıt cihazda: kk-dilbilgisi-v1 = { "1": { k: { kelime: 1|0 }, a: { "1.1-0": 1|0 } } }.
 (function () {
   "use strict";
-  var UNITELER = [[1, "Kişi zamirleri"]];
+  var UNITELER = [[1, "Kişi zamirleri"], [2, "am / is / are: olumlu"], [3, "am / is / are: olumsuz, soru, kısa cevap"],
+    [4, "a / an ve tekil isimler"], [5, "my, your, his, her …"], [6, "this / that"], [7, "what, where, who ile sorular"]];
+  var KELIMESIZ = { 3: 1 };
   var K = window.KK_KONUS || {}, MIK = !!K.var;
   var kutu = document.getElementById("dbc");
   if (!kutu) return;
@@ -42,13 +44,20 @@
     s.onerror = function () { kutu.innerHTML = "<p>Bu ünitenin sesli çalışması yakında.</p>" + geriHtml(); };
     document.head.appendChild(s);
   }
-  function hedefMi(U, cevap, metinler) {
-    var hs = [cevap].concat((U.kabul && U.kabul[cevap.toLowerCase()]) || []);
+  // ek: maddeye özel başka doğru söyleyişler (uNN.json'da maddenin 3. elemanı)
+  function hedefMi(U, cevap, metinler, ek) {
+    var hs = [cevap].concat(ek || [], (U.kabul && U.kabul[cevap.toLowerCase()]) || []);
     return hs.some(function (x) { return K.kelimeAyni(x, metinler, "en-US"); });
   }
-  function yaziAyni(U, cevap, yazilan) {
+  // Alıştırmada sesli cevap: hedefin bütün kelimeleri sırasıyla duyulmalı (a/an, his/her ayrılır; kart karşılaştırması a/an'ı yok sayar)
+  function tamMi(U, cevap, metinler, ek) {
+    if (!K.cumleKarsilastir) return hedefMi(U, cevap, metinler, ek);
+    var hs = [cevap].concat(ek || [], (U.kabul && U.kabul[cevap.toLowerCase()]) || []);
+    return hs.some(function (x) { return metinler.some(function (d) { return K.cumleKarsilastir(x, d, "en-US").every(function (o) { return o.ok; }); }); });
+  }
+  function yaziAyni(U, cevap, yazilan, ek) {
     var y = K.sade ? K.sade(yazilan, "en") : yazilan.trim().toLowerCase();
-    return [cevap].concat((U.kabul && U.kabul[cevap.toLowerCase()]) || []).some(function (x) {
+    return [cevap].concat(ek || [], (U.kabul && U.kabul[cevap.toLowerCase()]) || []).some(function (x) {
       var c = K.sade ? K.sade(x, "en") : x.toLowerCase();
       return (" " + y + " ").indexOf(" " + c + " ") >= 0;
     });
@@ -58,22 +67,26 @@
   // ---- Giriş ----
   function geriHtml() { return '<p class="dbc-geri"><a href="#">← Üniteler</a></p>'; }
   function giris() {
+    ekran++;
     K.sus && K.sus(); K.durdur && K.durdur();
     kutu.innerHTML = '<h2 class="dbc-baslik">Üniteler</h2><div class="dbc-liste">' + UNITELER.map(function (u) {
       var r = uk(u[0]), kb = Object.keys(r.k).filter(function (x) { return r.k[x]; }).length;
       return '<div class="dbc-unite"><div><strong>Ünite ' + u[0] + '</strong> · ' + h(u[1]) +
         (kb ? '<br><small>✓ ' + kb + ' kelime doğru söylendi</small>' : "") + '</div>' +
-        '<a class="btn" href="#u' + u[0] + '-kelime">📇 Kelimeler</a> <a class="btn" href="#u' + u[0] + '-alistirma">🎤 Alıştırmalar</a></div>';
+        (KELIMESIZ[u[0]] ? "" : '<a class="btn" href="#u' + u[0] + '-kelime">📇 Kelimeler</a> ') + '<a class="btn" href="#u' + u[0] + '-alistirma">🎤 Alıştırmalar</a></div>';
     }).join("") + "</div>";
   }
 
   // Ünite başlığı + sekmeler + "Başla" (ses ve mikrofon dokunuşla açılır)
   function ust(U, mod) {
     return '<div class="dbc-ust"><div class="dbc-ad">Ünite ' + U.no + ' · ' + h(U.ad) + '</div>' +
-      '<div class="dbc-sekme"><a href="#u' + U.no + '-kelime"' + (mod === "kelime" ? ' class="sec"' : "") + '>📇 Kelimeler</a>' +
+      '<div class="dbc-sekme">' + (U.kelimeler.length ? '<a href="#u' + U.no + '-kelime"' + (mod === "kelime" ? ' class="sec"' : "") + '>📇 Kelimeler</a>' : "") +
       '<a href="#u' + U.no + '-alistirma"' + (mod === "alistirma" ? ' class="sec"' : "") + '>🎤 Alıştırmalar</a></div></div>';
   }
+  var ekran = 0; // her yeni kart ekranında artar; eski zamanlayıcılar yeni ekranı ilerletmesin
   function basla(U, mod, tek) {
+    ekran++;
+    if (mod === "kelime" && !U.kelimeler.length) { location.replace("#u" + U.no + "-alistirma"); return; }
     var yazi = mod === "kelime"
       ? "Her kelime önce okunur, sonra sen söylersin. Doğru söyleyince kelime öğrenildi sayılır. İstersen söylemeden de geçebilirsin."
       : (tek != null ? "<strong>Alıştırma " + h(U.alistirmalar[tek].no) + "</strong> · " + h(U.alistirmalar[tek].yonerge) + "<br>" : "") + "Cevabı söyle, sistem kontrol etsin. İstersen yazarak cevapla ya da okumadan geç.";
@@ -99,7 +112,8 @@
   // ---- Kelimeler ----
   function kelime(U, i, deneme) {
     K.sus && K.sus(); K.durdur && K.durdur();
-    var L = U.kelimeler;
+    var L = U.kelimeler, benim = ++ekran;
+    if (!L.length) { location.hash = "#u" + U.no + "-alistirma"; return; }
     if (i >= L.length) return kelimeSon(U);
     deneme = deneme || 0;
     var w = L[i];
@@ -121,7 +135,7 @@
         if (!$("dbc-durum")) return;
         if (r.ok && hedefMi(U, w[0], r.metinler)) {
           uk(U.no).k[w[0]] = 1; kaydet(); bip(true);
-          durum("✓ Harika, doğru söyledin!", "tamam"); setTimeout(function () { if ($("dbc-durum")) sonra(); }, 1100);
+          durum("✓ Harika, doğru söyledin!", "tamam"); setTimeout(function () { if ($("dbc-durum") && benim === ekran) sonra(); }, 1100);
           return;
         }
         if (!r.ok && r.hata !== "sessiz") { durum(K.hataYazi(r)); dug([["🎤 Tekrar", dinle, true], ["🔈 Dinle", oku], gec]); return; }
@@ -151,15 +165,16 @@
   function ilkSoru(U, ei) { var S = sira(U); for (var i = 0; i < S.length; i++) if (S[i][0] === ei) return i; return 0; }
   function alistirma(U, j, tek) {
     K.sus && K.sus(); K.durdur && K.durdur();
-    var S = sira(U);
+    var S = sira(U), benim = ++ekran;
     if (j >= S.length || (tek != null && S[j][0] !== tek)) return alistirmaSon(U, tek);
     var e = U.alistirmalar[S[j][0]], mi = S[j][1], m = e.maddeler[mi], anahtar = e.no + "-" + mi;
     var sec = e.tur === "sec", deneme = 0, adim = sec ? "oku" : "cevap";
-    var soru = sec ? h(m[0]) : h(m[0]).replace(/→/g, "→") + (m[0].indexOf("→") >= 0 ? "" : " → <span class='dbc-bos'>___</span>");
+    var bosVar = m[0].indexOf("___") >= 0, ayriSatir = !sec && (e.etiket || bosVar || m[0].indexOf("→") >= 0);
+    var soru = sec ? h(m[0]) : h(m[0]).replace(/___/g, '<span class="dbc-bosluk">___</span>') + (ayriSatir ? "" : " → <span class='dbc-bos'>___</span>");
     kutu.innerHTML = ust(U, "alistirma") + '<div class="dbc-kart"><div class="dbc-alis"><span class="dbc-no">' + h(e.no) + '</span> ' + h(e.yonerge) + '</div>' +
-      (e.ornek && mi === 0 ? '<div class="dbc-ornek">Örnek: ' + h(e.ornek[0]) + (sec ? " → " : (e.ornek[0].indexOf("→") >= 0 ? " · doğrusu: " : " → ")) + "<strong>" + h(e.ornek[1]) + "</strong></div>" : "") +
+      (e.ornek && mi === 0 ? '<div class="dbc-ornek">Örnek: ' + h(e.ornek[0]) + (sec ? " → " : (e.etiket ? " · doğrusu: " : (e.ornek[0].indexOf("→") >= 0 || e.ornek[0].indexOf("___") >= 0 ? " · cevap: " : " → "))) + "<strong>" + h(e.ornek[1]) + "</strong></div>" : "") +
       '<div class="dbc-sira">' + (mi + 1) + " / " + e.maddeler.length + '</div>' +
-      '<div class="dbc-soru" id="dbc-soru">' + soru + (m[0].indexOf("→") >= 0 && !sec ? '<div class="dbc-alt">Doğru zamir: <span class="dbc-bos">___</span></div>' : "") + '</div>' +
+      '<div class="dbc-soru" id="dbc-soru">' + soru + (ayriSatir ? '<div class="dbc-alt">' + h(e.etiket || "Cevap") + ': <span class="dbc-bos">___</span></div>' : "") + '</div>' +
       '<div class="dbc-secenek" id="dbc-sec" hidden></div>' +
       '<div class="dbc-yaz" id="dbc-yazkutu" hidden><input id="dbc-girdi" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Cevabını yaz"><button class="btn primary" id="dbc-kontrol">Kontrol et</button></div>' +
       '<div class="kn-durum" id="dbc-durum"><p id="dbc-yazi"></p><div class="kn-durum-dugmeler" id="dbc-dug"></div></div></div>' + geriHtml();
@@ -175,20 +190,20 @@
       var bos = kutu.querySelectorAll("#dbc-soru .dbc-bos"); var b = bos[bos.length - 1];
       if (b) { b.textContent = m[1]; b.className = "dbc-bos " + (dogru ? "iyi" : "kotu"); }
       if (dogru) {
-        bip(true); durum("✓ Doğru! <strong>" + h(m[1]) + "</strong>", "tamam");
-        K.oku(m[1], "en-US", 0.85); setTimeout(function () { if ($("dbc-durum")) sonraki(); }, 1500);
+        bip(true); dug([]); durum("✓ Doğru! <strong>" + h(m[1]) + "</strong>", "tamam");
+        K.oku(m[1], "en-US", 0.85); setTimeout(function () { if ($("dbc-durum") && benim === ekran) sonraki(); }, 1500);
       } else {
         durum((gosterildi ? "" : "Doğrusu: ") + "<strong>" + h(m[1]) + "</strong>" + (MIK ? " · Dinle, sonra sen de söyle." : ""), "sonuc");
         K.oku(m[1], "en-US", 0.8);
-        dug((MIK ? [["🎤 Söyle", function () { dinle(m[1], function (ok) { if (ok) { bip(true); durum("✓ Güzel! Şimdi doğru söyledin.", "tamam"); setTimeout(sonraki, 1100); } }); }]] : []).concat([["Sonraki →", sonraki, true]]));
+        dug((MIK ? [["🎤 Söyle", function () { dinle(m[1], function (ok) { if (ok) { bip(true); durum("✓ Güzel! Şimdi doğru söyledin.", "tamam"); setTimeout(function () { if (benim === ekran) sonraki(); }, 1100); } }); }]] : []).concat([["Sonraki →", sonraki, true]]));
       }
     }
     // Dinle: hedefi duyarsa ok(true); değilse ekranda söyler
-    function dinle(hedef, ok) {
+    function dinle(hedef, ok, ek) {
       durum("🎤 Dinliyorum… söyle.", "dinliyor"); dug([["Vazgeç", function () { K.durdur(); cevapDugmeleri(); }]]);
       K.dinle("en-US", function (r) {
         if (!$("dbc-durum")) return;
-        if (r.ok && hedefMi(U, hedef, r.metinler)) { ok(true); return; }
+        if (r.ok && tamMi(U, hedef, r.metinler, ek)) { ok(true); return; }
         if (!r.ok && r.hata !== "sessiz") { durum(K.hataYazi(r)); cevapDugmeleri(); return; }
         ok(false, r);
       });
@@ -205,7 +220,7 @@
         b.push(["🔈 Dinle", function () { K.oku(yalin(m[0]), "en-US", 0.75); }]);
         b.push(["Okumadan geç →", function () { secimeGec("Türkçesini seç."); }]);
       } else {
-        if (MIK) b.push(["🎤 Söyle", function () { dinle(m[1], function (ok, r) { if (ok) sonuc(true); else yanlis(r); }); }, true]);
+        if (MIK) b.push(["🎤 Söyle", function () { dinle(m[1], function (ok, r) { if (ok) sonuc(true); else yanlis(r); }, m[2]); }, true]);
         b.push(["⌨️ Yazarak", yazAc]);
         if (deneme >= 2) b.push(["👀 Cevabı göster", function () { sonuc(false, true); }]);
         b.push(["Okumadan geç →", function () { sonuc(false, true); }]);
@@ -214,7 +229,7 @@
     }
     function yazAc() {
       var k = $("dbc-yazkutu"), g = $("dbc-girdi"); k.hidden = false; g.focus();
-      var kontrol = function () { if (!g.value.trim()) return; if (yaziAyni(U, m[1], g.value)) sonuc(true); else { g.value = ""; yanlis(null); durum("Doğru değil, bir daha dene.", "sonuc"); } };
+      var kontrol = function () { if (!g.value.trim()) return; if (yaziAyni(U, m[1], g.value, m[2])) sonuc(true); else { g.value = ""; yanlis(null); durum("Doğru değil, bir daha dene.", "sonuc"); } };
       $("dbc-kontrol").onclick = kontrol;
       g.onkeydown = function (ev) { if (ev.key === "Enter") kontrol(); };
     }
@@ -229,7 +244,7 @@
           if (!dogru) b.classList.add("kotu");
           var r = uk(U.no).a; if (r[anahtar] !== 1) r[anahtar] = dogru ? 1 : 0; kaydet();
           bip(dogru); durum(dogru ? "✓ Doğru!" : "Doğrusu: <strong>" + h(m[1]) + "</strong>", dogru ? "tamam" : "sonuc");
-          if (dogru) setTimeout(function () { if ($("dbc-durum")) sonraki(); }, 1100); else dug([["Sonraki →", sonraki, true]]);
+          if (dogru) setTimeout(function () { if ($("dbc-durum") && benim === ekran) sonraki(); }, 1100); else dug([["Sonraki →", sonraki, true]]);
         };
       });
     }

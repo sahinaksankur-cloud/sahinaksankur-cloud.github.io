@@ -2420,3 +2420,4 @@ body.dbc-pip .dbc-resim { height: 120px; }
 .pdf-ornek-alt { padding: 6px 10px; text-align: right; }
 .pdf-bag.bakildi::after { content: "✓"; position: absolute; top: -9px; right: -9px; width: 20px; height: 20px; border-radius: 50%; background: #2e8b57; color: #fff; font: 700 12px/20px system-ui, sans-serif; text-align: center; box-shadow: 0 1px 3px rgba(0,0,0,.3); pointer-events: none; }
 .pdf-bakildi { position: absolute; top: 0.4%; left: 50%; transform: translateX(-50%); z-index: 3; max-width: 92%; padding: 3px 12px; border-radius: 999px; background: #fbede7; border: 1px solid #e0a58f; color: #8a3b22; font-size: clamp(11px, 1.9cqi, 14px); box-shadow: 0 1px 3px rgba(0,0,0,.12); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+.dbc-bosluk { color: #8a8f96; letter-spacing: 1px; }
