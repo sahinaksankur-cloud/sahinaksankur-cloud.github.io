@@ -2407,3 +2407,5 @@ body.dbc-mini .kn-durum { position: static; margin-top: 6px; }
 body.dbc-pip { margin: 0; background: var(--bg); }
 body.dbc-pip main.wrap { padding: 8px; max-width: none; }
 body.dbc-pip .dbc-resim { height: 120px; }
+.dbc-safari { position: relative; text-align: left; padding-right: 34px; margin: 10px 0; }
+.dbc-safari-x { position: absolute; top: 6px; right: 6px; background: none; border: 0; font-size: 1rem; cursor: pointer; color: inherit; opacity: .7; }

@@ -79,12 +79,18 @@
       : (tek != null ? "<strong>Alıştırma " + h(U.alistirmalar[tek].no) + "</strong> · " + h(U.alistirmalar[tek].yonerge) + "<br>" : "") + "Cevabı söyle, sistem kontrol etsin. İstersen yazarak cevapla ya da okumadan geç.";
     kutu.innerHTML = ust(U, mod) + '<div class="dbc-kart dbc-basla"><p>' + yazi + '</p>' +
       (MIK ? "" : '<p class="kn-uyari">🎤 Bu tarayıcı konuşmayı tanıyamıyor (ör. Firefox). Dinleyebilir, ' + (mod === "kelime" ? "kendin tekrar edebilirsin" : "yazarak cevaplayabilirsin") + '; sesle çalışmak için Chrome, Edge ya da telefonda aç.</p>') +
+      (safariNot() ? '<div class="kn-uyari dbc-safari" id="dbc-safari"><button class="dbc-safari-x" id="dbc-safari-x" aria-label="Kapat">✕</button>🧭 <strong>Safari kullanıyorsun.</strong> Safari\'de küçük kart PDF\'e tıklayınca arkaya geçer, mikrofon da bazı Mac\'lerde çalışmaz. <strong>Chrome\'da</strong> kart video gibi hep üstte kalır ve sesle çözme çalışır: bu sayfanın adresini Chrome\'da aç. <button class="btn" id="dbc-safari-kopya">🔗 Adresi kopyala</button></div>' : "") +
       (pinOlur() ? '<p><button class="btn primary" id="dbc-pin">📌 Kitabın üstünde aç</button><br><small class="dbc-pin-not">Kart küçük bir pencerede kitabının yanında durur.</small></p>' : "") +
       (mod === "alistirma" && tek == null ? '<p class="dbc-secin">Hangi alıştırmayı çözmek istersin?</p><div class="dbc-alis-liste">' + U.alistirmalar.map(function (e, ei) {
         var r = uk(U.no).a, d = e.maddeler.filter(function (_, i) { return r[e.no + "-" + i] === 1; }).length;
         return '<button class="btn" data-ei="' + ei + '"><strong>' + h(e.no) + '</strong> · ' + e.maddeler.length + ' soru' + (d ? ' <small>✓ ' + d + '</small>' : "") + '</button>';
       }).join("") + '</div>' : '<button class="btn primary" id="dbc-basla">▶ Başla</button>') + '</div>' + geriHtml();
     function git(ei) { say("u" + U.no + "-" + mod); if (mod === "kelime") kelime(U, 0); else alistirma(U, ilkSoru(U, ei), ei); }
+    var sx = $("dbc-safari-x"); if (sx) sx.onclick = function () { kayit.safariNot = Date.now(); kaydet(); $("dbc-safari").remove(); };
+    var sk = $("dbc-safari-kopya"); if (sk) sk.onclick = function () {
+      var bitti = function () { sk.textContent = "✓ Kopyalandı, Chrome'a yapıştır"; };
+      if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(bitti, function () { prompt("Adres:", location.href); }); else prompt("Adres:", location.href);
+    };
     var pb = $("dbc-pin"); if (pb) pb.onclick = function () { ustteAc(); };
     var bb = $("dbc-basla"); if (bb) bb.onclick = function () { git(tek); };
     Array.prototype.forEach.call(kutu.querySelectorAll("[data-ei]"), function (b) { b.onclick = function () { git(+b.getAttribute("data-ei")); }; });
@@ -251,6 +257,13 @@
   // Chrome/Edge masaüstü: Document Picture-in-Picture (her zaman üstte). Öbürleri (Safari): sağ üstte küçük açılır pencere.
   // Dokunmatik cihazlarda yok (iPad'de Slide Over). Zaten küçük penceredeyse düğme yok.
   var PIP = null, kucukPencere = window.name === "kk-dilbilgisi";
+  // 14.12.2026 kullanıcı: Safari ile açtıklarını fark edersek Chrome'u söyleyelim (sürekli değil): yalnız masaüstü Safari, ✕ → 7 gün görünmez
+  function safariNot() {
+    var ua = navigator.userAgent;
+    if (!/Safari\//.test(ua) || /Chrome|Chromium|CriOS|Edg|OPR|Firefox|FxiOS/.test(ua)) return false;
+    if (!pinOlur() && !kucukPencere) return false;
+    return !(kayit.safariNot && Date.now() - kayit.safariNot < 7 * 864e5);
+  }
   function pinOlur() {
     if (PIP || kucukPencere) return false;
     if (window.matchMedia && !matchMedia("(hover: hover) and (pointer: fine)").matches) return false;
