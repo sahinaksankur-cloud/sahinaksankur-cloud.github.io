@@ -246,6 +246,8 @@
   // ---- Adres ----
   function ac() {
     var m = (location.hash || "").match(/^#u(\d+)-(kelime|alistirma|[\d.]+)$/);
+    // Kitaptan gelince kısa görünüm: menü, başlık, alt yazı yok; kart küçük pencereye (iPad Slide Over, PDF'in yanındaki pencere) sığar
+    document.body.classList.toggle("dbc-mini", !!m);
     if (!m) { giris(); return; }
     var n = +m[1];
     yukle(n, function (U) {

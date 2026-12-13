@@ -2356,7 +2356,7 @@ body[data-kitle="dil"] .kitle-kart[aria-pressed="false"] { opacity: 0.8; }
 .dbc-ust { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 4px 0 12px; }
 .dbc-ad { font-weight: 700; font-size: 1.1rem; color: #1f5e6e; }
 .dbc-sekme { display: flex; gap: 6px; }
-.dbc-sekme a { padding: 7px 12px; border-radius: 999px; border: 2px solid var(--border); text-decoration: none; color: var(--text); font-weight: 600; font-size: .95rem; }
+.dbc-sekme a { display: inline-flex; align-items: center; gap: 4px; min-height: 0; line-height: 1.2; white-space: nowrap; padding: 7px 12px; border-radius: 999px; border: 2px solid var(--border); text-decoration: none; color: var(--text); font-weight: 600; font-size: .95rem; }
 .dbc-sekme a.sec { background: #1f5e6e; border-color: #1f5e6e; color: #fff; }
 .dbc-kart { border: 2px solid var(--border); border-radius: 18px; background: var(--surface); padding: 16px; text-align: center; }
 .dbc-basla p { line-height: 1.5; }
@@ -2387,3 +2387,19 @@ body[data-kitle="dil"] .kitle-kart[aria-pressed="false"] { opacity: 0.8; }
 .dbc-secin { font-weight: 600; margin-top: 14px; }
 .dbc-alis-liste { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-top: 6px; }
 .dbc-alis-liste small { color: #2e8b57; font-weight: 700; }
+/* Kısa görünüm (kitaptaki bağlantıyla açılınca): yalnız kart */
+body.dbc-mini > header, body.dbc-mini > footer, body.dbc-mini .hero, body.dbc-mini .dbc-not, body.dbc-mini .dbc-geri, body.dbc-mini #canli-hatirlat { display: none !important; }
+body.dbc-mini main.wrap { padding-top: 8px; padding-bottom: 8px; }
+body.dbc-mini .dbc-ust { margin: 0 0 8px; }
+body.dbc-mini .dbc-ad { font-size: .95rem; }
+body.dbc-mini .dbc-sekme a { padding: 4px 10px; font-size: .85rem; }
+body.dbc-mini .dbc-kart { padding: 10px; border-radius: 14px; }
+body.dbc-mini .dbc-resim { height: 150px; }
+body.dbc-mini .dbc-kelime { font-size: 2.1rem; margin-top: 2px; }
+body.dbc-mini .dbc-tr { margin-bottom: 8px; }
+body.dbc-mini .dbc-soru { font-size: 1.6rem; margin: 8px 0 10px; }
+body.dbc-mini .kn-durum { position: static; margin-top: 6px; }
+@media (max-height: 560px), (max-width: 380px) {
+  body.dbc-mini .dbc-resim { height: 110px; }
+  body.dbc-mini .dbc-kelime { font-size: 1.7rem; }
+}
