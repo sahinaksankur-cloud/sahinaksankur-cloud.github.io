@@ -159,7 +159,9 @@
           if (token !== pdfRenderToken) return;
           var base = page.getViewport({ scale: 1 });
           var ratio = Math.min(window.devicePixelRatio || 1, 2);
-          var scale = (holder.clientWidth || el.clientWidth || base.width) / base.width;
+          // Geniş ekranda sayfa 900 px'e kadar keskin çizilir: tam ekrana geçince bulanıklaşmasın (14.12.2026)
+          var gen = holder.clientWidth || el.clientWidth || base.width;
+          var scale = Math.max(gen, Math.min(900, (window.screen && screen.width) || 0) - 24) / base.width;
           var vp = page.getViewport({ scale: scale * ratio });
           var canvas = document.createElement("canvas");
           canvas.width = Math.floor(vp.width);

@@ -1030,6 +1030,20 @@ body.calisiyor .canli-hatirlat { display: none !important; }
 .kders-sekme button { font: inherit; font-size: 0.9rem; border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
 .kders-sekme button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
 .kitap-pdf { height: 80vh; min-height: 420px; background: var(--surface-2); border-radius: 10px; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+/* ⛶ Tam ekran (14.12.2026; kitaplar.js pdfKutu) */
+.kitap-pdf-kap { position: relative; }
+.kitap-pdf-kap .tam-ac { position: absolute; top: 10px; right: 14px; z-index: 5; font: inherit; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 999px; padding: 5px 11px; opacity: .92; box-shadow: 0 1px 4px rgba(0,0,0,.18); }
+.kitap-pdf-kap .tam-ac:hover { opacity: 1; border-color: var(--accent); }
+.kitap-pdf-kap .tam-kapat { display: none; }
+.kitap-pdf-kap.tam { position: fixed; inset: 0; z-index: 10000; background: var(--surface-2); }
+.kitap-pdf-kap.tam .kitap-pdf { height: 100%; min-height: 0; border-radius: 0; padding: 12px 12px 40px; outline: none; }
+.kitap-pdf-kap.tam .tam-ac { display: none; }
+.kitap-pdf-kap.tam .tam-kapat { display: flex; align-items: center; justify-content: center; position: absolute; top: 12px; right: 16px; z-index: 6;
+  width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  font: inherit; font-size: 1.05rem; cursor: pointer; opacity: .85; box-shadow: 0 1px 4px rgba(0,0,0,.25); }
+.kitap-pdf-kap.tam .tam-kapat:hover { opacity: 1; border-color: var(--accent); }
+html.tam-ekranda, html.tam-ekranda body { overflow: hidden; }
 .kitap-kutu { background: var(--surface); border: 1px dashed var(--border); border-radius: 12px; padding: 18px; display: grid; gap: 8px; justify-items: start; }
 .kitap-kutu p { margin: 0; color: var(--muted); }
 .kders-sonra-baslik { font-weight: 700; margin: 16px 0 10px; }

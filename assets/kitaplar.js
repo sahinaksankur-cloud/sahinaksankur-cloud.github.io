@@ -32,6 +32,47 @@
     gizleler[kitap.id].then(function (g) { window.KK_renderPdf(el, dosya(kitap, ad), hata, { gizle: g[ad + ".pdf"] || [] }); });
   }
 
+  // ⛶ Tam ekran (14.12.2026 kullanıcı): PDF alanının sağ üstünde düğme; tam ekranda sayfa rahat kaydırılır,
+  // Esc ya da sağ üstteki ✕ ile normal görünüme dönülür. Tarayıcı izin verirse gerçek tam ekran da açılır.
+  function pdfKutu(alan) {
+    alan.innerHTML = '<div class="kitap-pdf-kap"><button type="button" class="tam-ac" aria-label="Tam ekran">⛶ Tam ekran</button>' +
+      '<button type="button" class="tam-kapat" aria-label="Tam ekrandan çık" title="Çık (Esc)">✕</button><div class="pdf-view kitap-pdf"></div></div>';
+    var kap = alan.firstChild, el = kap.querySelector(".pdf-view");
+    function oranla(f) { var o = el.scrollTop / (el.scrollHeight || 1); f(); requestAnimationFrame(function () { el.scrollTop = o * el.scrollHeight; }); }
+    function tusBas(e) { if (e.key === "Escape" && !document.fullscreenElement && !document.webkitFullscreenElement) kapat(); }
+    function degisti() { if (!document.fullscreenElement && !document.webkitFullscreenElement) kapat(); }
+    function ac() {
+      if (kap.classList.contains("tam")) return;
+      oranla(function () { kap.classList.add("tam"); document.documentElement.classList.add("tam-ekranda"); });
+      document.addEventListener("keydown", tusBas);
+      var iste = kap.requestFullscreen || kap.webkitRequestFullscreen;
+      if (iste) {
+        try {
+          var s = iste.call(kap);
+          setTimeout(function () {
+            document.addEventListener("fullscreenchange", degisti);
+            document.addEventListener("webkitfullscreenchange", degisti);
+          }, 0);
+          if (s && s.catch) s.catch(function () {});
+        } catch (e) {}
+      }
+      el.focus({ preventScroll: true });
+    }
+    function kapat() {
+      if (!kap.classList.contains("tam")) return;
+      document.removeEventListener("keydown", tusBas);
+      document.removeEventListener("fullscreenchange", degisti);
+      document.removeEventListener("webkitfullscreenchange", degisti);
+      if (document.fullscreenElement === kap && document.exitFullscreen) document.exitFullscreen().catch(function () {});
+      else if (document.webkitFullscreenElement === kap && document.webkitExitFullscreen) document.webkitExitFullscreen();
+      oranla(function () { kap.classList.remove("tam"); document.documentElement.classList.remove("tam-ekranda"); });
+    }
+    kap.querySelector(".tam-ac").onclick = ac;
+    kap.querySelector(".tam-kapat").onclick = kapat;
+    el.tabIndex = -1;
+    return el;
+  }
+
   var YAKINDA = {
     universite: "Calculus kitabı hazırlanıyor. Şimdilik Calculus derslerine <a href=\"dersler.html\">Dersler</a> sayfasından ulaşabilirsin."
   };
@@ -179,8 +220,7 @@
         alan.innerHTML = '<div class="kitap-kutu"><strong>✏️ Çalışma soruları yakında</strong><p>Bu dersin çalışma soruları hazırlanıyor. O zamana kadar konu anlatımındaki örnekleri kendin çözmeyi dene.</p></div>';
         sonra.innerHTML = sonraCiz(tur);
       } else if (tur === "anlatim" || tur === "calisma") {
-        alan.innerHTML = '<div class="pdf-view kitap-pdf"></div>';
-        pdfAc(alan.firstChild, kitap, tire(ders.no) + "-" + tur);
+        pdfAc(pdfKutu(alan), kitap, tire(ders.no) + "-" + tur);
         sonra.innerHTML = sonraCiz(tur);
       } else if (tur === "test") {
         sonra.innerHTML = sonraCiz(tur);
@@ -255,8 +295,7 @@
         x.setAttribute("aria-selected", +x.getAttribute("data-n") === n ? "true" : "false");
       });
       var alan = govde.querySelector(".kders-alan");
-      alan.innerHTML = '<div class="pdf-view kitap-pdf"></div>';
-      pdfAc(alan.firstChild, kitap, tire(b.no) + "-test-" + n);
+      pdfAc(pdfKutu(alan), kitap, tire(b.no) + "-test-" + n);
     }
 
     d.addEventListener("toggle", function () {
@@ -420,7 +459,7 @@
   // PDF üzerinde sağ tık menüsü yok (kitap sadece sitede okunur).
   raflar.addEventListener("contextmenu", function (e) { if (e.target.closest(".kitap-pdf")) e.preventDefault(); });
 
-  // Geri tuşuyla dönülünce tarayıcı sayfayı açık haliyle getirebilir: kitapları yine kapat
+  // Geri tusBasuyla dönülünce tarayıcı sayfayı açık haliyle getirebilir: kitapları yine kapat
   // (06.12.2026 kullanıcı: Kitaplar'a her girişte sadece kitap adları alt alta görünür).
   window.addEventListener("pageshow", function (e) {
     if (e.persisted) raflar.querySelectorAll("details.kitap[open]").forEach(function (x) { x.open = false; });
