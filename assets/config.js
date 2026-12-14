@@ -99,10 +99,10 @@ window.KK_CONFIG = {
       ad: "TYT Matematik",
       kisaAd: "TYT",
       aciklama: "Temel kavramlardan başlayarak TYT matematik konu anlatımı. Her dersin altında ✏️ Kendini test et: kitaptaki çalışma sorularından 3 soru.",
-      playlist: "",
+      playlist: "PLbqxN-zzs2S0",
       dil: "tr",
       sorular: true,
-      aktif: false
+      aktif: true
     },
     {
       id: "yks-ayt",
