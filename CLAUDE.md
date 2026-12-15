@@ -99,7 +99,7 @@ Düz HTML/CSS/JS, derleme adımı yok. GitHub Pages, `main` dalından yayınlar 
 
 ### 📝 Ödev sorusu (16.12.2026, kullanıcı: çözüm sitede verilir)
 - Ders sayfasında PDF'in üstünde `#odev` kutusu: videonun sonundaki ödev sorusu. Öğrenci cevabını yazar → "Kontrol et"; doğruysa çözüm açılır, "Çözümü göster" ile de açılır. Puan ve kayıt yok.
-- Veri: `data/video-sorular/<liste>.js` → `"VIDEO_KIMLIGI": { odev: { s, c, cozum } }`; `c` tek sayı olmalı (karşılaştırma eksi işaretini ve boşluğu düzeltir). Kaynak gizli depoda `kitaplar/turkce/ODEV-COZUMLERI.md`. 1.3.1'den itibaren her yeni TYT/AYT videosuyla birlikte eklenir.
+- Veri: `data/video-sorular/<liste>.js` → `"VIDEO_KIMLIGI": { odev: { s, c, cozum } }`; `c` tek sayı olmalı (karşılaştırma eksi işaretini ve boşluğu düzeltir). Kaynak gizli depoda `kitaplar/turkce/ODEV-COZUMLERI.md`. 1.3.1'den itibaren her yeni TYT/AYT videosuyla birlikte eklenir. İki şıklı soruda `kontrolsuz: true` yazılır: cevap kutusu çıkmaz, yalnız "Çözümü göster" (örnek 1.4.1).
 
 ## PDF'ler
 - **Türkçe kitaplar sitede "Fasikül n – Ad"** (09.12.2026, kullanıcı): `data/kitaplar.js`'teki TYT ve AYT kitap adlarının önünde "Fasikül 1 – Sayılar", "Fasikül 1 – Fonksiyonlar" … (numara rafta ayrı ayrı, iCloud'daki TYT 01/AYT 01 ile aynı; yeni kitap sıradaki numarayı alır). Calculus'taki "Chapter n – …" gibi. **Sadece görünen ad**: PDF'lere, PDF dosya adlarına, klasörlere ve id'lere dokunulmaz (kullanıcı: "pdf'lerde değişiklik kesinlikle istemiyorum").

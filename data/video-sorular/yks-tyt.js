@@ -28,5 +28,14 @@ Object.assign(window.KK_VS, {
       c: "2",
       cozum: "−3<sup>2</sup> = −9 (parantez yok, üs yalnız 3'ün)<br>(−12) : 4 = −3<br>A = −9 − 3 + 5 = −7<br>Tam orta: (−7 + 11) : 2 = 4 : 2 = 2"
     }
+  },
+  // 1.4.1 Kesir Nedir? (iki şıklı soru: kontrolsuz = cevap kutusu yok, yalnız "Çözümü göster")
+  "zGQ5Oy3ZQds": {
+    odev: {
+      kontrolsuz: true,
+      s: "a) 12 eşit dilime bölünmüş bir pizzanın 5 dilimini Ali, 4 dilimini Elif yemiştir. Pizzanın kaçta kaçı kalmıştır?<br>b) Aşağıdakilerden hangisi rasyonel sayı değildir?<br>0/6, −4, 6/0, 9/2",
+      c: "a) 3/12 (1/4 de doğrudur) &nbsp; b) 6/0",
+      cozum: "a) Kalan dilim: 12 − 5 − 4 = 3<br>Bütün 12 eşit dilim olduğu için kalan 3/12'dir. Sadeleşirse 1/4 olur.<br>b) Payda 0 olamaz: 6/0 tanımsızdır.<br>0/6 = 0 ise rasyonel sayıdır."
+    }
   }
 });

@@ -551,8 +551,8 @@
         odevEl.hidden = false;
         odevEl.innerHTML = '<div class="kt-bas"><h3>📝 Ödev sorusu</h3><span class="kt-kaynak">videonun sonundaki soru</span></div>' +
           '<div class="kt-soru">' + o.s + "</div>" +
-          '<form class="odev-satir"><input type="text" autocomplete="off" maxlength="20" placeholder="Cevabın" aria-label="Cevabın">' +
-          '<button type="submit" class="btn primary">Kontrol et</button><button type="button" class="btn" data-odev="coz">Çözümü göster</button></form>' +
+          '<form class="odev-satir">' + (o.kontrolsuz ? "" : '<input type="text" autocomplete="off" maxlength="20" placeholder="Cevabın" aria-label="Cevabın">' +
+          '<button type="submit" class="btn primary">Kontrol et</button>') + '<button type="button" class="btn" data-odev="coz">Çözümü göster</button></form>' +
           '<p class="odev-sonuc" aria-live="polite" hidden></p>' +
           '<div class="kt-cevap" hidden><div>Cevap: <strong>' + o.c + '</strong></div><div class="kt-cozum">' + o.cozum + "</div></div>";
         var giris = odevEl.querySelector("input"), sonuc = odevEl.querySelector(".odev-sonuc"),
@@ -561,6 +561,7 @@
         coz.addEventListener("click", ac);
         odevEl.querySelector("form").addEventListener("submit", function (e) {
           e.preventDefault();
+          if (!giris) { ac(); return; }
           if (!giris.value.trim()) { giris.focus(); return; }
           var dogru = odevSade(giris.value) === odevSade(o.c);
           sonuc.hidden = false;
