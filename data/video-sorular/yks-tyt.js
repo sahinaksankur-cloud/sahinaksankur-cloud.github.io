@@ -9,6 +9,24 @@
 //       ...
 //     ]
 //   },
+// Ödev sorusu (videonun sonundaki soru, 16.12.2026): "VIDEO_KIMLIGI": { odev: { s: "soru", c: "tek sayı cevap", cozum: "çözüm" } }
+// Kaynak: gizli depoda kitaplar/turkce/ODEV-COZUMLERI.md. Çalışma sorularıyla (sorular) aynı kayıtta birlikte durabilir.
 window.KK_VS = window.KK_VS || {};
 Object.assign(window.KK_VS, {
+  // 1.3.1 Tam Sayılar ve Sayı Doğrusu
+  "C53YnTVInNo": {
+    odev: {
+      s: "a, rakamları birbirinden farklı en küçük iki basamaklı tam sayıdır.<br>b, en büyük negatif tam sayının ters işaretlisidir.<br>Buna göre a + b kaçtır?",
+      c: "−97",
+      cozum: "En küçük iki basamaklı tam sayı −99'dur ama rakamları aynıdır.<br>Rakamları farklı olan: a = −98<br>En büyük negatif tam sayı −1'dir. Ters işaretlisi: b = 1<br>a + b = −98 + 1 = −97"
+    }
+  },
+  // 1.3.2 Tam Sayılarda Dört İşlem
+  "GYGkwLpiD_c": {
+    odev: {
+      s: "A = −3<sup>2</sup> + (−12) : 4 − (−5)<br>Sayı doğrusunda A ile 11'in tam ortasındaki sayı kaçtır?",
+      c: "2",
+      cozum: "−3<sup>2</sup> = −9 (parantez yok, üs yalnız 3'ün)<br>(−12) : 4 = −3<br>A = −9 − 3 + 5 = −7<br>Tam orta: (−7 + 11) : 2 = 4 : 2 = 2"
+    }
+  }
 });

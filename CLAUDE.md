@@ -97,6 +97,10 @@ Düz HTML/CSS/JS, derleme adımı yok. GitHub Pages, `main` dalından yayınlar 
 - Soru dosyası biçimi (`data/video-sorular/yks-ayt.js`): `"VIDEO_KIMLIGI": { kaynak: "Çalışma Soruları 1.1.1", sorular: [{ no: 2, s: "soru (HTML)", c: "cevap (HTML)", cozum: "kısa çözüm" }] }`; `no` kitaptaki soru numarası (kayıt bununla tutulur, sonradan değiştirme).
 - Yeni video eklenirken: kullanıcı YouTube linki + Canva dosyası verir → `videos.csv` satırı + PDF'ler + bu dosyaya 3 soru → ekran görüntüsüyle kullanıcıya gösterilir → onaydan sonra yayın.
 
+### 📝 Ödev sorusu (16.12.2026, kullanıcı: çözüm sitede verilir)
+- Ders sayfasında PDF'in üstünde `#odev` kutusu: videonun sonundaki ödev sorusu. Öğrenci cevabını yazar → "Kontrol et"; doğruysa çözüm açılır, "Çözümü göster" ile de açılır. Puan ve kayıt yok.
+- Veri: `data/video-sorular/<liste>.js` → `"VIDEO_KIMLIGI": { odev: { s, c, cozum } }`; `c` tek sayı olmalı (karşılaştırma eksi işaretini ve boşluğu düzeltir). Kaynak gizli depoda `kitaplar/turkce/ODEV-COZUMLERI.md`. 1.3.1'den itibaren her yeni TYT/AYT videosuyla birlikte eklenir.
+
 ## PDF'ler
 - **Türkçe kitaplar sitede "Fasikül n – Ad"** (09.12.2026, kullanıcı): `data/kitaplar.js`'teki TYT ve AYT kitap adlarının önünde "Fasikül 1 – Sayılar", "Fasikül 1 – Fonksiyonlar" … (numara rafta ayrı ayrı, iCloud'daki TYT 01/AYT 01 ile aynı; yeni kitap sıradaki numarayı alır). Calculus'taki "Chapter n – …" gibi. **Sadece görünen ad**: PDF'lere, PDF dosya adlarına, klasörlere ve id'lere dokunulmaz (kullanıcı: "pdf'lerde değişiklik kesinlikle istemiyorum").
 - **Kitap adları sitede DEĞİŞMEZ** (08.12.2026, kullanıcı: "web'de yapma", "sakın değiştirmesinler"): iCloud ve Notability'de kitaplar artık fasikül adlı (`TYT 01 – Sayılar`, `AYT 02 – Polinomlar · Hızlı Test`, `CH12 – …`). **Bu adlar siteye taşınmaz**: sitedeki PDF dosya adları (`kitap/<klasor>/…-anlatim.pdf` …), `data/kitaplar.js`'teki kitap adları ve klasörler olduğu gibi kalır. iCloud adlarını da hiçbir oturum geri çevirmez (proje deposu `CLAUDE.md` bölüm 2, `kitaplar/README.md` kural 42).

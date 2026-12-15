@@ -941,6 +941,14 @@ body.calisiyor .canli-hatirlat { display: none !important; }
 .kamp-kart.gece.simdi { outline-color: #3b3f8f; }
 .kamp-devam .btn { margin-top: 8px; }
 
+/* 📝 Ödev sorusu (ders sayfası): videonun sonundaki soru, önce cevap, sonra çözüm */
+.kt.odev { border-color: #d9992b; }
+.odev .kt-soru { line-height: 1.7; }
+.odev-satir { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+.odev-satir input { width: 130px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); color: inherit; font: inherit; font-size: 1.05rem; }
+.odev-sonuc { margin: 0 0 10px; font-weight: 600; }
+.odev .kt-cozum { font-size: 1rem; line-height: 1.8; }
+
 /* ✏️ Kendini test et (ders sayfası) */
 .list li button { grid-template-columns: 34px 1fr auto; }
 .kt-isaret { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; margin-top: 1px; }

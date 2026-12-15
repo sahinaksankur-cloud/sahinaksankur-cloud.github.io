@@ -541,6 +541,35 @@
         if (yeniTamam && window.matchMedia && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) ktEl.classList.add("kutla");
       }
 
+      // ---- 📝 Ödev sorusu: videonun sonundaki soru; öğrenci cevabını yazar, sonra çözüm açılır ----
+      var odevEl = document.getElementById("odev");
+      function odevSade(x) { return String(x).split("=").pop().replace(/[−–—]/g, "-").replace(/\s/g, "").replace(/^\+/, "").replace(/\.$/, ""); }
+      function odevGoster(v) {
+        var o = KT[v.id] && KT[v.id].odev;
+        if (!odevEl) return;
+        if (!o) { odevEl.hidden = true; odevEl.innerHTML = ""; return; }
+        odevEl.hidden = false;
+        odevEl.innerHTML = '<div class="kt-bas"><h3>📝 Ödev sorusu</h3><span class="kt-kaynak">videonun sonundaki soru</span></div>' +
+          '<div class="kt-soru">' + o.s + "</div>" +
+          '<form class="odev-satir"><input type="text" autocomplete="off" maxlength="20" placeholder="Cevabın" aria-label="Cevabın">' +
+          '<button type="submit" class="btn primary">Kontrol et</button><button type="button" class="btn" data-odev="coz">Çözümü göster</button></form>' +
+          '<p class="odev-sonuc" aria-live="polite" hidden></p>' +
+          '<div class="kt-cevap" hidden><div>Cevap: <strong>' + o.c + '</strong></div><div class="kt-cozum">' + o.cozum + "</div></div>";
+        var giris = odevEl.querySelector("input"), sonuc = odevEl.querySelector(".odev-sonuc"),
+            cevap = odevEl.querySelector(".kt-cevap"), coz = odevEl.querySelector('[data-odev="coz"]');
+        function ac() { cevap.hidden = false; coz.hidden = true; }
+        coz.addEventListener("click", ac);
+        odevEl.querySelector("form").addEventListener("submit", function (e) {
+          e.preventDefault();
+          if (!giris.value.trim()) { giris.focus(); return; }
+          var dogru = odevSade(giris.value) === odevSade(o.c);
+          sonuc.hidden = false;
+          sonuc.className = "odev-sonuc " + (dogru ? "kt-yesil" : "kt-kirmizi");
+          sonuc.textContent = dogru ? "✓ Doğru! Cevabını videonun yorumlarına da yaz." : "✗ Olmadı. Bir daha dene ya da çözüme bak.";
+          if (dogru) ac();
+        });
+      }
+
       function showPdf(v, k) {
         var box = document.getElementById("pdf");
         if (!v.pdfs.length) {
@@ -584,6 +613,7 @@
         document.getElementById("yt").href = "https://www.youtube.com/watch?v=" + v.id;
         showPdf(v, 0);
         ktGiris(v);
+        odevGoster(v);
         if (!opts || !opts.fromHash) history.replaceState(null, "", "#v=" + v.id);
         drawList();
         if (opts && opts.scroll) window.scrollTo({ top: 0, behavior: "smooth" });
