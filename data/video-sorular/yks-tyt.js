@@ -37,5 +37,21 @@ Object.assign(window.KK_VS, {
       c: "a) 3/12 (1/4 de doğrudur) &nbsp; b) 6/0",
       cozum: "a) Kalan dilim: 12 − 5 − 4 = 3<br>Bütün 12 eşit dilim olduğu için kalan 3/12'dir. Sadeleşirse 1/4 olur.<br>b) Payda 0 olamaz: 6/0 tanımsızdır.<br>0/6 = 0 ise rasyonel sayıdır."
     }
+  },
+  // 1.4.2 Kesir Türleri ve Karşılaştırma
+  "jNhfam_H8Ms": {
+    odev: {
+      s: "x bir sayma sayısıdır.<br>x/9 basit kesir, x/5 bileşik kesir olduğuna göre x'in alabileceği değerlerin toplamı kaçtır?",
+      c: "26",
+      cozum: "x/9 basit kesir: x, 9'dan küçüktür.<br>x/5 bileşik kesir: x, 5'e eşit ya da 5'ten büyüktür.<br>x = 5, 6, 7, 8<br>Toplam: 5 + 6 + 7 + 8 = 26"
+    }
+  },
+  // 1.4.3 Kesirlerde Dört İşlem
+  "NkfgO8fOP_g": {
+    odev: {
+      s: "60 sayfalık bir kitabın önce 1/3'ünü, sonra kalan sayfaların 3/4'ünü okuyan Elif'in okumadığı kaç sayfa kalmıştır?",
+      c: "10",
+      cozum: "Önce okunan: 60 · 1/3 = 20 sayfa<br>Kalan: 60 − 20 = 40 sayfa<br>Sonra okunan: 40 · 3/4 = 30 sayfa<br>Okunmayan: 40 − 30 = 10 sayfa"
+    }
   }
 });
