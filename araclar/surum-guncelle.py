@@ -11,6 +11,7 @@ surum = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%d%H%M")
 desen = re.compile(r'((?:src|href)="(?:\.\./|\{kok\})?(?:assets|data)/[^"?]+\.(?:js|css))(?:\?v=[0-9]+)?"')
 
 dosyalar = glob.glob(os.path.join(KOK, "*.html")) + glob.glob(os.path.join(KOK, "makaleler", "*.html")) \
+    + glob.glob(os.path.join(KOK, "konu", "*.html")) \
     + [os.path.join(KOK, "araclar", "makaleleri-olustur.py")]
 degisen = 0
 for yol in dosyalar:
