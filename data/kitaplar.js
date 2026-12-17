@@ -574,6 +574,10 @@ window.KK_KITAPLAR = {
       ]
     },
     {
+      id: "denemeler", ust: "lise", ad: "Denemeler", ikon: "📝", deneme: true,  // içerik: data/denemeler.js + assets/denemeler.js (17.12.2026)
+      kitaplar: []
+    },
+    {
       id: "universite", ad: "Üniversite (Calculus)", kisa: "Üniversite", ikon: "🎓",
       kitaplar: [
         {

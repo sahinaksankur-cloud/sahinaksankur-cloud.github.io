@@ -12,6 +12,7 @@
   // Sabit kayıtlar: [ikon, tür, ad, ek arama kelimeleri, link]
   var SABIT = [
     ["📘", "Sayfa", "Kitaplar", "kitap fasikül pdf tyt ayt calculus", "kitaplar.html"],
+    ["📝", "Sayfa", "Denemeler: TYT, AYT ve konu taramaları", "deneme sınavı tyt ayt konu tarama optik form net puan hesapla yks", "kitaplar.html#denemeler"],
     ["📚", "Sayfa", "Dersler", "video konu anlatımı", "dersler.html"],
     ["⚡", "Sayfa", "Hızlı Test", "test soru puan konu testi doğru yanlış", "oyun.html"],
     ["📝", "Hızlı Test", "YKS testleri", "tyt ayt sınav", "oyun.html#yks"],

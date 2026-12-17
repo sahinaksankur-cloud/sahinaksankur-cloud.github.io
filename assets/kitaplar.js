@@ -126,7 +126,9 @@
     p.setAttribute("role", "tabpanel");
     p.setAttribute("aria-labelledby", raf.ust ? b.id : "ust-" + raf.id);
     p.hidden = true;
-    if (!raf.kitaplar.length) {
+    if (raf.deneme && window.KK_DENEME) {  // 📝 Denemeler (17.12.2026): assets/denemeler.js
+      window.KK_DENEME.kur(p, { pdfKutu: pdfKutu, esc: esc, dersAc: ac });
+    } else if (!raf.kitaplar.length) {
       p.innerHTML = '<div class="kitap-yakinda"><strong>Yakında</strong><p>' + (YAKINDA[raf.id] || "Bu bölümün kitapları hazırlanıyor.") + "</p></div>";
     } else {
       raf.kitaplar.forEach(function (k) { p.appendChild(kitapCiz(raf, k)); });
@@ -443,6 +445,7 @@
   function ac(yol) {
     var p = yol.split("/");
     rafSec(p[0], false);
+    if (rafBul(p[0]).deneme) return !!(window.KK_DENEME && window.KK_DENEME.ac(p[1]));
     var el = raflar.querySelector('details[data-yol="' + yol.replace(/"/g, "") + '"]');
     if (!el) return false;
     var kd = raflar.querySelector('details.kitap[data-yol="' + p.slice(0, 2).join("/") + '"]');
