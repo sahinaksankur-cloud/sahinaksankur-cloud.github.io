@@ -3,7 +3,7 @@
 // PDF'ler bu depoda: kitap/ → https://kuzeykampuscalculus.com/kitap/
 // Dosya adları kendiliğinden çıkar: <taban><klasor>/<ders no, noktalar tire>-anlatim.pdf | -calisma.pdf,
 // bölüm testi: <klasor>/<bölüm no>-test-<n>.pdf  (ör. lise/fonksiyonlar/1-1-1-anlatim.pdf, 1-1-test-2.pdf)
-// Ders alanları: video = YouTube linki (boşsa "yakında"); calisma: false = dersin çalışma soruları yok ("yakında").
+// Ders alanları: video = YouTube linki (boşsa "yakında"); videoTarih = zamanlanmış yayın anı (o ana kadar "yakında", sonra düğme kendiliğinden açılır); calisma: false = dersin çalışma soruları yok ("yakında").
 // ⚡ Hızlı Test: kitapta hizliDosya (soru dosyası), bölümde hizliTest (Testler'deki konu id ya da birkaç konu id dizisi); sorular dersin no'suyla (ders alanı) seçilir.
 // Bölümde hizliTest yoksa o bölümün derslerinde Hızlı Test "yakında" görünür.
 // ust: üst sekme (06.12.2026: üstte Lise · Üniversite; Lise'nin altında TYT · AYT alt sekmeleri). ust yoksa raf kendi başına üst sekmedir.
@@ -18,10 +18,10 @@ window.KK_KITAPLAR = {
           id: "sayilar", ad: "Fasikül 1 – Sayılar", klasor: "lise/sayilar", hizliDosya: "data/yks-sorular.js", gizle: "20261211",
           bolumler: [
             { no: "1.1", ad: "Rakamlar", testler: 1, hizliTest: "yks-rakam", dersler: [
-              { no: "1.1.1", ad: "Rakamlar" }
+              { no: "1.1.1", ad: "Rakamlar", video: "https://youtu.be/3qP5yqLdKC0", videoTarih: "2026-12-18T12:00:00+03:00" }
             ] },
             { no: "1.2", ad: "Doğal Sayılar", testler: 1, hizliTest: "yks-dogal", dersler: [
-              { no: "1.2.1", ad: "Doğal Sayılar" }
+              { no: "1.2.1", ad: "Doğal Sayılar", video: "https://youtu.be/t4622EBTkTQ", videoTarih: "2026-12-19T12:00:00+03:00" }
             ] },
             { no: "1.3", ad: "Tam Sayılar", testler: 1, hizliTest: "yks-tam", dersler: [
               { no: "1.3.1", ad: "Tam Sayılar ve Sayı Doğrusu" },

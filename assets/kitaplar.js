@@ -195,6 +195,11 @@
     return d;
   }
 
+  // Zamanlanmış video: videoTarih gelmeden link verilmez (YouTube'da henüz gizli).
+  function videoVar(ders) {
+    return !!ders.video && !(ders.videoTarih && Date.now() < Date.parse(ders.videoTarih));
+  }
+
   function dersCiz(raf, kitap, ders, sonraki) {
     var d = document.createElement("details");
     d.className = "kders";
@@ -232,9 +237,9 @@
           hizliTest(alan, kitap, ders);
         }
       } else if (tur === "video") {
-        alan.innerHTML = ders.video
-          ? '<div class="kitap-kutu"><p>Bu dersin videosu YouTube kanalımızda.</p><a class="btn primary" href="' + esc(ders.video) + '" target="_blank" rel="noopener">🎥 Videoyu izle</a></div>'
-          : '<div class="kitap-kutu"><strong>🎥 Video yakında</strong><p>Bu dersin videosu çekilince buraya eklenecek.</p></div>';
+        alan.innerHTML = videoVar(ders)
+          ? '<div class="kitap-kutu"><p>Bu dersin animasyonlu kısa videosu YouTube kanalımızda: <strong>5 Dakikada Matematik</strong></p><a class="btn primary" href="' + esc(ders.video) + '" target="_blank" rel="noopener">🎥 Videoyu izle</a></div>'
+          : '<div class="kitap-kutu"><strong>🎥 Video yakında</strong><p>' + (ders.video ? "Bu dersin videosu çok yakında burada." : "Bu dersin videosu çekilince buraya eklenecek.") + "</p></div>";
         sonra.innerHTML = sonraCiz(tur);
       }
     }
@@ -244,7 +249,7 @@
       var h = '<p class="kders-sonra-baslik">' + baslik + '</p><div class="kders-secenekler">';
       ["anlatim", "calisma", "test", "video"].forEach(function (t) {
         if (t === tur) return;
-        var yakinda = (t === "test" && !ders.konu) || (t === "video" && !ders.video) || (t === "calisma" && ders.calisma === false);
+        var yakinda = (t === "test" && !ders.konu) || (t === "video" && !videoVar(ders)) || (t === "calisma" && ders.calisma === false);
         var ad = t === "anlatim" ? "Konu anlatımına dön" : t === "calisma" ? "Çalışma sorularını çöz" : t === "test" ? "Hızlı test çöz" : "Videoyu izle";
         h += '<button type="button" class="kders-secenek' + (yakinda ? " yakinda" : "") + '" data-git="' + t + '">' +
           '<span class="ikon">' + SEC[t].ikon + "</span><span>" + ad + (yakinda ? "<small>yakında</small>" : "") + "</span></button>";
