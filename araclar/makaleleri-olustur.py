@@ -15,6 +15,7 @@ Kaynak dosya biçimi (üstte --- arasında bilgiler, altta metin):
     ozet: Liste sayfasında ve Google'da görünen kısa açıklama.
     linkedin: https://www.linkedin.com/pulse/...   (isteğe bağlı)
     ders: calc1 | videoKimliği | Ders başlığı       (isteğe bağlı)
+    video: YouTubeKimliği                         (isteğe bağlı, makalenin videosu)
     ---
 
 Metinde kullanılabilenler: ## başlık, ### ara başlık, boş satırla ayrılmış
@@ -86,8 +87,9 @@ def oku(yol):
     for gerekli in ("seri", "no", "baslik", "tarih"):
         if not bilgi.get(gerekli):
             raise SystemExit(f"{yol.name}: '{gerekli}' eksik")
-    bilgi["no"] = int(bilgi["no"])
-    bilgi["dosya"] = f"{bilgi['seri']}-{bilgi['no']}.html"
+    # no: 13 ya da 5.1 gibi ara numara olabilir; sıralama sayıya göre yapılır.
+    bilgi["sira"] = float(bilgi["no"])
+    bilgi["dosya"] = f"{bilgi['seri']}-{bilgi['no'].replace('.', '-')}.html"
     bilgi["govde"] = m.group(2)
     kelime = len(re.findall(r"\w+", m.group(2)))
     bilgi["dakika"] = max(1, round(kelime / 200))
@@ -118,7 +120,7 @@ def sayfa(baslik, aciklama, yol, govde, kok="", aktif="makaleler", ek_head=""):
 {ek_head}  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{kok}assets/style.css?v=202612172205">
+  <link rel="stylesheet" href="{kok}assets/style.css?v=202612172235">
 </head>
 <body>
   <header class="topbar">
@@ -142,9 +144,9 @@ def sayfa(baslik, aciklama, yol, govde, kok="", aktif="makaleler", ek_head=""):
     </div>
   </footer>
 
-  <script src="{kok}assets/config.js?v=202612172205"></script>
-  <script src="{kok}assets/app.js?v=202612172205"></script>
-  <script src="{kok}assets/canli-takvim.js?v=202612172205"></script>
+  <script src="{kok}assets/config.js?v=202612172235"></script>
+  <script src="{kok}assets/app.js?v=202612172235"></script>
+  <script src="{kok}assets/canli-takvim.js?v=202612172235"></script>
   <!-- Ziyaretçi sayımı: GoatCounter (çerezsiz, kişisel veri yok; yerelde saymaz) -->
   <script data-goatcounter="https://kuzeykampus.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
@@ -154,6 +156,14 @@ def sayfa(baslik, aciklama, yol, govde, kok="", aktif="makaleler", ek_head=""):
 
 def yazi_sayfasi(y, seri, onceki, sonraki):
     ek = ""
+    if y.get("video"):
+        vid = y["video"].strip()
+        ek += (f'\n      <aside class="related">\n        <span class="related-label">Bu makalenin videosu</span>\n'
+               f'        <div class="article-video"><iframe src="https://www.youtube-nocookie.com/embed/{e(vid)}" '
+               f'title="{e(y["baslik"])}" loading="lazy" allowfullscreen '
+               f'allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"></iframe></div>\n'
+               f'        <a href="https://www.youtube.com/watch?v={e(vid)}" target="_blank" rel="noopener">YouTube\'da izle →</a>\n'
+               f'      </aside>')
     if y.get("ders"):
         parca = [p.strip() for p in y["ders"].split("|")]
         if len(parca) == 3:
@@ -192,8 +202,11 @@ def yazi_sayfasi(y, seri, onceki, sonraki):
         "isPartOf": {"@type": "CreativeWorkSeries", "name": seri["ad"]},
     }, ensure_ascii=False)
     baslik = f"{seri['ad']} #{y['no']}: {y['baslik']} – {seri['yazar_ad']} | Kuzey Kampüs"
-    return sayfa(baslik, y.get("ozet", ""), f"makaleler/{y['dosya']}", govde, kok="../",
-                 ek_head=f'  <meta property="og:type" content="article">\n  <script type="application/ld+json">{jsonld}</script>\n')
+    cikti = sayfa(baslik, y.get("ozet", ""), f"makaleler/{y['dosya']}", govde, kok="../",
+                  ek_head=f'  <meta property="og:type" content="article">\n  <script type="application/ld+json">{jsonld}</script>\n')
+    if seri.get("dil") == "en":  # İngilizce seriler: sayfa dili ve okuma süresi İngilizce
+        cikti = cikti.replace('<html lang="tr">', '<html lang="en">', 1).replace(" dk okuma</p>", " min read</p>", 1)
+    return cikti
 
 
 def liste_sayfasi(yazarlar, seriler, yazilar):
@@ -202,12 +215,12 @@ def liste_sayfasi(yazarlar, seriler, yazilar):
         seri_bloklari = []
         toplam = 0
         for s in (s for s in seriler if s["yazar"] == a["id"]):
-            ys = sorted((y for y in yazilar if y["seri"] == s["id"]), key=lambda y: y["no"])
+            ys = sorted((y for y in yazilar if y["seri"] == s["id"]), key=lambda y: y["sira"])
             toplam += len(ys)
             maddeler = "\n".join(
                 f'            <li><a href="makaleler/{y["dosya"]}"><span class="num">#{y["no"]}</span>'
                 f'<span class="t">{e(y["baslik"])}</span>'
-                f'<span class="d">{tarih_yaz(y["tarih"])} · {y["dakika"]} dk</span></a></li>' for y in ys)
+                f'<span class="d">{tarih_yaz(y["tarih"])} · {y["dakika"]} dk{" · ▶ video" if y.get("video") else ""}</span></a></li>' for y in ys)
             aciklama = f'\n          <p class="series-desc">{e(s["aciklama"])}</p>' if s.get("aciklama") else ""
             if ys:
                 icerik = f"""\n          <ul class="series-list">\n{maddeler}\n          </ul>"""
@@ -262,7 +275,7 @@ def main():
         if y["seri"] not in seri_map:
             raise SystemExit(f"{y['dosya']}: '{y['seri']}' serisi seriler.json'da yok")
     for s in seriler:
-        ys = sorted((y for y in yazilar if y["seri"] == s["id"]), key=lambda y: y["no"])
+        ys = sorted((y for y in yazilar if y["seri"] == s["id"]), key=lambda y: y["sira"])
         for i, y in enumerate(ys):
             onceki = ys[i - 1] if i > 0 else None
             sonraki = ys[i + 1] if i + 1 < len(ys) else None

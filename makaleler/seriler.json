@@ -15,6 +15,32 @@
     "id": "egitim-uzerine",
     "yazar": "sahin-aksankur",
     "ad": "Eğitim Üzerine",
-    "aciklama": ""
+    "aciklama": "Eğitim sistemimizin öğrencilere farkında olmadan öğrettikleri üzerine: rekabet, sıralama ve dayanışma."
+  },
+  {
+    "id": "ogrenme-yalanlari",
+    "yazar": "sahin-aksankur",
+    "ad": "Öğrenme Yalanları",
+    "aciklama": "Ders çalışma üzerine sık duyulan ama doğru olmayan inanışlar: süre, yorgunluk ve verim."
+  },
+  {
+    "id": "olcme-uzerine",
+    "yazar": "sahin-aksankur",
+    "ad": "Ölçme Üzerine",
+    "aciklama": "Bir test puanı, bir öğretmen yargısı ya da öğrencinin kendi hakkındaki kanaati gerçekte neyi ölçer? Ölçmenin sınırları üzerine yazılar."
+  },
+  {
+    "id": "thinking-human",
+    "yazar": "sahin-aksankur",
+    "ad": "The Thinking Human (English)",
+    "aciklama": "English versions of the Düşünen İnsan series: thinking itself, through the history of mathematics and science.",
+    "dil": "en"
+  },
+  {
+    "id": "on-education",
+    "yazar": "sahin-aksankur",
+    "ad": "On Education (English)",
+    "aciklama": "Essays in English on exams, selection and what education teaches students.",
+    "dil": "en"
   }
 ]
