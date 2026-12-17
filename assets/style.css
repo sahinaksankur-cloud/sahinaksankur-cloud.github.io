@@ -2519,3 +2519,10 @@ body.dbc-pip .dbc-resim { height: 120px; }
   .dn-satir button { width: 40px; height: 40px; font-size: 0.95rem; }
   .dn-tablo th, .dn-tablo td { padding: 6px 4px; font-size: 0.92rem; }
 }
+.dn-konular .btn { flex: none; white-space: nowrap; }
+@media (max-width: 380px) {
+  .dn-kutu { padding: 14px 12px; }
+  .dn-tablo th, .dn-tablo td { padding: 6px 2px; font-size: 0.82rem; }
+  .dn-tablo thead th { font-size: 0.74rem; }
+  .dn-konular .btn { padding: 6px 8px; font-size: 0.82rem; }
+}
