@@ -170,7 +170,7 @@ def git_tarihi(yol):
 def harita(konular):
     sat = []
     for p in sorted(KOK.glob("*.html")):
-        if p.name not in HARITA_DISI:
+        if p.name not in HARITA_DISI and not p.name.startswith("google"):
             sat.append((f"{SITE}/" + ("" if p.name == "index.html" else p.name), git_tarihi(p)))
     for p in sorted((KOK / "makaleler").glob("*.html")):
         sat.append((f"{SITE}/makaleler/{p.name}", git_tarihi(p)))
