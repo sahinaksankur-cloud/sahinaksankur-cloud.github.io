@@ -11,4 +11,28 @@
 //   },
 window.KK_VS = window.KK_VS || {};
 Object.assign(window.KK_VS, {
+  // 1.2.1 Fonksiyonlarda Değer Bulma
+  "LjlMUS6pLWk": {
+    odev: {
+      s: "f(2x − 1) = x² + ax ve f(3) = 10 olduğuna göre f(5) kaçtır?",
+      c: "18",
+      cozum: "f(3) için: 2x − 1 = 3, x = 2<br>2² + 2a = 10 olduğundan a = 3<br>f(5) için: 2x − 1 = 5, x = 3<br>f(5) = 3² + 3 · 3 = 18"
+    }
+  },
+  // 1.2.2 Tanım ve Görüntü Kümesi Bulma
+  "Hp_1vaqE624": {
+    odev: {
+      s: "f(x) = <span class='kesir'><span>√(12 − 3x)</span><span>x − 1</span></span> fonksiyonunun tanım kümesinde kaç tane doğal sayı vardır?",
+      c: "4",
+      cozum: "Kökün içi negatif olamaz: 12 − 3x ≥ 0, x ≤ 4<br>Payda 0 olamaz: x ≠ 1<br>Doğal sayılar: 0, 2, 3, 4<br>4 tane doğal sayı vardır."
+    }
+  },
+  // 1.3.1 Birebir Fonksiyon
+  "BGKOT8Ns-ZI": {
+    odev: {
+      s: "f : ℝ → ℝ birebir bir fonksiyondur.<br>f(x) = ax − 3 ve f(2a − 1) = f(a + 4) olduğuna göre f(2) kaçtır?",
+      c: "7",
+      cozum: "f birebir olduğundan görüntüler eşitse elemanlar da eşittir.<br>2a − 1 = a + 4, a = 5<br>f(x) = 5x − 3<br>f(2) = 5 · 2 − 3 = 7"
+    }
+  }
 });

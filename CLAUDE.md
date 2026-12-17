@@ -62,7 +62,7 @@ Düz HTML/CSS/JS, derleme adımı yok. GitHub Pages, `main` dalından yayınlar 
 | `assets/app.js`, `assets/style.css` | Site kodu ve görünüm |
 | `assets/pdfjs/` | PDF.js (PDF'leri sayfa içinde, telefonda da göstermek için) |
 | `data/videos.csv` | Tüm videolar ve PDF'leri |
-| `data/video-sorular/<ders id>.js` | ✏️ Kendini test et soruları (`window.KK_VS`, video kimliğine göre); şu an `yks-tyt.js` ve `yks-ayt.js` (boş) |
+| `data/video-sorular/<ders id>.js` | ✏️ Kendini test et soruları (`window.KK_VS`, video kimliğine göre); şu an `yks-tyt.js` ve `yks-ayt.js` (1.2.1–1.3.1 ödev soruları) |
 | `data/sorular.js`, `data/dogru-yanlis.js`, `assets/oyun.js` | Oyunun soru bankası, Doğru/Yanlış ifadeleri ve kodu |
 | `assets/canli.js`, `assets/canli-takvim.js`, `assets/canli-qr.svg` | Canlı Yarışma kodu, yarışma takvimi ve şeridi, yayın ekranındaki QR kod (`https://kuzeykampuscalculus.com/canli.html`) |
 | `assets/kamp.js`, `assets/kamp-takvim.js` | Kamplar sayfasının kodu; kamp takvimi ve ana sayfa şeridi |
