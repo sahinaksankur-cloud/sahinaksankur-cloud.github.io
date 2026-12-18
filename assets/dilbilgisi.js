@@ -110,6 +110,8 @@
   }
 
   // ---- Kelimeler ----
+  // 18.12.2026 kullanıcı: "görme ve duyma beraber" → kelime kartında ve alıştırma maddesinde (uNN.json resimler) resim
+  function resimHtml(ad) { return '<img class="dbc-resim" src="assets/dilbilgisi/resim/' + ad + '.svg' + (surum ? "?v=" + surum : "") + '" alt="">'; }
   function kelime(U, i, deneme) {
     K.sus && K.sus(); K.durdur && K.durdur();
     var L = U.kelimeler, benim = ++ekran;
@@ -118,7 +120,7 @@
     deneme = deneme || 0;
     var w = L[i];
     kutu.innerHTML = ust(U, "kelime") + '<div class="dbc-kart"><div class="dbc-sira">' + (i + 1) + " / " + L.length + '</div>' +
-      '<img class="dbc-resim" src="assets/dilbilgisi/resim/' + w[2] + '.svg' + (surum ? "?v=" + surum : "") + '" alt="">' +
+      resimHtml(w[2]) +
       '<div class="dbc-kelime">' + h(w[0]) + '</div><div class="dbc-tr">' + h(w[1]) + '</div>' +
       '<div class="kn-durum" id="dbc-durum"><p id="dbc-yazi"></p><div class="kn-durum-dugmeler" id="dbc-dug"></div></div></div>' + geriHtml();
     function dug(liste) {
@@ -174,6 +176,7 @@
     kutu.innerHTML = ust(U, "alistirma") + '<div class="dbc-kart"><div class="dbc-alis"><span class="dbc-no">' + h(e.no) + '</span> ' + h(e.yonerge) + '</div>' +
       (e.ornek && mi === 0 ? '<div class="dbc-ornek">Örnek: ' + h(e.ornek[0]) + (sec ? " → " : (e.etiket ? " · doğrusu: " : (e.ornek[0].indexOf("→") >= 0 || e.ornek[0].indexOf("___") >= 0 ? " · cevap: " : " → "))) + "<strong>" + h(e.ornek[1]) + "</strong></div>" : "") +
       '<div class="dbc-sira">' + (mi + 1) + " / " + e.maddeler.length + '</div>' +
+      (e.resimler && e.resimler[mi] ? resimHtml(e.resimler[mi]) : "") +
       '<div class="dbc-soru" id="dbc-soru">' + soru + (ayriSatir ? '<div class="dbc-alt">' + h(e.etiket || "Cevap") + ': <span class="dbc-bos">___</span></div>' : "") + '</div>' +
       '<div class="dbc-secenek" id="dbc-sec" hidden></div>' +
       '<div class="dbc-yaz" id="dbc-yazkutu" hidden><input id="dbc-girdi" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Cevabını yaz"><button class="btn primary" id="dbc-kontrol">Kontrol et</button></div>' +
