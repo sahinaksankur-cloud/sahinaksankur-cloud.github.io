@@ -107,7 +107,7 @@
   var altSekmeler = document.createElement("div");
   altSekmeler.className = "sekmeler alt-sekmeler";
   altSekmeler.setAttribute("role", "tablist");
-  altSekmeler.setAttribute("aria-label", "Lise kitapları");
+  altSekmeler.setAttribute("aria-label", "Kitap rafları");
   sekmeler.parentNode.insertBefore(altSekmeler, raflar);
 
   V.raflar.forEach(function (raf, i) {
@@ -170,13 +170,21 @@
       raflar.querySelectorAll("details.kitap[open]").forEach(function (x) { if (x !== d) x.open = false; });
     });
     d.innerHTML = '<summary><span class="kitap-ad">' + esc(kitap.ad) + '</span><span class="kitap-bilgi">' +
-      kitap.bolumler.length + " bölüm · " + dersSay + " ders" + (testSay ? " · " + testSay + " tarama testi" : "") + "</span></summary>" +
+      (raf.duz ? dersSay + " section" : kitap.bolumler.length + " bölüm · " + dersSay + " ders" + (testSay ? " · " + testSay + " tarama testi" : "")) + "</span></summary>" +
       (kitap.aciklama ? '<p class="kitap-aciklama">' + esc(kitap.aciklama) + "</p>" : "");
     var tum = [];  // sıralı ders listesi ("Sonraki ders" için)
     kitap.bolumler.forEach(function (b) {
       b.dersler.forEach(function (ders) { if (b.hizliTest && kitap.hizliDosya) ders.konu = b.hizliTest; tum.push(ders); });
     });
 
+    // duz (ESAT, 18.12.2026): section'lar bölüm akordiyonu olmadan doğrudan ders satırı olarak listelenir.
+    if (raf.duz) {
+      var dl = document.createElement("div");
+      dl.className = "kders-liste";
+      tum.forEach(function (ders, i) { dl.appendChild(dersCiz(raf, kitap, ders, tum[i + 1] || null)); });
+      d.appendChild(dl);
+      return d;
+    }
     kitap.bolumler.forEach(function (b, bi) {
       var bd = document.createElement("details");
       bd.className = "kbolum";

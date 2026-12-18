@@ -34,7 +34,34 @@
     window.KK_renderPdf(el, url, '<div class="pdf-loading">PDF açılamadı. Sayfayı yenilemeyi dene.</div>');
   }
 
+  // raf: "esat-m1" (18.12.2026): kitap Kitaplar sayfasında chapter/section olarak durur; burada içindekiler ve bağlantılar.
+  function rafCiz(k) {
+    var raf = K && K.raflar.filter(function (r) { return r.id === k.raf; })[0];
+    var d = document.createElement("details");
+    d.className = "kitap";
+    var say = 0, html = "";
+    (raf ? raf.kitaplar : []).forEach(function (kt) {
+      var li = [];
+      kt.bolumler.forEach(function (b) {
+        b.dersler.forEach(function (ders) {
+          say++;
+          li.push('<li><a href="kitaplar.html#' + esc(raf.id + "/" + kt.id + "/" + ders.no) + '"><span class="kders-no">' + esc(ders.no) + "</span> " + esc(ders.ad) + "</a></li>");
+        });
+      });
+      html += '<div class="ap-bolum"><p class="ap-bolum-ad">' + esc(kt.ad) + "</p><ul>" + li.join("") + "</ul></div>";
+    });
+    d.innerHTML = '<summary><span class="kitap-ad">' + esc(k.ad) + '</span><span class="kitap-bilgi">' + esc(k.bilgi) + "</span></summary>" +
+      '<p class="ap-toplam">' + say + " section. Section'a dokununca Kitaplar sayfasında açılır.</p>" + html;
+    d.addEventListener("toggle", function () {
+      if (!d.open) return;
+      alan.querySelectorAll("details.kitap[open]").forEach(function (x) { if (x !== d) x.open = false; });
+      if (window.KK_SAY) window.KK_SAY("sinav/kitap-" + k.raf, "Sınav kitabı: " + k.ad);
+    });
+    return d;
+  }
+
   function kitapCiz(s, k) {
+    if (k.raf) return rafCiz(k);
     var d = document.createElement("details");
     d.className = "kitap";
     d.innerHTML = '<summary><span class="kitap-ad">' + esc(k.ad) + '</span><span class="kitap-bilgi">' + esc(k.bilgi) + "</span></summary>" +

@@ -9,7 +9,7 @@
 // ust: üst sekme (06.12.2026: üstte Lise · Üniversite; Lise'nin altında TYT · AYT alt sekmeleri). ust yoksa raf kendi başına üst sekmedir.
 window.KK_KITAPLAR = {
   taban: "/kitap/",
-  ustler: { lise: { ad: "Lise", ikon: "🏫" } },
+  ustler: { lise: { ad: "Lise", ikon: "🏫" }, uluslararasi: { ad: "Uluslararası", ikon: "🌍" } },
   raflar: [
     {
       id: "tyt", ust: "lise", ad: "TYT · Temel Matematik", kisa: "TYT", ikon: "📗",
@@ -1322,6 +1322,129 @@ window.KK_KITAPLAR = {
             { no: "17.5", ad: "Power-Series Solutions", dersler: [
               { no: "17.5.1", ad: "Power-Series Solutions" }
             ] }
+          ]
+        }
+      ]
+    },
+    {
+      // 18.12.2026 kullanıcı: ESAT (English) Mathematics 1, Calculus gibi chapter chapter, section section.
+      // Kaynak gizli depoda kitaplar/ozel-dersler/esat-en/site-bol.py. duz: section doğrudan ders olarak listelenir.
+      id: "esat-m1", ust: "uluslararasi", ad: "ESAT · Mathematics 1", kisa: "ESAT", ikon: "📐", duz: true,
+      kitaplar: [
+        {
+          id: "esat-1", ad: "Chapter 1 – Number and Operations", klasor: "esat/m1-ch1",
+          bolumler: [
+            { no: "1.1", ad: "Ordering and the Four Operations", dersler: [{ no: "1.1", ad: "Ordering and the Four Operations" }] },
+            { no: "1.2", ad: "Order of Operations and Cancelling", dersler: [{ no: "1.2", ad: "Order of Operations and Cancelling" }] },
+            { no: "1.3", ad: "Prime Factors, HCF and LCM", dersler: [{ no: "1.3", ad: "Prime Factors, HCF and LCM" }] },
+            { no: "1.4", ad: "Squares, Cubes and Roots", dersler: [{ no: "1.4", ad: "Squares, Cubes and Roots" }] }
+          ]
+        },
+        {
+          id: "esat-2", ad: "Chapter 2 – Indices, Surds and Standard Form", klasor: "esat/m1-ch2",
+          bolumler: [
+            { no: "2.1", ad: "Indices and Their Laws", dersler: [{ no: "2.1", ad: "Indices and Their Laws" }] },
+            { no: "2.2", ad: "Index Equations and Comparing Powers", dersler: [{ no: "2.2", ad: "Index Equations and Comparing Powers" }] },
+            { no: "2.3", ad: "Roots and Their Link with Indices", dersler: [{ no: "2.3", ad: "Roots and Their Link with Indices" }] },
+            { no: "2.4", ad: "Calculating with Surds", dersler: [{ no: "2.4", ad: "Calculating with Surds" }] },
+            { no: "2.5", ad: "Standard Form", dersler: [{ no: "2.5", ad: "Standard Form" }] },
+            { no: "2.6", ad: "Exact Calculations with π", dersler: [{ no: "2.6", ad: "Exact Calculations with π" }] }
+          ]
+        },
+        {
+          id: "esat-3", ad: "Chapter 3 – Fractions, Decimals and Percentages", klasor: "esat/m1-ch3",
+          bolumler: [
+            { no: "3.1", ad: "Fractions", dersler: [{ no: "3.1", ad: "Fractions" }] },
+            { no: "3.2", ad: "Fractions, Decimals and Percentages", dersler: [{ no: "3.2", ad: "Fractions, Decimals and Percentages" }] },
+            { no: "3.3", ad: "Recurring Decimals", dersler: [{ no: "3.3", ad: "Recurring Decimals" }] },
+            { no: "3.4", ad: "One Quantity as a Part of Another", dersler: [{ no: "3.4", ad: "One Quantity as a Part of Another" }] },
+            { no: "3.5", ad: "Percentages and Multipliers", dersler: [{ no: "3.5", ad: "Percentages and Multipliers" }] },
+            { no: "3.6", ad: "Going Backwards and Simple Interest", dersler: [{ no: "3.6", ad: "Going Backwards and Simple Interest" }] }
+          ]
+        },
+        {
+          id: "esat-4", ad: "Chapter 4 – Accuracy, Bounds and Estimation", klasor: "esat/m1-ch4",
+          bolumler: [
+            { no: "4.1", ad: "Rounding", dersler: [{ no: "4.1", ad: "Rounding" }] },
+            { no: "4.2", ad: "Error Intervals", dersler: [{ no: "4.2", ad: "Error Intervals" }] },
+            { no: "4.3", ad: "Calculating with Bounds", dersler: [{ no: "4.3", ad: "Calculating with Bounds" }] },
+            { no: "4.4", ad: "Estimation", dersler: [{ no: "4.4", ad: "Estimation" }] }
+          ]
+        },
+        {
+          id: "esat-5", ad: "Chapter 5 – Ratio and Proportion", klasor: "esat/m1-ch5",
+          bolumler: [
+            { no: "5.1", ad: "What Is a Ratio?", dersler: [{ no: "5.1", ad: "What Is a Ratio?" }] },
+            { no: "5.2", ad: "Proportion", dersler: [{ no: "5.2", ad: "Proportion" }] },
+            { no: "5.3", ad: "Sharing in a Ratio", dersler: [{ no: "5.3", ad: "Sharing in a Ratio" }] },
+            { no: "5.4", ad: "Scales and Maps", dersler: [{ no: "5.4", ad: "Scales and Maps" }] },
+            { no: "5.5", ad: "Mixtures and Concentration", dersler: [{ no: "5.5", ad: "Mixtures and Concentration" }] }
+          ]
+        },
+        {
+          id: "esat-6", ad: "Chapter 6 – Direct and Inverse Proportion", klasor: "esat/m1-ch6",
+          bolumler: [
+            { no: "6.1", ad: "Direct Proportion", dersler: [{ no: "6.1", ad: "Direct Proportion" }] },
+            { no: "6.2", ad: "Inverse Proportion", dersler: [{ no: "6.2", ad: "Inverse Proportion" }] },
+            { no: "6.3", ad: "Proportional to a Square, a Cube or a Root", dersler: [{ no: "6.3", ad: "Proportional to a Square, a Cube or a Root" }] },
+            { no: "6.4", ad: "Lengths, Areas and Volumes", dersler: [{ no: "6.4", ad: "Lengths, Areas and Volumes" }] }
+          ]
+        },
+        {
+          id: "esat-7", ad: "Chapter 7 – Units and Compound Units", klasor: "esat/m1-ch7",
+          bolumler: [
+            { no: "7.1", ad: "Units of Measurement", dersler: [{ no: "7.1", ad: "Units of Measurement" }] },
+            { no: "7.2", ad: "Units of Area and Volume", dersler: [{ no: "7.2", ad: "Units of Area and Volume" }] },
+            { no: "7.3", ad: "Speed", dersler: [{ no: "7.3", ad: "Speed" }] },
+            { no: "7.4", ad: "Density, Pressure and Other Compound Units", dersler: [{ no: "7.4", ad: "Density, Pressure and Other Compound Units" }] }
+          ]
+        },
+        {
+          id: "esat-8", ad: "Chapter 8 – Growth and Decay", klasor: "esat/m1-ch8",
+          bolumler: [
+            { no: "8.1", ad: "From Simple to Compound Interest", dersler: [{ no: "8.1", ad: "From Simple to Compound Interest" }] },
+            { no: "8.2", ad: "Exponential Growth and Decay", dersler: [{ no: "8.2", ad: "Exponential Growth and Decay" }] },
+            { no: "8.3", ad: "Doubling and Halving", dersler: [{ no: "8.3", ad: "Doubling and Halving" }] },
+            { no: "8.4", ad: "Iteration", dersler: [{ no: "8.4", ad: "Iteration" }] }
+          ]
+        },
+        {
+          id: "esat-9", ad: "Chapter 9 – Algebraic Expressions", klasor: "esat/m1-ch9",
+          bolumler: [
+            { no: "9.1", ad: "Writing with Letters", dersler: [{ no: "9.1", ad: "Writing with Letters" }] },
+            { no: "9.2", ad: "Expanding Brackets", dersler: [{ no: "9.2", ad: "Expanding Brackets" }] },
+            { no: "9.3", ad: "Factorising", dersler: [{ no: "9.3", ad: "Factorising" }] },
+            { no: "9.4", ad: "Algebraic Fractions", dersler: [{ no: "9.4", ad: "Algebraic Fractions" }] },
+            { no: "9.5", ad: "Formulae and Identities", dersler: [{ no: "9.5", ad: "Formulae and Identities" }] }
+          ]
+        },
+        {
+          id: "esat-10", ad: "Chapter 10 – Equations and Inequalities", klasor: "esat/m1-ch10",
+          bolumler: [
+            { no: "10.1", ad: "Equations and Their Solutions", dersler: [{ no: "10.1", ad: "Equations and Their Solutions" }] },
+            { no: "10.2", ad: "Forming Equations from Problems", dersler: [{ no: "10.2", ad: "Forming Equations from Problems" }] },
+            { no: "10.3", ad: "Quadratic Equations", dersler: [{ no: "10.3", ad: "Quadratic Equations" }] },
+            { no: "10.4", ad: "Simultaneous Equations", dersler: [{ no: "10.4", ad: "Simultaneous Equations" }] },
+            { no: "10.5", ad: "Inequalities", dersler: [{ no: "10.5", ad: "Inequalities" }] }
+          ]
+        },
+        {
+          id: "esat-11", ad: "Chapter 11 – Lines and Graphs", klasor: "esat/m1-ch11",
+          bolumler: [
+            { no: "11.1", ad: "The Coordinate Plane", dersler: [{ no: "11.1", ad: "The Coordinate Plane" }] },
+            { no: "11.2", ad: "Equations of Straight Lines", dersler: [{ no: "11.2", ad: "Equations of Straight Lines" }] },
+            { no: "11.3", ad: "Parabolas", dersler: [{ no: "11.3", ad: "Parabolas" }] },
+            { no: "11.4", ad: "Recognising Standard Graphs", dersler: [{ no: "11.4", ad: "Recognising Standard Graphs" }] },
+            { no: "11.5", ad: "Interpreting Graphs", dersler: [{ no: "11.5", ad: "Interpreting Graphs" }] }
+          ]
+        },
+        {
+          id: "esat-12", ad: "Chapter 12 – Sequences", klasor: "esat/m1-ch12",
+          bolumler: [
+            { no: "12.1", ad: "What Is a Sequence?", dersler: [{ no: "12.1", ad: "What Is a Sequence?" }] },
+            { no: "12.2", ad: "Patterns and Special Sequences", dersler: [{ no: "12.2", ad: "Patterns and Special Sequences" }] },
+            { no: "12.3", ad: "Linear (Arithmetic) Sequences", dersler: [{ no: "12.3", ad: "Linear (Arithmetic) Sequences" }] },
+            { no: "12.4", ad: "Quadratic Sequences", dersler: [{ no: "12.4", ad: "Quadratic Sequences" }] }
           ]
         }
       ]

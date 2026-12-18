@@ -10,7 +10,7 @@ window.KK_SINAVLAR = {
       id: "esat", ad: "ESAT", ikon: "⚙️", uzun: "Engineering and Science Admissions Test",
       bilgi: "Mühendislik ve fen bölümlerine başvuranların girdiği giriş sınavı. Modüllerden oluşur ve Mathematics 1 herkes için zorunludur. Her modülde 40 dakikada 27 soru çözülür, hesap makinesi kullanılmaz.",
       kitaplar: [
-        { dosya: "esat-mathematics-1", ad: "ESAT – Mathematics 1", bilgi: "22 chapter · Türkçe anlatım, İngilizce örnekler" },
+        { raf: "esat-m1", ad: "ESAT – Mathematics 1 (English)", bilgi: "Chapter 1–12 · tamamen İngilizce · section section" },
         { dosya: "esat-mathematics-2", ad: "ESAT – Mathematics 2", bilgi: "17 chapter · Türkçe anlatım, İngilizce örnekler" }
       ]
     },
@@ -18,7 +18,7 @@ window.KK_SINAVLAR = {
       id: "tmua", ad: "TMUA", ikon: "➗", uzun: "Test of Mathematics for University Admission",
       bilgi: "Matematik, bilgisayar ve ekonomi bölümleri için matematik sınavı. İki kâğıttan oluşur, her birinde 75 dakikada 20 soru çözülür. 1. kâğıt matematik bilgisini, 2. kâğıt matematiksel akıl yürütmeyi ölçer.",
       kitaplar: [],
-      yakinda: "TMUA kitabı hazırlanıyor. O zamana kadar ESAT Mathematics 1 ve 2 kitaplarındaki cebir, fonksiyonlar, trigonometri ve diziler TMUA'nın 1. kâğıdında da işine yarar.",
+      yakinda: "TMUA kitabı hazırlanıyor. O zamana kadar ESAT kitaplarındaki cebir, fonksiyonlar, trigonometri ve diziler TMUA'nın 1. kâğıdında da işine yarar.",
       bak: "esat"
     },
     {
