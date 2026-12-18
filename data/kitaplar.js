@@ -809,6 +809,145 @@ window.KK_KITAPLAR = {
           ]
         },
         {
+          id: "calculus-10", ad: "Chapter 10 – Infinite Sequences and Series", klasor: "universite/calculus-10",
+          bolumler: [
+            { no: "10.1", ad: "Sequences", dersler: [
+              { no: "10.1.1", ad: "Definition and Notation" },
+              { no: "10.1.2", ad: "Arithmetic Sequences" },
+              { no: "10.1.3", ad: "Geometric Sequences" },
+              { no: "10.1.4", ad: "Limits of Sequences" },
+              { no: "10.1.5", ad: "Bounded Monotonic Sequences" }
+            ] },
+            { no: "10.2", ad: "Infinite Series", dersler: [
+              { no: "10.2.1", ad: "Sigma Notation" },
+              { no: "10.2.2", ad: "Partial Sums" },
+              { no: "10.2.3", ad: "Sum of an Arithmetic Sequence" },
+              { no: "10.2.4", ad: "Sum of a Geometric Sequence" },
+              { no: "10.2.5", ad: "Infinite Series" },
+              { no: "10.2.6", ad: "Geometric Series" },
+              { no: "10.2.7", ad: "nth-Term Test" },
+              { no: "10.2.8", ad: "Telescoping Series" }
+            ] },
+            { no: "10.3", ad: "The Integral Test", dersler: [
+              { no: "10.3.1", ad: "The Harmonic Series" },
+              { no: "10.3.2", ad: "The Integral Test" },
+              { no: "10.3.3", ad: "p-Series" },
+              { no: "10.3.4", ad: "Remainder Estimates" }
+            ] },
+            { no: "10.4", ad: "Comparison Tests", dersler: [
+              { no: "10.4.1", ad: "Direct Comparison Test" },
+              { no: "10.4.2", ad: "Limit Comparison Test" },
+              { no: "10.4.3", ad: "Choosing a Comparison Series" }
+            ] },
+            { no: "10.5", ad: "Absolute Convergence; The Ratio and Root Tests", dersler: [
+              { no: "10.5.1", ad: "Ratio Test" },
+              { no: "10.5.2", ad: "Root Test" },
+              { no: "10.5.3", ad: "Absolute Convergence" }
+            ] },
+            { no: "10.6", ad: "Alternating Series and Conditional Convergence", dersler: [
+              { no: "10.6.1", ad: "Alternating Series Test" },
+              { no: "10.6.2", ad: "Conditional Convergence" },
+              { no: "10.6.3", ad: "Alternating Series Error Bound" },
+              { no: "10.6.4", ad: "Rearranging Series" }
+            ] },
+            { no: "10.7", ad: "Power Series", dersler: [
+              { no: "10.7.1", ad: "What Is a Power Series?" },
+              { no: "10.7.2", ad: "Radius of Convergence" },
+              { no: "10.7.3", ad: "Interval of Convergence" },
+              { no: "10.7.4", ad: "Substitution and Multiplication" },
+              { no: "10.7.5", ad: "Term-by-Term Differentiation and Integration" }
+            ] },
+            { no: "10.8", ad: "Taylor and Maclaurin Series", dersler: [
+              { no: "10.8.1", ad: "From Tangent Line to Polynomial" },
+              { no: "10.8.2", ad: "Maclaurin Polynomials" },
+              { no: "10.8.3", ad: "Maclaurin Series" },
+              { no: "10.8.4", ad: "Common Maclaurin Series" },
+              { no: "10.8.5", ad: "Taylor Polynomials" },
+              { no: "10.8.6", ad: "Taylor Series" }
+            ] },
+            { no: "10.9", ad: "Convergence of Taylor Series", dersler: [
+              { no: "10.9.1", ad: "Taylor’s Remainder" },
+              { no: "10.9.2", ad: "Lagrange Error Bound" },
+              { no: "10.9.3", ad: "When Does a Taylor Series Equal f?" }
+            ] },
+            { no: "10.10", ad: "Applications of Taylor Series", dersler: [
+              { no: "10.10.1", ad: "The Binomial Series" },
+              { no: "10.10.2", ad: "Integrals with Series" },
+              { no: "10.10.3", ad: "Limits with Series" },
+              { no: "10.10.4", ad: "Euler’s Identity" }
+            ] }
+          ]
+        },
+        {
+          id: "calculus-11", ad: "Chapter 11 – Parametric Equations and Polar Coordinates", klasor: "universite/calculus-11",
+          bolumler: [
+            { no: "11.1", ad: "Parametrizations of Plane Curves", dersler: [
+              { no: "11.1.1", ad: "Why Parametrize?" },
+              { no: "11.1.2", ad: "Plotting, Direction, Initial and Terminal Points" },
+              { no: "11.1.3", ad: "Eliminating the Parameter" },
+              { no: "11.1.4", ad: "Parametrizing Lines, Circles and Ellipses" }
+            ] },
+            { no: "11.2", ad: "Calculus with Parametric Curves", dersler: [
+              { no: "11.2.1", ad: "Slope and Tangent Lines" },
+              { no: "11.2.2", ad: "Horizontal and Vertical Tangents" },
+              { no: "11.2.3", ad: "The Second Derivative" },
+              { no: "11.2.4", ad: "Area with Respect to x" },
+              { no: "11.2.5", ad: "Area with Respect to y" },
+              { no: "11.2.6", ad: "Arc Length" },
+              { no: "11.2.7", ad: "Surface Area About the x-Axis" },
+              { no: "11.2.8", ad: "Surface Area About the y-Axis" }
+            ] },
+            { no: "11.3", ad: "Polar Coordinates", dersler: [
+              { no: "11.3.1", ad: "What Are Polar Coordinates?" },
+              { no: "11.3.2", ad: "Negative r and Many Names for One Point" },
+              { no: "11.3.3", ad: "Converting Points" },
+              { no: "11.3.4", ad: "Graphing Equations and Inequalities" },
+              { no: "11.3.5", ad: "Polar to Cartesian Equations" },
+              { no: "11.3.6", ad: "Cartesian to Polar Equations" }
+            ] },
+            { no: "11.4", ad: "Graphing Polar Equations", dersler: [
+              { no: "11.4.1", ad: "Plotting from a Table" },
+              { no: "11.4.2", ad: "From the r–θ Graph to the Polar Graph" },
+              { no: "11.4.3", ad: "When r Is Negative" },
+              { no: "11.4.4", ad: "Retracing the Same Curve" },
+              { no: "11.4.5", ad: "Crossing Itself and the Pole" },
+              { no: "11.4.6", ad: "Symmetry Tests" },
+              { no: "11.4.7", ad: "Lines and Circles" },
+              { no: "11.4.8", ad: "Cardioids and Limaçons" },
+              { no: "11.4.9", ad: "Rose Curves" },
+              { no: "11.4.10", ad: "Lemniscates" },
+              { no: "11.4.11", ad: "Slopes of Polar Curves" }
+            ] },
+            { no: "11.5", ad: "Areas and Lengths in Polar Coordinates", dersler: [
+              { no: "11.5.1", ad: "The Polar Area Formula" },
+              { no: "11.5.2", ad: "Area of One Petal or Loop" },
+              { no: "11.5.3", ad: "Area of an Inner Loop" },
+              { no: "11.5.4", ad: "Finding Intersection Points" },
+              { no: "11.5.5", ad: "Area Between Two Curves" },
+              { no: "11.5.6", ad: "Area Shared by Two Curves" },
+              { no: "11.5.7", ad: "Length of a Polar Curve" }
+            ] },
+            { no: "11.6", ad: "Conic Sections", dersler: [
+              { no: "11.6.1", ad: "What Are Conic Sections?" },
+              { no: "11.6.2", ad: "Focus, Directrix and Other Terms" },
+              { no: "11.6.3", ad: "Circles" },
+              { no: "11.6.4", ad: "Parabolas" },
+              { no: "11.6.5", ad: "Ellipses" },
+              { no: "11.6.6", ad: "Hyperbolas" },
+              { no: "11.6.7", ad: "Asymptotes of Hyperbolas" },
+              { no: "11.6.8", ad: "Shifted Conics" }
+            ] },
+            { no: "11.7", ad: "Conics in Polar Coordinates", dersler: [
+              { no: "11.7.1", ad: "Eccentricity" },
+              { no: "11.7.2", ad: "Polar Equations of Circles" },
+              { no: "11.7.3", ad: "Polar Equation of a Parabola" },
+              { no: "11.7.4", ad: "Polar Equation of an Ellipse" },
+              { no: "11.7.5", ad: "Polar Equation of a Hyperbola" },
+              { no: "11.7.6", ad: "Reading a Polar Conic" }
+            ] }
+          ]
+        },
+        {
           id: "calculus-12", ad: "Chapter 12 – Vectors and the Geometry of Space", klasor: "universite/calculus-12",
           bolumler: [
             { no: "12.1", ad: "Three-Dimensional Coordinate Systems", dersler: [
