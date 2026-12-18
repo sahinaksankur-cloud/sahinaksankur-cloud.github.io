@@ -781,6 +781,146 @@ window.KK_KITAPLAR = {
           ]
         },
         {
+          id: "calculus-5", ad: "Chapter 5 – Integrals", klasor: "universite/calculus-5",
+          bolumler: [
+            { no: "5.1", ad: "Area and Estimating with Finite Sums", dersler: [
+              { no: "5.1.1", ad: "Area Under a Curve" },
+              { no: "5.1.2", ad: "Distance and Average Value" }
+            ] },
+            { no: "5.2", ad: "Sigma Notation and Limits of Finite Sums", dersler: [
+              { no: "5.2.1", ad: "Sigma Notation" },
+              { no: "5.2.2", ad: "Limits of Finite Sums" },
+              { no: "5.2.3", ad: "Riemann Sums" }
+            ] },
+            { no: "5.3", ad: "The Definite Integral", dersler: [
+              { no: "5.3.1", ad: "The Definite Integral" },
+              { no: "5.3.2", ad: "Properties of Definite Integrals" },
+              { no: "5.3.3", ad: "Average Value of a Function" }
+            ] },
+            { no: "5.4", ad: "The Fundamental Theorem of Calculus", dersler: [
+              { no: "5.4.1", ad: "Fundamental Theorem, Part 1" },
+              { no: "5.4.2", ad: "Fundamental Theorem, Part 2" },
+              { no: "5.4.3", ad: "Net Change" },
+              { no: "5.4.4", ad: "Total Area" }
+            ] },
+            { no: "5.5", ad: "Indefinite Integrals and the Substitution Method", dersler: [
+              { no: "5.5.1", ad: "The Substitution Method" },
+              { no: "5.5.2", ad: "Substitution with Trigonometric Functions" },
+              { no: "5.5.3", ad: "Exponential and Logarithmic Integrals" }
+            ] },
+            { no: "5.6", ad: "Definite Integral Substitutions and the Area Between Curves", dersler: [
+              { no: "5.6.1", ad: "Substitution in Definite Integrals" },
+              { no: "5.6.2", ad: "Area Between Curves" },
+              { no: "5.6.3", ad: "Integrating with Respect to y" }
+            ] }
+          ]
+        },
+        {
+          id: "calculus-6", ad: "Chapter 6 – Applications of Definite Integrals", klasor: "universite/calculus-6",
+          bolumler: [
+            { no: "6.1", ad: "Volumes Using Cross-Sections", dersler: [
+              { no: "6.1.1", ad: "Volumes by Slicing" },
+              { no: "6.1.2", ad: "The Disk Method" },
+              { no: "6.1.3", ad: "The Washer Method" },
+              { no: "6.1.4", ad: "Revolving About Other Lines" }
+            ] },
+            { no: "6.2", ad: "Volumes Using Cylindrical Shells", dersler: [
+              { no: "6.2.1", ad: "The Shell Method" },
+              { no: "6.2.2", ad: "Washers or Shells?" }
+            ] },
+            { no: "6.3", ad: "Arc Length", dersler: [
+              { no: "6.3.1", ad: "Arc Length" },
+              { no: "6.3.2", ad: "The Arc Length Function" }
+            ] },
+            { no: "6.4", ad: "Areas of Surfaces of Revolution", dersler: [
+              { no: "6.4.1", ad: "Surface Area" }
+            ] },
+            { no: "6.5", ad: "Work and Fluid Forces", dersler: [
+              { no: "6.5.1", ad: "Work Done by a Variable Force" },
+              { no: "6.5.2", ad: "Lifting and Pumping" },
+              { no: "6.5.3", ad: "Fluid Force" }
+            ] },
+            { no: "6.6", ad: "Moments and Centers of Mass", dersler: [
+              { no: "6.6.1", ad: "Center of Mass on a Line" },
+              { no: "6.6.2", ad: "Center of Mass of a Plate" },
+              { no: "6.6.3", ad: "Centroids and Pappus’s Theorems" }
+            ] }
+          ]
+        },
+        {
+          id: "calculus-7", ad: "Chapter 7 – Transcendental Functions", klasor: "universite/calculus-7",
+          bolumler: [
+            { no: "7.1", ad: "The Logarithm Defined as an Integral", dersler: [
+              { no: "7.1.1", ad: "ln x as an Area" },
+              { no: "7.1.2", ad: "From ln x to eˣ" },
+              { no: "7.1.3", ad: "The Integrals of sec x and csc x" }
+            ] },
+            { no: "7.2", ad: "Exponential Change and Separable Equations", dersler: [
+              { no: "7.2.1", ad: "Separable Differential Equations" },
+              { no: "7.2.2", ad: "Growth and Decay" },
+              { no: "7.2.3", ad: "Newton’s Law of Cooling" }
+            ] },
+            { no: "7.3", ad: "Inverse Trigonometric Functions", dersler: [
+              { no: "7.3.1", ad: "The Inverse Trigonometric Functions" },
+              { no: "7.3.2", ad: "Evaluating with Triangles" },
+              { no: "7.3.3", ad: "Integrals with Inverse Trigonometric Functions" },
+              { no: "7.3.4", ad: "Long Division and Completing the Square" }
+            ] },
+            { no: "7.4", ad: "Hyperbolic Functions", dersler: [
+              { no: "7.4.1", ad: "What Are sinh x and cosh x?" },
+              { no: "7.4.2", ad: "Derivatives and Integrals of Hyperbolic Functions" },
+              { no: "7.4.3", ad: "Inverse Hyperbolic Functions" }
+            ] },
+            { no: "7.5", ad: "Relative Rates of Growth", dersler: [
+              { no: "7.5.1", ad: "Comparing Growth Rates" },
+              { no: "7.5.2", ad: "Little-oh and Big-oh" }
+            ] }
+          ]
+        },
+        {
+          id: "calculus-8", ad: "Chapter 8 – Techniques of Integration", klasor: "universite/calculus-8",
+          bolumler: [
+            { no: "8.1", ad: "Integration by Parts", dersler: [
+              { no: "8.1.1", ad: "Integration by Parts: The Formula" },
+              { no: "8.1.2", ad: "Repeated Parts and the Tabular Method" },
+              { no: "8.1.3", ad: "Reduction Formulas" }
+            ] },
+            { no: "8.2", ad: "Trigonometric Integrals", dersler: [
+              { no: "8.2.1", ad: "Powers of sin x and cos x" },
+              { no: "8.2.2", ad: "Powers of tan x and sec x" },
+              { no: "8.2.3", ad: "Products of Sines and Cosines" }
+            ] },
+            { no: "8.3", ad: "Trigonometric Substitution", dersler: [
+              { no: "8.3.1", ad: "The Form √(a² − x²)" },
+              { no: "8.3.2", ad: "The Form √(a² + x²)" },
+              { no: "8.3.3", ad: "The Form √(x² − a²)" }
+            ] },
+            { no: "8.4", ad: "Partial Fractions", dersler: [
+              { no: "8.4.1", ad: "Partial Fractions: Distinct Linear Factors" },
+              { no: "8.4.2", ad: "Partial Fractions: Repeated Linear Factors" },
+              { no: "8.4.3", ad: "Partial Fractions: Irreducible Quadratic Factors" }
+            ] },
+            { no: "8.5", ad: "Choosing a Method", dersler: [
+              { no: "8.5.1", ad: "Which Method?" },
+              { no: "8.5.2", ad: "Integral Tables" }
+            ] },
+            { no: "8.6", ad: "Numerical Integration", dersler: [
+              { no: "8.6.1", ad: "The Trapezoidal Rule" },
+              { no: "8.6.2", ad: "Simpson’s Rule" },
+              { no: "8.6.3", ad: "Error Estimates" }
+            ] },
+            { no: "8.7", ad: "Improper Integrals", dersler: [
+              { no: "8.7.1", ad: "Improper Integrals: Infinite Limits" },
+              { no: "8.7.2", ad: "Improper Integrals: Infinite Discontinuities" },
+              { no: "8.7.3", ad: "Improper Integrals: Comparison Tests" }
+            ] },
+            { no: "8.8", ad: "Probability", dersler: [
+              { no: "8.8.1", ad: "Probability Density Functions" },
+              { no: "8.8.2", ad: "Mean, Variance, and the Normal Distribution" }
+            ] }
+          ]
+        },
+        {
           id: "calculus-9", ad: "Chapter 9 – First-Order Differential Equations", klasor: "universite/calculus-9",
           bolumler: [
             { no: "9.1", ad: "Solutions, Slope Fields, and Euler's Method", dersler: [

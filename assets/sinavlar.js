@@ -55,6 +55,7 @@
     if (!a) return null;
     if ((a.yok || []).indexOf(no) >= 0) return null;
     if ((a.bc || []).indexOf(no) >= 0) return "bc";
+    if ((a.ab || []).indexOf(no) >= 0) return "ab";
     return a.varsayilan;
   }
   function apCiz(kok, sinav) {
