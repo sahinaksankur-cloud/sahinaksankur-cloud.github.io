@@ -2565,3 +2565,13 @@ body.dbc-pip .dbc-resim { height: 120px; }
 .ap-bolum .kders-no { color: var(--muted); font-variant-numeric: tabular-nums; margin-right: 4px; }
 .sinav-not { margin-top: 22px; color: var(--muted); font-size: 0.88rem; }
 @media (max-width: 460px) { #sinav-sekmeler button { flex-basis: 40%; font-size: 1.05rem; padding: 12px 8px; } }
+
+/* 🌍 Kitaplar → Uluslararası Sınavlar (19.12.2026): her sınav rafının başında sınav bilgisi, tek PDF kitaplar */
+.raf-sinav-bilgi { margin-bottom: 14px; }
+.raf-sinav-bilgi .ap-anahtar { margin-top: 10px; }
+.raf-baslik { margin: 18px 4px 8px; font-weight: 700; color: var(--muted); }
+.kitap-tam-pdf { padding: 12px; }
+/* Üç üst düğme dar ekranda sığsın: "Uluslararası Sınavlar" iki satıra iner, taşmaz (19.12.2026) */
+@media (max-width: 600px) {
+  #kitap-sekmeler button { min-width: 0; white-space: normal; text-align: center; line-height: 1.2; gap: 6px; padding: 12px 6px; font-size: 1rem; }
+}

@@ -37,7 +37,7 @@
           ["⚡", "Sınava Hazır mısın?", "TYT–AYT konu testleri", "oyun.html#yks"]
         ] },
         uluslararasi: { baslik: "🌍 Uluslararası Sınavlar", baglar: [
-          ["⚙️", "ESAT", "Mathematics 1 ve 2 kitapları", "sinavlar.html#esat"],
+          ["⚙️", "ESAT", "Mathematics 1 kitabı", "sinavlar.html#esat"],
           ["➗", "TMUA", "Matematik ve akıl yürütme", "sinavlar.html#tmua"],
           ["🧠", "TARA", "Problem Solving ve Critical Thinking kitapları", "sinavlar.html#tara"],
           ["🇺🇸", "SAT", "SAT Math kitabı", "sinavlar.html#sat"],

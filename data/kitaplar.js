@@ -7,9 +7,12 @@
 // ⚡ Hızlı Test: kitapta hizliDosya (soru dosyası), bölümde hizliTest (Testler'deki konu id ya da birkaç konu id dizisi); sorular dersin no'suyla (ders alanı) seçilir.
 // Bölümde hizliTest yoksa o bölümün derslerinde Hızlı Test "yakında" görünür.
 // ust: üst sekme (06.12.2026: üstte Lise · Üniversite; Lise'nin altında TYT · AYT alt sekmeleri). ust yoksa raf kendi başına üst sekmedir.
+// 🌍 Uluslararası Sınavlar (19.12.2026): alt sekmeler (ESAT, TMUA, TARA, SAT, AP Calculus) data/sinavlar.js'ten kendiliğinden kurulur.
+// Yeni uluslararası kitap = data/sinavlar.js'te o sınavın kitaplar listesine bir satır; buraya dokunulmaz.
+// Yalnız chapter/section olarak bölünmüş kitap (ESAT M1 gibi) burada raf olarak durur: rafta sinav: "<sınav id>".
 window.KK_KITAPLAR = {
   taban: "/kitap/",
-  ustler: { lise: { ad: "Lise", ikon: "🏫" }, uluslararasi: { ad: "Uluslararası", ikon: "🌍" } },
+  ustler: { lise: { ad: "Lise", ikon: "🏫" }, uluslararasi: { ad: "Uluslararası Sınavlar", ikon: "🌍" } },
   raflar: [
     {
       id: "tyt", ust: "lise", ad: "TYT · Temel Matematik", kisa: "TYT", ikon: "📗",
@@ -1329,7 +1332,7 @@ window.KK_KITAPLAR = {
     {
       // 18.12.2026 kullanıcı: ESAT (English) Mathematics 1, Calculus gibi chapter chapter, section section.
       // Kaynak gizli depoda kitaplar/ozel-dersler/esat-en/site-bol.py. duz: section doğrudan ders olarak listelenir.
-      id: "esat-m1", ust: "uluslararasi", ad: "ESAT · Mathematics 1", kisa: "ESAT", ikon: "📐", duz: true,
+      id: "esat-m1", ust: "uluslararasi", sinav: "esat", ad: "ESAT", ikon: "⚙️", duz: true,
       kitaplar: [
         {
           id: "esat-1", ad: "Chapter 1 – Number and Operations", klasor: "esat/m1-ch1",

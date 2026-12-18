@@ -77,6 +77,67 @@
     universite: "Calculus kitabı hazırlanıyor. Şimdilik Calculus derslerine <a href=\"dersler.html\">Dersler</a> sayfasından ulaşabilirsin."
   };
 
+  // ---------- 🌍 Uluslararası Sınavlar (19.12.2026 kullanıcı) ----------
+  // Üst sekme "Uluslararası Sınavlar"; altında her sınav bir raf (ESAT, TMUA, TARA, SAT, AP Calculus), sıra ve içerik
+  // data/sinavlar.js'ten (KK_SINAVLAR) gelir. Orada { dosya } satırı = tek PDF kitap (kitap/sinavlar/<dosya>.pdf);
+  // { raf } satırı = data/kitaplar.js'te chapter/section rafı (sinav: "<id>"); ap: true = Calculus kitabından AP dersleri.
+  // Kitabı olmayan sınavda "Yakında" kutusu çıkar. Yeni kitap için yalnız data/sinavlar.js'e satır eklenir.
+  var S = window.KK_SINAVLAR;
+  function apTur(a, no) {
+    if ((a.yok || []).indexOf(no) >= 0) return null;
+    if ((a.bc || []).indexOf(no) >= 0) return "bc";
+    if ((a.ab || []).indexOf(no) >= 0) return "ab";
+    return a.varsayilan;
+  }
+  function apKitaplari() {
+    var uni = V.raflar.filter(function (r) { return r.id === "universite"; })[0];
+    var sonuc = [];
+    (uni ? uni.kitaplar : []).forEach(function (kitap) {
+      var a = (S.ap || {})[kitap.id];
+      if (!a) return;
+      var bolumler = [];
+      kitap.bolumler.forEach(function (b) {
+        var dersler = [];
+        b.dersler.forEach(function (ders) {
+          var t = apTur(a, ders.no);
+          if (!t) return;
+          var kopya = {};
+          for (var x in ders) if (Object.prototype.hasOwnProperty.call(ders, x)) kopya[x] = ders[x];
+          if (t === "bc") kopya.rozet = "bc";
+          dersler.push(kopya);
+        });
+        if (dersler.length) bolumler.push({ no: b.no, ad: b.ad, hizliTest: b.hizliTest, dersler: dersler });
+      });
+      if (bolumler.length) sonuc.push({ id: kitap.id, ad: kitap.ad, klasor: kitap.klasor, gizle: kitap.gizle, hizliDosya: kitap.hizliDosya, bolumler: bolumler });
+    });
+    return sonuc;
+  }
+  if (S && S.sinavlar) {
+    var uluRaflar = V.raflar.filter(function (r) { return r.ust === "uluslararasi"; });
+    var yer = V.raflar.indexOf(uluRaflar[0]);
+    var diger = V.raflar.filter(function (r) { return r.ust !== "uluslararasi"; });
+    var sinavRaflari = S.sinavlar.map(function (sn) {
+      var raf = uluRaflar.filter(function (r) { return r.sinav === sn.id; })[0] ||
+        { id: sn.id, ust: "uluslararasi", ad: sn.ad, ikon: sn.ikon, kitaplar: [] };
+      raf.sinavBilgi = sn;
+      if (sn.ap) raf.kitaplar = apKitaplari();
+      (sn.kitaplar || []).forEach(function (k) {
+        if (k.raf) raf.rafBaslik = k.ad + (k.bilgi ? " · " + k.bilgi : "");
+        else if (k.dosya) raf.kitaplar.push({ id: k.dosya, ad: k.ad, bilgi: k.bilgi, pdf: S.taban + k.dosya + ".pdf" });
+      });
+      if (!raf.kitaplar.length) raf.yakinda = esc(sn.yakinda || "Bu sınavın kitabı hazırlanıyor.");
+      return raf;
+    });
+    if (yer < 0) yer = diger.length;
+    V.raflar = diger.slice(0, yer).concat(sinavRaflari, diger.slice(yer));
+  }
+  function sinavKutu(raf) {
+    var sn = raf.sinavBilgi;
+    return '<div class="sinav-bilgi raf-sinav-bilgi"><h2>' + sn.ikon + " " + esc(sn.ad) + " <small>" + esc(sn.uzun || "") + "</small></h2><p>" + esc(sn.bilgi || "") + "</p>" +
+      (sn.ap ? '<p class="ap-anahtar">Calculus kitabımızdan yalnız AP\'de çıkan dersler. <span class="ap-rozet bc">BC</span> yazan dersler yalnız AP Calculus BC\'de var, öbürleri AB ve BC\'de.</p>' : "") +
+      "</div>" + (raf.rafBaslik ? '<p class="raf-baslik">' + esc(raf.rafBaslik) + "</p>" : "");
+  }
+
   // ---------- Üst sekmeler (Lise · Üniversite), alt sekmeler (TYT · AYT) ve raflar ----------
   var USTLER = V.ustler || {};
   function ustId(raf) { return raf.ust || raf.id; }
@@ -129,8 +190,9 @@
     if (raf.deneme && window.KK_DENEME) {  // 📝 Denemeler (17.12.2026): assets/denemeler.js
       window.KK_DENEME.kur(p, { pdfKutu: pdfKutu, esc: esc, dersAc: ac });
     } else if (!raf.kitaplar.length) {
-      p.innerHTML = '<div class="kitap-yakinda"><strong>Yakında</strong><p>' + (YAKINDA[raf.id] || "Bu bölümün kitapları hazırlanıyor.") + "</p></div>";
+      p.innerHTML = (raf.sinavBilgi ? sinavKutu(raf) : "") + '<div class="kitap-yakinda"><strong>Yakında</strong><p>' + (raf.yakinda || YAKINDA[raf.id] || "Bu bölümün kitapları hazırlanıyor.") + "</p></div>";
     } else {
+      if (raf.sinavBilgi) p.innerHTML = sinavKutu(raf);
       raf.kitaplar.forEach(function (k) { p.appendChild(kitapCiz(raf, k)); });
     }
     raflar.appendChild(p);
@@ -159,6 +221,7 @@
   }
 
   function kitapCiz(raf, kitap) {
+    if (kitap.pdf) return pdfKitapCiz(raf, kitap);
     var dersSay = 0, testSay = 0;
     kitap.bolumler.forEach(function (b) { dersSay += b.dersler.length; testSay += b.testler || 0; });
     var d = document.createElement("details");
@@ -203,6 +266,23 @@
     return d;
   }
 
+  // Tek PDF kitap (Uluslararası Sınavlar, data/sinavlar.js → dosya): açılınca kitabın tamamı sayfa içinde okunur.
+  function pdfKitapCiz(raf, kitap) {
+    var d = document.createElement("details");
+    d.className = "kitap";
+    d.setAttribute("data-yol", raf.id + "/" + kitap.id);
+    d.innerHTML = '<summary><span class="kitap-ad">' + esc(kitap.ad) + '</span><span class="kitap-bilgi">' + esc(kitap.bilgi || "") +
+      '</span></summary><div class="kitap-tam-pdf"></div>';
+    d.addEventListener("toggle", function () {
+      var yer = d.querySelector(".kitap-tam-pdf");
+      if (!d.open) { yer.innerHTML = ""; return; }
+      raflar.querySelectorAll("details.kitap[open]").forEach(function (x) { if (x !== d) x.open = false; });
+      window.KK_renderPdf(pdfKutu(yer), kitap.pdf, '<div class="pdf-loading">PDF açılamadı. Sayfayı yenilemeyi dene.</div>');
+      if (window.KK_SAY) window.KK_SAY("kitap/" + raf.id + "/" + kitap.id, "Kitap: " + kitap.ad);
+    });
+    return d;
+  }
+
   // Zamanlanmış video: videoTarih gelmeden link verilmez (YouTube'da henüz gizli).
   function videoVar(ders) {
     return !!ders.video && !(ders.videoTarih && Date.now() < Date.parse(ders.videoTarih));
@@ -212,7 +292,8 @@
     var d = document.createElement("details");
     d.className = "kders";
     d.setAttribute("data-yol", raf.id + "/" + kitap.id + "/" + ders.no);
-    d.innerHTML = '<summary><span class="kders-no">' + esc(ders.no) + '</span><span class="kders-ad">' + esc(ders.ad) + "</span></summary>";
+    d.innerHTML = '<summary><span class="kders-no">' + esc(ders.no) + '</span><span class="kders-ad">' + esc(ders.ad) +
+      (ders.rozet ? ' <span class="ap-rozet ' + ders.rozet + '">' + ders.rozet.toUpperCase() + "</span>" : "") + "</span></summary>";
     var govde = document.createElement("div");
     govde.className = "kders-govde";
     d.appendChild(govde);

@@ -2,6 +2,10 @@
 // "Sınava hazırlanıyorum" altında ulusal + uluslararası sınav dokümanları. Şimdilik yalnız kitaplar;
 // denemeler sitede YOK (kullanıcı: "şimdilik yalnız kitaplar").
 // Kitap PDF'leri: kitap/sinavlar/<dosya>.pdf (kaynak gizli depoda kitaplar/ozel-dersler/, çıktı iCloud "Özel Dersler").
+// 19.12.2026: Kitaplar sayfasındaki "Uluslararası Sınavlar" sekmesi de bu listeden kurulur (assets/kitaplar.js).
+// YENİ KİTAP EKLEMEK: PDF'i kitap/sinavlar/<dosya>.pdf olarak koy (yalnız kullanıcının açık onayıyla), sonra o sınavın
+// kitaplar listesine { dosya: "<dosya>", ad: "...", bilgi: "..." } satırını ekle. İki sayfada birden çıkar.
+// Chapter/section olarak bölünmüş kitap: data/kitaplar.js'te raf (sinav: "<id>") + burada { raf: "<raf id>", ... }.
 // AP Calculus: kitap yok, Calculus kitabındaki (data/kitaplar.js → raf "universite") AP dersleri listelenir.
 window.KK_SINAVLAR = {
   taban: "/kitap/sinavlar/",
