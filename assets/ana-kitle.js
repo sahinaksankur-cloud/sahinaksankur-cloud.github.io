@@ -18,17 +18,32 @@
       ]
     },
     sinav: {
-      ad: "🎯 Sınava hazırlık", baslik: "Buradan başla",
+      // 18.12.2026 kullanıcı: önce iki kutu, Ulusal (TYT · AYT) ve Uluslararası (ESAT, TMUA, TARA, SAT, AP Calculus); dokununca alt kutular.
+      ad: "🎯 Sınava hazırlık", baslik: "Buradan başla", geri: "← Sınavlar",
       hero: "Sınava hazırlanan öğrenciler için matematik.",
-      metin: "TYT ve AYT konuları, kitaplar, testler ve her gün canlı yarışma. Ücretsiz, kayıt yok.",
+      metin: "TYT, AYT ve uluslararası sınavlar: kitaplar, denemeler, testler ve her gün canlı yarışma. Ücretsiz, kayıt yok.",
       baglar: [
-        ["📝", "Sınava Hazır mısın?", "TYT–AYT konu testleri", "oyun.html#yks"],
-        ["📗", "TYT Kitapları", "Temel matematik, ders ders", "kitaplar.html#tyt"],
-        ["📘", "AYT Kitapları", "İleri matematik, ders ders", "kitaplar.html#ayt"],
+        ["🇹🇷", "Ulusal Sınavlar", "TYT · AYT: kitaplar, denemeler, konu testleri", "kitaplar.html#tyt", "ulusal"],
+        ["🌍", "Uluslararası Sınavlar", "ESAT · TMUA · TARA · SAT · AP Calculus", "sinavlar.html", "uluslararasi"],
         ["🔴", "Canlı Yarışma", "Her gün YKS yarışması, herkes aynı soruları çözer", "canli.html"],
         ["🧩", "Bulmacalar", "Kuzey'in Sudokusu, EKOK–EBOB, işçi-havuz, yüzde, terazi…", "bulmaca.html"],
         ["🏕", "Ders Çalışma Kampı", "Pomodoro düzeniyle birlikte çalış", "kamp.html"]
-      ]
+      ],
+      alt: {
+        ulusal: { baslik: "🇹🇷 Ulusal Sınavlar · TYT · AYT", baglar: [
+          ["📗", "TYT Kitapları", "Temel matematik, ders ders", "kitaplar.html#tyt"],
+          ["📘", "AYT Kitapları", "İleri matematik, ders ders", "kitaplar.html#ayt"],
+          ["📝", "Denemeler", "Haftanın TYT ve AYT denemesi, konu taramaları", "kitaplar.html#denemeler"],
+          ["⚡", "Sınava Hazır mısın?", "TYT–AYT konu testleri", "oyun.html#yks"]
+        ] },
+        uluslararasi: { baslik: "🌍 Uluslararası Sınavlar", baglar: [
+          ["⚙️", "ESAT", "Mathematics 1 ve 2 kitapları", "sinavlar.html#esat"],
+          ["➗", "TMUA", "Matematik ve akıl yürütme", "sinavlar.html#tmua"],
+          ["🧠", "TARA", "Problem Solving ve Critical Thinking kitapları", "sinavlar.html#tara"],
+          ["🇺🇸", "SAT", "SAT Math kitabı", "sinavlar.html#sat"],
+          ["📐", "AP Calculus", "AB · BC: Calculus kitabından yalnız AP dersleri", "sinavlar.html#ap"]
+        ] }
+      }
     },
     uni: {
       ad: "🎓 Üniversite", baslik: "Buradan başla",
@@ -93,11 +108,11 @@
     altAc(K, null);
   }
 
-  // İkinci adım (yalnız dil kartında: İngilizce → beceri kutuları). Kutunun 5. elemanı alt listenin adı.
+  // İkinci adım (dil kartında İngilizce → beceri kutuları; sınav kartında Ulusal / Uluslararası). Kutunun 5. elemanı alt listenin adı.
   function altAc(K, a) {
     var A = a && K.alt && K.alt[a];
     var bas = $("[data-senin-baslik]");
-    if (A) bas.innerHTML = '<button type="button" class="senin-geri" data-senin-geri>← Diller</button> ' + esc(A.baslik);
+    if (A) bas.innerHTML = '<button type="button" class="senin-geri" data-senin-geri>' + esc(K.geri || "← Diller") + '</button> ' + esc(A.baslik);
     else bas.textContent = K.baslik;
     $("[data-senin-baglar]").innerHTML = (A ? A.baglar : K.baglar).map(function (b) {
       var ic = '<span class="senin-ikon">' + b[0] + '</span><span><strong>' + esc(b[1]) + '</strong><small>' + esc(b[2]) + "</small></span>";
@@ -112,7 +127,8 @@
     if (g) { altAc(K, null); return; }
     if (b) {
       e.preventDefault();
-      if (window.KK_SAY) window.KK_SAY("dil-alt/" + b.getAttribute("data-senin-alt"), "Ana sayfa dil: " + b.getAttribute("data-senin-alt"));
+      var on = oku() === "dil" ? "dil-alt/" : oku() + "-alt/";  // sınav kartı: olay/sinav-alt/<id>
+      if (window.KK_SAY) window.KK_SAY(on + b.getAttribute("data-senin-alt"), "Ana sayfa alt kutu: " + b.getAttribute("data-senin-alt"));
       altAc(K, b.getAttribute("data-senin-alt"));
     }
   });

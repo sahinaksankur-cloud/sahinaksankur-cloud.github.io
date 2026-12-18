@@ -2534,3 +2534,34 @@ body.dbc-pip .dbc-resim { height: 120px; }
   .series-list .d { white-space: normal; }
   .author > summary { flex-wrap: wrap; }
 }
+
+/* 🌍 Uluslararası Sınavlar (sinavlar.html, assets/sinavlar.js; 18.12.2026 kullanıcı) */
+#sinav-sekmeler { display: flex; flex-wrap: wrap; gap: 12px; margin: 4px 0 22px; }
+#sinav-sekmeler button { flex: 1 1 150px; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 16px 14px;
+  font: inherit; font-size: 1.2rem; font-weight: 700; color: var(--text); background: var(--surface); cursor: pointer;
+  border: 2px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); transition: border-color .15s, background .15s; }
+#sinav-sekmeler button:hover { border-color: var(--accent); }
+#sinav-sekmeler button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+#sinav-alan { display: grid; gap: 14px; }
+.sinav-bilgi { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 22px; }
+.sinav-bilgi h2 { margin: 0 0 8px; font-family: var(--serif); }
+.sinav-bilgi h2 small { display: block; font-family: inherit; font-size: 0.9rem; font-weight: 600; color: var(--muted); margin-top: 2px; }
+.sinav-bilgi p { margin: 0; line-height: 1.55; }
+.sinav-pdf { padding: 12px; }
+.ap-secim { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.ap-secim > span { font-weight: 700; margin-right: 6px; }
+.ap-secim button { font: inherit; font-weight: 700; padding: 10px 16px; border-radius: 10px; border: 2px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; }
+.ap-secim button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+.ap-anahtar { flex-basis: 100%; margin: 4px 0 0; color: var(--muted); font-size: 0.9rem; }
+.ap-rozet { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 20px; border: 1.5px solid; vertical-align: middle; }
+.ap-rozet.ab { color: #1E7D4F; background: #E3F4EA; border-color: #1E7D4F; }
+.ap-rozet.bc { color: #B4540A; background: #FDEBD8; border-color: #B4540A; }
+.ap-toplam { margin: 0; color: var(--muted); }
+.ap-bolum { padding: 10px 20px 4px; }
+.ap-bolum-ad { margin: 0 0 4px; font-weight: 700; }
+.ap-bolum ul { list-style: none; margin: 0 0 6px; padding: 0; }
+.ap-bolum li a { display: block; padding: 7px 10px; border-radius: 8px; color: var(--text); text-decoration: none; }
+.ap-bolum li a:hover { background: var(--surface-2); color: var(--accent); }
+.ap-bolum .kders-no { color: var(--muted); font-variant-numeric: tabular-nums; margin-right: 4px; }
+.sinav-not { margin-top: 22px; color: var(--muted); font-size: 0.88rem; }
+@media (max-width: 460px) { #sinav-sekmeler button { flex-basis: 40%; font-size: 1.05rem; padding: 12px 8px; } }
