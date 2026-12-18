@@ -10,8 +10,7 @@ window.KK_SINAVLAR = {
       id: "esat", ad: "ESAT", ikon: "⚙️", uzun: "Engineering and Science Admissions Test",
       bilgi: "Mühendislik ve fen bölümlerine başvuranların girdiği giriş sınavı. Modüllerden oluşur ve Mathematics 1 herkes için zorunludur. Her modülde 40 dakikada 27 soru çözülür, hesap makinesi kullanılmaz.",
       kitaplar: [
-        { raf: "esat-m1", ad: "ESAT – Mathematics 1 (English)", bilgi: "Chapter 1–12 · tamamen İngilizce · section section" },
-        { dosya: "esat-mathematics-2", ad: "ESAT – Mathematics 2", bilgi: "17 chapter · Türkçe anlatım, İngilizce örnekler" }
+        { raf: "esat-m1", ad: "ESAT – Mathematics 1 (English)", bilgi: "Chapter 1–12 · tamamen İngilizce · section section" }
       ]
     },
     {
