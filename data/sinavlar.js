@@ -6,7 +6,7 @@
 // YENİ KİTAP EKLEMEK: PDF'i kitap/sinavlar/<dosya>.pdf olarak koy (yalnız kullanıcının açık onayıyla), sonra o sınavın
 // kitaplar listesine { dosya: "<dosya>", ad: "...", bilgi: "..." } satırını ekle. İki sayfada birden çıkar.
 // Chapter/section olarak bölünmüş kitap: data/kitaplar.js'te raf (sinav: "<id>") + burada { raf: "<raf id>", ... }.
-// AP Calculus: kitap yok, Calculus kitabındaki (data/kitaplar.js → raf "universite") AP dersleri listelenir.
+// AP Calculus: ayrı konu kitabı yok; kitaplar listesindeki PDF'ler derslerin altında çıkar. Calculus kitabındaki (data/kitaplar.js → raf "universite") AP dersleri listelenir.
 window.KK_SINAVLAR = {
   taban: "/kitap/sinavlar/",
   sinavlar: [
@@ -42,7 +42,10 @@ window.KK_SINAVLAR = {
     {
       id: "ap", ad: "AP Calculus", ikon: "📐", uzun: "AP Calculus AB · BC",
       bilgi: "College Board'un Calculus sınavları. AB limit, türev, integral ve diferansiyel denklemleri kapsar. BC bunların hepsine ek olarak parametrik denklemleri, polar koordinatları ve serileri de içerir. Aşağıdaki dersler Calculus kitabımızdan yalnız AP'de çıkan kısımlardır.",
-      ap: true
+      ap: true,
+      kitaplar: [
+        { dosya: "ap-graph-analysis", ad: "AP Calculus – Graph Analysis Questions", bilgi: "3 soru · AB ve BC · İngilizce · puanlamalı çözümler" }
+      ]
     }
   ],
   // AP durumu: Calculus kitabındaki section kapaklarındaki etiketlerle aynı (gizli depo sablon/calc.typ → ap-disi, bolumler/10-ortak, 11-ortak).

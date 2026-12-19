@@ -140,7 +140,10 @@
     var s = bul(id) || V.sinavlar[0];
     sekmeler.querySelectorAll("[data-sinav]").forEach(function (b) { b.setAttribute("aria-selected", b.getAttribute("data-sinav") === s.id ? "true" : "false"); });
     alan.innerHTML = '<div class="sinav-bilgi"><h2>' + s.ikon + " " + esc(s.ad) + ' <small>' + esc(s.uzun) + "</small></h2><p>" + esc(s.bilgi) + "</p></div>";
-    if (s.ap) apCiz(alan, s);
+    if (s.ap) {
+      apCiz(alan, s);
+      (s.kitaplar || []).forEach(function (k) { alan.appendChild(kitapCiz(s, k)); });  // derslerin altında ek PDF'ler (19.12.2026)
+    }
     else {
       (s.kitaplar || []).forEach(function (k) { alan.appendChild(kitapCiz(s, k)); });
       if (s.yakinda) {
