@@ -643,23 +643,23 @@ window.KK_KITAPLAR = {
               { no: "2.1.3", ad: "Tangent Lines", video: "https://youtu.be/flagDbltyuM", videoTarih: "2026-12-19T18:00:00+03:00" }
             ] },
             { no: "2.2", ad: "Introduction to Limits", dersler: [
-              { no: "2.2.1", ad: "What Is a Limit?" },
-              { no: "2.2.2", ad: "Finding Limits from Graphs" },
-              { no: "2.2.3", ad: "One-Sided Limits" }
+              { no: "2.2.1", ad: "What Is a Limit?", video: "https://youtu.be/ZcJ4FhNgXj4", videoTarih: "2026-12-20T10:00:00+03:00" },
+              { no: "2.2.2", ad: "Finding Limits from Graphs", video: "https://youtu.be/y6UlsFcoJsg", videoTarih: "2026-12-20T15:00:00+03:00" },
+              { no: "2.2.3", ad: "One-Sided Limits", video: "https://youtu.be/vBO-M_A5czY", videoTarih: "2026-12-20T20:00:00+03:00" }
             ] },
             { no: "2.3", ad: "Evaluating Limits", dersler: [
-              { no: "2.3.1", ad: "Limit Laws" },
-              { no: "2.3.2", ad: "Direct Substitution" },
-              { no: "2.3.3", ad: "Understanding 0⁺ and 0⁻" },
-              { no: "2.3.4", ad: "(Nonzero Number)/0 Limits" },
-              { no: "2.3.5", ad: "Evaluating 0/0 Limits" },
-              { no: "2.3.6", ad: "Evaluating ∞ − ∞ Limits" },
-              { no: "2.3.7", ad: "Evaluating Limits of Absolute Value Functions", calisma: false },
-              { no: "2.3.8", ad: "Limits of Piecewise Functions" },
-              { no: "2.3.9", ad: "The Squeeze Theorem", calisma: false }
+              { no: "2.3.1", ad: "Limit Laws", video: "https://youtu.be/m1qUiZ4t1CE", videoTarih: "2026-12-21T10:00:00+03:00" },
+              { no: "2.3.2", ad: "Direct Substitution", video: "https://youtu.be/ky0JQFYrHT8", videoTarih: "2026-12-21T15:00:00+03:00" },
+              { no: "2.3.3", ad: "Understanding 0⁺ and 0⁻", video: "https://youtu.be/nkj6RH8BKwM", videoTarih: "2026-12-21T20:00:00+03:00" },
+              { no: "2.3.4", ad: "(Nonzero Number)/0 Limits", video: "https://youtu.be/re_dJ5n2NYo", videoTarih: "2026-12-22T10:00:00+03:00" },
+              { no: "2.3.5", ad: "Evaluating 0/0 Limits", video: "https://youtu.be/l24uPzRS4Mc", videoTarih: "2026-12-22T15:00:00+03:00" },
+              { no: "2.3.6", ad: "Evaluating ∞ − ∞ Limits", video: "https://youtu.be/v8ImNPTkjuI", videoTarih: "2026-12-22T20:00:00+03:00" },
+              { no: "2.3.7", ad: "Evaluating Limits of Absolute Value Functions", calisma: false, video: "https://youtu.be/UmVtYpBIvJY", videoTarih: "2026-12-23T10:00:00+03:00" },
+              { no: "2.3.8", ad: "Limits of Piecewise Functions", video: "https://youtu.be/Ed6afeIADms", videoTarih: "2026-12-23T15:00:00+03:00" },
+              { no: "2.3.9", ad: "The Squeeze Theorem", calisma: false, video: "https://youtu.be/Fm5AiY875B8", videoTarih: "2026-12-23T20:00:00+03:00" }
             ] },
             { no: "2.4", ad: "Continuity", dersler: [
-              { no: "2.4.1", ad: "Continuity at a Point" },
+              { no: "2.4.1", ad: "Continuity at a Point", video: "https://youtu.be/d6IfYaBEO4w", videoTarih: "2026-12-24T10:00:00+03:00" },
               { no: "2.4.2", ad: "Continuity on an Interval" },
               { no: "2.4.3", ad: "Types of Discontinuities" },
               { no: "2.4.4", ad: "Intermediate Value Theorem" }
