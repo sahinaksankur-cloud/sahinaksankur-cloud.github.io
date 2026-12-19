@@ -638,9 +638,9 @@ window.KK_KITAPLAR = {
           id: "calculus-2", ad: "Chapter 2 – Limits and Continuity", klasor: "universite/calculus-2",
           bolumler: [
             { no: "2.1", ad: "Fundamentals of Change", dersler: [
-              { no: "2.1.1", ad: "Rates of Change" },
-              { no: "2.1.2", ad: "Secant Lines" },
-              { no: "2.1.3", ad: "Tangent Lines" }
+              { no: "2.1.1", ad: "Rates of Change", video: "https://youtu.be/f6aSFtAhwoY" },
+              { no: "2.1.2", ad: "Secant Lines", video: "https://youtu.be/-3nGJvp7M2o", videoTarih: "2026-12-19T15:00:00+03:00" },
+              { no: "2.1.3", ad: "Tangent Lines", video: "https://youtu.be/flagDbltyuM", videoTarih: "2026-12-19T18:00:00+03:00" }
             ] },
             { no: "2.2", ad: "Introduction to Limits", dersler: [
               { no: "2.2.1", ad: "What Is a Limit?" },
