@@ -9,6 +9,7 @@
       hero: "Lisede okuyan öğrenciler için matematik.",
       metin: "Okul derslerine destek: konu konu anlatım, kitaplar ve kısa testler. Ücretsiz, kayıt yok.",
       baglar: [
+        ["📐", "Altyapını Ölç", "Eksiğin hangi konuda? 10 soruda gör", "altyapi.html"],
         ["📗", "TYT Kitapları", "Sayılar ve temel konular, ders ders", "kitaplar.html#tyt"],
         ["📘", "AYT Kitapları", "Fonksiyonlar, Polinomlar, Parabol ve fazlası", "kitaplar.html#ayt"],
         ["🎥", "Konu Anlatımı", "Lise matematiği videoları ve notları", "ders.html?liste=yks-ayt"],
@@ -23,6 +24,7 @@
       hero: "Sınava hazırlanan öğrenciler için matematik.",
       metin: "TYT, AYT ve uluslararası sınavlar: kitaplar, denemeler, testler ve her gün canlı yarışma. Ücretsiz, kayıt yok.",
       baglar: [
+        ["📐", "Altyapını Ölç", "Netlerin neden artmıyor? Temelini kontrol et", "altyapi.html"],
         ["🇹🇷", "Ulusal Sınavlar", "TYT · AYT: kitaplar, denemeler, konu testleri", "kitaplar.html#tyt", "ulusal"],
         ["🌍", "Uluslararası Sınavlar", "ESAT · TMUA · TARA · SAT · AP Calculus", "sinavlar.html", "uluslararasi"],
         ["🔴", "Canlı Yarışma", "Her gün YKS yarışması, herkes aynı soruları çözer", "canli.html"],
@@ -50,6 +52,7 @@
       hero: "Üniversitede okuyan öğrenciler için matematik.",
       metin: "Calculus 1–2 konu anlatımı, kitap, vize–final hazırlığı ve okuluna özel köşe. Ücretsiz, kayıt yok.",
       baglar: [
+        ["📐", "Altyapını Ölç", "Calculus için cebirin yeterli mi?", "altyapi.html"],
         ["🎥", "Calculus 1", "Limit, türev, integral: konu anlatımı", "ders.html?liste=calc1"],
         ["🎥", "Calculus 2", "İntegral teknikleri, seriler", "ders.html?liste=calc2"],
         ["📕", "Calculus Kitabı", "Ders ders PDF ve çalışma soruları", "kitaplar.html#universite"],

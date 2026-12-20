@@ -9,6 +9,7 @@
   var V = window.KK_KITAPLAR;
   var sekmeler = document.getElementById("kitap-sekmeler");
   var raflar = document.getElementById("kitap-raflar");
+  window.KK_KITAP_ARAC = { pdfKutu: pdfKutu, esc: esc };  // altyapi.html de kullanır
   if (!V || !sekmeler || !raflar) return;
 
   var ANAHTAR = "kk-kitap-v1";

@@ -18,6 +18,10 @@ window.KK_CONFIG = {
   iletisimEposta: "iletisim@kuzeykampuscalculus.com",
   whatsapp: "",         // örnek: "905xxxxxxxxx" (boş bırakılırsa WhatsApp düğmesi görünmez)
 
+  // 📐 Altyapı testi raporu: öğrencinin "Raporumu iste" mesajı bu WhatsApp numarasına gider (örnek: "905xxxxxxxxx").
+  // Boş bırakılırsa aynı mesaj iletisimEposta adresine e-posta olarak hazırlanır. Numara yazılınca öğrenciler onu görür.
+  raporWhatsapp: "",
+
   // 🔴 Canlı Yarışma (canli.html): her gün aynı saatlerde, herkese aynı anda aynı 10 soru.
   // Saatler Türkiye saatidir. gunler: 1 Pazartesi … 5 Cuma, 6 Cumartesi, 0 Pazar (yazılmazsa her gün).
   canli: {

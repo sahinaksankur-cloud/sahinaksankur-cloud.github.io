@@ -33,5 +33,20 @@ window.KK_DENEMELER = (function () {
     liste.push({ id: "tarama-" + n, tur: "tarama", no: n, ad: "Konu Tarama " + n, konu: konu, sure: dk, bilgi: s + " soru · " + dk + " dakika",
       testler: [{ id: "mat", ad: "Matematik", dersler: [["Matematik", 1, s]] }] });
   });
-  return { taban: "/kitap/denemeler/", surum: "20261217", haftanin: ["tyt-1", "ayt-1"], liste: liste };
+  // 📐 Altyapı seviye testleri (20.12.2026): level level, her test 10 soru. Süre TYT temposu: 165 dk / 120 soru × 10 ≈ 14 dk.
+  ["Toplama – çıkarma", "Çarpma – bölme ve işlem önceliği", "Çok basamaklı sayılarla çarpma – bölme",
+    "Büyük sayılarla çarpma – bölme", "İşlem önceliği ve artı – eksi işaretleri",
+    "Karışık işlemler ve iç içe parantez", "Genel tekrar: dört işlem",
+    "Harfli ifadeler ve parantez açma", "Harfli ifadeler: karışık parantezler", "Sadeleştirme", "Basit denklemler", "Parantezli denklemler", "Genel tekrar: harfli ifadeler ve denklemler",
+    "Rasyonel sayılar", "Rasyonel sayılar: merdivenli işlemler", "Ondalık sayılar", "Ondalık sayılar: karışık ve devirli", "Oran – orantı ve rasyonel denklemler",
+    "Rasyonel denklemler: paydada bilinmeyen", "Rasyonel denklemler: payda eşitleme", "Rasyonel denklemler: karışık", "Genel tekrar: kesirler ve denklemler",
+    "İki bilinmeyenli denklemler", "Basit eşitsizlikler", "Mutlak değer", "Üslü ifadeler", "Üslü denklemler", "Köklü ifadeler", "Köklü ifadeler: çarpma ve bölme",
+    "Çarpanlara ayırma ve denklemler"].forEach(function (konu, i) {
+    liste.push({ id: "altyapi-" + (i + 1), tur: "altyapi", no: i + 1, ad: "Altyapı Seviye Testi " + (i + 1), konu: konu, sure: 14, bilgi: "10 soru · 14 dakika",
+      testler: [{ id: "mat", ad: "Matematik", dersler: [["Matematik", 1, 10]] }] });
+  });
+  // Listede testler bu başlıklar altında açılıp kapanır: [ad, ilk test, son test]
+  var altyapiGruplari = [["Dört işlem", 1, 7], ["Harfli ifadeler ve denklemler", 8, 13], ["Kesirler, ondalık sayılar ve rasyonel denklemler", 14, 22],
+    ["Denklem sistemleri, eşitsizlik ve mutlak değer", 23, 25], ["Üslü, köklü ifadeler ve çarpanlara ayırma", 26, 30]];
+  return { altyapiGruplari: altyapiGruplari, taban: "/kitap/denemeler/", surum: "20261220", haftanin: ["tyt-1", "ayt-1"], liste: liste };
 })();
