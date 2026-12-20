@@ -2497,6 +2497,17 @@ body.dbc-pip .dbc-resim { height: 120px; }
 .alt-bolum { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
 .alt-bolum button { font: inherit; font-weight: 600; padding: 8px 20px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text); cursor: pointer; }
 .alt-bolum button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.alt-ders-baslik { margin-top: 18px; }
+.alt-dersler { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
+.alt-dersler button { font: inherit; text-align: left; display: flex; gap: 12px; padding: 16px 14px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); color: var(--text); cursor: pointer; }
+.alt-dersler button:not(:disabled):hover, .alt-dersler button[aria-expanded="true"] { border-color: var(--accent); }
+.alt-dersler button[aria-expanded="true"] { box-shadow: inset 0 0 0 1px var(--accent); }
+.alt-dersler button:disabled { cursor: default; border-style: dashed; background: transparent; }
+.alt-simge { font-size: 1.5rem; line-height: 1.2; }
+.alt-dersler button:disabled .alt-simge { opacity: 0.55; }
+.alt-dersler small { display: block; color: var(--muted); margin: 2px 0 8px; }
+.alt-dersler em { font-style: normal; font-weight: 600; font-size: 0.88rem; color: var(--accent); }
+.alt-dersler button:disabled em { color: var(--muted); }
 .alt-giris h2 { font-family: var(--serif); font-size: 1.45rem; line-height: 1.25; margin: 0 0 6px; }
 .alt-giris p { margin: 0 0 14px; }
 .alt-hizli { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
@@ -2514,7 +2525,7 @@ body.dbc-pip .dbc-resim { height: 120px; }
 .dn-altyapi-bag span { display: block; color: var(--muted); font-size: 0.95rem; }
 @media (max-width: 700px) {
   .alt-kim { gap: 6px; } .alt-kim button { font-size: 0.88rem; padding: 11px 4px; }
-  .alt-hizli, .alt-adim { grid-template-columns: 1fr; }
+  .alt-hizli, .alt-adim, .alt-dersler { grid-template-columns: 1fr; }
   .altyapi-kart { flex-direction: column; align-items: stretch; } .altyapi-kart .btn { align-self: flex-start; }
 }
 .dn-grup { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 10px; }

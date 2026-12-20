@@ -99,8 +99,17 @@
   var KIM = {
     lise: { ad: "🏫 Lise", bolumler: ["altyapi", "ileri"] },
     sinav: { ad: "🎯 Sınava hazırlık", bolumler: ["altyapi", "ileri", "ap"] },
-    uni: { ad: "🎓 Üniversite", bolumler: ["calculus"] }
+    uni: { ad: "🎓 Üniversite", bolumler: ["calculus"], kutulu: true }  // önce ders kutuları, derse tıklayınca testleri altta açılır
   };
+  // Üniversite ders kutuları: [bölüm (boşsa "Hazırlanıyor"), simge, ders, altyapısı]. Testleri yazılınca bölüm adı eklenir.
+  var DERSLER = [
+    ["calculus", "📈", "Calculus", "Fonksiyonlar, cebir, trigonometri, logaritma"],
+    ["", "🔢", "Lineer Cebir", "Denklem sistemleri, vektörler, doğru ve düzlem"],
+    ["", "🌀", "Diferansiyel Denklemler", "Türev, integral, üstel fonksiyonlar"],
+    ["", "🎲", "Olasılık ve İstatistik", "Kümeler, sayma, oran, grafik okuma"],
+    ["", "🧩", "Ayrık Matematik", "Mantık, kümeler, sayma, bölünebilme"],
+    ["", "💼", "İşletme ve İktisat Matematiği", "Yüzde, doğrusal denklemler, fonksiyonlar"]
+  ];
   // hizli: önce çözülecek testler [test no, neyi gösterir]; hazir: genel sınavda 8+ doğru / altı
   var ILERI = [[23, "Genel sınav: buradan başla"], [7, "Fonksiyonlar"], [22, "Trigonometri ve logaritma"]];
   var BOLUM = {
@@ -111,11 +120,11 @@
       liste: "AYT altyapı testleri", yazi: "Fonksiyonlar, denklemler, trigonometri ve logaritma: 22 konu testi ve bir genel sınav. Süre AYT temposunda.", hazir: ["AYT konuları için altyapın hazır.", "Önce"] },
     ap: { sekme: "AP Calculus", baslik: "AP Calculus sınavına hazır mısın?", metin: "AP Calculus, lisede gördüğün fonksiyon, trigonometri ve logaritma üzerine kurulur. Önce genel sınavı çöz; yanlış yaptığın konu seni kendi testine götürür.", hizli: ILERI,
       liste: "AP Calculus altyapı testleri", yazi: "Precalculus seviyesinde 22 konu testi ve bir genel sınav. Sorular Türkçedir.", hazir: ["AP Calculus'a başlamaya hazırsın.", "AP Calculus'tan önce"] },
-    calculus: { sekme: "Calculus", baslik: "Üniversite derslerine hazır mısın?", metin: "Calculus'ta takılan yer çoğu zaman limit ya da türev değil, ondan önceki konudur. Önce genel sınavı çöz; yanlış yaptığın konu seni kendi testine götürür.", hizli: ILERI,
+    calculus: { sekme: "Calculus", baslik: "Calculus'a hazır mısın?", metin: "Calculus'ta takılan yer çoğu zaman limit ya da türev değil, ondan önceki konudur. Önce genel sınavı çöz; yanlış yaptığın konu seni kendi testine götürür.", hizli: ILERI,
       liste: "Calculus altyapı testleri", yazi: "Precalculus seviyesinde 22 konu testi ve bir genel sınav: fonksiyonlar, cebir, trigonometri ve logaritma.", hazir: ["Calculus'a başlamaya hazırsın.", "Calculus'tan önce"] }
   };
   function kim() { var k = ""; try { k = localStorage.getItem("kk-kitle-v1"); } catch (e) {} return KIM[k] ? k : "lise"; }
-  function bolum() { var b = ""; try { b = localStorage.getItem("kk-altyapi-bolum"); } catch (e) {} var l = KIM[kim()].bolumler; return l.indexOf(b) >= 0 ? b : l[0]; }
+  function bolum() { var b = ""; try { b = localStorage.getItem("kk-altyapi-bolum"); } catch (e) {} var l = KIM[kim()].bolumler; return l.indexOf(b) >= 0 ? b : KIM[kim()].kutulu ? "" : l[0]; }
   function sec(k, b) { try { if (k) localStorage.setItem("kk-kitle-v1", k); if (b) localStorage.setItem("kk-altyapi-bolum", b); } catch (e) {} }
   function altyapiSayfasi() {
     var k = kim(), tur = bolum(), B = BOLUM[tur], l = KIM[k].bolumler;
@@ -123,12 +132,14 @@
         return '<button type="button" data-kim="' + x + '" aria-pressed="' + (x === k) + '">' + KIM[x].ad + "</button>"; }).join("") + "</div>" +
       (l.length > 1 ? '<div class="alt-bolum" role="group" aria-label="Hangi sınav?">' + l.map(function (x) {
         return '<button type="button" data-bolum="' + x + '" aria-pressed="' + (x === tur) + '">' + BOLUM[x].sekme + "</button>"; }).join("") + "</div>" : "") +
-      '<section class="dn-kutu alt-giris"><h2>' + esc(B.baslik) + "</h2><p>" + esc(B.metin) + '</p><div class="alt-hizli">' + B.hizli.map(function (h, i) {
+      (KIM[k].kutulu ? '<h2 class="dn-baslik alt-ders-baslik">Üniversite derslerine hazır mısın?</h2><p class="dn-aciklama">Dersini seç, o dersin altyapı testleri aşağıda açılsın.</p><div class="alt-dersler">' + DERSLER.map(function (x) {
+        return '<button type="button" ' + (x[0] ? 'data-bolum="' + x[0] + '" aria-expanded="' + (x[0] === tur) + '"' : "disabled") + '><span class="alt-simge" aria-hidden="true">' + x[1] + "</span><span><strong>" + esc(x[2]) + "</strong><small>" + esc(x[3]) + "</small><em>" + (x[0] ? x[0] === tur ? "Testler aşağıda ▾" : "Testleri aç" : "Hazırlanıyor") + "</em></span></button>"; }).join("") + "</div>" : "") +
+      (!B ? "" : '<section class="dn-kutu alt-giris" id="alt-testler"><h2>' + esc(B.baslik) + "</h2><p>" + esc(B.metin) + '</p><div class="alt-hizli">' + B.hizli.map(function (h, i) {
         var d = bul(tur + "-" + h[0]), y = kayit(d.id), r = y.bitti && y.d ? hesapla(d, y, y.d) : null;
         return '<button type="button" data-ac="' + d.id + '"><b>' + (r ? "✓" : i + 1) + "</b><span><strong>" + esc(h[1]) + "</strong><small>" + (B.hazir && d.no === 23 ? "" : "Test " + d.no + " · ") + (r ? r.d + " / " + r.top + " doğru" : d.bilgi) + "</small></span></button>";
       }).join("") + "</div></section>" +
       '<ol class="alt-adim"><li><strong>Testi çöz</strong>Her test 10 soru. Kayıt yok.</li><li><strong>Sonucunu gör</strong>Yanlışların, konuları ve çözümleri hemen açılır.</li><li><strong>Raporunu iste</strong>Nereden başlaman gerektiğini Şahin Hoca yazar. Ücretsiz.</li></ol>' +
-      '<h2 class="dn-baslik">' + esc(B.liste) + '</h2><p class="dn-aciklama">' + esc(B.yazi) + "</p>" + grupListesi(tur, tur === "altyapi" ? V.altyapiGruplari : V.ileriGruplari);
+      '<h2 class="dn-baslik">' + esc(B.liste) + '</h2><p class="dn-aciklama">' + esc(B.yazi) + "</p>" + grupListesi(tur, tur === "altyapi" ? V.altyapiGruplari : V.ileriGruplari));
     history.replaceState(null, "", location.pathname + location.search);
   }
   function listele() {
@@ -401,7 +412,7 @@
       kok.addEventListener("click", function (e) {
         var b = e.target.closest("[data-ac]");
         var s = e.target.closest("[data-kim]"), bl = e.target.closest("[data-bolum]");
-        if (bl) { sec("", bl.getAttribute("data-bolum")); say("altyapi-bolum-" + bl.getAttribute("data-bolum"), "Altyapı bölümü: " + bl.getAttribute("data-bolum")); listele(); return; }
+        if (bl) { var kutu = bl.hasAttribute("aria-expanded"), kapa = bl.getAttribute("aria-expanded") === "true"; sec("", kapa ? "-" : bl.getAttribute("data-bolum")); say("altyapi-bolum-" + bl.getAttribute("data-bolum"), "Altyapı bölümü: " + bl.getAttribute("data-bolum")); listele(); var at = document.getElementById("alt-testler"); if (kutu && at) window.scrollTo(0, at.getBoundingClientRect().top + window.pageYOffset - ustBoy() - 14); return; }
         if (s) { sec(s.getAttribute("data-kim")); say("altyapi-" + s.getAttribute("data-kim"), "Altyapı sayfası: " + s.getAttribute("data-kim")); listele(); return; }
         if (b) ac(b.getAttribute("data-ac"));
         else if (e.target.closest("[data-geri]")) { listele(); yukari(); }
