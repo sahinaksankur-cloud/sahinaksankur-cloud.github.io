@@ -98,18 +98,26 @@
   // üniversitede temel (dört işlem) testleri hiç çıkmaz; lise ve sınavda TYT ile AYT ayrıdır; sınavda AP Calculus da var. İleride esat, tmua, tara bölümleri buraya eklenir.
   var KIM = {
     lise: { ad: "🏫 Lise", bolumler: ["altyapi", "ileri"] },
-    sinav: { ad: "🎯 Sınava hazırlık", bolumler: ["altyapi", "ileri", "ap"] },
-    uni: { ad: "🎓 Üniversite", bolumler: ["calculus"], kutulu: true }  // önce ders kutuları, derse tıklayınca testleri altta açılır
+    sinav: { ad: "🎯 Sınava hazırlık", bolumler: ["altyapi", "ileri", "ap"], kutulu: ["Hangi sınava hazırlanıyorsun?", "Sınavını seç, o sınavın altyapı testleri aşağıda açılsın."] },
+    uni: { ad: "🎓 Üniversite", bolumler: ["calculus"], kutulu: ["Üniversite derslerine hazır mısın?", "Dersini seç, o dersin altyapı testleri aşağıda açılsın."] }  // kutulu: önce kutular, tıklayınca testleri altta açılır
   };
-  // Üniversite ders kutuları: [bölüm (boşsa "Hazırlanıyor"), simge, ders, altyapısı]. Testleri yazılınca bölüm adı eklenir.
-  var DERSLER = [
+  // Kutular: [bölüm (boşsa "Hazırlanıyor"), simge, sınav ya da ders, altyapısı]. Testleri yazılınca bölüm adı eklenir.
+  var KUTULAR = { sinav: [
+    ["altyapi", "📘", "TYT Altyapı Testleri", "Dört işlem, kesirler, denklemler, çarpanlara ayırma"],
+    ["ileri", "📗", "AYT Altyapı Testleri", "Fonksiyonlar, parabol, trigonometri, logaritma"],
+    ["ap", "📈", "AP Calculus Altyapı Testleri", "Fonksiyonlar, cebir, trigonometri, logaritma"],
+    ["", "⚙️", "ESAT Altyapı Testleri", "Cebir, oran, geometri, grafikler"],
+    ["", "📐", "TMUA Altyapı Testleri", "Cebir, fonksiyonlar, mantık ve ispat"],
+    ["", "🧠", "TARA Altyapı Testleri", "Problem çözme, oran, tablo ve grafik okuma"],
+    ["", "📝", "SAT Math Altyapı Testleri", "Doğrusal denklemler, fonksiyonlar, oran ve yüzde"]
+  ], uni: [
     ["calculus", "📈", "Calculus", "Fonksiyonlar, cebir, trigonometri, logaritma"],
     ["", "🔢", "Lineer Cebir", "Denklem sistemleri, vektörler, doğru ve düzlem"],
     ["", "🌀", "Diferansiyel Denklemler", "Türev, integral, üstel fonksiyonlar"],
     ["", "🎲", "Olasılık ve İstatistik", "Kümeler, sayma, oran, grafik okuma"],
     ["", "🧩", "Ayrık Matematik", "Mantık, kümeler, sayma, bölünebilme"],
     ["", "💼", "İşletme ve İktisat Matematiği", "Yüzde, doğrusal denklemler, fonksiyonlar"]
-  ];
+  ] };
   // hizli: önce çözülecek testler [test no, neyi gösterir]; hazir: genel sınavda 8+ doğru / altı
   var ILERI = [[23, "Genel sınav: buradan başla"], [7, "Fonksiyonlar"], [22, "Trigonometri ve logaritma"]];
   var BOLUM = {
@@ -127,12 +135,12 @@
   function bolum() { var b = ""; try { b = localStorage.getItem("kk-altyapi-bolum"); } catch (e) {} var l = KIM[kim()].bolumler; return l.indexOf(b) >= 0 ? b : KIM[kim()].kutulu ? "" : l[0]; }
   function sec(k, b) { try { if (k) localStorage.setItem("kk-kitle-v1", k); if (b) localStorage.setItem("kk-altyapi-bolum", b); } catch (e) {} }
   function altyapiSayfasi() {
-    var k = kim(), tur = bolum(), B = BOLUM[tur], l = KIM[k].bolumler;
+    var k = kim(), tur = bolum(), B = BOLUM[tur], K = KIM[k], l = K.bolumler;
     kok.innerHTML = '<div class="alt-kim" role="group" aria-label="Hangisisin?">' + Object.keys(KIM).map(function (x) {
         return '<button type="button" data-kim="' + x + '" aria-pressed="' + (x === k) + '">' + KIM[x].ad + "</button>"; }).join("") + "</div>" +
-      (l.length > 1 ? '<div class="alt-bolum" role="group" aria-label="Hangi sınav?">' + l.map(function (x) {
+      (l.length > 1 && !K.kutulu ? '<div class="alt-bolum" role="group" aria-label="Hangi sınav?">' + l.map(function (x) {
         return '<button type="button" data-bolum="' + x + '" aria-pressed="' + (x === tur) + '">' + BOLUM[x].sekme + "</button>"; }).join("") + "</div>" : "") +
-      (KIM[k].kutulu ? '<h2 class="dn-baslik alt-ders-baslik">Üniversite derslerine hazır mısın?</h2><p class="dn-aciklama">Dersini seç, o dersin altyapı testleri aşağıda açılsın.</p><div class="alt-dersler">' + DERSLER.map(function (x) {
+      (K.kutulu ? '<h2 class="dn-baslik alt-ders-baslik">' + esc(K.kutulu[0]) + '</h2><p class="dn-aciklama">' + esc(K.kutulu[1]) + '</p><div class="alt-dersler">' + KUTULAR[k].map(function (x) {
         return '<button type="button" ' + (x[0] ? 'data-bolum="' + x[0] + '" aria-expanded="' + (x[0] === tur) + '"' : "disabled") + '><span class="alt-simge" aria-hidden="true">' + x[1] + "</span><span><strong>" + esc(x[2]) + "</strong><small>" + esc(x[3]) + "</small><em>" + (x[0] ? x[0] === tur ? "Testler aşağıda ▾" : "Testleri aç" : "Hazırlanıyor") + "</em></span></button>"; }).join("") + "</div>" : "") +
       (!B ? "" : '<section class="dn-kutu alt-giris" id="alt-testler"><h2>' + esc(B.baslik) + "</h2><p>" + esc(B.metin) + '</p><div class="alt-hizli">' + B.hizli.map(function (h, i) {
         var d = bul(tur + "-" + h[0]), y = kayit(d.id), r = y.bitti && y.d ? hesapla(d, y, y.d) : null;
