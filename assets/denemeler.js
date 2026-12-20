@@ -283,6 +283,7 @@
   function secimler(ad, bos, l) {
     return '<select name="' + ad + '" aria-label="' + bos + '" required><option value="">' + bos + "</option>" + l.map(function (x) { return "<option" + (bilgi[ad] === x ? " selected" : "") + ">" + x + "</option>"; }).join("") + "</select>";
   }
+  var YAS = ["18 yaşından küçüğüm, velimin haberi var.", "18 yaşındayım ya da daha büyüğüm."];
   function raporFormu() {
     var wa = (window.KK_CONFIG || {}).raporWhatsapp, uni = kim() === "uni";
     return '<form class="dn-kutu dn-rapor" novalidate><h3>📩 Seviye raporunu iste</h3>' +
@@ -292,7 +293,9 @@
       secimler("alan", uni ? "dersin" : "alanın", uni ? ["Calculus 1", "Calculus 2", "Matematik 1", "Matematik 2", "Başka bir ders"] : ["Sayısal", "Eşit ağırlık", "Sözel", "Dil", "Henüz belli değil"]) +
       '. Hedefim <input name="hedef" class="uzun" maxlength="80" placeholder="istersen yaz" aria-label="Hedefin (isteğe bağlı)" value="' + esc(bilgi.hedef || "") + '">.</p>' +
       '<label class="dn-sec"><input type="checkbox" name="ders"' + (bilgi.ders ? " checked" : "") + "> Birebir ders hakkında da bilgi almak istiyorum (isteğe bağlı).</label>" +
-      '<label class="dn-sec"><input type="checkbox" name="kvkk"' + (bilgi.kvkk ? " checked" : "") + '> <a href="kvkk.html" target="_blank" rel="noopener">Aydınlatma metnini</a> okudum. 18 yaşından küçüksem velimin haberi var.</label>' +
+      '<label class="dn-sec"><input type="checkbox" name="kvkk"' + (bilgi.kvkk ? " checked" : "") + '> <a href="kvkk.html" target="_blank" rel="noopener">Aydınlatma metnini</a> okudum.</label>' +
+      '<div class="dn-yas" role="radiogroup" aria-label="Yaşın">' + YAS.map(function (y) {
+        return '<label class="dn-sec"><input type="radio" name="yas" value="' + y + '"' + (bilgi.yas === y ? " checked" : "") + "> " + y + "</label>"; }).join("") + "</div>" +
       '<p class="dn-hata" role="alert" hidden></p><button type="submit" class="btn primary big' + (wa ? " dn-wa" : "") + '">' + (wa ? "WhatsApp'ta mesajı aç" : "E-postada mesajı aç") + "</button>" +
       '<p class="dn-not">Mesaj senin ' + (wa ? "WhatsApp'ında" : "e-posta uygulamanda") + " hazır açılır. Okur, istersen değiştirirsin; sen göndermeden bana ulaşmaz.</p>" +
       '<details class="dn-mesaj"><summary>Mesajda ne yazacak?</summary><pre></pre></details></form>';
@@ -302,7 +305,7 @@
       var h = hesapla(x, t[x.id], t[x.id].d); return "Test " + x.no + ": " + h.d + "/" + h.top;
     });
     return ["Merhaba Şahin Hocam, altyapı seviye raporumu istiyorum.", "", "Adım: " + (bilgi.ad || "…"), "Sınıfım: " + (kim() === "uni" ? "Üniversite, " : "") + (bilgi.sinif || "…"), (kim() === "uni" ? "Dersim: " : "Alanım: ") + (bilgi.alan || "…")]
-      .concat(bilgi.hedef ? ["Hedefim: " + bilgi.hedef] : [], ["", d.ad + " (" + d.konu + "): " + r.d + " / " + r.top + " doğru, " + r.y + " yanlış, " + r.b + " boş"],
+      .concat(bilgi.hedef ? ["Hedefim: " + bilgi.hedef] : [], bilgi.yas ? [bilgi.yas] : [], ["", d.ad + " (" + d.konu + "): " + r.d + " / " + r.top + " doğru, " + r.y + " yanlış, " + r.b + " boş"],
         r.konular.length ? ["Takıldığım konular:"].concat(r.konular.map(function (x) { return "- " + x.ad + " (" + x.kacan.join(", ") + ". soru)"; })) : ["Hepsi doğru."],
         diger.length ? ["", "Çözdüğüm diğer testler: " + diger.join(", ")] : [], bilgi.ders ? ["", "Birebir ders hakkında da bilgi almak istiyorum."] : []).join("\n");
   }
@@ -310,14 +313,14 @@
     var f = kok.querySelector(".dn-rapor"), C = window.KK_CONFIG || {}, hata = f.querySelector(".dn-hata");
     function al() {
       ["ad", "sinif", "alan", "hedef"].forEach(function (a) { bilgi[a] = f.elements[a].value.trim(); });
-      bilgi.ders = f.elements.ders.checked; bilgi.kvkk = f.elements.kvkk.checked;
+      bilgi.ders = f.elements.ders.checked; bilgi.kvkk = f.elements.kvkk.checked; bilgi.yas = f.elements.yas.value;
       f.querySelector("pre").textContent = raporMesaji(d, r);
     }
     al(); f.addEventListener("input", function () { al(); hata.hidden = true; });
     f.addEventListener("submit", function (e) {
       e.preventDefault(); al();
-      var eksik = !bilgi.ad ? ["ad", "Adını yaz."] : !bilgi.sinif ? ["sinif", "Sınıfını seç."] : !bilgi.alan ? ["alan", kim() === "uni" ? "Dersini seç." : "Alanını seç. Emin değilsen “Henüz belli değil”i seçebilirsin."] : !bilgi.kvkk ? ["kvkk", "Aydınlatma metnini okuyup kutuyu işaretle."] : null;
-      if (eksik) { hata.textContent = eksik[1]; hata.hidden = false; f.elements[eksik[0]].focus(); return; }
+      var eksik = !bilgi.ad ? ["ad", "Adını yaz."] : !bilgi.sinif ? ["sinif", "Sınıfını seç."] : !bilgi.alan ? ["alan", kim() === "uni" ? "Dersini seç." : "Alanını seç. Emin değilsen “Henüz belli değil”i seçebilirsin."] : !bilgi.kvkk ? ["kvkk", "Aydınlatma metnini okuyup kutuyu işaretle."] : !bilgi.yas ? ["yas", "Yaşınla ilgili seçeneklerden birini işaretle. 18 yaşından küçüksen önce velinle konuş."] : null;
+      if (eksik) { hata.textContent = eksik[1]; hata.hidden = false; (eksik[0] === "yas" ? f.elements.yas[0] : f.elements[eksik[0]]).focus(); return; }
       var m = encodeURIComponent(raporMesaji(d, r));
       say("rapor-" + d.id, d.ad + " raporu istendi");
       if (C.raporWhatsapp) window.open("https://wa.me/" + C.raporWhatsapp.replace(/\D/g, "") + "?text=" + m, "_blank", "noopener");
