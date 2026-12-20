@@ -2494,6 +2494,9 @@ body.dbc-pip .dbc-resim { height: 120px; }
 .alt-kim { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
 .alt-kim button { font: inherit; font-weight: 600; padding: 13px 8px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); color: var(--text); cursor: pointer; }
 .alt-kim button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+.alt-bolum { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.alt-bolum button { font: inherit; font-weight: 600; padding: 8px 20px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text); cursor: pointer; }
+.alt-bolum button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
 .alt-giris h2 { font-family: var(--serif); font-size: 1.45rem; line-height: 1.25; margin: 0 0 6px; }
 .alt-giris p { margin: 0 0 14px; }
 .alt-hizli { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }

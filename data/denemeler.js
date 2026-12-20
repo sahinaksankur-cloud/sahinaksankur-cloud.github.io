@@ -45,8 +45,20 @@ window.KK_DENEMELER = (function () {
     liste.push({ id: "altyapi-" + (i + 1), tur: "altyapi", no: i + 1, ad: "Altyapı Seviye Testi " + (i + 1), konu: konu, sure: 14, bilgi: "10 soru · 14 dakika",
       testler: [{ id: "mat", ad: "Matematik", dersler: [["Matematik", 1, 10]] }] });
   });
+  // 📐 Matematik altyapı seviye testleri (20.12.2026): aynı 23 kitapçık üç bölümde durur (9, 10 ve 14'ün AYT nüshasında MEB dışı 4 soru değişik: -ayt), kâğıtta süre ve bölüm adı yazmaz; süre buradadır.
+  // calculus ve ap: soru başına 2,5 dk = 25 dk · ileri (AYT altyapısı): AYT temposu, 180 dk / 80 soru × 10 ≈ 22 dk. Son test genel sınavdır.
+  ["Fonksiyonlarda değer bulma", "Fonksiyonlarda işlemler ve fark oranı", "Bileşke fonksiyon", "Ters fonksiyon", "Tanım kümesi", "Grafik okuma", "Genel tekrar: fonksiyonlar",
+    "Doğrunun eğimi ve denklemi", "Polinomlar", "Rasyonel ifadeler", "İkinci dereceden denklemler", "Parabol", "Eşitsizlikler ve işaret tablosu", "Genel tekrar: cebir ve grafikler",
+    "Açılar ve dik üçgende trigonometri", "Birim çember ve trigonometrik değerler", "Trigonometrik özdeşlikler", "Toplam – fark ve iki kat açı", "Trigonometrik denklemler ve grafikler",
+    "Üstel fonksiyon ve logaritma", "Logaritma kuralları ve denklemler", "Genel tekrar: trigonometri ve logaritma", "Genel sınav"].forEach(function (konu, i) {
+    [["calculus", "Calculus", 25], ["ap", "AP Calculus", 25], ["ileri", "AYT", 22]].forEach(function (b) {
+      liste.push({ id: b[0] + "-" + (i + 1), dosya: "matematik-" + (i + 1) + (b[0] === "ileri" && [9, 10, 14].indexOf(i + 1) >= 0 ? "-ayt" : ""), tur: b[0], bolum: b[1], no: i + 1, ad: "Matematik Altyapı Seviye Testi " + (i + 1), konu: konu, sure: b[2], bilgi: "10 soru · " + b[2] + " dakika",
+        testler: [{ id: "mat", ad: "Matematik", dersler: [["Matematik", 1, 10]] }] });
+    });
+  });
+  var ileriGruplari = [["Fonksiyonlar", 1, 7], ["Doğru, polinom, denklem ve parabol", 8, 14], ["Trigonometri", 15, 19], ["Logaritma ve genel tekrar", 20, 22]];
   // Listede testler bu başlıklar altında açılıp kapanır: [ad, ilk test, son test]
   var altyapiGruplari = [["Dört işlem", 1, 7], ["Harfli ifadeler ve denklemler", 8, 13], ["Kesirler, ondalık sayılar ve rasyonel denklemler", 14, 22],
     ["Denklem sistemleri, eşitsizlik ve mutlak değer", 23, 25], ["Üslü, köklü ifadeler ve çarpanlara ayırma", 26, 30]];
-  return { altyapiGruplari: altyapiGruplari, taban: "/kitap/denemeler/", surum: "20261220", haftanin: ["tyt-1", "ayt-1"], liste: liste };
+  return { altyapiGruplari: altyapiGruplari, ileriGruplari: ileriGruplari, taban: "/kitap/denemeler/", surum: "20261220", haftanin: ["tyt-1", "ayt-1"], liste: liste };
 })();

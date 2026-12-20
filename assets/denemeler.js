@@ -13,6 +13,7 @@
   function oku() { try { return JSON.parse(localStorage.getItem(ANAHTAR)) || {}; } catch (e) { return {}; } }
   function kayit(id) { return oku()[id] || {}; }
   function yaz(id, k) { var t = oku(); t[id] = k; try { localStorage.setItem(ANAHTAR, JSON.stringify(t)); } catch (e) {} }
+  function seviye(d) { return d.tur === "altyapi" || d.tur === "calculus" || d.tur === "ap" || d.tur === "ileri"; }  // altyapi.html'de açılan testler
   function say(yol, ad) { if (window.KK_SAY) window.KK_SAY("olay/deneme/" + yol, ad); }
   function bul(id) { return V.liste.filter(function (d) { return d.id === id; })[0]; }
   function sayi(x, b) { return x.toLocaleString("tr-TR", { maximumFractionDigits: b === undefined ? 2 : b }); }
@@ -78,45 +79,56 @@
   // ---------- Liste ----------
   function kart(d, buyuk) {
     var k = kayit(d.id), durum = k.bitti ? "✓ Bitti" : k.bas ? "Devam et" : "Başla", net = "";
-    if (k.bitti && k.d) { var hs = hesapla(d, k, k.d); net = d.tur === "altyapi" ? hs.d + " / " + hs.top + " doğru" : sayi(hs.net) + " net"; }
+    if (k.bitti && k.d) { var hs = hesapla(d, k, k.d); net = seviye(d) ? hs.d + " / " + hs.top + " doğru" : sayi(hs.net) + " net"; }
     return '<button type="button" class="dn-kart' + (buyuk ? " buyuk" : "") + (k.bitti ? " bitti" : "") + '" data-ac="' + d.id + '">' +
       (buyuk ? '<span class="dn-etiket">Haftanın ' + d.tur.toUpperCase() + " denemesi</span>" : '<span class="dn-no">' + d.no + "</span>") +
       '<span class="dn-ad">' + esc(d.konu || d.ad) + "<small>" + d.bilgi + (net ? " · " + net : "") + '</small></span><span class="dn-durum">' + durum + "</span></button>";
   }
-  function altyapiListesi() {  // konu grupları: bitmemiş ilk grup açık gelir
+  function grupListesi(tur, gruplar) {  // konu grupları: bitmemiş ilk grup açık gelir
     var acildi = false;
-    return V.altyapiGruplari.map(function (g) {
-      var ds = V.liste.filter(function (d) { return d.tur === "altyapi" && d.no >= g[1] && d.no <= g[2]; });
+    return gruplar.map(function (g) {
+      var ds = V.liste.filter(function (d) { return d.tur === tur && d.no >= g[1] && d.no <= g[2]; });
       var biten = ds.filter(function (d) { return kayit(d.id).bitti; }).length, acik = !acildi && biten < ds.length;
       if (acik) acildi = true;
       return '<details class="dn-grup"' + (acik ? " open" : "") + '><summary><span class="dn-ad">' + esc(g[0]) + "<small>Test " + g[1] + "–" + g[2] +
         (biten ? " · " + biten + " / " + ds.length + " bitti" : "") + '</small></span></summary><div class="dn-liste">' + ds.map(function (d) { return kart(d); }).join("") + "</div></details>";
     }).join("");
   }
-  // Öğrenci türü: ana sayfadaki "Sen hangisisin?" seçimiyle aynı kayıt. Testler aynı; öneri ve rapor soruları değişir.
-  // hizli: önce çözülecek testler [test no, neyi gösterir]
+  // Öğrenci türü: ana sayfadaki "Sen hangisisin?" seçimiyle aynı kayıt. Her türün kendi bölümleri var (20.12.2026, kullanıcı):
+  // üniversitede temel (dört işlem) testleri hiç çıkmaz; lise ve sınavda TYT ile AYT ayrıdır; sınavda AP Calculus da var. İleride esat, tmua, tara bölümleri buraya eklenir.
   var KIM = {
-    lise: { ad: "🏫 Lise", baslik: "Okulda zorlanıyorsan sebebi çoğu zaman eski bir konudur.",
-      metin: "Yeni konu değil, onun altındaki işlem takılıyordur. Üç kısa testle hangisi olduğunu gör.",
-      hizli: [[7, "Dört işlem ve işaretler"], [13, "Harfli ifadeler ve denklemler"], [22, "Kesirler"]] },
-    sinav: { ad: "🎯 Sınava hazırlık", baslik: "Netlerin artmıyorsa önce temele bak.",
-      metin: "Problem sorusunda kaybettiğin net, kesirden ya da denklemden gidiyor olabilir. Üç kısa testle yerini bul, oradan başla.",
-      hizli: [[13, "Harfli ifadeler ve denklemler"], [22, "Kesirler ve rasyonel denklemler"], [30, "Çarpanlara ayırma"]] },
-    uni: { ad: "🎓 Üniversite", baslik: "Calculus'ta takılan yer çoğu zaman cebirdir.",
-      metin: "Limit ve türev sorularında sadeleştirme, üs ve kök işlemleri hızlı gelmeli. Bu üç testle hazır mısın, gör.",
-      hizli: [[10, "Sadeleştirme"], [26, "Üslü ifadeler"], [30, "Çarpanlara ayırma"]] }
+    lise: { ad: "🏫 Lise", bolumler: ["altyapi", "ileri"] },
+    sinav: { ad: "🎯 Sınava hazırlık", bolumler: ["altyapi", "ileri", "ap"] },
+    uni: { ad: "🎓 Üniversite", bolumler: ["calculus"] }
+  };
+  // hizli: önce çözülecek testler [test no, neyi gösterir]; hazir: genel sınavda 8+ doğru / altı
+  var ILERI = [[23, "Genel sınav: buradan başla"], [7, "Fonksiyonlar"], [22, "Trigonometri ve logaritma"]];
+  var BOLUM = {
+    altyapi: { sekme: "TYT", baslik: "TYT konularına hazır mısın?", metin: "Problem sorusunda kaybettiğin net, kesirden ya da denklemden gidiyor olabilir. Üç kısa testle yerini bul, oradan başla.",
+      hizli: [[13, "Harfli ifadeler ve denklemler"], [22, "Kesirler ve rasyonel denklemler"], [30, "Çarpanlara ayırma"]],
+      liste: "TYT altyapı testleri", yazi: "30 test, en temelden yukarı. İstersen 1. testten başlayıp sırayla git." },
+    ileri: { sekme: "AYT", baslik: "AYT konularına hazır mısın?", metin: "AYT'de takılan yer çoğu zaman yeni konu değil, onun altındaki konudur. Önce genel sınavı çöz; yanlış yaptığın konu seni kendi testine götürür.", hizli: ILERI,
+      liste: "AYT altyapı testleri", yazi: "Fonksiyonlar, denklemler, trigonometri ve logaritma: 22 konu testi ve bir genel sınav. Süre AYT temposunda.", hazir: ["AYT konuları için altyapın hazır.", "Önce"] },
+    ap: { sekme: "AP Calculus", baslik: "AP Calculus sınavına hazır mısın?", metin: "AP Calculus, lisede gördüğün fonksiyon, trigonometri ve logaritma üzerine kurulur. Önce genel sınavı çöz; yanlış yaptığın konu seni kendi testine götürür.", hizli: ILERI,
+      liste: "AP Calculus altyapı testleri", yazi: "Precalculus seviyesinde 22 konu testi ve bir genel sınav. Sorular Türkçedir.", hazir: ["AP Calculus'a başlamaya hazırsın.", "AP Calculus'tan önce"] },
+    calculus: { sekme: "Calculus", baslik: "Üniversite derslerine hazır mısın?", metin: "Calculus'ta takılan yer çoğu zaman limit ya da türev değil, ondan önceki konudur. Önce genel sınavı çöz; yanlış yaptığın konu seni kendi testine götürür.", hizli: ILERI,
+      liste: "Calculus altyapı testleri", yazi: "Precalculus seviyesinde 22 konu testi ve bir genel sınav: fonksiyonlar, cebir, trigonometri ve logaritma.", hazir: ["Calculus'a başlamaya hazırsın.", "Calculus'tan önce"] }
   };
   function kim() { var k = ""; try { k = localStorage.getItem("kk-kitle-v1"); } catch (e) {} return KIM[k] ? k : "lise"; }
+  function bolum() { var b = ""; try { b = localStorage.getItem("kk-altyapi-bolum"); } catch (e) {} var l = KIM[kim()].bolumler; return l.indexOf(b) >= 0 ? b : l[0]; }
+  function sec(k, b) { try { if (k) localStorage.setItem("kk-kitle-v1", k); if (b) localStorage.setItem("kk-altyapi-bolum", b); } catch (e) {} }
   function altyapiSayfasi() {
-    var k = kim(), K = KIM[k];
+    var k = kim(), tur = bolum(), B = BOLUM[tur], l = KIM[k].bolumler;
     kok.innerHTML = '<div class="alt-kim" role="group" aria-label="Hangisisin?">' + Object.keys(KIM).map(function (x) {
         return '<button type="button" data-kim="' + x + '" aria-pressed="' + (x === k) + '">' + KIM[x].ad + "</button>"; }).join("") + "</div>" +
-      '<section class="dn-kutu alt-giris"><h2>' + esc(K.baslik) + "</h2><p>" + esc(K.metin) + '</p><div class="alt-hizli">' + K.hizli.map(function (h, i) {
-        var d = bul("altyapi-" + h[0]), y = kayit(d.id), r = y.bitti && y.d ? hesapla(d, y, y.d) : null;
-        return '<button type="button" data-ac="' + d.id + '"><b>' + (r ? "✓" : i + 1) + "</b><span><strong>" + esc(h[1]) + "</strong><small>Test " + h[0] + " · " + (r ? r.d + " / " + r.top + " doğru" : d.bilgi) + "</small></span></button>";
+      (l.length > 1 ? '<div class="alt-bolum" role="group" aria-label="Hangi sınav?">' + l.map(function (x) {
+        return '<button type="button" data-bolum="' + x + '" aria-pressed="' + (x === tur) + '">' + BOLUM[x].sekme + "</button>"; }).join("") + "</div>" : "") +
+      '<section class="dn-kutu alt-giris"><h2>' + esc(B.baslik) + "</h2><p>" + esc(B.metin) + '</p><div class="alt-hizli">' + B.hizli.map(function (h, i) {
+        var d = bul(tur + "-" + h[0]), y = kayit(d.id), r = y.bitti && y.d ? hesapla(d, y, y.d) : null;
+        return '<button type="button" data-ac="' + d.id + '"><b>' + (r ? "✓" : i + 1) + "</b><span><strong>" + esc(h[1]) + "</strong><small>" + (B.hazir && d.no === 23 ? "" : "Test " + d.no + " · ") + (r ? r.d + " / " + r.top + " doğru" : d.bilgi) + "</small></span></button>";
       }).join("") + "</div></section>" +
-      '<ol class="alt-adim"><li><strong>Testi çöz</strong>10 soru, 14 dakika. Kayıt yok.</li><li><strong>Sonucunu gör</strong>Yanlışların, konuları ve çözümleri hemen açılır.</li><li><strong>Raporunu iste</strong>Nereden başlaman gerektiğini Şahin Hoca yazar. Ücretsiz.</li></ol>' +
-      '<h2 class="dn-baslik">Bütün seviyeler</h2><p class="dn-aciklama">30 test, en temelden yukarı. İstersen 1. testten başlayıp sırayla git.</p>' + altyapiListesi();
+      '<ol class="alt-adim"><li><strong>Testi çöz</strong>Her test 10 soru. Kayıt yok.</li><li><strong>Sonucunu gör</strong>Yanlışların, konuları ve çözümleri hemen açılır.</li><li><strong>Raporunu iste</strong>Nereden başlaman gerektiğini Şahin Hoca yazar. Ücretsiz.</li></ol>' +
+      '<h2 class="dn-baslik">' + esc(B.liste) + '</h2><p class="dn-aciklama">' + esc(B.yazi) + "</p>" + grupListesi(tur, tur === "altyapi" ? V.altyapiGruplari : V.ileriGruplari);
     history.replaceState(null, "", location.pathname + location.search);
   }
   function listele() {
@@ -134,12 +146,12 @@
   // ---------- Deneme sayfası ----------
   function ust(d) {
     return '<button type="button" class="btn dn-geri" data-geri>' + (ayri ? "← Bütün seviyeler" : "← Bütün denemeler") + '</button><h2 class="dn-sayfa-ad">' + esc(d.ad) +
-      "<small>" + (d.konu ? esc(d.konu) + " · " : "") + d.bilgi + "</small></h2>";
+      "<small>" + (d.bolum ? d.bolum + " · " : "") + (d.konu ? esc(d.konu) + " · " : "") + d.bilgi + "</small></h2>";
   }
   function ac(id) {
     var d = bul(id);
     clearInterval(saat);
-    if (d && (d.tur === "altyapi") !== ayri) d = null;
+    if (d && seviye(d) !== ayri) d = null;
     if (!d) { listele(); return false; }
     var k = kayit(id);
     history.replaceState(null, "", ayri ? "#" + id.replace("altyapi", "test") : "#denemeler/" + id);
@@ -175,7 +187,7 @@
     });
   }
 
-  function dosya(d, ek) { return V.taban + d.id + ek + "?v=" + V.surum; }
+  function dosya(d, ek) { return V.taban + (d.dosya || d.id) + ek + "?v=" + V.surum; }
   function pdfGoster(alan, url) { window.KK_renderPdf(pdfKutu(alan), url, '<div class="pdf-loading">PDF açılamadı. Sayfayı yenilemeyi dene.</div>'); }
 
   // Optik form. s verilirse (deneme bitince) doğru/yanlış boyanır, değiştirilemez.
@@ -301,11 +313,11 @@
       '<details class="dn-mesaj"><summary>Mesajda ne yazacak?</summary><pre></pre></details></form>';
   }
   function raporMesaji(d, r) {
-    var t = oku(), diger = V.liste.filter(function (x) { return x.tur === "altyapi" && x.id !== d.id && (t[x.id] || {}).bitti && t[x.id].d; }).map(function (x) {
-      var h = hesapla(x, t[x.id], t[x.id].d); return "Test " + x.no + ": " + h.d + "/" + h.top;
+    var t = oku(), diger = V.liste.filter(function (x) { return seviye(x) && x.id !== d.id && (t[x.id] || {}).bitti && t[x.id].d; }).map(function (x) {
+      var h = hesapla(x, t[x.id], t[x.id].d); return (x.bolum ? x.bolum + " " : "Test ") + x.no + ": " + h.d + "/" + h.top;
     });
     return ["Merhaba Şahin Hocam, altyapı seviye raporumu istiyorum.", "", "Adım: " + (bilgi.ad || "…"), "Sınıfım: " + (kim() === "uni" ? "Üniversite, " : "") + (bilgi.sinif || "…"), (kim() === "uni" ? "Dersim: " : "Alanım: ") + (bilgi.alan || "…")]
-      .concat(bilgi.hedef ? ["Hedefim: " + bilgi.hedef] : [], bilgi.yas ? [bilgi.yas] : [], ["", d.ad + " (" + d.konu + "): " + r.d + " / " + r.top + " doğru, " + r.y + " yanlış, " + r.b + " boş"],
+      .concat(bilgi.hedef ? ["Hedefim: " + bilgi.hedef] : [], bilgi.yas ? [bilgi.yas] : [], ["", d.ad + " (" + (d.bolum ? d.bolum + " · " : "") + d.konu + "): " + r.d + " / " + r.top + " doğru, " + r.y + " yanlış, " + r.b + " boş"],
         r.konular.length ? ["Takıldığım konular:"].concat(r.konular.map(function (x) { return "- " + x.ad + " (" + x.kacan.join(", ") + ". soru)"; })) : ["Hepsi doğru."],
         diger.length ? ["", "Çözdüğüm diğer testler: " + diger.join(", ")] : [], bilgi.ders ? ["", "Birebir ders hakkında da bilgi almak istiyorum."] : []).join("\n");
   }
@@ -329,21 +341,21 @@
   }
 
   function sonuc(d, k) {
-    var r = hesapla(d, k, k.d), puan = "", alt = d.tur === "altyapi";  // altyapı testinde net değil doğru sayısı öne çıkar
+    var r = hesapla(d, k, k.d), puan = "", alt = seviye(d), genel = seviye(d) && d.tur !== "altyapi" && d.no === 23;  // altyapı testinde net değil doğru sayısı öne çıkar
     if (d.tur === "tarama") puan = '<div class="dn-puan"><strong>' + sayi(Math.max(0, r.net) / r.top * 100, 0) + "</strong><span>100 üzerinden puan</span></div>";
     if (d.tur === "tyt") puan = '<div class="dn-puan"><strong>' + sayi(tytPuani(r), 0) + "</strong><span>yaklaşık TYT puanı</span></div>";
     if (d.tur === "ayt") puan = '<div class="dn-puan"><strong class="dn-ayt">–</strong><span>yaklaşık ' + d.alanlar[k.alan][0].toLocaleLowerCase("tr") + " puanı</span></div>";
     kok.innerHTML = ust(d) + '<div class="dn-kutu dn-sonuc"><div class="dn-ozet"><div class="dn-puan"><strong>' + (alt ? r.d + " / " + r.top : sayi(r.net)) + "</strong><span>" + (alt ? "doğru" : "net (" + r.top + " soruda)") + "</span></div>" + puan + "</div>" +
       (k.once && !alt ? '<p class="dn-not">Önceki çözümünde netin ' + sayi(k.once) + " idi.</p>" : "") +
       (d.tur === "ayt" ? '<label class="dn-tyt">TYT puanın (100–500): <input type="number" min="100" max="500" inputmode="decimal" value="' + sonTyt() + '"></label><p class="dn-not">AYT puanına TYT de katılır; TYT puanını yazınca hesaplanır.</p>' : "") +
-      (alt ? '<p class="dn-not">' + r.y + " yanlış · " + r.b + " boş</p>" : '<table class="dn-tablo"><thead><tr><th>Ders</th><th>Doğru</th><th>Yanlış</th><th>Boş</th><th>Net</th></tr></thead><tbody>' +
+      (alt ? '<p class="dn-not">' + r.y + " yanlış · " + r.b + " boş</p>" + (genel ? '<p><strong>' + (r.d >= 8 ? BOLUM[d.tur].hazir[0] : BOLUM[d.tur].hazir[1] + " aşağıdaki konuları tamamla.") + "</strong> " + (r.d >= 8 ? r.konular.length ? "Yanlış yaptığın konuyu da kendi testiyle kapat." : "Bütün konular tamam." : "Her konunun yanında kendi testi var.") + "</p>" : "") : '<table class="dn-tablo"><thead><tr><th>Ders</th><th>Doğru</th><th>Yanlış</th><th>Boş</th><th>Net</th></tr></thead><tbody>' +
       r.testler.map(function (t) { return (r.testler.length > 1 ? satir(t, "test") : "") + (t.dersler.length > 1 ? t.dersler.map(function (x) { return satir(x); }).join("") : r.testler.length > 1 ? "" : satir(t)); }).join("") +
       (r.testler.length > 1 ? satir({ ad: "Toplam", d: r.d, y: r.y, b: r.b, net: r.net }, "toplam") : "") + "</tbody></table>") +
       (alt ? "" : '<p class="dn-not">4 yanlış 1 doğruyu götürür.' + (d.tur === "tyt" || d.tur === "ayt" ? " Puan yaklaşıktır: ÖSYM'nin hesabı her yıl adayların ortalamasına göre değişir. Diploma puanı eklenmemiştir." : "") + "</p>") + "</div>" +
       (r.konular.length ? '<div class="dn-kutu"><h3>Şu konulara tekrar bak</h3><ul class="dn-konular">' + r.konular.map(function (x, i) {
         var y = d.tur === "tarama" ? kitapYolu(x.ad) : "", at = alt && /\(Test (\d+)\)$/.exec(x.ad);  // genel tekrar: konunun kendi testine düğme
         return "<li" + (i >= 8 ? ' class="fazla" hidden' : "") + "><span><strong>" + esc(x.ad) + "</strong>" + (x.ders !== x.ad && r.testler.length > 1 ? " · " + esc(x.ders) : "") + "<small>" + x.kacan.map(function (n) { return n + "."; }).join(" ") + " soru</small></span>" +
-          (y ? '<button type="button" class="btn" data-ders="' + y + '">📖 Konuya git</button>' : "") + (at && bul("altyapi-" + at[1]) ? '<button type="button" class="btn" data-ac="altyapi-' + at[1] + '">▶ Testi çöz</button>' : "") + "</li>";
+          (y ? '<button type="button" class="btn" data-ders="' + y + '">📖 Konuya git</button>' : "") + (at && bul(d.tur + "-" + at[1]) ? '<button type="button" class="btn" data-ac="' + d.tur + "-" + at[1] + '">▶ Testi çöz</button>' : "") + "</li>";
       }).join("") + "</ul>" + (r.konular.length > 8 ? '<button type="button" class="btn" data-hepsi>Hepsini göster (' + r.konular.length + ")</button>" : "") + "</div>"
         : '<div class="dn-kutu"><h3>🎉 Hepsi doğru!</h3></div>') +
       (alt ? raporFormu() : "") +
@@ -373,7 +385,12 @@
     var el = document.getElementById("altyapi-testleri"), A = window.KK_KITAP_ARAC;
     if (!el || !A) return;
     window.KK_DENEME.kur(el, { ayri: true, pdfKutu: A.pdfKutu, esc: A.esc });
-    function git() { var m = /^#test-(\d+)$/.exec(location.hash); if (m) ac("altyapi-" + m[1]); }
+    function git() {  // #test-5 (TYT), #ileri-5 (AYT), #ap-5, #calculus-5; numarasız yazılırsa bölüm açılır
+      var m = /^#(test|ileri|ap|calculus)(?:-(\d+))?$/.exec(location.hash); if (!m) return;
+      var b = m[1] === "test" ? "altyapi" : m[1];
+      sec(KIM[kim()].bolumler.indexOf(b) >= 0 ? "" : b === "calculus" ? "uni" : "sinav", b);
+      if (m[2]) ac(b + "-" + m[2]); else listele();
+    }
     git(); window.addEventListener("hashchange", git);
   });
 
@@ -383,8 +400,9 @@
       kok.classList.add("denemeler");
       kok.addEventListener("click", function (e) {
         var b = e.target.closest("[data-ac]");
-        var s = e.target.closest("[data-kim]");
-        if (s) { try { localStorage.setItem("kk-kitle-v1", s.getAttribute("data-kim")); } catch (x) {} say("altyapi-" + s.getAttribute("data-kim"), "Altyapı sayfası: " + s.getAttribute("data-kim")); listele(); return; }
+        var s = e.target.closest("[data-kim]"), bl = e.target.closest("[data-bolum]");
+        if (bl) { sec("", bl.getAttribute("data-bolum")); say("altyapi-bolum-" + bl.getAttribute("data-bolum"), "Altyapı bölümü: " + bl.getAttribute("data-bolum")); listele(); return; }
+        if (s) { sec(s.getAttribute("data-kim")); say("altyapi-" + s.getAttribute("data-kim"), "Altyapı sayfası: " + s.getAttribute("data-kim")); listele(); return; }
         if (b) ac(b.getAttribute("data-ac"));
         else if (e.target.closest("[data-geri]")) { listele(); yukari(); }
       });
