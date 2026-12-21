@@ -802,6 +802,7 @@
     // "sakla": o sayfada gösterilmez (öğrenci zaten oradadır; adı böyle başlayan sayfalar, "tam": sadece tam o sayfa). oyun.js test sonucunda KK_IPUCU.ciz() ile yeniler.
     var IPUCLARI = [
       { m: 'Yeni: <a href="madenler.html">⛏️ Kuzey\'in Madenleri</a>: madenleri al, ürettir, 💎 elmas topla. Bilgisayara ya da arkadaşlarına karşı strateji oyunu!', sakla: "madenler" },
+      { m: 'Yeni: <a href="kervansaray.html">🐪 Kervansaray</a>: pul topla, baharat al, maden kur, siparişleri teslim et. Bilgisayara karşı strateji oyunu!', sakla: "kervansaray" },
       { m: 'Yeni: <a href="konusma.html#diyalog">💬 Conversation</a>: günlük konuşmalarda rolünü seç, karşılıklı konuş; doğru telaffuz ettiğin kelimeler yeşil yanar.', sakla: "konusma" },
       { m: 'Yeni: <a href="konusma.html#yol">📖 Reading Aloud · Sesli Okuma</a>: her gün bir metni sesli oku; bütün cümleler %100 doğru olunca sonraki seviye açılır. Masallar ya da matematik İngilizcesi, 50 seviye.', sakla: "konusma" },
       { m: 'Yeni: <a href="konusma.html#kendin">🗣 Speaking · Konuşma</a>: Türkçe cümleyi gör, İngilizcesini kendin kurup söyle. Her seviye bir kalıp; 50 seviye, 500 cümle.', sakla: "konusma" },

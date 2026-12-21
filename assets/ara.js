@@ -46,6 +46,7 @@
     ["🏖️", "Oyun", "Kumsal Yarışı", "oyun araba yarış", "kumsal.html"],
     ["🐧", "Oyun", "Kuzey'in Macerası", "oyun penguen platform", "penguen.html"],
     ["⛏️", "Oyun", "Kuzey'in Madenleri", "oyun strateji", "madenler.html"],
+    ["🐪", "Oyun", "Kervansaray", "oyun strateji kervan baharat", "kervansaray.html"],
     ["💬", "Sayfa", "Conversation · Karşılıklı Konuşma", "ingilizce konuşma köşesi telaffuz pronunciation dinleme tekrar repeat diyalog günlük konuşmalar kafe tanışma", "konusma.html#diyalog"],
     ["📖", "Sayfa", "Reading Aloud · Sesli Okuma", "günlük okuma yolu hikaye hikâyeler ingilizce sesli okuma diksiyon telaffuz pronunciation reading masal hikaye matematik ingilizcesi math english 50 seviye ielts toefl", "konusma.html#yol"],
     ["🗣", "Sayfa", "Speaking · Konuşma (Türkçeden İngilizce)", "kendin söyle ingilizce konuşma köşesi speaking cümle kurma çeviri türkçe ingilizce kalıp dilbilgisi grammar akıcılık fluency 50 seviye", "konusma.html#kendin"],
