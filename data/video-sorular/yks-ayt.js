@@ -50,5 +50,21 @@ Object.assign(window.KK_VS, {
       c: "15",
       cozum: "Birim fonksiyonda f(x) = x olur.<br>a − 4 = 1, a = 5<br>b − 6 = 0, b = 6<br>f(2k) = 2k = 5 · 6 = 30, k = 15"
     }
+  },
+  // 1.3.4 Sabit Fonksiyon
+  "wsHYjukgtV4": {
+    odev: {
+      s: "f(x) = (2a − 6)x + a + 4 fonksiyonu sabit fonksiyondur.<br>Buna göre f(1) + f(2) + f(3) + … + f(10) toplamı kaçtır?",
+      c: "70",
+      cozum: "Sabit fonksiyonda x'li terim kalmaz.<br>2a − 6 = 0, a = 3<br>f(x) = 3 + 4 = 7<br>Toplamda 10 terim var ve hepsi 7'dir.<br>10 · 7 = 70"
+    }
+  },
+  // 1.3.5 Doğrusal Fonksiyon
+  "2XYKhf7FWr8": {
+    odev: {
+      s: "Doğrusal bir f fonksiyonunun grafiği x eksenini (3, 0), y eksenini (0, −6) noktasında kesiyor.<br>Buna göre f(5) kaçtır?",
+      c: "4",
+      cozum: "f(x) = ax + b olsun.<br>f(0) = −6 olduğundan b = −6<br>f(3) = 0 olduğundan 3a − 6 = 0, a = 2<br>f(x) = 2x − 6<br>f(5) = 2 · 5 − 6 = 4"
+    }
   }
 });
