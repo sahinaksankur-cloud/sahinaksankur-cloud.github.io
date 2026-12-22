@@ -34,5 +34,21 @@ Object.assign(window.KK_VS, {
       c: "7",
       cozum: "f birebir olduğundan görüntüler eşitse elemanlar da eşittir.<br>2a − 1 = a + 4, a = 5<br>f(x) = 5x − 3<br>f(2) = 5 · 2 − 3 = 7"
     }
+  },
+  // 1.3.2 Örten ve İçine Fonksiyon
+  "zyYl3vJwwOs": {
+    odev: {
+      s: "A = {0, 1, 2, 3} ve B = {−1, 2, m, n} olmak üzere<br>f : A → B, f(x) = 3x − 1<br>fonksiyonu örten olduğuna göre m + n toplamı kaçtır?",
+      c: "13",
+      cozum: "f(0) = −1, f(1) = 2, f(2) = 5, f(3) = 8<br>f örten olduğundan B kümesinde açıkta eleman kalmaz: m ve n, 5 ile 8'dir.<br>m + n = 5 + 8 = 13"
+    }
+  },
+  // 1.3.3 Birim Fonksiyon
+  "NWi_OcBnQz4": {
+    odev: {
+      s: "f(x) = (a − 4)x + b − 6 fonksiyonu birim fonksiyondur.<br>f(2k) = a · b olduğuna göre k kaçtır?",
+      c: "15",
+      cozum: "Birim fonksiyonda f(x) = x olur.<br>a − 4 = 1, a = 5<br>b − 6 = 0, b = 6<br>f(2k) = 2k = 5 · 6 = 30, k = 15"
+    }
   }
 });
