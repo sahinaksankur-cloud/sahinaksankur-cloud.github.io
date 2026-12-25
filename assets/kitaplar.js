@@ -33,6 +33,68 @@
     gizleler[kitap.id].then(function (g) { window.KK_renderPdf(el, dosya(kitap, ad), hata, { gizle: g[ad + ".pdf"] || [] }); });
   }
 
+  // 📖 Konu Anlatımı kitap gibi akar (25.12.2026 kullanıcı): kitap.akis varsa bütün fasikül tek PDF (tam.pdf), ders kendi
+  // sayfalarını gösterir: anlatım → örnekler → çalışma soruları; bölümün son dersinde ardından tarama testleri. Ders bitince DURUR,
+  // başlıkla ekrandaki ders hep aynı olsun; sonraki ders sondaki düğmeyle açılır.
+  // Soru sayfalarının önündeki şerit, aynı soruları tek tek çözme sistemini (kitap-soru.js) açar. Harita: tam.json (site-bol.py).
+  var akislar = {};
+  function akisAc(el, raf, kitap, no, sonraki) {
+    var kok = V.taban + kitap.klasor + "/tam", hata = '<div class="pdf-loading">PDF açılamadı. Sayfayı yenilemeyi dene.</div>';
+    if (!akislar[kitap.id]) akislar[kitap.id] = fetch(kok + ".json?v=" + kitap.akis).then(function (r) { if (!r.ok) throw 0; return r.json(); });
+    akislar[kitap.id].then(function (h) {
+      if (!el.isConnected) return;
+      var ara = {}, adlar = {}, bolum = no.split(".").slice(0, 2).join("."), kok2 = raf.id + "/" + kitap.id;
+      var bolumSonu = !sonraki || sonraki.no.indexOf(bolum + ".") !== 0;
+      kitap.bolumler.forEach(function (b) { adlar[b.no] = b.ad; b.dersler.forEach(function (d) { adlar[d.no] = d.ad; }); });
+      function yerAdi(y) {
+        var p = y[2].split("-test-");
+        return { anlatim: y[2] + " " + adlar[y[2]], calisma: y[2] + " Çalışma Soruları", tarama: p[0] + " Tarama Testi " + p[1], kuzey: "Kuzey Testi " + y[2], merak: "Meraklısına Matematik", cozumler: "Çözümler" }[y[1]];
+      }
+      var yerler = h.yer.filter(function (y) { return y[2] === no || (bolumSonu && y[1] === "tarama" && y[2].indexOf(bolum + "-") === 0); });
+      var bas = yerler[0][0], son = Math.max.apply(null, yerler.map(function (y) { return y[3]; }));
+      yerler.forEach(function (y) {
+        if (y[1] === "anlatim" || y[1] === "cozumler") return;
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "akis-coz akis-" + y[1];
+        b.innerHTML = "<span>✍️ <strong>" + esc(yerAdi(y)) + "</strong></span><span>Tek tek çöz, takılınca çözümü getir →</span>";
+        b.onclick = function () { soruyaGit(kok2, y); };
+        ara[y[0]] = b;
+      });
+      var bitis = document.createElement("div");
+      bitis.className = "akis-bitis";
+      bitis.innerHTML = "<p><strong>" + esc(no + " " + adlar[no]) + "</strong> bitti.</p><button type=\"button\" class=\"btn primary\">" + (sonraki ? "Sonraki ders: " + esc(sonraki.no + " " + sonraki.ad) : "Kuzey Testleri") + " →</button>";
+      bitis.querySelector("button").onclick = function () { tamKapat(); if (!sonraki) raflar.querySelectorAll("details.kders[open]").forEach(function (x) { x.open = false; }); ac(kok2 + "/" + (sonraki ? sonraki.no : "kuzey")); };
+      var pil = document.createElement("div");
+      pil.className = "akis-yer";
+      el.parentNode.appendChild(pil);
+      window.KK_renderPdf(el, kok + ".pdf?v=" + kitap.akis, hata, { gizle: h.gizle, akis: {
+        basla: bas, son: son, ara: ara, bitis: bitis,
+        sayfaDegisti: function (s) {
+          var y = yerler.filter(function (x) { return x[0] <= s; }).pop();
+          pil.innerHTML = "<span>" + (y ? esc(yerAdi(y)) : esc(kitap.ad)) + "</span> " + (s - bas + 1) + " / " + (son - bas + 1);
+        }
+      } });
+    }).catch(function () { delete akislar[kitap.id]; pdfAc(el, kitap, tire(no) + "-anlatim"); });
+  }
+  function tamKapat() {
+    if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    document.documentElement.classList.remove("tam-ekranda");
+  }
+  function soruyaGit(kok, y) {
+    var p = y[2].split("-test-"), son = Date.now() + 4000;
+    var yol = kok + "/" + (y[1] === "tarama" ? p[0] + "/test" : y[1] === "calisma" ? y[2] : y[1]);
+    tamKapat();
+    var sec = y[1] === "calisma" ? "[data-tur=calisma]" : y[1] === "merak" ? "" : '[data-set="' + ((y[1] === "tarama" ? +p[1] : +y[2]) - 1) + '"]';
+    raflar.querySelectorAll("details.kders[open]").forEach(function (x) { if (x.getAttribute("data-yol") !== yol) x.open = false; });
+    ac(yol);
+    (function dene() {
+      var d = raflar.querySelector('details[data-yol="' + yol + '"]'), b = sec && d && d.querySelector(sec);
+      if (b) { b.click(); d.scrollIntoView({ block: "start" }); }
+      else if (sec && Date.now() < son) setTimeout(dene, 60);
+    })();
+  }
+
   // ⛶ Tam ekran (14.12.2026 kullanıcı): PDF alanının sağ üstünde düğme; tam ekranda sayfa rahat kaydırılır,
   // Esc ya da sağ üstteki ✕ ile normal görünüme dönülür. Tarayıcı izin verirse gerçek tam ekran da açılır.
   function pdfKutu(alan) {
@@ -264,6 +326,8 @@
       bd.appendChild(liste);
       d.appendChild(bd);
     });
+    // Kuzey Testleri, Meraklısına Matematik, Çözemediğim Sorular (kitap-soru.js)
+    if (kitap.sorular && window.KK_KITAP_SORU) window.KK_KITAP_SORU.satirlar(raf.id + "/" + kitap.id, kitap).forEach(function (x) { d.appendChild(x); });
     return d;
   }
 
@@ -315,6 +379,14 @@
       var sonra = govde.querySelector(".kders-sonra");
       if (tur === "calisma" && ders.calisma === false) {
         alan.innerHTML = '<div class="kitap-kutu"><strong>✏️ Çalışma soruları yakında</strong><p>Bu dersin çalışma soruları hazırlanıyor. O zamana kadar konu anlatımındaki örnekleri kendin çözmeyi dene.</p></div>';
+        sonra.innerHTML = sonraCiz(tur);
+      } else if (tur === "calisma" && kitap.sorular && window.KK_KITAP_SORU) {  // sorular tek tek; sayfa hâli düğmeyle
+        alan.innerHTML = '<div></div><button type="button" class="btn ksr-pdf">📄 Çalışma sayfasını PDF olarak gör</button>';
+        window.KK_KITAP_SORU.kur(alan.firstChild, kitap.id, { setler: [ders.no] });
+        alan.querySelector(".ksr-pdf").onclick = function () { pdfAc(pdfKutu(alan), kitap, tire(ders.no) + "-calisma"); };
+        sonra.innerHTML = sonraCiz(tur);
+      } else if (tur === "anlatim" && kitap.akis) {
+        akisAc(pdfKutu(alan), raf, kitap, ders.no, sonraki);
         sonra.innerHTML = sonraCiz(tur);
       } else if (tur === "anlatim" || tur === "calisma") {
         pdfAc(pdfKutu(alan), kitap, tire(ders.no) + "-" + tur);
@@ -382,7 +454,7 @@
     d.className = "kders ktest";
     d.setAttribute("data-yol", raf.id + "/" + kitap.id + "/" + b.no + "/test");
     d.innerHTML = '<summary><span class="kders-no">📝</span><span class="kders-ad">Bölüm Sonu Tarama Testleri<small>' +
-      esc(b.no + " " + b.ad) + " · " + b.testler + " test · cevap anahtarı testin sonunda</small></span></summary>";
+      esc(b.no + " " + b.ad) + " · " + b.testler + " test · " + (kitap.sorular ? "soru soru çöz, takılınca çözümü getir" : "cevap anahtarı testin sonunda") + "</small></span></summary>";
     var govde = document.createElement("div");
     govde.className = "kders-govde";
     d.appendChild(govde);
@@ -398,6 +470,13 @@
     d.addEventListener("toggle", function () {
       if (!d.open) { govde.innerHTML = ""; return; }
       digerleriniKapat(d);
+      if (kitap.sorular && window.KK_KITAP_SORU) {
+        var kumeler = [];
+        for (var t = 1; t <= b.testler; t++) kumeler.push(b.no + "-test-" + t);
+        window.KK_KITAP_SORU.kur(govde, kitap.id, { setler: kumeler });
+        history.replaceState(null, "", "#" + d.getAttribute("data-yol").split("/")[0]);
+        return;
+      }
       var sek = '<div class="kders-sekme" role="tablist">';
       for (var n = 1; n <= b.testler; n++) sek += '<button type="button" role="tab" data-n="' + n + '">Test ' + n + "</button>";
       govde.innerHTML = sek + '</div><div class="kders-alan"></div>';

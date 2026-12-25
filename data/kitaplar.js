@@ -18,19 +18,19 @@ window.KK_KITAPLAR = {
       id: "tyt", ust: "lise", ad: "TYT · Temel Matematik", kisa: "TYT", ikon: "📗",
       kitaplar: [
         {
-          id: "sayilar", ad: "Fasikül 1 – Sayılar", klasor: "lise/sayilar", hizliDosya: "data/yks-sorular.js", gizle: "20261211",
+          id: "sayilar", ad: "Fasikül 1 – Sayılar", klasor: "lise/sayilar", sorular: true, akis: "20261225c", hizliDosya: "data/yks-sorular.js", gizle: "20261211",
           bolumler: [
             { no: "1.1", ad: "Rakamlar", testler: 1, hizliTest: "yks-rakam", dersler: [
               { no: "1.1.1", ad: "Rakamlar", video: "https://youtu.be/3qP5yqLdKC0", videoTarih: "2026-12-18T12:00:00+03:00" }
             ] },
-            { no: "1.2", ad: "Doğal Sayılar", testler: 1, hizliTest: "yks-dogal", dersler: [
+            { no: "1.2", ad: "Doğal Sayılar", testler: 3, hizliTest: "yks-dogal", dersler: [
               { no: "1.2.1", ad: "Doğal Sayılar", video: "https://youtu.be/t4622EBTkTQ", videoTarih: "2026-12-19T12:00:00+03:00" }
             ] },
-            { no: "1.3", ad: "Tam Sayılar", testler: 1, hizliTest: "yks-tam", dersler: [
+            { no: "1.3", ad: "Tam Sayılar", testler: 2, hizliTest: "yks-tam", dersler: [
               { no: "1.3.1", ad: "Tam Sayılar ve Sayı Doğrusu", video: "https://youtu.be/YbouRbZ9iz8", videoTarih: "2026-12-20T12:00:00+03:00" },
               { no: "1.3.2", ad: "Tam Sayılarda Dört İşlem", video: "https://youtu.be/sumoueKB4N4", videoTarih: "2026-12-21T12:00:00+03:00" }
             ] },
-            { no: "1.4", ad: "Rasyonel Sayılar", testler: 2, hizliTest: ["yks-rasyonel", "yks-kesir"], dersler: [
+            { no: "1.4", ad: "Rasyonel Sayılar", testler: 3, hizliTest: ["yks-rasyonel", "yks-kesir"], dersler: [
               { no: "1.4.1", ad: "Kesir Nedir?", video: "https://youtu.be/nJd2nH2wv9I", videoTarih: "2026-12-22T12:00:00+03:00" },
               { no: "1.4.2", ad: "Kesir Türleri ve Karşılaştırma" },
               { no: "1.4.3", ad: "Kesirlerde Dört İşlem" }

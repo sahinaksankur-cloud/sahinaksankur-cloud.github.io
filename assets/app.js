@@ -123,22 +123,29 @@
   // PDF'i sayfa sayfa, ekrana geldikçe çizer. Her cihazda (telefon dahil) çalışır.
   // PDF içi bağlantılar (ÖRNEK → / ← ANLATIMA DÖN) tıklanır: hedef sayfaya kaydırır.
   // secenek.gizle: [{ s: sayfa, x, y, w, h: sayfaya oranla, t: düğme yazısı }] → o alan "Önce kendin dene" perdesiyle kapalı gelir.
+  // secenek.akis (25.12.2026, bütün kitap tek PDF): { basla, son: gösterilen sayfa aralığı, bitis: en sona konacak öğe, ara: { sayfa: o sayfanın önüne konacak öğe },
+  //   sayfaDegisti: fn(sayfa) }. Uzak sayfaların çizimi bellekten atılır, yaklaşınca yeniden çizilir.
   var pdfRenderToken = 0;
   function renderPdf(el, url, fallbackHtml, secenek) {
     var gizle = (secenek && secenek.gizle) || [];
+    var akis = secenek && secenek.akis;
     var token = ++pdfRenderToken;
     el.innerHTML = '<div class="pdf-loading">PDF yükleniyor…</div>';
     loadPdfjs().then(function (pdfjsLib) {
       return pdfjsLib.getDocument(url).promise;
     }).then(function (doc) {
+      if (!akis) return [doc, "612 / 792"];
+      return doc.getPage(1).then(function (s1) { var v = s1.getViewport({ scale: 1 }); return [doc, v.width + " / " + v.height]; });
+    }).then(function (acilan) {
       if (token !== pdfRenderToken) return;
+      var doc = acilan[0], oran = acilan[1];
       el.innerHTML = "";
-      var pages = [];
-      for (var i = 1; i <= doc.numPages; i++) {
+      var pages = [], bas = akis ? akis.basla : 1, bit = akis ? akis.son : doc.numPages;  // pages[sayfa - 1]; aralık dışı boş
+      for (var i = bas; i <= bit; i++) {
         var holder = document.createElement("div");
         holder.className = "pdf-page";
         holder.setAttribute("data-page", i);
-        holder.style.aspectRatio = "612 / 792";
+        holder.style.aspectRatio = oran;
         gizle.forEach(function (g) {
           if (g.s !== i) return;
           var o = document.createElement("div");
@@ -149,14 +156,16 @@
           o.addEventListener("click", function () { o.remove(); });
           holder.appendChild(o);
         });
+        if (akis && akis.ara[i]) el.appendChild(akis.ara[i]);
         el.appendChild(holder);
-        pages.push(holder);
+        pages[i - 1] = holder;
       }
+      if (akis && akis.bitis) el.appendChild(akis.bitis);
       function draw(holder) {
         if (holder.getAttribute("data-done")) return;
         holder.setAttribute("data-done", "1");
         doc.getPage(+holder.getAttribute("data-page")).then(function (page) {
-          if (token !== pdfRenderToken) return;
+          if (token !== pdfRenderToken || !holder.getAttribute("data-done") || holder.querySelector("canvas")) return;
           var base = page.getViewport({ scale: 1 });
           var ratio = Math.min(window.devicePixelRatio || 1, 2);
           // Geniş ekranda sayfa 900 px'e kadar keskin çizilir: tam ekrana geçince bulanıklaşmasın (14.12.2026)
@@ -170,6 +179,7 @@
           holder.appendChild(canvas);
           page.render({ canvasContext: canvas.getContext("2d"), viewport: vp });
           page.getAnnotations().then(function (anns) {
+            if (!holder.contains(canvas) || holder.querySelector(".pdf-bag")) return;
             var v = page.view, W = v[2] - v[0], H = v[3] - v[1];
             anns.forEach(function (a) {
               if (a.subtype !== "Link" || (!a.dest && !a.url)) return;
@@ -260,6 +270,27 @@
         var io = new IntersectionObserver(function (entries) {
           entries.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); draw(e.target); } });
         }, { root: el, rootMargin: "600px 0px" });
+        if (akis) {
+          var uzak = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+              var h = e.target;
+              if (e.isIntersecting || !h.getAttribute("data-done")) return;
+              h.removeAttribute("data-done");
+              h.querySelectorAll("canvas, .pdf-bag").forEach(function (x) { x.remove(); });
+              io.observe(h);
+            });
+          }, { root: el, rootMargin: "5000px 0px" });
+          pages.forEach(function (p) { uzak.observe(p); });
+          var son = 0, bekle = 0;
+          var bak = function () {
+            bekle = 0;
+            var orta = el.getBoundingClientRect().top + el.clientHeight * 0.4, a = bas - 1, b = bit - 1;
+            while (a < b) { var m = (a + b + 1) >> 1; if (pages[m].getBoundingClientRect().top <= orta) a = m; else b = m - 1; }
+            if (a + 1 !== son) { son = a + 1; akis.sayfaDegisti(son); }
+          };
+          el.addEventListener("scroll", function () { if (token === pdfRenderToken && !bekle) bekle = requestAnimationFrame(bak); });
+          bak();
+        }
         pages.forEach(function (p) { io.observe(p); });
       } else {
         pages.forEach(draw);

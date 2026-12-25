@@ -2636,3 +2636,88 @@ body.dbc-pip .dbc-resim { height: 120px; }
 @media (max-width: 600px) {
   #kitap-sekmeler button { min-width: 0; white-space: normal; text-align: center; line-height: 1.2; gap: 6px; padding: 12px 6px; font-size: 1rem; }
 }
+
+/* 📝 Kitap soruları (kitap-soru.js): Çözümü getir + Çözdüm / Çözemedim */
+.ksr { padding: 12px; --iyi: #1f7a45; --kotu: #b3402e; }
+.ksr button { font-family: inherit; cursor: pointer; }
+.ksr-testler { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.ksr-testler button { display: grid; gap: 2px; align-content: start; text-align: left; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); }
+.ksr-testler small { color: var(--muted); font-size: 0.8rem; line-height: 1.3; }
+.ksr-testler span { font-size: 0.8rem; margin-top: 2px; }
+.ksr-testler button[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); }
+.ksr-tekrar { display: block; width: 100%; margin: 10px 0 14px; padding: 11px; font-size: 1rem; font-weight: 600; border: 1px solid var(--accent); border-radius: 10px; background: transparent; color: var(--accent); }
+.ksr-tekrar[aria-pressed="true"] { background: var(--accent); color: var(--accent-text); }
+.ksr-tekrar:disabled { opacity: 0.5; cursor: default; }
+.ksr-noktalar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; scroll-margin-top: 96px; }
+.ksr-noktalar button { min-width: 38px; height: 38px; padding: 0 8px; border-radius: 19px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-weight: 600; }
+.ksr-noktalar .iyi { background: var(--iyi); border-color: var(--iyi); color: #fff; }
+.ksr-noktalar .kotu { background: var(--kotu); border-color: var(--kotu); color: #fff; }
+.ksr-noktalar [aria-current] { outline: 3px solid var(--accent); outline-offset: 2px; }
+/* Kart = kitap sayfası: üstte bölümün bandı, her soruda aynı boy ve aynı yazı büyüklüğü, altta sayfa altı */
+.ksr-kart { --renk: #5b2a4e; --serit: #d9a5c4; --yazi2: #f1e0e8; display: flex; flex-direction: column; min-height: 640px; overflow: hidden; background: #fff; color: #1d1f24; border: 1px solid var(--border); border-radius: var(--radius); font-family: Arial, Helvetica, sans-serif; }
+.ksr-bant { display: flex; flex-direction: column; justify-content: center; gap: 6px; box-sizing: border-box; aspect-ratio: 2245 / 290; width: 100%; padding: 10px 40px 16px; text-align: center; background: var(--renk); border-bottom: 7px solid var(--serit); color: #fff; }
+.ksr-bant strong { font-size: 1.75rem; line-height: 1.15; } .ksr-bant span { font-size: 1.2rem; line-height: 1.2; color: var(--yazi2); }
+.ksr-tarama { --renk: #8b1e2d; --serit: #e6a1ab; --yazi2: #fbe3e6; }
+.ksr-tarama .ksr-bant span { font-weight: 700; }
+.ksr-kuzey-a, .ksr-kuzey-b, .ksr-kuzey-c, .ksr-merak { --yazi2: #ebc38a; }
+.ksr-kuzey-a { --renk: #1b5e86; } .ksr-kuzey-b { --renk: #8a1c2c; } .ksr-kuzey-c { --renk: #33404c; }
+.ksr-merak { --renk: #4e2a84; background: #f3eefb; }
+.ksr-kuzey-a .ksr-bant { background: #13304a url(kitap-bant/kuzey-a.svg) right / cover; }
+.ksr-kuzey-b .ksr-bant { background: #22060c url(kitap-bant/kuzey-b.svg) right / cover; }
+.ksr-kuzey-c .ksr-bant { background: #1b232b url(kitap-bant/kuzey-c.svg) right / cover; }
+.ksr-merak .ksr-bant { background: #43246f url(kitap-bant/merak.svg) right / cover; }
+.ksr-kuzey-a .ksr-bant, .ksr-kuzey-b .ksr-bant, .ksr-kuzey-c .ksr-bant, .ksr-merak .ksr-bant { border: 0; text-align: left; }
+.ksr-kuzey-a .ksr-bant span, .ksr-kuzey-b .ksr-bant span, .ksr-kuzey-c .ksr-bant span, .ksr-merak .ksr-bant span { font-weight: 700; }
+.ksr-sayfa { flex: 1; padding: 34px 40px 24px; }
+.ksr-soruluk { display: grid; grid-template-columns: 44px 1fr; }
+.ksr-num { font-size: 1.6rem; font-weight: 700; line-height: 1.4; color: var(--renk); } .ksr-num::after { content: "."; }
+.ksr-calisma .ksr-num { width: 36px; height: 36px; border-radius: 50%; background: var(--renk); color: #fff; font-size: 1.15rem; line-height: 36px; text-align: center; margin-top: 2px; } .ksr-calisma .ksr-num::after { content: none; }
+.ksr-alt { display: flex; justify-content: space-between; gap: 12px; margin: 0; padding: 0 40px 16px; font-size: 0.85rem; font-weight: 700; color: #5d6470; }
+.ksr-alt .iyi { color: #1f7a45; } .ksr-alt .kotu { color: #b3402e; }
+.ksr-cizim svg { display: block; width: 100%; height: auto; overflow: visible; fill: #000; }
+.ksr-glif { position: absolute; width: 0; height: 0; overflow: hidden; }
+.ksr-cevap { margin: 12px 0 0; font-weight: 700; color: #1b5e86; }
+.ksr-ipucu { margin-top: 14px; padding: 10px 14px; border-radius: 10px; background: #fff; border: 1px solid #d9ccef; }
+.ksr-no { margin: 0 0 8px; font-weight: 700; color: #1b5e86; }
+.ksr-cozum { margin: 28px 0 0 44px; padding-top: 16px; border-top: 2px dashed #b5dcec; }
+.ksr-dugmeler { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.ksr-dugmeler .btn { flex: 1 1 150px; justify-content: center; text-align: center; padding: 12px; font-size: 1rem; font-weight: 600; }
+.ksr-dugmeler .ksr-iyi { background: var(--iyi); border-color: var(--iyi); color: #fff; }
+.ksr-dugmeler .ksr-kotu { background: var(--kotu); border-color: var(--kotu); color: #fff; }
+.ksr-dugmeler .ksr-getir { border-color: var(--accent); color: var(--accent); }
+.ksr-not { margin: 10px 0 0; font-size: 0.88rem; color: var(--muted); }
+.ksr-kontrol { margin-top: 14px; padding: 14px 16px; border-radius: var(--radius); background: var(--accent-soft); }
+.ksr-kontrol p { margin: 0; } .ksr-kontrol strong { font-size: 1.25rem; margin-right: 6px; }
+.ksr-ozet { padding: 22px; text-align: center; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); scroll-margin-top: 96px; }
+.ksr-ozet h3 { margin: 0 0 6px; }
+.ksr-dugmeler .ksr-soru { flex: 0 0 46px; height: 46px; border-radius: 23px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 1.1rem; font-weight: 700; }
+.ksr-yardim { margin-top: 12px; padding: 12px 16px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); font-size: 0.95rem; }
+.ksr-yardim p { margin: 0 0 6px; }
+.ksr-fare { display: none; gap: 8px; align-items: center; margin-top: 8px; }
+@media (hover: hover) { .ksr-fare { display: flex; } }
+.ksr-balon { position: fixed; z-index: 60; width: max-content; max-width: 270px; padding: 10px 12px; border-radius: 10px; background: #1d2b3a; color: #fff; font-size: 0.88rem; line-height: 1.4; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25); }
+.ksr-balon button { display: block; margin-top: 6px; padding: 2px 0; border: 0; background: none; color: #a9d4ff; font: inherit; font-size: 0.82rem; text-decoration: underline; cursor: pointer; }
+.ksr-pdf { margin: 4px 12px 12px; }
+@media (max-width: 640px) {
+  .ksr { padding: 8px 4px; }
+  .ksr-testler { grid-template-columns: repeat(2, 1fr); }
+  .ksr-kart { min-height: 440px; }
+  .ksr-bant { aspect-ratio: auto; min-height: 84px; padding: 10px 14px 14px; }
+  .ksr-bant strong { font-size: 1.1rem; } .ksr-bant span { font-size: 0.92rem; }
+  .ksr-sayfa { padding: 18px 12px 14px; } .ksr-alt { padding: 0 14px 12px; }
+  .ksr-soruluk { grid-template-columns: 1fr; } .ksr-num { font-size: 1.2rem; }
+  .ksr-calisma .ksr-num { width: 30px; height: 30px; line-height: 30px; font-size: 1rem; margin-bottom: 4px; }
+  .ksr-cozum { margin-left: 0; }
+}
+
+/* 📖 Kitap gibi akan Konu Anlatımı (kitaplar.js → akisAc) */
+.akis-coz { --renk: #5b2a4e; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; box-sizing: border-box; width: 100%; max-width: 900px; margin: 0 auto 12px; padding: 12px 18px;
+  font: inherit; font-size: 0.92rem; text-align: left; cursor: pointer; color: #fff; background: var(--renk); border: 1px solid rgba(255,255,255,.25); border-radius: 10px; }
+.akis-coz:hover { filter: brightness(1.2); }
+.akis-tarama { --renk: #8b1e2d; } .akis-kuzey { --renk: #1b5e86; } .akis-merak { --renk: #4e2a84; }
+.akis-yer { position: absolute; left: 14px; bottom: 12px; z-index: 5; max-width: calc(100% - 40px); padding: 5px 12px; font-size: 0.78rem; font-weight: 600; color: #fff; background: rgba(20,22,28,.82); border-radius: 999px; pointer-events: none; }
+.akis-yer span { opacity: .8; margin-right: 6px; }
+.akis-coz { padding-right: 34px; }
+.ksr-ipucu-not { margin: 6px 0 0; text-align: center; }
+.akis-bitis { max-width: 900px; margin: 8px auto 60px; padding: 22px 18px; text-align: center; }
+.akis-bitis p { margin: 0 0 12px; }
