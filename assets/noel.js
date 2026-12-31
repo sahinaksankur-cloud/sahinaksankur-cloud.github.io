@@ -2,7 +2,7 @@
    Sonra bu dosya ve index.html'deki satırı silinir. Resim ve ses dosyası yok: canvas + Web Audio. Ezgi: Jingle Bells (1857, kamu malı). */
 (function () {
   if (new Date() >= new Date(2027, 0, 16)) return;
-  var c, W, H, S, evler, yildiz, bulut, i, GECIS = 9.2, ARA = 0.4, DUS = 1.5, SON = 19.6;
+  var c, W, H, S, evler, yildiz, bulut, kar, tane, i, GECIS = 9.2, ARA = 0.4, DUS = 1.5, SON = 19.6;
   function kutuCiz(r, x, y, w, h) { c.fillStyle = r; c.fillRect(x, y, w, h); }
   function daire(r, x, y, a, b) { c.fillStyle = r; c.beginPath(); c.ellipse(x, y, a, b || a, 0, 0, 7); c.fill(); }
   function cizgi(r, k, n) { c.strokeStyle = r; c.lineWidth = k; c.beginPath(); c.moveTo(n[0], n[1]); for (var i = 2; i < n.length; i += 2) c.lineTo(n[i], n[i + 1]); c.stroke(); }
@@ -69,8 +69,25 @@
       ev1.birak = ev1.gec * (GECIS + ARA) + ((ev1.gec ? W - ev1.bx : ev1.bx) + pay + 24 * S) / hiz;
       evler.push(ev1);
     }
-    for (i = 0; i < W * H / 6500; i++) yildiz.push([(i * 97.3) % W, (i * 53.7) % (H * 0.75), 0.6 + (i % 4) * 0.4, i]);
+    for (i = 0; i < W * H / 6500; i++) yildiz.push([Math.random() * W, Math.random() * H * 0.7, 0.5 + Math.random() * 1.1, i]);
+    kar = []; tane = document.createElement("canvas"); tane.width = tane.height = 32;
+    var tc = tane.getContext("2d"), tg = tc.createRadialGradient(16, 16, 0, 16, 16, 16);
+    tg.addColorStop(0, "rgba(255,255,255,1)"); tg.addColorStop(0.45, "rgba(255,255,255,.92)"); tg.addColorStop(1, "rgba(255,255,255,0)"); tc.fillStyle = tg; tc.fillRect(0, 0, 32, 32);
+    for (i = 0; i < Math.min(260, W * H / 4600); i++) {
+      var q = Math.random, u = Math.pow(q(), 1.9);
+      kar.push({ u: u, x: q(), y: q(), f: q(), r: (0.7 + u * 4.6) * (0.75 + q() * 0.5), v: (16 + u * 85) * (0.7 + q() * 0.6), h: 0.4 + q() * 1.3, s: (5 + u * 26) * (0.5 + q()), a: 0.35 + u * 0.4 + q() * 0.2 });
+    }
     for (i = 0; i < 9; i++) bulut.push({ x: (i * 0.37 % 1) * W * 1.2, y: H * (i < 5 ? 0.09 + i * 0.07 : 0.37 + (i % 2) * 0.05), k: S * (0.8 + (i % 3) * 0.35), on: i > 4, v: 5 + i % 4 * 3 });
+  }
+  /* Kar: u = yakınlık (0 uzak, küçük, yavaş, soluk; 1 yakın, büyük, hızlı). Her tane yere varınca başka yerden yeniden başlar. */
+  function karCiz(t, alt, ust) {
+    kar.forEach(function (k) {
+      if (k.u < alt || k.u >= ust) return;
+      var boy = H + 60, yol = k.y * boy + t * k.v, tur = Math.floor(yol / boy), y = yol - tur * boy - 30;
+      var x = ((k.x + tur * 0.381 * (1 + k.f)) % 1) * (W + 80) - 40 + Math.sin(t * k.h + k.f * 6.3) * k.s + Math.sin(t * k.h * 0.43 + k.f * 17) * k.s * 0.7;
+      c.globalAlpha = k.a; c.drawImage(tane, x - k.r * 1.5, y - k.r * 1.5, k.r * 3, k.r * 3);
+    });
+    c.globalAlpha = 1;
   }
   function bulutCiz(b, t) {
     var x = (b.x + t * b.v) % (W * 1.2) - W * 0.1, k = b.k, r = b.on ? "#e4ecfa" : "#465f95", g = b.on ? "#bccbe8" : "#3b5287";
@@ -88,6 +105,7 @@
     var ax = W * 0.84, ay = H * 0.12, r = 24 * S;
     c.fillStyle = "#fdf3cf"; c.beginPath(); c.arc(ax, ay, r, -1.57, 1.57); c.ellipse(ax, ay, r * 0.45, r, 0, 1.57, -1.57, true); c.fill();
     bulut.forEach(function (b) { if (!b.on) bulutCiz(b, t); });
+    karCiz(t, 0, 0.55);
     buz(t);
     evler.forEach(function (e, i) {
       var tb = t - e.birak, y0 = yolY(e.bx) + 16 * S, u = tb / DUS;
@@ -98,7 +116,7 @@
     var gec = t < GECIS + ARA ? 0 : 1, an = t - gec * (GECIS + ARA), pay = 150 * S, yon = gec ? -1 : 1, yx = kapak ? W / 2 - 30 * S : gec ? W + pay - an * (W + 2 * pay) / GECIS : an * (W + 2 * pay) / GECIS - pay;
     kizak(yx, yolY(yx) + 4 * S, yon, t, Math.atan((yolY(yx + 40) - yolY(yx - 40)) / 80));
     bulut.forEach(function (b) { if (b.on) bulutCiz(b, t); });
-    for (i = 0; i < W * H / 9000; i++) { c.globalAlpha = 0.8; daire("#fff", (i * 71.7 + Math.sin(t + i) * 12 + W) % W, (i * 139 + t * (26 + i % 5 * 9)) % H, 1.2 + (i % 3) * 0.6); } c.globalAlpha = 1;
+    karCiz(t, 0.55, 1.01);
   }
 
   /* ---- Sesler: ezgi, kızak çanları, rüzgâr, oyuncağın düşüşü ve bacaya girişi ---- */
