@@ -97,6 +97,13 @@
       t += cizgi("M67 60V80M73 60V80M89 60V80M95 60V80", "#8a5426", 3.4) + sekil("M62 58Q62 46 72 47Q80 30 89 47Q98 48 99 55L104 55Q106 46 104 38Q103 31 109 31H115Q118 32 117 35L111 37Q113 50 108 60Q104 65 98 64H67Q62 64 62 58Z", "#a96b35") + sekil("M70 46Q80 30 90 46V59H70Z", "#c0392b") + cizgi("M70 53H90", "#ffd54a", 2.4) + cizgi("M62 56q-4 4 -3 9", "#8a5426", 2) + top(110.5, 34, 0.9, "#1f1208");
       return t + kare(12, 72, 11, 11, "#f2c230", "rx='2'") + kare(25, 72, 11, 11, "#e0564a", "rx='2'") + kare(18, 60.5, 11, 11, "#fff", "rx='2' stroke='#d8cbb5'");
     },
+    kivilcim: function () {
+      var t = zemin("#34152f");
+      [["#4c9a55", -30], ["#3b82c4", -10], ["#7d4fc0", 10], ["#d9532c", 30]].forEach(function (k) {
+        t += "<g transform='rotate(" + k[1] + " 60 104)'>" + kare(43, 14, 34, 52, "#fbf3e0", "rx='5' stroke='" + k[0] + "' stroke-width='4'") + kare(45, 16, 30, 13, k[0], "rx='2'") + "</g>";
+      });
+      return t + sekil("M60 30Q63 49 82 52Q63 55 60 74Q57 55 38 52Q57 49 60 30Z", "#ffb52e", "stroke='#5c1c14' stroke-width='3' stroke-linejoin='round'");
+    },
     maden: function () {
       var t = zemin("#8ecdf0") + sekil("M0 62L26 18L46 48L70 10L96 46L108 32L120 50V90H0Z", "#6f7f92") + sekil("M26 18L18 32L25 29L30 34L35 31ZM70 10L60 26L68 23L73 29L82 27Z", "#fff") + sekil("M0 66Q60 52 120 66V90H0Z", "#5d9a4f");
       t += sekil("M36 84V62Q36 42 58 42T80 62V84Z", "#7a5230") + sekil("M42 84V63Q42 48 58 48T74 63V84Z", "#221a18") + cizgi("M36 84V60M80 84V60M35 56H81", "#a87243", 5);
