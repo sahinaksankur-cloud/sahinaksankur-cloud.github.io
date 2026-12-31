@@ -1665,6 +1665,28 @@ body[data-kitle="dil"] .kitle-kart[aria-pressed="false"] { opacity: 0.8; }
 .mo-kural ul { margin: 8px 0 0; padding-left: 20px; } .mo-kural li { margin: 3px 0; }
 .mo-yukleniyor, .mo-hata { text-align: center; color: var(--muted); padding: 30px 0; }
 
+/* Tuğla Yolu */
+.ty-tahta { display: block; width: 100%; max-width: 520px; height: auto; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.ty-tahta text { font: 700 24px var(--font); text-anchor: middle; }
+.ty-nokta g { cursor: pointer; outline: none; } .ty-nokta g:focus-visible rect { stroke: #1d1f24; stroke-width: 5; }
+.ty-piyon { transition: transform .28s ease; pointer-events: none; }
+.ty-duvar.kirilir { cursor: pointer; } .ty-soluk { opacity: .62; }
+.ty-yeni { animation: ty-dik .22s ease-out; } @keyframes ty-dik { from { opacity: 0; transform: translateY(-26px); } }
+.ty-tepsi { display: flex; align-items: center; gap: 8px; width: 100%; max-width: 520px; padding: 6px 10px; border: 3px solid transparent; border-radius: 14px; color: #fff; }
+.ty-tepsi.sira { border-color: #fff; box-shadow: 0 0 0 3px var(--ty); }
+.ty-tepsi > svg { flex: none; width: 30px; } .ty-tepsi > span { line-height: 1.2; }
+.ty-tepsi small { display: block; min-height: 1.2em; font-size: .8rem; white-space: nowrap; }
+.ty-kalan { flex: 1; display: flex; justify-content: flex-end; gap: 3px; min-width: 0; } .ty-kalan svg { flex: 0 1 38px; min-width: 0; }
+.ty-cekic { flex: none; width: 32px; } .ty-cekic svg { display: block; } .ty-cekic.yok { opacity: .2; }
+.ty-is { width: 100%; max-width: 520px; min-height: 142px; } .ty-is div { display: flex; gap: 8px; } .ty-is p { margin: 8px 0; text-align: center; font-size: .95rem; }
+.ty-is button { flex: 1; min-height: 48px; padding: 6px; border: 2px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); font: 700 1rem var(--font); cursor: pointer; }
+.ty-is button[aria-pressed="true"], .ty-is .ty-tamam { border-color: var(--ty); background: var(--ty); color: var(--ty-y); }
+.ty-is button:disabled { opacity: .4; cursor: default; }
+.ty-sec { width: 100%; max-width: 520px; } .ty-sec h3 { margin: 10px 0 6px; font-size: 1rem; } .ty-sec > div { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.ty-sec div button { padding: 8px 2px; border: 3px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); font: 700 .9rem var(--font); cursor: pointer; }
+.ty-sec div svg { display: block; height: 58px; margin: 0 auto 4px; } .ty-sec button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+.ty-sec button:disabled { opacity: .3; cursor: default; } .ty-sec > .btn { display: block; width: 100%; margin-top: 16px; }
+@media (prefers-reduced-motion: reduce) { .ty-piyon { transition: none; } .ty-yeni { animation: none; } }
 /* Amiral Battı */
 .ab-diz, .ab-hedef { width: 100%; max-width: 470px; }
 .ab-diz { touch-action: none; cursor: grab; } .ab-diz:active { cursor: grabbing; }

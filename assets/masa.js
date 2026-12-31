@@ -1,5 +1,5 @@
 // 🎲 Masa Oyunları (08.12.2026): Mangala, XOX + Süper XOX, Nim bu dosyada; Satranç, Go, Reversi, Gomoku, Dokuz Taş, Viking,
-// Amazonlar, Amiral Battı ayrı dosyada (masa-<id>.js), oyun açılınca yüklenir. Çizimler kodla, ses Web Audio; dosya yok.
+// Amazonlar, Amiral Battı, Tuğla Yolu ayrı dosyada (masa-<id>.js), oyun açılınca yüklenir. Çizimler kodla, ses Web Audio; dosya yok.
 // Kayıt sadece cihazda: localStorage → kk-masa-v1 → { ses, mod: { <oyun>: { mod, sv, ... } }, skor: { <oyun>: { s, b, e } } }
 (function () {
   "use strict";
@@ -17,10 +17,11 @@
     tik: [[660, 0, .05]], tas: [[300, 0, .06]], al: [[520, 0, .07], [780, .07, .1]],
     kazan: [[523, 0, .12], [659, .12, .12], [784, .24, .12], [1047, .36, .3]],
     kaybet: [[392, 0, .15], [330, .15, .15], [262, .3, .3]], ber: [[440, 0, .15], [440, .2, .15]],
+    tugla: [[150, 0, .12], [95, .02, .16]], kir: [[230, 0, .07], [120, .02, .14], [310, .16, .04], [200, .25, .05], [270, .35, .04], [160, .46, .06]],
     su: [[900, 0, .05]], patla: [[90, 0, .3]], batti: [[90, 0, .35], [140, .3, .2], [100, .5, .25], [70, .75, .4]]
   };
   try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {} // iPhone sessiz tuşunda da duyulsun
-  var GURULTU = { su: [1800, .35, .3], patla: [700, .6, .8], batti: [450, 1.1, .9] }; // süzgeç frekansı, süre, güç
+  var GURULTU = { tugla: [650, .16, 1], kir: [1900, .7, .9], su: [1800, .35, .3], patla: [700, .6, .8], batti: [450, 1.1, .9] }; // süzgeç frekansı, süre, güç
   function gurultu(g, t) {
     var n = Math.floor(ac.sampleRate * g[1]), b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0);
     for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2);
@@ -56,11 +57,11 @@
   // ---- Ortak çerçeve: mod (bilgisayar / iki kişi), seçimler, durum, skor, düğmeler, kurallar ----
   function cerceve(kap, id, ayar, yeni) {
     var A = K.mod[id] = K.mod[id] || {};
-    if (!A.mod) A.mod = "bil";
+    if (!A.mod) A.mod = "bil"; if (ayar.yalnizIki) A.mod = "iki";
     (ayar.secimler || []).forEach(function (s) { if (!A[s.ad] || !s.liste.some(function (x) { return x[0] === A[s.ad]; })) A[s.ad] = s.vars; });
     var c = { ayar: A, bitti: false };
     var ust = el("div", "mo-ust");
-    var secimler = [{ ad: "mod", liste: [["bil", "🤖 Bilgisayar"], ["iki", "👥 İki kişi"]] }].concat(ayar.secimler || []);
+    var secimler = (ayar.yalnizIki ? [] : [{ ad: "mod", liste: [["bil", "🤖 Bilgisayar"], ["iki", "👥 İki kişi"]] }]).concat(ayar.secimler || []);
     secimler.forEach(function (s) {
       var g = el("div", "mo-sec"); g.dataset.ad = s.ad; if (s.bil) g.dataset.bil = "1";
       s.liste.forEach(function (x) {
@@ -598,7 +599,14 @@
       return t;
     }
   };
-  var OYUNLAR = [["mangala", "Mangala"], ["xox", "XOX"], ["satranc", "Satranç"], ["amiral", "Amiral Battı"], ["go", "Go"], ["reversi", "Reversi"],
+  RESIM.tugla = function () {
+    var s = "<rect width='120' height='90' fill='#a98a5c'/>", i, j;
+    for (i = 0; i < 4; i++) for (j = 0; j < 5; j++) s += "<rect x='" + (j * 25 - 1) + "' y='" + (i * 25 - 4) + "' width='20' height='20' rx='3' fill='#f3e8d0'/>";
+    function tugla(x, y, r, k) { return "<g transform='translate(" + x + " " + y + ")'><rect width='47' height='9' rx='2' fill='" + k + "'/><path d='M2 1.5h13v2.6H2ZM17 1.5h13v2.6H17ZM32 1.5h13v2.6H32ZM2 5h6v2.6H2ZM10 5h13v2.6H10ZM25 5h13v2.6H25ZM40 5h5v2.6H40Z' fill='" + r + "'/></g>"; }
+    function piyon(x, y, r, k) { return "<g transform='translate(" + x + " " + y + ") scale(.5)' fill='" + r + "' stroke='" + k + "' stroke-width='4'><path d='M-27 27C-27 14-13 14-11-6H11C13 14 27 14 27 27C27 36-27 36-27 27Z'/><circle cy='-20' r='16'/></g>"; }
+    return s + tugla(24, 40, "#ec5a69", "#861523") + tugla(74, 15, "#4d8ae6", "#123f82") + piyon(34, 66, "#1d5fbf", "#123f82") + piyon(84, 40, "#c62839", "#861523");
+  };
+  var OYUNLAR = [["mangala", "Mangala"], ["xox", "XOX"], ["satranc", "Satranç"], ["amiral", "Amiral Battı"], ["tugla", "Tuğla Yolu"], ["go", "Go"], ["reversi", "Reversi"],
     ["gomoku", "Gomoku"], ["dokuz", "Dokuz Taş"], ["viking", "Viking"], ["amazon", "Amazonlar"], ["nim", "Nim"]];
   var surum = "";
   try { var src = (document.currentScript && document.currentScript.src) || ""; var q = src.indexOf("?"); if (q >= 0) surum = src.slice(q); } catch (e) {}

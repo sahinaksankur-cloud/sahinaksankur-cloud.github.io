@@ -1284,7 +1284,7 @@
       { m: 'Yeni: <a href="bulmaca.html">🧩 Bulmacalar</a> sayfasında 13 oyun var: 🔢 Sudoku ve 🐧 Kuzey\'in Sudokusu (işlemli, kafesli), kafesler, tuğla-havuz-yol, yüzde, terazi, mutlak değer, fonksiyon makinesi. Her gün bir 📅 Günün Bulmacası!', sakla: "bulmaca" },
       { m: 'Yeni: <a href="obur.html">🐛 Obur</a>: yeraltında kaz, üstünde sayı yazan böcekleri ye. Midesi tam 1 olunca doyar ve büyür; beş katta beş boss!', sakla: "obur" },
       { m: 'Yeni: <a href="kule.html">🧱 Kesir Kulesi</a>: düşen blokların boyu üstündeki sayı kadar. Satırı tam doldur, toplam 1 olunca satır patlasın!', sakla: "kule" },
-      { m: 'Yeni: <a href="masa.html">🎲 Masa Oyunları</a>: Mangala, Satranç, Amiral Battı, Go, Reversi, Dokuz Taş… 11 oyun, bilgisayara karşı ya da arkadaşınla!', sakla: "masa" },
+      { m: 'Yeni: <a href="masa.html">🎲 Masa Oyunları</a>: Mangala, Satranç, Amiral Battı, Tuğla Yolu, Go, Reversi… 12 oyun, bilgisayara karşı ya da arkadaşınla!', sakla: "masa" },
       { m: 'Yeni: <a href="penguen.html">🐧 Kuzey\'in Macerası</a>: penguenle koş, zıpla; doğru cevabın kutusuna alttan vur, kapıyı aç. Beş dünya, beş dev!', sakla: "penguen" },
       { m: 'Her gün sabah, öğle ve akşam <a href="kamp.html">🏕 Ders Çalışma Kampları</a> var: başka öğrencilerle aynı saatte ders çalış, molada zil çalsın.', sakla: "kamp", tam: true },
       { m: 'İngilizce\'de <a href="oyun.html#en-bolume-ozel">🎓 Bölüme Özel İngilizce</a> var: Calculus, Ekonomi, İşletme, Mühendislik, Psikoloji ve Siyaset Bilimi terimleri.' },
