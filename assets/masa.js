@@ -1,5 +1,5 @@
 // 🎲 Masa Oyunları (08.12.2026): Mangala, XOX + Süper XOX, Nim bu dosyada; Satranç, Go, Reversi, Gomoku, Dokuz Taş, Viking,
-// Amazonlar, Amiral Battı, Tuğla Yolu ayrı dosyada (masa-<id>.js), oyun açılınca yüklenir. Çizimler kodla, ses Web Audio; dosya yok.
+// Amazonlar, Amiral Battı, Tuğla Yolu, Kıvılcım ayrı dosyada (masa-<id>.js), oyun açılınca yüklenir. Çizimler kodla, ses Web Audio; dosya yok.
 // Kayıt sadece cihazda: localStorage → kk-masa-v1 → { ses, mod: { <oyun>: { mod, sv, ... } }, skor: { <oyun>: { s, b, e } } }
 (function () {
   "use strict";
@@ -599,6 +599,14 @@
       return t;
     }
   };
+  // Kıvılcım: dört kahramanın renginde kart yelpazesi, önde kıvılcımlı kart
+  RESIM.kivilcim = function () {
+    var h = "<rect width='120' height='90' fill='#34152f'/>";
+    [["#4c9a55", -30], ["#3b82c4", -10], ["#7d4fc0", 10], ["#d9532c", 30]].forEach(function (k) {
+      h += "<g transform='rotate(" + k[1] + " 60 104)'><rect x='43' y='14' width='34' height='52' rx='5' fill='#fbf3e0' stroke='" + k[0] + "' stroke-width='4'/><rect x='45' y='16' width='30' height='13' rx='2' fill='" + k[0] + "'/></g>";
+    });
+    return h + "<path d='M60 30Q63 49 82 52Q63 55 60 74Q57 55 38 52Q57 49 60 30Z' fill='#ffb52e' stroke='#5c1c14' stroke-width='3' stroke-linejoin='round'/>";
+  };
   RESIM.tugla = function () {
     var s = "<rect width='120' height='90' fill='#a98a5c'/>", i, j;
     for (i = 0; i < 4; i++) for (j = 0; j < 5; j++) s += "<rect x='" + (j * 25 - 1) + "' y='" + (i * 25 - 4) + "' width='20' height='20' rx='3' fill='#f3e8d0'/>";
@@ -606,7 +614,7 @@
     function piyon(x, y, r, k) { return "<g transform='translate(" + x + " " + y + ") scale(.5)' fill='" + r + "' stroke='" + k + "' stroke-width='4'><path d='M-27 27C-27 14-13 14-11-6H11C13 14 27 14 27 27C27 36-27 36-27 27Z'/><circle cy='-20' r='16'/></g>"; }
     return s + tugla(24, 40, "#ec5a69", "#861523") + tugla(74, 15, "#4d8ae6", "#123f82") + piyon(34, 66, "#1d5fbf", "#123f82") + piyon(84, 40, "#c62839", "#861523");
   };
-  var OYUNLAR = [["mangala", "Mangala"], ["xox", "XOX"], ["satranc", "Satranç"], ["amiral", "Amiral Battı"], ["tugla", "Tuğla Yolu"], ["go", "Go"], ["reversi", "Reversi"],
+  var OYUNLAR = [["mangala", "Mangala"], ["xox", "XOX"], ["satranc", "Satranç"], ["amiral", "Amiral Battı"], ["tugla", "Tuğla Yolu"], ["kivilcim", "Kıvılcım"], ["go", "Go"], ["reversi", "Reversi"],
     ["gomoku", "Gomoku"], ["dokuz", "Dokuz Taş"], ["viking", "Viking"], ["amazon", "Amazonlar"], ["nim", "Nim"]];
   var surum = "";
   try { var src = (document.currentScript && document.currentScript.src) || ""; var q = src.indexOf("?"); if (q >= 0) surum = src.slice(q); } catch (e) {}
@@ -685,7 +693,7 @@
       if (acik !== id) return;
       govde.innerHTML = "";
       var kap = el("div", "mo-oyun"); govde.appendChild(kap);
-      M.oyunlar[id](kap); sigdir(); kap.addEventListener("click", function () { setTimeout(sigdir, 0); }); if (izle) izle.observe(kap.querySelector(".mo-alan"));
+      M.oyunlar[id](kap); sigdir(); kap.addEventListener("click", function () { setTimeout(sigdir, 0); }); var alan = kap.querySelector(".mo-alan"); if (izle && alan) izle.observe(alan);
     });
   }
   ac1(location.hash.slice(1));

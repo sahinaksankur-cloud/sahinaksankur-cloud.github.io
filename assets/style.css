@@ -1658,6 +1658,10 @@ body[data-kitle="dil"] .kitle-kart[aria-pressed="false"] { opacity: 0.8; }
 .mo.tam .mo-durum { grid-area: 1 / 2; margin-top: 0; font-size: 1.2rem; } .mo.tam .mo-ust { grid-area: 2 / 2; } .mo.tam .mo-sec { flex: 1 1 100%; } .mo.tam .mo-sec button { padding: 10px 6px; }
 .mo.tam .mo-alt { grid-area: 3 / 2; } .mo.tam .mo-kural { grid-area: 4 / 2; overflow: auto; } .mo.tam .mo-kural ~ .mo-kural { margin-top: 48px; }
 .mo.tam .mo-mangala { width: 620px; }
+/* Kıvılcım: kendi stili Shadow DOM'da; kutuyu, telefonda ekranı kenardan kenara doldurur */
+.kv-ev { display: block; scroll-margin-top: 80px; margin: 0 -14px -14px; border-radius: 0 0 14px 14px; background: #34152f; }
+@media (max-width: 599px) { .kv-ev { margin-inline: calc(50% - 50vw); border-radius: 0; } }
+.mo.tam .mo-oyun:has(.kv-ev) { display: block; } .mo.tam .kv-ev { --kv-boy: 100%; height: 100%; margin: 0; border-radius: 16px; overflow: auto; }
 @media (min-aspect-ratio: 1/1) {
   .mo.tam .mo-tugla:has(.ty-tahta) { display: grid; grid-template: auto auto 1fr / 520px 270px; gap: 14px 16px; width: 806px; }
   .mo.tam .mo-oyun:has(.mo-tugla) { grid-template-columns: minmax(0, 1fr) 190px; } .mo.tam .ty-is button { font-size: .9rem; }

@@ -63,7 +63,7 @@
     ["💬", "Sayfa", "Conversation · Karşılıklı Konuşma", "ingilizce konuşma köşesi telaffuz pronunciation dinleme tekrar repeat diyalog günlük konuşmalar kafe tanışma", "konusma.html#diyalog"],
     ["📖", "Sayfa", "Reading Aloud · Sesli Okuma", "günlük okuma yolu hikaye hikâyeler ingilizce sesli okuma diksiyon telaffuz pronunciation reading masal hikaye matematik ingilizcesi math english 50 seviye ielts toefl", "konusma.html#yol"],
     ["🗣", "Sayfa", "Speaking · Konuşma (Türkçeden İngilizce)", "kendin söyle ingilizce konuşma köşesi speaking cümle kurma çeviri türkçe ingilizce kalıp dilbilgisi grammar akıcılık fluency 50 seviye", "konusma.html#kendin"],
-    ["🎲", "Oyun", "Masa Oyunları", "satranç go mangala xox reversi gomoku dokuz taş amiral battı gemi batırma battleship", "masa.html"],
+    ["🎲", "Oyun", "Masa Oyunları", "satranç go mangala xox reversi gomoku dokuz taş amiral battı gemi batırma battleship tuğla yolu kıvılcım kart savaşı ejderha", "masa.html"],
     ["🇬🇧", "Dil", "İngilizce kelimeler", "ingilizce english a1 a2 b1 b2 c1", "oyun.html#ingilizce"],
     ["🎯", "Dil", "IELTS · TOEFL", "ingilizce sınav", "oyun.html#en-sinav"],
     ["🇩🇪", "Dil", "Almanca kelimeler", "almanca deutsch", "oyun.html#almanca"],
