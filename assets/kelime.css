@@ -119,6 +119,7 @@
 .bk-goster p { font-size: clamp(1.5rem, 6vw, 2.2rem); }
 .bk-goster .ky-harf span { flex-basis: 74px; font-size: clamp(1.1rem, 6vw, 2.2rem); }
 .ky-sahne .bk-harfac { background: #f2b41b; color: #2b1c00; min-height: 64px; font-size: 1.2rem; box-shadow: 0 0 0 2px #fff; }
+.ky-sure .bk-son { background: #fff; color: #b3202f; border-radius: 10px; padding: 4px 8px; text-align: center; }
 /* 🥧 Dilim Dilim (dilim.html): düzen .ky sınıflarından */
 .dd-aciklama { margin: 0 0 10px; color: var(--muted); font-size: 1rem; }
 .dd-takim { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; margin-bottom: 8px; }
