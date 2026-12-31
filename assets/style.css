@@ -2775,3 +2775,8 @@ body.kp-acik { overflow: hidden; }
 .kampus-liste p { margin: 0 0 6px; color: var(--muted); font-size: 0.95rem; }
 .kampus-satir { display: flex; justify-content: space-between; align-items: center; gap: 10px; border-top: 1px solid var(--border); padding: 10px 0 0; font-size: 0.95rem; }
 .kampus-bekle { color: var(--muted); background: var(--surface-2); border-radius: 999px; padding: 3px 10px; font-size: 0.82rem; white-space: nowrap; }
+
+/* Yeni yıl satırı (5 Ocak 2027 sonuna kadar görünür) */
+.yeni-yil { margin: 14px 0 0; padding: 10px 16px; border-radius: 12px; background: var(--accent-soft); color: var(--text); text-align: center; line-height: 1.45; }
+.yeni-yil[hidden] { display: none; }
+.yeni-yil span { color: var(--muted); white-space: nowrap; }
