@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/style.css?v=202612311114">
+  <link rel="stylesheet" href="assets/style.css?v=202612311956">
 </head>
 <body>
   <header class="topbar">
@@ -34,6 +34,15 @@
     <section class="hero">
       <h1>🏛 Kampüsün İçinden</h1>
       <p>Kuzey Kampüs bir kampüsten doğdu. Bu bölümü de kampüslerle birlikte büyüteceğiz.</p>
+    </section>
+
+    <section class="kampus-ders" data-kampus-ders="calculus" id="calculus">
+      <h2>Calculus</h2>
+      <p>Vize ve finale hazırlık. Soruları biz yazıyoruz, okulların gerçek sınav soruları değildir.</p>
+      <p class="kampus-soru">Okulunu seç, sınavına benzeyeni önce gör:</p>
+      <div class="kampus-okul-sec" data-okullar role="group" aria-label="Okulunu seç"></div>
+      <div class="sekmeler" data-sinavlar role="tablist" aria-label="Sınavlar"></div>
+      <div class="kampus-listeler" data-panel role="tabpanel"></div>
     </section>
 
     <section class="kampus-hedef">
@@ -103,9 +112,10 @@
     </div>
   </footer>
 
-  <script src="assets/config.js?v=202612311114"></script>
-  <script src="assets/app.js?v=202612311114"></script>
-  <script src="assets/canli-takvim.js?v=202612311114"></script>
+  <script src="assets/config.js?v=202612311956"></script>
+  <script src="assets/app.js?v=202612311956"></script>
+  <script src="assets/kampus.js?v=202612311956"></script>
+  <script src="assets/canli-takvim.js?v=202612311956"></script>
   <!-- Ziyaretçi sayımı: GoatCounter (çerezsiz, kişisel veri yok; yerelde saymaz) -->
   <script data-goatcounter="https://kuzeykampus.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>

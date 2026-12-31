@@ -2760,3 +2760,18 @@ body.kp-acik { overflow: hidden; }
 .ksr.tam .ksr-noktalar { padding-right: 52px; min-height: 44px; scroll-margin-top: 12px; } .ksr.tam .ksr-ozet { margin-top: 52px; }
 .ksr.tam .ksr-tam-kapat { display: flex; align-items: center; justify-content: center; position: fixed; z-index: 6; top: calc(10px + env(safe-area-inset-top, 0px)); right: calc(12px + env(safe-area-inset-right, 0px)); width: 44px; height: 44px;
   border: 1px solid var(--border); border-radius: 50%; background: var(--surface); color: var(--text); font-size: 1.1rem; box-shadow: 0 1px 4px rgba(0,0,0,.25); }
+
+/* Kampüsün İçinden: ders bölümü (Calculus) */
+.kampus-ders { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin: 24px 0 32px; }
+.kampus-ders > h2 { font-family: var(--serif); font-size: 1.6rem; margin: 0 0 4px; }
+.kampus-ders > p { color: var(--muted); margin: 0 0 16px; }
+.kampus-ders .kampus-soru { color: var(--text); font-weight: 600; margin: 0 0 8px; }
+.kampus-okul-sec { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
+.kampus-okul-sec .btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+.kampus-listeler { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+.kampus-liste { border-top: 4px solid var(--border); }
+.kampus-liste.secili { border-top-color: var(--accent); }
+.kampus-liste h3 { margin: 0; }
+.kampus-liste p { margin: 0 0 6px; color: var(--muted); font-size: 0.95rem; }
+.kampus-satir { display: flex; justify-content: space-between; align-items: center; gap: 10px; border-top: 1px solid var(--border); padding: 10px 0 0; font-size: 0.95rem; }
+.kampus-bekle { color: var(--muted); background: var(--surface-2); border-radius: 999px; padding: 3px 10px; font-size: 0.82rem; white-space: nowrap; }
