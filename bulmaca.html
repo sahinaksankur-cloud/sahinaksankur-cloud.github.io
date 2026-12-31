@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bulmacalar – Kuzey Kampüs</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="description" content="Konu konu matematik bulmacaları: Sudoku ve Kuzey'in Sudokusu (işlemli, kafesli), EKOK–EBOB, üslü sayılar, bölünebilme, işçi ve havuz problemleri, yüzde, terazi ile denklem, mutlak değer, fonksiyon makinesi. Ücretsiz, kayıt yok, telefonda da oynanır.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css?v=202612310904">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="index.html">Kuzey <span>Kampüs</span></a>
+      <nav class="nav">
+        <a href="dersler.html">Dersler</a>
+        <a href="kitaplar.html">Kitaplar</a>
+        <a href="oyun.html"><span class="nav-uzun3">Hızlı Test</span><span class="nav-kisa3">Test</span></a>
+        <a href="altyapi.html">Altyapı<span class="nav-uzun4"> Testi</span></a>
+        <a href="kampus.html"><span class="nav-uzun">Kampüsün İçinden</span><span class="nav-kisa">Kampüs</span></a>
+        <a href="iletisim.html"><span class="nav-uzun2">Birebir Ders</span><span class="nav-kisa2">Birebir</span></a>
+        <a data-yt href="#" target="_blank" rel="noopener" class="nav-yt">YouTube</a>
+        <a href="index.html#ara" class="nav-ara" aria-label="Sitede ara" title="Sitede ara">🔍</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>🧩 Bulmacalar ve Oyunlar</h1>
+      <p>Aile, kutu ve masa oyunları, konu konu matematik bulmacaları. Kayıt yok; çözdüklerin sadece bu cihazda sayılır. <a href="#fayda" onclick="document.getElementById('fayda').scrollIntoView({behavior:'smooth'});return false">🌱 Matematik sitesinde neden oyun var?</a></p>
+    </section>
+
+    <div id="bulmaca-giris">
+      <a class="gunluk-kutu" id="gunluk-kutu" href="#gunluk"></a>
+      <nav class="bolum-liste" aria-label="Oyun bölümleri">
+        <a class="bolum-serit bolum-aile" href="aile.html"><svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 120 90" aria-hidden="true"><rect width="120" height="90" fill="#1d7a5f"/><path d="M12 42L60 8L108 42Z" fill="#c9542e"/><rect x="20" y="40" width="80" height="50" fill="#fbe7c6"/><path d="M60 33c-9 -7 -5 -14 0 -9c5 -5 9 2 0 9Z" fill="#ffd9a8"/><path d="M22.0 90V70.8q0 -8 8 -8h8q8 0 8 8V90Z" fill="#2f6fd1"/><circle cx="34" cy="54" r="8" fill="#f2c49b"/><path d="M26 54a8 8 0 0 1 16 0q-8 -5.6 -16 0Z" fill="#4a2f1d"/><circle cx="31.2" cy="55.2" r="1" fill="#2b1c14"/><circle cx="36.8" cy="55.2" r="1" fill="#2b1c14"/><path d="M31.2 58.0q2.8 2.8 5.6 0" stroke="#2b1c14" fill="none" stroke-linecap="round"/><path d="M74.0 90V70.8q0 -8 8 -8h8q8 0 8 8V90Z" fill="#c0397b"/><circle cx="86" cy="54" r="8" fill="#f2c49b"/><path d="M78 54a8 8 0 0 1 16 0q-8 -5.6 -16 0Z" fill="#8a3f1d"/><circle cx="83.2" cy="55.2" r="1" fill="#2b1c14"/><circle cx="88.8" cy="55.2" r="1" fill="#2b1c14"/><path d="M83.2 58.0q2.8 2.8 5.6 0" stroke="#2b1c14" fill="none" stroke-linecap="round"/><path d="M42.25 90V77.65q0 -6.5 6.5 -6.5h6.5q6.5 0 6.5 6.5V90Z" fill="#f2a81d"/><circle cx="52" cy="64" r="6.5" fill="#f6d0aa"/><path d="M45.5 64a6.5 6.5 0 0 1 13.0 0q-6.5 -4.55 -13.0 0Z" fill="#2b1c14"/><circle cx="49.725" cy="64.975" r="1" fill="#2b1c14"/><circle cx="54.275" cy="64.975" r="1" fill="#2b1c14"/><path d="M49.725 67.25q2.275 2.275 4.55 0" stroke="#2b1c14" fill="none" stroke-linecap="round"/><path d="M60.0 90V78.6q0 -6 6 -6h6q6 0 6 6V90Z" fill="#4caf6a"/><circle cx="69" cy="66" r="6" fill="#f6d0aa"/><path d="M63 66a6 6 0 0 1 12 0q-6 -4.199999999999999 -12 0Z" fill="#b36a2a"/><circle cx="66.9" cy="66.9" r="1" fill="#2b1c14"/><circle cx="71.1" cy="66.9" r="1" fill="#2b1c14"/><path d="M66.9 69.0q2.0999999999999996 2.0999999999999996 4.199999999999999 0" stroke="#2b1c14" fill="none" stroke-linecap="round"/></svg><span><strong>Aile Oyunları</strong><b>7 oyun</b><small>Eşini Kap, Bam Bam, Dilim Dilim…</small></span></a>
+        <a class="bolum-serit bolum-matematik" href="#matematik"><svg preserveAspectRatio="xMidYMid meet" style="background:#33236b" viewBox="0 0 120 90" aria-hidden="true"><rect width="120" height="90" fill="#33236b"/><rect x="12" y="64" width="48" height="20" rx="4" fill="#e0564a"/><rect x="12" y="64" width="48" height="5" rx="2.5" fill="#fff" opacity=".3"/><text x="36.0" y="79" font-size="13" font-weight="800" fill="#fff" text-anchor="middle" font-family="sans-serif">1/2</text><rect x="60" y="64" width="24" height="20" rx="4" fill="#2f8fd6"/><rect x="60" y="64" width="24" height="5" rx="2.5" fill="#fff" opacity=".3"/><text x="72.0" y="79" font-size="13" font-weight="800" fill="#fff" text-anchor="middle" font-family="sans-serif">1/4</text><rect x="84" y="64" width="24" height="20" rx="4" fill="#3fa865"/><rect x="84" y="64" width="24" height="5" rx="2.5" fill="#fff" opacity=".3"/><text x="96.0" y="79" font-size="13" font-weight="800" fill="#fff" text-anchor="middle" font-family="sans-serif">1/4</text><rect x="12" y="43" width="24" height="20" rx="4" fill="#d9921a"/><rect x="12" y="43" width="24" height="5" rx="2.5" fill="#fff" opacity=".3"/><text x="24.0" y="58" font-size="10" font-weight="800" fill="#fff" text-anchor="middle" font-family="sans-serif">%25</text><rect x="36" y="43" width="48" height="20" rx="4" fill="#8a5be0"/><rect x="36" y="43" width="48" height="5" rx="2.5" fill="#fff" opacity=".3"/><text x="60.0" y="58" font-size="13" font-weight="800" fill="#fff" text-anchor="middle" font-family="sans-serif">0,5</text><text x="24" y="28" font-size="24" font-weight="800" fill="#ffd54a" text-anchor="middle" font-family="sans-serif">+</text><text x="48" y="24" font-size="22" font-weight="800" fill="#7cc4ff" text-anchor="middle" font-family="sans-serif">×</text><text x="72" y="28" font-size="22" font-weight="800" fill="#ff9d8c" text-anchor="middle" font-family="sans-serif">√</text><text x="97" y="25" font-size="18" font-weight="800" fill="#8fe0a8" text-anchor="middle" font-family="sans-serif">x²</text></svg><span><strong>Matematik Oyunları</strong><b>13 oyun</b><small>Kesir Kulesi, Obur, Terazi…</small></span></a>
+        <a class="bolum-serit bolum-kutu" href="#kutu"><svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 120 90" aria-hidden="true"><rect width="120" height="90" fill="#8a4f1f"/><path d="M14 46L60 32L106 46L60 62Z" fill="#5a3412"/><path d="M14 46L60 62V86L14 68Z" fill="#e2a24a"/><path d="M106 46L60 62V86L106 68Z" fill="#c07f2c"/><path d="M14 46L4 34L48 20L60 32Z" fill="#f0bd6b"/><path d="M106 46L116 34L72 20L60 32Z" fill="#d99a45"/><g transform="rotate(-12 42 36)"><rect x="32" y="24" width="20" height="20" rx="4" fill="#fff"/><g fill="#c0392b"><circle cx="37" cy="29" r="2"/><circle cx="47" cy="29" r="2"/><circle cx="42" cy="34" r="2"/><circle cx="37" cy="39" r="2"/><circle cx="47" cy="39" r="2"/></g></g><path d="M53 50Q59 44 59 36a6.5 6.5 0 1 1 6 0Q65 44 71 50Z" fill="#2f6fd1"/><path d="M73 30L78 23H90L95 30L84 44Z" fill="#62d0ee"/><path d="M73 30H95M78 23L84 44L90 23" stroke="#fff" stroke-opacity=".7" fill="none"/></svg><span><strong>Kutu Oyunları</strong><b>3 oyun</b><small>Kervansaray, Kuzey'in Madenleri…</small></span></a>
+        <a class="bolum-serit bolum-masa" href="masa.html"><svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 120 90" aria-hidden="true"><rect width="60" height="90" fill="#b58863"/><path d="M0 0h30v30H0ZM30 30h30v30H30ZM0 60h30v30H0Z" fill="#f0d9b5"/><text x="30" y="64" font-size="52" font-weight="800" fill="#1b1b1f" text-anchor="middle" font-family="sans-serif">♞︎</text><rect x="60" width="60" height="90" fill="#dcb068"/><path d="M75 0V90M90 0V90M105 0V90M60 15H120M60 30H120M60 45H120M60 60H120M60 75H120" stroke="#7a5424" stroke-width="1.2"/><circle cx="75" cy="30" r="6.8" fill="#1b1b1f" stroke="#1b1b1f" stroke-width=".8"/><circle cx="90" cy="30" r="6.8" fill="#fff" stroke="#1b1b1f" stroke-width=".8"/><circle cx="90" cy="45" r="6.8" fill="#1b1b1f" stroke="#1b1b1f" stroke-width=".8"/><circle cx="105" cy="45" r="6.8" fill="#fff" stroke="#1b1b1f" stroke-width=".8"/><circle cx="75" cy="60" r="6.8" fill="#fff" stroke="#1b1b1f" stroke-width=".8"/><circle cx="90" cy="60" r="6.8" fill="#1b1b1f" stroke="#1b1b1f" stroke-width=".8"/><circle cx="105" cy="30" r="6.8" fill="#fff" stroke="#1b1b1f" stroke-width=".8"/><circle cx="75" cy="45" r="6.8" fill="#1b1b1f" stroke="#1b1b1f" stroke-width=".8"/><rect x="58.5" width="3" height="90" fill="#26365c"/></svg><span><strong>Masa Oyunları</strong><b>11 oyun</b><small>Satranç, Mangala, Go, Amiral Battı…</small></span></a>
+        <a class="bolum-serit bolum-diger" href="#diger"><svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 120 90" aria-hidden="true"><rect width="60" height="90" fill="#eef2fa"/><path d="M20 0V90M40 0V90M0 22.5H60M0 67.5H60" stroke="#9fb0cf"/><path d="M0 45H60" stroke="#40568c" stroke-width="2.5"/><text x="10" y="17" font-size="14" font-weight="800" fill="#1f4e8c" text-anchor="middle" font-family="sans-serif">5</text><text x="30" y="39" font-size="14" font-weight="800" fill="#1f4e8c" text-anchor="middle" font-family="sans-serif">3</text><text x="50" y="17" font-size="14" font-weight="800" fill="#e0663a" text-anchor="middle" font-family="sans-serif">8</text><text x="10" y="62" font-size="14" font-weight="800" fill="#e0663a" text-anchor="middle" font-family="sans-serif">1</text><text x="50" y="84" font-size="14" font-weight="800" fill="#1f4e8c" text-anchor="middle" font-family="sans-serif">9</text><rect x="58.5" width="3" height="90" fill="#26365c"/><rect x="60" width="60" height="90" fill="#33236b"/><path d="M80 0V90M100 0V90M60 22.5H120M60 67.5H120" stroke="#7a68c4"/><path d="M60 45H120" stroke="#ffd35c" stroke-width="2.5"/><text x="70" y="16" font-size="11" font-weight="800" fill="#ffd35c" text-anchor="middle" font-family="sans-serif">√9</text><text x="110" y="16" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle" font-family="sans-serif">2+4</text><text x="90" y="39" font-size="12" font-weight="800" fill="#fff" text-anchor="middle" font-family="sans-serif">2²</text><text x="70" y="62" font-size="9.5" font-weight="800" fill="#fff" text-anchor="middle" font-family="sans-serif">8÷4</text><text x="110" y="61" font-size="14" font-weight="800" fill="#ffd35c" text-anchor="middle" font-family="sans-serif">5</text><text x="90" y="84" font-size="11" font-weight="800" fill="#ffd35c" text-anchor="middle" font-family="sans-serif">|−1|</text></svg><span><strong>Diğer</strong><b>2 oyun</b><small>Sudoku ve Kuzey'in Sudokusu</small></span></a>
+      </nav>
+
+    <section class="aile-fayda" id="fayda">
+      <h2>🌱 Matematik sitesinde neden oyun var?</h2>
+      <p>Çünkü matematik yalnız işlem yapmak değildir: düşünmek, plan kurmak, denemek ve yanılınca yeni bir yol aramaktır. İyi bir oyun da bunları ister.</p>
+      <div class="aile-fayda-grid">
+        <div><h3>🏠 Aile Oyunları</h3><ul><li>Çocukların kelime dağarcığını besler.</li><li>Büyüklerle küçükleri aynı masada buluşturur.</li><li><a href="aile.html#fayda">Yaşa göre faydaları</a></li></ul></div>
+        <div><h3>📦 Kutu Oyunları</h3><ul><li>Elindekiyle plan yapmayı, neyin önce geleceğini seçmeyi ister.</li><li>Toplama, karşılaştırma ve hesap oyunun içinde kendiliğinden yapılır.</li><li>Sabırlı olmayı ve sonucu düşünmeyi alıştırır.</li></ul></div>
+        <div><h3>🎲 Masa Oyunları</h3><ul><li>Satranç, Go ve Mangala dikkatini toplamanı ister.</li><li>Hamleden önce birkaç adım sonrasını düşündürür.</li><li>Karşılıklı oynanınca sohbet ve arkadaşlık da büyür.</li></ul></div>
+        <div><h3>🧮 Matematik Oyunları</h3><ul><li>Kesir, yüzde, kök gibi konuları oynayarak tekrar ettirir.</li><li>Yanlış yapmaktan çekinmeden yeniden denetir.</li><li>Derse kısa ve eğlenceli bir ara verdirir.</li></ul></div>
+      </div>
+    </section>
+    </div>
+
+    <section class="oyun-grubu bolum-matematik" id="grup-matematik" hidden>
+      <div class="bolum-bas"><h2>🧮 Matematik Oyunları</h2><b>13 oyun</b><a href="#">← Bütün oyunlar</a></div>
+      <div class="aile-duzen">
+    <aside class="aile-kart" aria-label="Bu oyunlar neye iyi gelir?">
+      <h2>Bu oyunlar <em>neye iyi gelir?</em></h2>
+      <div class="aile-kart-yas"><b>📚 Konuyu öğrenirken</b><p><em>Kesri, yüzdeyi, denklemi</em> gözünde canlandırmaya iyi gelir.</p></div>
+      <div class="aile-kart-yas"><b>🎯 Sınava hazırlanırken</b><p><em>Tekrara</em>, işlem hızına ve dikkate iyi gelir.</p></div>
+      <ul>
+        <li><span aria-hidden="true">💪</span><span><b>Yanlış yapma korkusuna <em>iyi gelir</em></b><small>Yanılınca yeniden dener, not veren yok.</small></span></li>
+        <li><span aria-hidden="true">😌</span><span><b>Ders stresine <em>iyi gelir</em></b><small>Derse kısa ve eğlenceli bir ara olur.</small></span></li>
+      </ul>
+      <a href="#fayda">Bütün faydaları gör →</a>
+    </aside>
+      <div class="mo-liste oyun-kutular aile-liste" id="oyun-liste">
+        <a class="mo-kutu" data-resim="kule" href="kule.html"><strong>Kesir Kulesi</strong><small>Kesir, yüzde, kök, üs</small></a>
+        <a class="mo-kutu" data-resim="obur" href="obur.html"><strong>Obur</strong><small>Toplamı 1 yap, doy!</small></a>
+      </div>
+      </div>
+    </section>
+
+    <section class="oyun-grubu bolum-kutu" id="grup-kutu" hidden>
+      <div class="bolum-bas"><h2>📦 Kutu Oyunları</h2><b>3 oyun</b><a href="#">← Bütün oyunlar</a></div>
+      <div class="aile-duzen">
+    <aside class="aile-kart" aria-label="Bu oyunlar neye iyi gelir?">
+      <h2>Bu oyunlar <em>neye iyi gelir?</em></h2>
+      <div class="aile-kart-yas"><b>👦 8–10 yaş</b><p><em>Sabretmeye</em>, saymaya ve karşılaştırmaya iyi gelir.</p></div>
+      <div class="aile-kart-yas"><b>🧑 11 yaş ve üstü</b><p><em>Plan kurmaya</em>, elindekini iyi kullanmaya iyi gelir.</p></div>
+      <ul>
+        <li><span aria-hidden="true">🤔</span><span><b>Karar vermeye <em>iyi gelir</em></b><small>Önce neyi alacağını kendi seçer, sonucunu görür.</small></span></li>
+        <li><span aria-hidden="true">😌</span><span><b>Ders stresine <em>iyi gelir</em></b><small>Öğrenci başka bir dünyaya dalar, kafasını dağıtır.</small></span></li>
+      </ul>
+      <a href="#fayda">Bütün faydaları gör →</a>
+    </aside>
+      <div class="mo-liste oyun-kutular aile-liste">
+        <a class="mo-kutu" data-resim="kervan" href="kervansaray.html"><strong>Kervansaray</strong><small>Ticaret ve strateji, bilgisayara karşı</small></a>
+        <a class="mo-kutu" data-resim="maden" href="madenler.html"><strong>Kuzey'in Madenleri</strong><small>Elmas topla, 2–4 kişi</small></a>
+        <a class="mo-kutu" data-resim="penguen" href="penguen.html"><strong>Kuzey'in Macerası</strong><small>Koş, zıpla, kapıyı aç!</small></a>
+      </div>
+      </div>
+    </section>
+
+    <section class="oyun-grubu bolum-diger" id="grup-diger" hidden>
+      <div class="bolum-bas"><h2>🔢 Diğer Oyunlar</h2><b>2 oyun</b><a href="#">← Bütün oyunlar</a></div>
+      <div class="aile-duzen">
+    <aside class="aile-kart" aria-label="Bu oyunlar neye iyi gelir?">
+      <h2>Bu oyunlar <em>neye iyi gelir?</em></h2>
+      <div class="aile-kart-yas"><b>🧒 6–8 yaş</b><p>Kolay seviye <em>dikkate</em> ve rakamları tanımaya iyi gelir.</p></div>
+      <div class="aile-kart-yas"><b>🧑 9 yaş ve üstü</b><p><em>Mantık yürütmeye</em>, ihtimalleri elemeye iyi gelir.</p></div>
+      <ul>
+        <li><span aria-hidden="true">🧮</span><span><b>İşlem yapmaya <em>iyi gelir</em></b><small>Kuzey'in Sudokusu'nda rakamlar işlemlerin içinde.</small></span></li>
+        <li><span aria-hidden="true">🌿</span><span><b>Sabra <em>iyi gelir</em></b><small>Acele etmeden, adım adım çözmeye alıştırır.</small></span></li>
+      </ul>
+      <a href="#fayda">Bütün faydaları gör →</a>
+    </aside>
+      <div class="mo-liste oyun-kutular aile-liste" id="masa-liste"></div>
+      </div>
+    </section>
+
+    <section class="card bulmaca-kart" id="oyun-ekran" hidden>
+      <a class="oyun-geri" href="#">← Bütün bulmacalar</a>
+      <div class="bulmaca-ust">
+        <h2 id="oyun-baslik"></h2>
+        <div class="bulmaca-seviye" id="oyun-seviye" role="group" aria-label="Zorluk">
+          <button type="button" class="btn" data-seviye="kolay">Kolay</button>
+          <button type="button" class="btn" data-seviye="orta">Orta</button>
+          <button type="button" class="btn" data-seviye="zor">Zor</button>
+        </div>
+      </div>
+      <p class="gunluk-etiket" id="oyun-gunluk" hidden></p>
+      <p class="bulmaca-kural" id="oyun-kural"></p>
+      <div id="oyun-govde"></div>
+      <p class="bulmaca-kutlama" id="oyun-sonuc" aria-live="polite" hidden></p>
+      <div class="bulmaca-alt">
+        <span class="bulmaca-sure" id="oyun-sure"></span>
+        <button type="button" class="btn" id="oyun-ses" aria-label="Sesi kapat">🔊</button>
+        <button type="button" class="btn" id="oyun-yeni">🔀 Yeni bulmaca</button>
+      </div>
+      <p class="bulmaca-sayac" id="oyun-sayac"></p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© Kuzey Kampüs – Şahin Aksankur</span>
+      <a href="iletisim.html">İletişim</a>
+      <a data-yt href="#" target="_blank" rel="noopener">YouTube kanalı</a>
+      <a data-wa-kanal href="#" target="_blank" rel="noopener" hidden>WhatsApp kanalı</a>
+    </div>
+  </footer>
+
+  <script src="assets/config.js?v=202612310904"></script>
+  <script src="assets/app.js?v=202612310904"></script>
+  <script src="assets/canli-takvim.js?v=202612310904"></script>
+  <!-- Ziyaretçi sayımı: GoatCounter (çerezsiz, kişisel veri yok; yerelde saymaz) -->
+  <script data-goatcounter="https://kuzeykampus.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <script src="assets/oyun-resim.js?v=202612310904"></script>
+  <script src="assets/bulmaca.js?v=202612310904"></script>
+</body>
+</html>

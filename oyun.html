@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hızlı Test – Kuzey Kampüs</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="description" content="Calculus, YKS ve İngilizce kelime testleri. Kısa turlarla kendini dene, kelime kartlarıyla ezberle. Kayıt gerekmez.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css?v=202612310904">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="index.html">Kuzey <span>Kampüs</span></a>
+      <nav class="nav">
+        <a href="dersler.html">Dersler</a>
+        <a href="kitaplar.html">Kitaplar</a>
+        <a href="oyun.html" class="active"><span class="nav-uzun3">Hızlı Test</span><span class="nav-kisa3">Test</span></a>
+        <a href="altyapi.html">Altyapı<span class="nav-uzun4"> Testi</span></a>
+        <a href="kampus.html"><span class="nav-uzun">Kampüsün İçinden</span><span class="nav-kisa">Kampüs</span></a>
+        <a href="iletisim.html"><span class="nav-uzun2">Birebir Ders</span><span class="nav-kisa2">Birebir</span></a>
+        <a data-yt href="#" target="_blank" rel="noopener" class="nav-yt">YouTube</a>
+        <a href="index.html#ara" class="nav-ara" aria-label="Sitede ara" title="Sitede ara">🔍</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap oyun">
+    <section id="oyun-giris">
+      <div class="hero oyun-hero">
+        <h1 id="oyun-ad">Hızlı Test</h1>
+        <p>Kendini test et. Kayıt yok, puanların sadece bu cihazda tutulur. <button type="button" class="kural-ac" data-kural-ac>ℹ️ Puanlar nasıl işler?</button></p>
+      </div>
+
+      <div class="sekmeler" role="tablist" aria-label="Test grubu">
+        <button type="button" role="tab" id="sekme-uni" aria-controls="panel-uni" aria-selected="true">🎓 Üniversite</button>
+        <button type="button" role="tab" id="sekme-yks" aria-controls="panel-yks" aria-selected="false">📘 YKS</button>
+        <button type="button" role="tab" id="sekme-en" aria-controls="panel-en" aria-selected="false">🌍 Diller</button>
+      </div>
+      <div class="dil-secici" id="dil-secici" role="group" aria-label="Dil" hidden>
+        <button type="button" data-dil="en" aria-pressed="false">🇬🇧 İngilizce</button>
+        <button type="button" data-dil="de" aria-pressed="false">🇩🇪 Almanca</button>
+        <button type="button" data-dil="fr" aria-pressed="false">🇫🇷 Fransızca</button>
+        <button type="button" data-dil="ja" aria-pressed="false">🇯🇵 Japonca</button>
+        <button type="button" data-dil="ru" aria-pressed="false">🇷🇺 Rusça</button>
+      </div>
+
+      <div id="panel-uni" role="tabpanel" aria-labelledby="sekme-uni">
+      <div class="dil-secici alt-secici" id="uni-secici" role="group" aria-label="Test türü">
+        <button type="button" data-alt="uni-hazirlik" aria-pressed="false">🧭 Hazırlık</button>
+        <button type="button" data-alt="uni-konu" aria-pressed="false">⚡ Hızlı Test</button>
+        <button type="button" data-alt="uni-tekrar" aria-pressed="false">🔁 Konu Tekrarı</button>
+        <button type="button" data-alt="uni-dy" aria-pressed="false">✅ Doğru / Yanlış</button>
+        <button type="button" data-alt="uni-zor" aria-pressed="false">📌 Zorlandıklarım<span class="alt-sayi" data-zor-sayi="uni-zor"></span></button>
+      </div>
+      <div id="uni-zor" class="zor-yer" data-bolum="uni-zor" hidden></div>
+
+      <section class="serit" data-bolum="uni-hazirlik">
+        <div class="tur t0"><h2>🧭 Calculus'a Hazır mısın?</h2><p>Calculus'a başlamadan önce temel bilgilerini test et.</p><span class="ozellik">10 soru · precalculus</span></div>
+        <div class="giris-kart" id="oyun-hazirlik"></div>
+      </section>
+
+      <section class="serit" data-bolum="uni-konu uni-tekrar">
+        <div class="tur t1" id="uni-konu-tur"><h2>⚡ Hızlı Test</h2><p>Bir bölüm seç, o bölümün en temel kavramlarından 10 soru gelsin. Önce hiç görmediğin sorular, sonra çözemediklerin gelir.</p><span class="ozellik">10 soru · Thomas sırası</span></div>
+        <div class="tur t2" id="uni-tekrar-tur" hidden><h2>🔁 Konu Tekrarı</h2><p>İstediğin 3–5 bölümün kartına dokunarak seç, onlardan karışık 10 soru gelsin. En alttaki kart bütün bölümlerden karışık sorar.</p><span class="ozellik">10 soru · karma</span></div>
+        <div class="secenekler konu-kartlar" id="uni-konular"></div>
+      </section>
+
+      <section class="serit" data-bolum="uni-dy">
+        <div class="tur t3"><h2>✅ Doğru / Yanlış</h2><p>Temel bilgilerin yerinde mi? Düşünmeden bilmen gerekenler.</p><span class="ozellik">Her turda 5 ifade · her biri 5 sn</span></div>
+        <div class="secenekler" id="oyun-dy"></div>
+      </section>
+
+      <p class="oyun-toplam" id="oyun-toplam"></p>
+      <div class="tekrar-cubuk" id="uni-tekrar-cubuk" hidden>
+        <div class="tekrar-cubuk-ic">
+          <p class="tekrar-not" id="uni-tekrar-not" aria-live="polite"></p>
+          <div class="tekrar-cubuk-dugmeler">
+            <button type="button" class="btn" id="uni-tekrar-vazgec">Vazgeç</button>
+            <button type="button" class="btn primary" id="uni-tekrar-basla" disabled>Tekrara başla →</button>
+          </div>
+        </div>
+      </div>
+      </div>
+
+      <div id="panel-yks" role="tabpanel" aria-labelledby="sekme-yks" hidden>
+      <div class="dil-secici alt-secici" id="yks-secici" role="group" aria-label="Test türü">
+        <button type="button" data-alt="yks-konu" aria-pressed="false">⚡ Hızlı Test</button>
+        <button type="button" data-alt="yks-tekrar" aria-pressed="false">🔁 Konu Tekrarı</button>
+        <button type="button" data-alt="yks-dy" aria-pressed="false">✅ Doğru / Yanlış</button>
+        <button type="button" data-alt="yks-zor" aria-pressed="false">📌 Zorlandıklarım<span class="alt-sayi" data-zor-sayi="yks-zor"></span></button>
+      </div>
+      <div id="yks-zor" class="zor-yer" data-bolum="yks-zor" hidden></div>
+      <section class="serit" data-bolum="yks-konu yks-tekrar">
+        <div class="tur t1" id="yks-konu-tur"><h2>⚡ Hızlı Test</h2><p>Bir konuyu seç, o konudan 10 soru gelsin. Önce hiç görmediğin sorular, sonra çözemediklerin gelir.</p><span class="ozellik">10 soru · TYT</span></div>
+        <div class="tur t2" id="yks-tekrar-tur" hidden><h2>🔁 Konu Tekrarı</h2><p>İstediğin 3–5 konunun kartına dokunarak seç, onlardan karışık 10 soru gelsin. En alttaki kart bütün konulardan karışık sorar.</p><span class="ozellik">10 soru · karma</span></div>
+        <div class="secenekler konu-kartlar" id="yks-konular"></div>
+      </section>
+
+      <section class="serit" data-bolum="yks-dy">
+        <div class="tur t3"><h2>✅ Doğru / Yanlış</h2><p>Kurallar ve sık yapılan hatalar. Düşünmeden bilmen gerekenler.</p><span class="ozellik">Her turda 5 ifade · her biri 5 sn</span></div>
+        <div class="secenekler" id="yks-dy"></div>
+      </section>
+
+      <p class="oyun-toplam" id="yks-toplam"></p>
+      <div class="tekrar-cubuk" id="yks-tekrar-cubuk" hidden>
+        <div class="tekrar-cubuk-ic">
+          <p class="tekrar-not" id="yks-tekrar-not" aria-live="polite"></p>
+          <div class="tekrar-cubuk-dugmeler">
+            <button type="button" class="btn" id="yks-tekrar-vazgec">Vazgeç</button>
+            <button type="button" class="btn primary" id="yks-tekrar-basla" disabled>Tekrara başla →</button>
+          </div>
+        </div>
+      </div>
+      </div>
+
+      <div id="panel-en" role="tabpanel" aria-labelledby="sekme-en" hidden>
+      <p class="en-giris">Her seviye 50'şer kelimelik gruplara ayrılmış. Önce <strong>📇 Kartlar</strong> ile kelimeleri ezberle: kartın önünde İngilizce kelime, arkasında anlamı ve örnek cümle var. Sonra <strong>📝 Test</strong> ile kendini dene: her kelime ilk kez doğru bildiğinde 1 puan getirir. Her grupta ayrıca <strong>🧩 Boşluk</strong> (örnek cümledeki boşluğa uyan kelimeyi seç), <strong>🔁 Ters yön</strong> (Türkçe anlamın İngilizcesini seç), <strong>✍️ Yazarak</strong> (İngilizcesini klavyeyle yaz) ve <strong>🔄 Eş / Zıt</strong> (kelimenin eş ya da zıt anlamlısını bul) testleri var. Kaçırdığın kelimeler en üstteki <strong>📌 Zorlandıklarım</strong> destesinde toplanır; doğru yapınca desteden çıkar. En altta <strong>🎓 Bölüme Özel İngilizce</strong>: Calculus'un İngilizce terimleri.</p>
+      <a class="macera-serit konusma-serit" href="konusma.html"><span class="macera-serit-ikon" aria-hidden="true">🗣</span><span><strong>Speaking &amp; Pronunciation</strong><small>🗣 Speaking (Türkçeden İngilizce cümle kur), 💬 Conversation (karşılıklı konuşma), 📖 Reading Aloud (sesli okuma). Doğru söylediğin kelimeler yeşil yanar!</small></span><span class="macera-serit-ok">Konuş →</span></a>
+      <div id="en-zor"></div>
+      <div id="en-seviyeler"></div>
+
+      <p class="oyun-toplam" id="en-toplam"></p>
+      </div>
+
+      <div id="panel-de" role="tabpanel" aria-labelledby="sekme-en" hidden>
+      <p class="en-giris">🇩🇪 <strong>Almanca kelime ezberi.</strong> İsimleri <strong>der / die / das</strong> ile birlikte ezberle: Almancada her ismin bir artikeli var ve sonradan tahmin edilemez. Önce <strong>📇 Kartlar</strong> ile kelimeleri ezberle; kartın arkasında örnek cümle ve Türkçesi var, <strong>🔈 Dinle</strong> ile telaffuzunu duy. Sonra <strong>📝 Test</strong> ile kendini dene: her kelime ilk kez doğru bildiğinde 1 puan getirir. <strong>🧩 Boşluk</strong> testinde örnek cümledeki boşluğa uyan kelimeyi, <strong>🔁 Ters yön</strong> testinde Türkçe anlamın karşılığını seçersin, <strong>✍️ Yazarak</strong> testinde artikeliyle yazarsın. <strong>🔄 Eş / Zıt</strong> testinde kelimenin eş ya da zıt anlamlısını bulursun. Kaçırdığın kelimeler en üstteki <strong>📌 Zorlandıklarım</strong> destesinde toplanır; doğru yapınca desteden çıkar.</p>
+      <div id="de-zor"></div>
+      <div id="de-seviyeler"></div>
+      <p class="oyun-toplam" id="de-toplam"></p>
+      </div>
+
+      <div id="panel-fr" role="tabpanel" aria-labelledby="sekme-en" hidden>
+      <p class="en-giris">🇫🇷 <strong>Fransızca kelime ezberi.</strong> İsimleri <strong>le / la</strong> ile birlikte ezberle: Fransızcada her ismin bir cinsiyeti var (l' ünlüyle başlayan isimlerde, les çoğulda). Önce <strong>📇 Kartlar</strong> ile kelimeleri ezberle; kartın arkasında örnek cümle ve Türkçesi var, <strong>🔈 Dinle</strong> ile telaffuzunu duy. Sonra <strong>📝 Test</strong> ile kendini dene: her kelime ilk kez doğru bildiğinde 1 puan getirir. <strong>🧩 Boşluk</strong> testinde örnek cümledeki boşluğa uyan kelimeyi, <strong>🔁 Ters yön</strong> testinde Türkçe anlamın karşılığını seçersin, <strong>✍️ Yazarak</strong> testinde artikeliyle yazarsın. <strong>🔄 Eş / Zıt</strong> testinde kelimenin eş ya da zıt anlamlısını bulursun. Kaçırdığın kelimeler en üstteki <strong>📌 Zorlandıklarım</strong> destesinde toplanır; doğru yapınca desteden çıkar.</p>
+      <div id="fr-zor"></div>
+      <div id="fr-seviyeler"></div>
+      <p class="oyun-toplam" id="fr-toplam"></p>
+      </div>
+
+      <div id="panel-ja" role="tabpanel" aria-labelledby="sekme-en" hidden>
+      <p class="en-giris">🇯🇵 <strong>Japonca kelime ezberi.</strong> Her kelimenin altında okunuşu var: önce hiragana, sonra Latin harfleriyle (sh = ş, ch = ç, j = c, ō = uzun o). Önce <strong>📇 Kartlar</strong> ile kelimeleri ezberle; kartta <strong>🔈 Dinle</strong> ile telaffuzunu duy. Sonra <strong>📝 Test</strong> ile kendini dene: her kelime ilk kez doğru bildiğinde 1 puan getirir. <strong>🔁 Ters yön</strong> testinde Türkçe anlamın karşılığını seçersin. <strong>🔄 Eş / Zıt</strong> testinde kelimenin eş ya da zıt anlamlısını bulursun. Kaçırdığın kelimeler en üstteki <strong>📌 Zorlandıklarım</strong> destesinde toplanır; doğru yapınca desteden çıkar.</p>
+      <div id="ja-zor"></div>
+      <div id="ja-seviyeler"></div>
+      <p class="oyun-toplam" id="ja-toplam"></p>
+      </div>
+
+      <div id="panel-ru" role="tabpanel" aria-labelledby="sekme-en" hidden>
+      <p class="en-giris">🇷🇺 <strong>Rusça kelime ezberi.</strong> Her kelime Kiril harfleriyle yazılı, altında Latin harfleriyle okunuşu var: Türkçe okunduğu gibi, vurgulu hece işaretli (á = vurgulu a; vurgusuz o çoğu zaman a diye okunur). Önce <strong>📇 Kartlar</strong> ile kelimeleri ezberle; kartta <strong>🔈 Dinle</strong> ile telaffuzunu duy. Sonra <strong>📝 Test</strong> ile kendini dene: her kelime ilk kez doğru bildiğinde 1 puan getirir. <strong>🔁 Ters yön</strong> testinde Türkçe anlamın Rusçasını seçersin, <strong>🔄 Eş / Zıt</strong> testinde kelimenin eş ya da zıt anlamlısını bulursun. Kaçırdığın kelimeler en üstteki <strong>📌 Zorlandıklarım</strong> destesinde toplanır; doğru yapınca desteden çıkar.</p>
+      <div id="ru-zor"></div>
+      <div id="ru-seviyeler"></div>
+      <p class="oyun-toplam" id="ru-toplam"></p>
+      </div>
+      <p class="dil-istek" id="dil-istek" hidden>
+        <span class="dil-istek-sor">🌍 Başka hangi dili istersin?
+          <button type="button" data-istek="ar">🇸🇦 Arapça</button>
+          <button type="button" data-istek="es">🇪🇸 İspanyolca</button>
+          <button type="button" data-istek="ko">🇰🇷 Korece</button></span>
+        <span class="dil-istek-tesekkur" hidden>🌍 Teşekkürler, isteğin bize ulaştı.</span>
+      </p>
+
+      <div class="oyun-alt-seritler">
+      <a class="canli-serit" href="canli.html" data-canli-serit hidden></a>
+      <a class="bulmaca-serit" href="bulmaca.html"><strong>🧩 Yeni: Bulmacalar</strong> <span>📅 Günün Bulmacası · Sudoku, EKOK–EBOB, Üs, Tuğla, Havuz, Yüzde, Terazi … 13 oyun</span></a>
+      </div>
+    </section>
+
+    <div class="perde" id="seviye-perde" hidden>
+      <div class="panel" role="dialog" aria-modal="true" aria-labelledby="seviye-baslik">
+        <small id="seviye-tur"></small>
+        <h3 id="seviye-baslik"></h3>
+        <p id="seviye-aciklama"></p>
+        <div class="tekrar-secenek" id="yks-tekrar-secenek" role="radiogroup" aria-label="Daha önce çözdüğüm sorular" hidden>
+          <label><input type="radio" name="tekrar-c" value="yeni"> Sadece çözmediklerim</label>
+          <label><input type="radio" name="tekrar-c" value="hepsi"> Çözdüklerim de gelsin (puansız)</label>
+        </div>
+        <ul class="panel-kurallar" id="seviye-kurallar"></ul>
+        <div class="oyun-seviyeler" id="oyun-seviyeler" role="group" aria-label="Seviye"></div>
+        <p class="panel-not">Seviyeye dokununca test başlar. Grafikli sorularda 5 saniye ek süre var. <button type="button" class="kural-ac" data-kural-ac>ℹ️ Tüm kurallar</button></p>
+        <button type="button" class="btn" id="seviye-vazgec">Vazgeç</button>
+      </div>
+    </div>
+
+    <div class="perde" id="kural-perde" hidden>
+      <div class="panel kural-panel" role="dialog" aria-modal="true" aria-labelledby="kural-baslik">
+        <h3 id="kural-baslik">ℹ️ Puanlar nasıl işler?</h3>
+        <div class="kural-icerik" id="kural-icerik"></div>
+        <button type="button" class="btn primary" id="kural-kapat">Anladım</button>
+      </div>
+    </div>
+
+    <section id="oyun-soru" hidden>
+      <div class="oyun-ust">
+        <span><span id="oyun-konu-adi"></span> · <span id="oyun-ilerleme"></span></span>
+        <span class="oyun-puan">Doğru: <strong id="oyun-puan">0</strong></span>
+        <button type="button" class="ses-dugme" aria-label="Sesi kapat">🔊</button>
+        <span class="oyun-sure" id="oyun-sure" role="timer" aria-live="off">10</span>
+      </div>
+      <div class="oyun-bar"><div id="oyun-bar-dolu"></div></div>
+      <div class="oyun-kart">
+        <p class="oyun-metin" id="oyun-metin"></p>
+        <div class="oyun-secenekler" id="oyun-secenekler"></div>
+        <p class="oyun-aciklama" id="oyun-aciklama" hidden></p>
+        <button class="btn primary big" id="oyun-sonraki" type="button" hidden>Sonraki soru →</button>
+      </div>
+    </section>
+
+    <section id="dy-soru" hidden>
+      <div class="oyun-ust">
+        <span><span id="dy-ad"></span> · <span id="dy-ilerleme"></span></span>
+        <span class="dy-seri" id="dy-seri">🔥 0</span>
+        <button type="button" class="ses-dugme" aria-label="Sesi kapat">🔊</button>
+        <span class="oyun-sure" id="dy-sure" role="timer" aria-live="off">5</span>
+      </div>
+      <div class="oyun-bar"><div id="dy-bar"></div></div>
+      <div class="dy-kart" id="dy-kart"><p class="dy-ifade" id="dy-ifade"></p></div>
+      <p class="dy-not" id="dy-not" aria-live="polite"></p>
+      <div class="dy-dugmeler">
+        <button type="button" class="dy-d" id="dy-dogru">✓ Doğru</button>
+        <button type="button" class="dy-y" id="dy-yanlis">✗ Yanlış</button>
+      </div>
+      <p class="dy-alt">Puan: <strong id="dy-puan">0</strong> · Her ifade için <span id="dy-sn">5</span> saniye</p>
+    </section>
+
+    <section id="kart-ekran" hidden>
+      <div class="oyun-ust">
+        <span><span id="kart-ad"></span> · <span id="kart-ilerleme"></span></span>
+        <button type="button" class="kart-kapat" id="kart-kapat" aria-label="Kartları bırak" title="Kartları bırak">✕</button>
+      </div>
+      <div class="oyun-bar"><div id="kart-bar"></div></div>
+      <div id="kart-alan">
+        <button type="button" class="kelime-kart" id="kelime-kart">
+          <span class="kk-yuz kk-on"><small id="kart-tur"></small><strong id="kart-kelime" lang="en"></strong><span class="kk-okunus" id="kart-okunus" hidden></span><span class="kk-ipucu">Anlamını görmek için dokun</span></span>
+          <span class="kk-yuz kk-arka"><small><span id="kart-kelime2" lang="en"></span> · <span id="kart-tur2"></span></small><span class="kk-okunus" id="kart-okunus2" hidden></span><strong id="kart-anlam"></strong><em id="kart-ornek" lang="en"></em><span class="kk-ceviri" id="kart-ceviri"></span><span class="kk-ez" id="kart-ez" lang="en" hidden></span></span>
+        </button>
+        <div class="kart-araclar"><button type="button" class="btn" id="kart-dinle" hidden>🔈 Dinle</button><button type="button" class="btn" id="kart-mik" hidden aria-pressed="true">🎤 Söyleyerek geç: Açık</button></div>
+        <div class="kart-soyle" id="kart-soyle" hidden aria-live="polite"><p id="kart-soyle-yazi"></p><div class="kart-soyle-dugmeler"><button type="button" class="btn" id="kart-soyle-tekrar">🎤 Bir daha dene</button><button type="button" class="btn" id="kart-soyle-dinle">🔈 Nasıl okunur?</button><button type="button" class="btn" id="kart-soyle-gec" hidden>Yine de geç →</button><button type="button" class="btn" id="kart-soyle-vazgec">Vazgeç</button></div></div>
+        <div class="kart-dugmeler">
+          <button type="button" id="kart-tekrar">↻ Tekrar göster</button>
+          <button type="button" id="kart-bil">✓ Biliyorum</button>
+        </div>
+        <p class="dy-alt">Bildiğin kart desteden çıkar; “Tekrar göster” dediğin kart destenin sonuna eklenir.</p>
+      </div>
+      <div class="oyun-kart oyun-sonuc" id="kart-son" hidden>
+        <p class="oyun-sonuc-baslik">🎉 Desteyi bitirdin!</p>
+        <p id="kart-son-mesaj"></p>
+        <div class="oyun-dugmeler">
+          <button class="btn primary big" id="kart-teste" type="button">📝 Bu kelimelerle teste geç</button>
+          <button class="btn big" id="kart-yeni" type="button">📇 Yeni 10 kart</button>
+          <button class="btn big" id="kart-don" type="button">Geri dön</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="oyun-sonuc" hidden>
+      <div class="oyun-kart oyun-sonuc">
+        <p class="oyun-sonuc-baslik" id="oyun-sonuc-baslik"></p>
+        <p class="oyun-sonuc-puan"><strong id="oyun-sonuc-puan"></strong> / <span id="oyun-sonuc-toplam"></span></p>
+        <p id="oyun-sonuc-mesaj"></p>
+        <p class="oyun-rekor" id="oyun-rekor"></p>
+        <p class="oyun-tekrar-not" id="oyun-tekrar-not" hidden></p>
+        <p class="ipucu" id="oyun-ipucu" hidden></p>
+        <p class="davet-satir" id="oyun-davet" hidden><span>Kuzey Kampüs büyüyor 🌱 Bir arkadaşını davet et, Canlı Yarışma'da birlikte yarışın.</span> <button type="button" class="davet-paylas" data-paylas="https://kuzeykampuscalculus.com/canli.html" data-paylas-metin="Kuzey Kampüs'te her gün Canlı Yarışma var. Gel, birlikte yarışalım!">📤 Paylaş</button><button type="button" class="davet-kapat" id="oyun-davet-kapat" aria-label="Kapat" title="Kapat">✕</button></p>
+        <div class="oyun-dugmeler">
+          <button class="btn primary big" id="oyun-test-gec" type="button" hidden>⚡ Hızlı Test'e geç</button>
+          <button class="btn primary big" id="oyun-tekrar" type="button">Tekrar oyna</button>
+          <button class="btn big" id="oyun-konu-degis" type="button">Konu değiştir</button>
+          <a class="btn big" id="oyun-ders-link" href="ders.html?liste=calc1">Konu anlatımını izle</a>
+        </div>
+      </div>
+      <div class="oyun-kacan" id="oyun-kacan" hidden></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© Kuzey Kampüs – Şahin Aksankur</span>
+      <a href="iletisim.html">İletişim</a>
+      <a data-yt href="#" target="_blank" rel="noopener">YouTube kanalı</a>
+      <a data-wa-kanal href="#" target="_blank" rel="noopener" hidden>WhatsApp kanalı</a>
+    </div>
+  </footer>
+
+  <script src="assets/config.js?v=202612310904"></script>
+  <script src="assets/app.js?v=202612310904"></script>
+  <script src="data/sorular.js?v=202612310904"></script>
+  <script src="data/dogru-yanlis.js?v=202612310904"></script>
+  <script src="data/yks-sorular.js?v=202612310904"></script>
+  <script src="data/calculus-hizli.js?v=202612310904"></script>
+  <script src="data/yks-fonksiyonlar.js?v=202612310904"></script>
+  <script src="data/yks-polinomlar.js?v=202612310904"></script>
+  <script src="data/yks-ikinci-derece.js?v=202612310904"></script>
+  <script src="data/yks-fonksiyon-grafikleri.js?v=202612310904"></script>
+  <script src="data/yks-parabol.js?v=202612310904"></script>
+  <script src="data/yks-esitsizlikler.js?v=202612310904"></script>
+  <script src="data/yks-trigonometri.js?v=202612310904"></script>
+  <script src="data/yks-logaritma.js?v=202612310904"></script>
+  <script src="data/yks-diziler.js?v=202612310904"></script>
+  <script src="data/yks-sayma-olasilik.js?v=202612310904"></script>
+  <script src="data/yks-tyt-ek.js?v=202612310904"></script>
+  <script src="data/yks-tamamlama.js?v=202612310904"></script>
+  <script src="data/ingilizce.js?v=202612310904"></script>
+  <script src="assets/konus.js?v=202612310904"></script>
+  <script src="assets/oyun.js?v=202612310904"></script>
+  <script src="assets/canli-takvim.js?v=202612310904"></script>
+  <!-- Ziyaretçi sayımı: GoatCounter (çerezsiz, kişisel veri yok; yerelde saymaz) -->
+  <script data-goatcounter="https://kuzeykampus.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

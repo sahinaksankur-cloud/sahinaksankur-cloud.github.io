@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hesap Makinesi ve Grafik Çizici – Kuzey Kampüs</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="description" content="Ücretsiz bilimsel hesap makinesi ve fonksiyon grafiği çizici. Kök, kesişim, türev, teğet, belirli integral, birim çember, formül ve teorem kartları.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css?v=202612310904">
+  <link rel="stylesheet" href="assets/araclar.css?v=202612310904">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="index.html">Kuzey <span>Kampüs</span></a>
+      <nav class="nav">
+        <a href="dersler.html">Dersler</a>
+        <a href="kitaplar.html">Kitaplar</a>
+        <a href="oyun.html"><span class="nav-uzun3">Hızlı Test</span><span class="nav-kisa3">Test</span></a>
+        <a href="altyapi.html">Altyapı<span class="nav-uzun4"> Testi</span></a>
+        <a href="kampus.html"><span class="nav-uzun">Kampüsün İçinden</span><span class="nav-kisa">Kampüs</span></a>
+        <a href="iletisim.html"><span class="nav-uzun2">Birebir Ders</span><span class="nav-kisa2">Birebir</span></a>
+        <a data-yt href="#" target="_blank" rel="noopener" class="nav-yt">YouTube</a>
+        <a href="index.html#ara" class="nav-ara" aria-label="Sitede ara" title="Sitede ara">🔍</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="ar-sayfa">
+      <div class="course-head"><h1>Hesap Makinesi ve Grafik Çizici</h1><p>Fonksiyonu, kutupsal ya da parametrik eğriyi yaz, grafiğini gör; kökünü, teğetini, integralini bul. Açıyı yaz, birim çemberde gör.</p></div>
+      <div class="ar-sekmeler" id="ar-sekmeler"></div>
+      <div class="ar-kart" id="ar-kart"></div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© Kuzey Kampüs – Şahin Aksankur</span>
+      <a href="iletisim.html">İletişim</a>
+      <a data-yt href="#" target="_blank" rel="noopener">YouTube kanalı</a>
+      <a data-wa-kanal href="#" target="_blank" rel="noopener" hidden>WhatsApp kanalı</a>
+    </div>
+  </footer>
+
+  <script src="assets/config.js?v=202612310904"></script>
+  <script src="assets/app.js?v=202612310904"></script>
+  <script src="assets/arac-motor.js?v=202612310904"></script>
+  <script src="assets/araclar.js?v=202612310904"></script>
+  <script>
+    (function () {
+      var l = { hesap: "Hesap Makinesi", grafik: "Grafik Çizici", calculus: "Calculus Araçları", uzay: "3 Boyutlu Çizim", cember: "Birim Çember", kart: "Formül Kartları" }, s = document.getElementById("ar-sekmeler"), k = document.getElementById("ar-kart"), a = null;
+      function ac() {
+        var h = location.hash.slice(1); if (!l[h]) h = "hesap"; if (a && a.kapat) a.kapat();
+        s.innerHTML = Object.keys(l).map(function (x) { return '<a class="btn' + (x === h ? ' primary" aria-current="page' : "") + '" href="#' + x + '">' + l[x] + "</a>"; }).join("");
+        k.innerHTML = "<div></div>"; a = window.KK_ARAC.kur(h, k.firstChild);
+      }
+      window.addEventListener("hashchange", ac); ac();
+    })();
+  </script>
+  <!-- Ziyaretçi sayımı: GoatCounter (çerezsiz, kişisel veri yok; yerelde saymaz) -->
+  <script data-goatcounter="https://kuzeykampus.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
