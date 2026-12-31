@@ -1271,6 +1271,7 @@
     var IPUCLARI = [
       { m: 'Yeni: <a href="madenler.html">⛏️ Kuzey\'in Madenleri</a>: madenleri al, ürettir, 💎 elmas topla. Bilgisayara ya da arkadaşlarına karşı strateji oyunu!', sakla: "madenler" },
       { m: 'Yeni: <a href="anlat.html">🤐 Anlat Anlatabilirsen</a>: kelimeyi takımına anlat, yasak kelimeleri sakın söyleme! 2–4 takım, 4 seviye.', sakla: "anlat" },
+      { m: 'Yeni: <a href="evet.html">🙊 Evet Deme Hayır De</a>: tuzak sorulara evet ve hayır demeden cevap ver, piyonun tahta yürüsün! Ailece 2–4 kişi.', sakla: "evet" },
       { m: 'Yeni: <a href="aile.html">🏠 Aile Oyunları</a> bir arada: çocuklarla, büyüklerle aynı masada oynayın.', sakla: "aile" },
       { m: 'Yeni: <a href="bil.html">🎙 Bil Bakalım</a>: sunucu tanımı okur, sen kelimeyi bil, harf açtır ya da pas de! 1–4 yarışmacı.', sakla: "bil" },
       { m: 'Yeni: <a href="dilim.html">🥧 Dilim Dilim</a>: zar at, soruyu bil, altı dilimi topla! 2–4 kişi ya da ekip.', sakla: "dilim" },

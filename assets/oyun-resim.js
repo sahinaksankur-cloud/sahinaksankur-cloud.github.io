@@ -64,6 +64,12 @@
       ["mavi", "plaj", "su"].forEach(function (k, i) { t += yazi(90, 41 + i * 14, 9.5, "#7a2430", k) + top(71.5, 38 + i * 14, 4, "#e0483e") + cizgi("M69.8 " + (36.3 + i * 14) + "l3.4 3.400m0 -3.400l-3.4 3.4", "#fff", 1.2); });
       return t + "</g>";
     },
+    evet: function () {
+      var t = zemin("#5b2a8c") + sekil("M42 90L54 30H66L78 90Z", "#f3e3bf") + sekil("M46 30L43 12L53 20L60 6L67 20L77 12L74 30Z", "#ffd54a");
+      t += balon(5, 34, 42, 22, "#1c8a53", 30) + yazi(26, 49.5, 12, "#fff", "EVET") + balon(72, 34, 44, 22, "#d62839", 84) + yazi(94, 49.5, 11.5, "#fff", "HAYIR");
+      t += cizgi("M8 57L44 33M75 57L113 33", "#fff", 3.4);
+      return t + sekil("M50 86Q50 80 55 78L57 71H63L65 78Q70 80 70 86Z", "#1769d1", "stroke='#fff' stroke-width='1.2'") + top(60, 64, 8.5, "#1769d1", "stroke='#fff' stroke-width='1.5'");
+    },
     kelime: function () {
       var t = zemin("#b5333f") + sekil("M60 0H120V90H60Z", "#1f4e8c");
       t += kisi(26, 58, 12, "#f2c230", "#3a2417", true) + kisi(94, 58, 12, "#4caf6a", "#8a3f1d", false);

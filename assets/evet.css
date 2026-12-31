@@ -1,0 +1,40 @@
+/* 🙊 Evet Deme Hayır De (evet.html): düzen kelime.css'teki .ky sınıflarından */
+.ed-sahne { --renk: #33285c; --koyu: #221a42; --yazi: #fff; }
+.ed-kisi { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto auto; gap: 8px; align-items: center; margin-bottom: 8px; }
+.ed-kim svg { display: block; width: 46px; height: auto; }
+.ed-kisi input { font: inherit; font-size: 16px; min-width: 0; width: 100%; padding: 11px 12px; border: 2px solid var(--border); border-left: 10px solid var(--r); border-radius: 12px; background: var(--bg); color: var(--text); }
+.ed-kisi button { padding: 8px 10px; }
+.ed-yasak { display: grid; gap: 8px; color: var(--muted); font-size: 1rem; }
+.ed-yasak p { margin: 0; }
+.ed-yasak b { color: var(--text); }
+.ed-ad { display: inline-block; color: #fff; border-radius: 10px; padding: 0 10px; box-shadow: 0 0 0 2px #fff; overflow-wrap: anywhere; }
+.ed-sahne .ky-sonuc p { margin: 8px 0 0; }
+.ed-sahne .ky-ust { align-items: center; }
+.ed-sahne .ky-ust .ky-az { min-height: 44px; padding: 0 6px; }
+.ed-cark { font-size: clamp(1.8rem, 8vw, 2.6rem); font-weight: 700; color: #ffe08a; line-height: 1.2; }
+.ed-acik { font-size: 1.15rem; }
+.ed-acik b { color: #ffe08a; }
+.ed-yol { display: block; width: 100%; max-width: 460px; height: auto; margin: 0 auto; border-radius: 16px; }
+.ed-zipla { animation: ed-zipla .7s infinite alternate ease-in-out; }
+@keyframes ed-zipla { from { transform: translateY(0); } to { transform: translateY(-7px); } }
+.ed-kart { background: #fff; color: #1d1f24; border: 6px solid var(--b); border-radius: 20px; overflow: hidden; text-align: center; padding-bottom: 14px; }
+.ed-manzara { background: var(--a); }
+.ed-manzara svg { display: block; width: 100%; height: auto; padding-top: 8px; }
+.ed-manzara h2 { margin: 0; padding: 6px 12px; background: var(--b); color: var(--y); font-size: 1.4rem; line-height: 1.2; }
+.ed-gizli { margin: 0; padding: 8px 12px; background: #b3202f; color: #fff; font-size: 1.15rem; }
+.ed-gizli b { font-size: 1.35rem; }
+.ed-gizli small { display: block; font-size: .95rem; }
+.ed-nokta { display: flex; gap: 4px; padding: 12px 14px 0; }
+.ed-nokta i { flex: 1; height: 7px; border-radius: 4px; background: #dfe2e9; }
+.ed-nokta .d { background: var(--b); }
+.ed-no { margin: 8px 12px 0; color: #555b68; font-size: 1rem; }
+.ed-soru { display: grid; align-content: center; min-height: 150px; padding: 6px 16px; }
+.ed-soru p { margin: 0; font-size: clamp(1.5rem, 6.6vw, 2.1rem); font-weight: 700; line-height: 1.25; }
+.ed-soru small { color: #b3202f; font-weight: 700; font-size: 1rem; margin-bottom: 6px; }
+.ed-sahne button small { display: block; font-weight: 500; font-size: .95rem; }
+.ed-sahne .ed-ileri { background: #f2b41b; color: #2b1c00; min-height: 70px; font-size: 1.3rem; }
+.ed-sahne .ed-demedi { background: #1c7a4a; color: #fff; box-shadow: 0 0 0 2px #fff; }
+.ed-sahne .ed-kacamak, .ed-sahne .ed-dedi { min-height: 68px; font-size: 1.15rem; padding: 6px; }
+.ed-sahne .ed-dedi { background: #b3202f; color: #fff; box-shadow: 0 0 0 2px #fff; }
+@media (max-width: 600px) { .ed-sahne { padding: 10px; gap: 10px; } .ed-soru { min-height: 132px; } }
+@media (prefers-reduced-motion: reduce) { .ed-zipla { animation: none; } }

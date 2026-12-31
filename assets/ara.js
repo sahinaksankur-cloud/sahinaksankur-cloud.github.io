@@ -55,6 +55,7 @@
     ["🐪", "Oyun", "Kervansaray", "oyun strateji kervan baharat", "kervansaray.html"],
     ["🗣", "Oyun", "Kelime Yarışması", "oyun kelime tanım harf takım parti çocuk", "kelime.html"],
     ["🤐", "Oyun", "Anlat Anlatabilirsen", "oyun yasak kelime anlatma takım parti", "anlat.html"],
+    ["🙊", "Oyun", "Evet Deme Hayır De", "oyun evet hayır demek yasak soru tuzak kral yolu aile parti yılbaşı çocuk", "evet.html"],
     ["🏠", "Oyun", "Aile Oyunları", "oyun aile çocuk birlikte parti yılbaşı kelime", "aile.html"],
     ["🎙", "Oyun", "Bil Bakalım", "oyun kelime sunucu yarışma tanım harf aile çocuk", "bil.html"],
     ["🥧", "Oyun", "Dilim Dilim", "oyun bilgi yarışması genel kültür zar kategori soru tarih coğrafya sinema aile", "dilim.html"],
