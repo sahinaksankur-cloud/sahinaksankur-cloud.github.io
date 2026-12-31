@@ -105,7 +105,7 @@
       M.say("olay/masa/go-" + (c.bilMi() ? "bil" : "iki"), "Go başladı");
     }
     function olcu() {
-      var w = Math.min(c.alan.clientWidth || 360, 460), dpr = window.devicePixelRatio || 1;
+      var w = Math.min(c.alan.clientWidth || 360, 460), dpr = 2 * (window.devicePixelRatio || 1);   // tam ekranda büyütülünce de keskin
       if (w === boy) return;
       boy = w; tuval.style.width = w + "px"; tuval.style.height = w + "px";
       tuval.width = w * dpr; tuval.height = w * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -144,7 +144,7 @@
     }
     tuval.addEventListener("click", function (e) {
       if (c.bitti || mesgul || bilSira()) return;
-      var r = tuval.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      var r = tuval.getBoundingClientRect(), o = boy / r.width, x = (e.clientX - r.left) * o, y = (e.clientY - r.top) * o;
       var f = Math.round((x - kenar) / adim), s = Math.round((y - kenar) / adim);
       if (f < 0 || f >= N || s < 0 || s >= N) return;
       var i = s * N + f;

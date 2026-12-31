@@ -634,7 +634,37 @@
   var baslik = el("h2", "mo-ad");
   var sesB = el("button", "mo-ses", K.ses ? "🔊" : "🔇"); sesB.type = "button"; sesB.title = "Ses"; sesB.setAttribute("aria-label", "Ses");
   sesB.addEventListener("click", function () { K.ses = !K.ses; yaz(); sesB.textContent = K.ses ? "🔊" : "🔇"; });
-  ust.appendChild(geri); ust.appendChild(baslik); ust.appendChild(sesB);
+  // ⛶ Tam ekran (31.12.2026 kullanıcı): kutunun tamamı (kok) büyür, tahta (.mo-alan) kalan yere sığacak kadar ölçeklenir.
+  // Tarayıcı gerçek tam ekranı vermezse sayfayı kaplar; Esc ya da aynı düğmeyle çıkılır. Telefonda düğme yok (style.css).
+  var tamB = el("button", "mo-ses mo-tam"); tamB.type = "button";
+  var izle = window.ResizeObserver ? new ResizeObserver(function () { sigdir(); }) : null;
+  function tamEl() { return document.fullscreenElement || document.webkitFullscreenElement; }
+  function sigdir() {
+    var o = govde.querySelector(".mo-oyun"), a = o && o.querySelector(".mo-alan"); if (!a) return;
+    a.style.transform = "";
+    if (!kok.classList.contains("tam")) return;
+    var g = o.clientWidth, y = o.clientHeight, yan = o.querySelector(".mo-alt");
+    if (getComputedStyle(o).gridTemplateColumns.split(" ").length > 1) g -= yan.offsetWidth + 24;
+    else y -= yan.offsetHeight + o.querySelector(".mo-ust").offsetHeight + o.querySelector(".mo-durum").offsetHeight + 36;
+    if (a.offsetWidth && a.offsetHeight) a.style.transform = "scale(" + Math.min(g / a.offsetWidth, y / a.offsetHeight, 2.4) + ")";
+  }
+  function tamYap(ac2) {
+    kok.classList.toggle("tam", ac2); document.documentElement.classList.toggle("tam-ekranda", ac2);
+    tamB.textContent = ac2 ? "✕ Tam ekrandan çık" : "⛶ Tam ekran"; sigdir();
+  }
+  function tamKapat() { if (tamEl() === kok) { var s = (document.exitFullscreen || document.webkitExitFullscreen).call(document); if (s && s.catch) s.catch(function () {}); } tamYap(false); }
+  tamB.addEventListener("click", function () {
+    if (kok.classList.contains("tam")) return tamKapat();
+    tamYap(true);
+    var iste = kok.requestFullscreen || kok.webkitRequestFullscreen;
+    if (iste) try { var s = iste.call(kok); if (s && s.catch) s.catch(function () {}); } catch (e) {}
+  });
+  ["fullscreenchange", "webkitfullscreenchange"].forEach(function (t) { document.addEventListener(t, function () { if (!tamEl() && kok.classList.contains("tam")) tamYap(false); }); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && kok.classList.contains("tam") && !tamEl() && !document.querySelector("dialog[open]")) tamKapat(); });
+  window.addEventListener("resize", sigdir);
+  tamYap(false);
+  var sag = el("div", "mo-sag"); sag.appendChild(tamB); sag.appendChild(sesB);
+  ust.appendChild(geri); ust.appendChild(baslik); ust.appendChild(sag);
   kok.appendChild(liste); kok.appendChild(ust); kok.appendChild(govde);
 
   var acik;
@@ -642,7 +672,8 @@
     var o = OYUNLAR.filter(function (x) { return x[0] === id; })[0];
     id = o ? id : null;
     if (acik === id) return;
-    acik = id; iptal(); govde.innerHTML = "";
+    acik = id; iptal(); govde.innerHTML = ""; if (izle) izle.disconnect();
+    if (!o && kok.classList.contains("tam")) tamKapat();
     liste.hidden = !!o; ust.hidden = govde.hidden = !o;
     var duzen = document.getElementById("mo-duzen"); if (duzen) duzen.classList.toggle("oyunda", !!o);   // oyun açıkken fayda kartı gizli
     baslik.textContent = o ? o[1] : ""; baslik.dataset.id = id || "";
@@ -654,7 +685,7 @@
       if (acik !== id) return;
       govde.innerHTML = "";
       var kap = el("div", "mo-oyun"); govde.appendChild(kap);
-      M.oyunlar[id](kap);
+      M.oyunlar[id](kap); sigdir(); kap.addEventListener("click", function () { setTimeout(sigdir, 0); }); if (izle) izle.observe(kap.querySelector(".mo-alan"));
     });
   }
   ac1(location.hash.slice(1));

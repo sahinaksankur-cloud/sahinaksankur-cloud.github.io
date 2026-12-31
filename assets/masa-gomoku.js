@@ -99,7 +99,7 @@
       M.say("olay/masa/gomoku-" + (c.bilMi() ? c.ayar.sv : "iki"), "Gomoku başladı");
     }
     function ciz() {
-      var w = Math.min(c.alan.clientWidth || 360, 480), dpr = window.devicePixelRatio || 1;
+      var w = Math.min(c.alan.clientWidth || 360, 480), dpr = 2 * (window.devicePixelRatio || 1);   // tam ekranda büyütülünce de keskin
       if (w !== boy) { boy = w; tuval.style.width = tuval.style.height = w + "px"; tuval.width = tuval.height = w * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); adim = w / (N + 0.4); ken = adim * 0.7; }
       cx.fillStyle = "#e2bf7d"; cx.fillRect(0, 0, boy, boy);
       cx.strokeStyle = "#6b4c22"; cx.lineWidth = 1;
@@ -134,7 +134,7 @@
     }
     tuval.addEventListener("click", function (e) {
       if (c.bitti || mesgul || bilSira()) return;
-      var r = tuval.getBoundingClientRect(), x = Math.round((e.clientX - r.left - ken) / adim), y = Math.round((e.clientY - r.top - ken) / adim);
+      var r = tuval.getBoundingClientRect(), o = boy / r.width, x = Math.round(((e.clientX - r.left) * o - ken) / adim), y = Math.round(((e.clientY - r.top) * o - ken) / adim);
       if (x < 0 || y < 0 || x >= N || y >= N || b[y * N + x]) return;
       gecmis.push({ b: b.slice(), sira: sira, son: son });
       oyna(y * N + x);

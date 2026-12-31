@@ -1648,6 +1648,26 @@ body[data-kitle="dil"] .kitle-kart[aria-pressed="false"] { opacity: 0.8; }
 .mo-bas .oyun-geri { margin: 0; white-space: nowrap; font-size: .92rem; } .mo-bas .mo-ad { margin: 0; font-size: 1.25rem; }
 .mo-ses { justify-self: end; font-size: 1.1rem; padding: 6px 10px; border: 2px solid var(--border); border-radius: 12px; background: var(--surface); cursor: pointer; }
 #mo { scroll-margin-top: 80px; }
+.mo-sag { justify-self: end; display: flex; gap: 8px; } .mo-tam { font: 700 .9rem var(--font); color: var(--text); white-space: nowrap; }
+@media (max-width: 699px) { .mo:not(.tam) .mo-tam { display: none; } }
+/* ⛶ Tam ekran: tahta solda, düğmeler sağda; dik ekranda alt alta. Tahtayı masa.js ölçekler (sigdir) */
+.mo.tam { position: fixed; inset: 0; z-index: 10000; display: flex; flex-direction: column; box-sizing: border-box; width: 100%; height: 100%; max-width: none; margin: 0; padding: 12px 20px 16px; border: 0; border-radius: 0; background: var(--surface); overflow: hidden; }
+.mo.tam .mo-bas { flex: none; margin-bottom: 10px; } .mo.tam .mo-govde { flex: 1; min-height: 0; }
+.mo.tam .mo-oyun { display: grid; grid-template: auto auto auto minmax(0, 1fr) / minmax(0, 1fr) 300px; column-gap: 24px; height: 100%; }
+.mo.tam .mo-alan { grid-area: 1 / 1 / -1 / 2; place-self: center; width: 480px; transform-origin: center; }
+.mo.tam .mo-durum { grid-area: 1 / 2; margin-top: 0; font-size: 1.2rem; } .mo.tam .mo-ust { grid-area: 2 / 2; } .mo.tam .mo-sec { flex: 1 1 100%; } .mo.tam .mo-sec button { padding: 10px 6px; }
+.mo.tam .mo-alt { grid-area: 3 / 2; } .mo.tam .mo-kural { grid-area: 4 / 2; overflow: auto; } .mo.tam .mo-kural ~ .mo-kural { margin-top: 48px; }
+.mo.tam .mo-mangala { width: 620px; }
+@media (min-aspect-ratio: 1/1) {
+  .mo.tam .mo-tugla:has(.ty-tahta) { display: grid; grid-template: auto auto 1fr / 520px 270px; gap: 14px 16px; width: 806px; }
+  .mo.tam .mo-oyun:has(.mo-tugla) { grid-template-columns: minmax(0, 1fr) 190px; } .mo.tam .ty-is button { font-size: .9rem; }
+  .mo.tam .ty-tahta { grid-area: 1 / 1 / -1 / 2; } .mo.tam .ty-tepsi { grid-column: 2; } .mo.tam .ty-tepsi[data-o="0"] { grid-row: 2; } .mo.tam .ty-is { grid-area: 3 / 2; align-self: end; }
+  .mo.tam .mo-amiral:has(.ab-alt) { display: grid; grid-template-columns: 470px 190px; gap: 18px; width: 678px; } .mo.tam .ab-alt { grid-template-columns: 1fr; }
+}
+@media (max-aspect-ratio: 1/1) {
+  .mo.tam .mo-oyun { grid-template: auto auto minmax(0, 1fr) auto / minmax(0, 1fr); } .mo.tam .mo-kural { display: none; }
+  .mo.tam .mo-ust { grid-area: 1 / 1; } .mo.tam .mo-sec { flex: 1 1 auto; } .mo.tam .mo-durum { grid-area: 2 / 1; margin: 10px 2px 8px; } .mo.tam .mo-alan { grid-area: 3 / 1; } .mo.tam .mo-alt { grid-area: 4 / 1; }
+}
 .mo-ust { display: flex; flex-wrap: wrap; gap: 6px 10px; }
 .mo-sec { display: flex; gap: 4px; flex: 1 1 auto; }
 .mo-sec[hidden] { display: none; }
