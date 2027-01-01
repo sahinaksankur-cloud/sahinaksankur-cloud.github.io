@@ -1,4 +1,4 @@
-/* Obur'un Yolu (Kuzey Kampüs): yiyerek tırmanma oyunu. Konular: kesirler (mide tam 1), eldeli toplama (10 birlik = 1 onluk), para (tutarı tam bul), çıkarma (yavru kuşlara dağıt, onluk boz), çarpma (eşit gruplar, sonra cevap). Yeni konu: KONU'ya satır + fazlar(). Çizim ve ses kodla. */
+/* Obur'un Yolu (Kuzey Kampüs): yiyerek tırmanma oyunu. Konular: kesirler (mide tam 1), eldeli toplama (10 birlik = 1 onluk), para (tutarı tam bul), çıkarma (yavru kuşlara dağıt, onluk boz), çarpma (eşit gruplar, sonra cevap), bölme (kuşlara eşit dağıt, kaç kuş, kaç arttı). Yeni konu: KONU'ya satır + fazlar(). Çizim ve ses kodla. */
 (function () {
   "use strict";
   var kok = document.getElementById("oy"); if (!kok) return;
@@ -26,11 +26,13 @@
   var CP = [[1, [], "birlikler"], [2, [0], "bozmadan çıkarma"], [2, [1], "onluk bozma"], [2, [1], "onluk bozma"], [2, [1], "onluk bozma"], [2, [1], "onluk bozma"], [3, [0, 0], "yüzlükler"], [3, [1, 0], "onluk bozma"], [3, [0, 1], "yüzlük bozma"], [3, [1, 1], "iki kez bozma"]];
   // Çarpma: [gruptaki sayı, en az grup, en çok grup, ad]
   var CR = [[[2], 2, 6, "2'ler"], [[5], 2, 6, "5'ler"], [[10], 2, 7, "10'lar"], [[3], 3, 7, "3'ler"], [[4], 3, 7, "4'ler"], [[6], 3, 8, "6'lar"], [[7], 3, 8, "7'ler"], [[8], 3, 8, "8'ler"], [[9], 3, 9, "9'lar"], [[6, 7, 8, 9], 4, 9, "karışık"]];
+  // Bölme: [kuş başına elma, en az kuş, en çok kuş, kalan var mı, ad]
+  var BL = [[[2], 2, 5, 0, "2'şer dağıt"], [[5], 2, 6, 0, "5'er dağıt"], [[10], 2, 6, 0, "10'ar dağıt"], [[3], 3, 7, 0, "3'er dağıt"], [[4], 3, 7, 0, "4'er dağıt"], [[2, 3, 5], 2, 6, 1, "kalanlı bölme"], [[4, 5], 3, 7, 1, "kalanlı bölme"], [[6, 7], 3, 7, 1, "kalanlı bölme"], [[8, 9], 3, 7, 1, "kalanlı bölme"], [[6, 7, 8, 9], 4, 9, 1, "karışık"]];
   var ESYA = [["✏️", "Kalem", 5, 25], ["🥨", "Simit", 10, 20], ["🧃", "Meyve suyu", 15, 30], ["🍦", "Dondurma", 20, 50], ["📒", "Defter", 25, 60], ["🎨", "Boya", 45, 100], ["📕", "Kitap", 50, 100], ["⚽", "Top", 60, 100], ["🪁", "Uçurtma", 65, 100]];
   var PRENK = { 5: "#8b6fd6", 10: "#2f8fc4", 20: "#d65a8a", 50: "#3f9b62" };
   var KONU = [["🍕", "Kesirler", "Ne kadar yerse o kadar yukarı çıkar. Midesi tam <b>1</b> olunca yeni bölgeye geçer."], ["➕", "Eldeli toplama", "Önce birlikleri, sonra onlukları ye. Midede <b>10 birlik</b> olunca <b>1 onluk</b> olur: işte elde!"], ["💰", "Para", "Obur alışverişte! Paraları ye, tutarı <b>tam</b> bul. Yukarılarda para üstünü de sen hesaplarsın."],
-    ["🐥", "Çıkarma", "Obur midesindekileri <b>yavru kuşlara</b> dağıtır, hafifledikçe yükselir. Birlik yetmezse <b>1 onluk bozulur, 10 birlik olur</b>."], ["✖️", "Çarpma", "Hep <b>aynı sayıda</b> elma taşıyan böcekleri ye, sonra kaç elma olduğunu bul. 4 × 6 demek, 4 tane 6 demek!"]];
-  var SIRA = [0, 1, 3, 4, 2], KAYITLAR = ["", "top", "par", "cik", "car"];
+    ["🐥", "Çıkarma", "Obur midesindekileri <b>yavru kuşlara</b> dağıtır, hafifledikçe yükselir. Birlik yetmezse <b>1 onluk bozulur, 10 birlik olur</b>."], ["✖️", "Çarpma", "Hep <b>aynı sayıda</b> elma taşıyan böcekleri ye, sonra kaç elma olduğunu bul. 4 × 6 demek, 4 tane 6 demek!"], ["➗", "Bölme", "Elmaları kuşlara <b>eşit</b> dağıt. Kaç kuş doydu, kaç elma arttı? Artanı Obur yer!"]];
+  var SIRA = [0, 1, 3, 4, 5, 2], KAYITLAR = ["", "top", "par", "cik", "car", "bol"];
   LV.forEach(function (l) { l.h = l.p.split(" ").map(function (t) { var a = t.split("/"); return { pay: +a[0], payda: +a[1], w: a[0] * U / a[1] }; }); });
   function oku() { var k; try { k = JSON.parse(localStorage.getItem(KAYIT)) || {}; } catch (e) { k = {}; } k.acik = k.acik || 0; k.yildiz = k.yildiz || []; if (k.ses === undefined) k.ses = true; k.konu = KONU[k.konu] ? +k.konu : 0; KAYITLAR.forEach(function (a) { if (a) k[a] = k[a] || { acik: 0, yildiz: [] }; }); return k; }
   var K = oku();
@@ -112,6 +114,14 @@
     function g(n, yan) { return { w: 1, k: 0, elma: n, yazi: String(n), yan: yan }; }
     return [{ T: a, h: [g(b), g(b), g(b), g(b > 2 ? b - 1 : 3, 1), g(b > 2 ? b + 1 : 4, 1)] }, { T: 1, tek: 1, h: [{ w: 1, k: 0, yazi: String(c) }].concat(l.map(function (x) { return { w: 1, k: 0, yazi: String(x), yan: 1 }; })) }];
   }
+  function bolFaz(i) { // 1) eşit dağıt 2) kaç kuş doydu 3) kaç elma arttı
+    var q = BL[i], d = rs(q[0]), b = q[1] + Math.floor(Math.random() * (q[2] - q[1] + 1)), k = q[3] ? 1 + Math.floor(Math.random() * (d - 1)) : 0;
+    G.bol = { n: d * b + k, d: d, b: b, k: k };
+    function g(n, yan) { return { w: 1, k: 0, elma: n, yazi: String(n), yan: yan }; }
+    function cevap(c, l) { var o = []; l.forEach(function (x) { if (x >= 0 && x !== c && o.indexOf(x) < 0 && o.length < 4) o.push(x); }); return { T: 1, tek: 1, h: [{ w: 1, k: 0, yazi: String(c) }].concat(o.map(function (x) { return { w: 1, k: 0, yazi: String(x), yan: 1 }; })) }; }
+    var l = [{ T: b, h: [g(d), g(d), g(d), g(d > 2 ? d - 1 : 3, 1), g(d > 2 ? d + 1 : 4, 1)] }, cevap(b, [b + 1, b - 1, d, b + 2, b + 3, b + 4])];
+    if (k) l.push(cevap(k, [k + 1, k - 1, b, d, k + 2, k + 3, k + 4])); return l;
+  }
   function sigar(q) { return !q.yan && q.w <= kalan(); }
   // Çıkarmada k. basamakta şu an kaç tane var (bozulanlarla); dağıtılanlar düşülmez
   function simdi(k) { var F = G.faz, v = F[k].x; function oldu(j) { return F[j] && F[j].boz && (j < G.f || j === G.f && G.bozT <= 0); } if (oldu(k)) v += 10; if (k && oldu(k - 1)) v--; return v; }
@@ -129,7 +139,7 @@
   function fazlar(i) {
     if (!K.konu) return [{ T: U, h: LV[i].h }];
     if (K.konu === 2) return [alisveris(i)];
-    if (K.konu === 4) return carpFaz(i);
+    if (K.konu === 4) return carpFaz(i); if (K.konu === 5) return bolFaz(i);
     var p = G.top, l = [], c = 0;
     if (K.konu === 3) { for (k = 0; k < p.n; k++) { x = bas(p.a, k); y = bas(p.b, k); var v = x - c, z = v < y ? 1 : 0; l.push({ T: y, x: x, y: y, var_: v, boz: z, h: BAS[k][2].map(function (w) { return { w: w, k: k, yazi: String(w * Math.pow(10, k)) }; }) }); c = z; } return l; }
     for (var k = 0; k < p.n; k++) { var x = bas(p.a, k), y = bas(p.b, k); l.push({ T: x + y, x: x, y: y, elde: c, h: BAS[k][2].map(function (w) { return { w: w, k: k, yazi: String(w * Math.pow(10, k)) }; }) }); c = x + y + c > 9 ? 1 : 0; }
@@ -145,6 +155,7 @@
     var f = faz();
     if (K.konu === 2) return f.e.map(function (e, i) { return e[0] + " " + e[1] + " <b>" + (i ? f.b : f.a) + "</b> lira"; }).join(", ") + ". " + (f.ver ? "<b>" + f.ver + "</b> lira verdin. Para üstü kadar ye!" : f.b ? "Toplamı kadar ye!" : "Tam o kadar ye!");
     if (K.konu === 4) { var m = G.car; return G.f ? "<b>" + m.a + " × " + m.b + "</b> kaç eder? " + m.a + " tane " + m.b + "'" + ek(m.b) + " topla, cevabı taşıyan böceği ye!" : "<b>" + m.a + " × " + m.b + "</b> demek, " + m.a + " tane " + m.b + " demek. Üstünde <b>" + m.b + "</b> elma olan böceklerden ye!"; }
+    if (K.konu === 5) { var o = G.bol; return !G.f ? "<b>" + o.n + " ÷ " + o.d + "</b>: " + o.n + " elman var, her kuş <b>" + o.d + "</b> elma istiyor. Üstünde " + o.d + " yazan kuşlara dağıt!" : G.f === 1 ? "<b>Kaç kuş doydu?</b> Soldaki satırları say, cevabı taşıyan böceği ye!" : "<b>Kaç elma arttı?</b> Kuşa yetmeyen elmaları say, cevabı ye!"; }
     var ad = BAS[G.f][0];
     if (K.konu === 3) return (G.f ? "Şimdi " + ad + (G.f > 1 ? "ler" : "lar") : G.top.a + " − " + G.top.b + (G.top.n > 1 ? ": önce birlikler" : "")).replace("yüzlüklar", "yüzlükler") + ". Yavru kuşlara <b>" + f.y + " " + ad + "</b> ver." + (f.boz ? " 💥 " + (f.var_ ? f.var_ + " " + ad + " yetmez" : "Hiç " + ad + " yok") + ": <b>1 " + BAS[G.f + 1][0] + " bozulur, " + (f.var_ + 10) + " " + ad + "</b> olur." : "");
     return (G.f ? "Şimdi " + ad + "lar" : G.top.a + " + " + G.top.b + ": önce birlikler") .replace("yüzlüklar", "yüzlükler") + ". <b>" + f.x + " + " + f.y + "</b> " + ad + " ye." + (f.elde ? " Elde 1 zaten midende!" : "");
@@ -175,6 +186,7 @@
     if (K.konu > 2 && !sigar(b)) {
       G.hata++; G.hasta = 1.1; b.kac = 1.6; SES.fazla(); panel(); var m = G.car, d = [], j;
       if (K.konu === 3) mesaj("🙈 Fazla oldu! Kuşlara <b>" + f.T + "</b> " + BAS[G.f][0] + " vereceksin. " + (once ? once + " verdin, " + b.w + " daha verirsen " + (once + b.w) + " olur." : b.w + " çok."));
+      else if (K.konu === 5) mesaj(!G.f ? "🙈 Bu kuş " + b.elma + " elma istiyor. Eşit dağıtalım: her kuşa <b>" + G.bol.d + "</b> elma!" : G.f === 1 ? "🤢 " + b.yazi + " değil. Her satır bir kuş: satırları yeniden say." : "🤢 " + b.yazi + " değil. Alttaki sarı kutudaki elmaları say. Kalan, " + G.bol.d + " sayısından hep küçüktür.");
       else if (!G.f) mesaj("🤢 Bunda " + b.elma + " elma var. Gruplar eşit olmalı: hep <b>" + m.b + "</b> elma ye!");
       else { for (j = 1; j < m.a; j++) d.push(j * m.b); mesaj("🤢 " + b.yazi + " değil. " + m.b + "'" + ek(m.b) + " " + m.a + " kez say: <b>" + d.join(", ") + ", ?</b>"); }
       return false;
@@ -188,20 +200,20 @@
     G.ye.push(b); G.camT = taban(G.i) + LH * ilerleme(); G.agiz = 0.3;
     var hop = K.konu === 1 && once + f.elde < 10 && G.s + f.elde > 9; if (hop) { G.hop = 1; SES.hop(); }
     patlat(b.x, H - (b.y - G.cam), b.renk, 12); SES.ye(ilerleme()); if (G.s < f.T) SES.tirman(io, LH ? (ilerleme() - io) * U : 0); panel();
-    var t = K.konu === 4 ? (G.f ? "" : G.ye.map(function () { return G.car.b; }).join(" + ") + ": <b>" + G.s + " tane " + G.car.b + "</b>") : K.konu === 2 && G.ye.length > 6 ? "Midende <b>" + G.s + " lira</b> var" : K.konu ? G.ye.map(function (q) { return q.w; }).join(" + ") + (G.ye.length > 1 ? " = <b>" + G.s + "</b>" : "") + ad + (hop ? ". 🎩 Hop! 10 " + BAS[G.f][0] + " = <b>1 " + BAS[G.f + 1][0] + "</b>" : "") + (K.konu === 3 ? " verdin" : "") : "";
+    var t = K.konu === 5 ? (G.f ? G.f === 1 ? "<b>" + G.bol.b + " kuş</b> doydu" : "" : G.s < f.T ? G.bol.n - (G.s - 1) * G.bol.d + " − " + G.bol.d + " = <b>" + (G.bol.n - G.s * G.bol.d) + "</b> elma kaldı" : G.bol.k ? "Kalan elma bir kuşa daha yetmiyor, dağıtma bitti" : "Bütün elmalar bitti") : K.konu === 4 ? (G.f ? "" : G.ye.map(function () { return G.car.b; }).join(" + ") + ": <b>" + G.s + " tane " + G.car.b + "</b>") : K.konu === 2 && G.ye.length > 6 ? "Midende <b>" + G.s + " lira</b> var" : K.konu ? G.ye.map(function (q) { return q.w; }).join(" + ") + (G.ye.length > 1 ? " = <b>" + G.s + "</b>" : "") + ad + (hop ? ". 🎩 Hop! 10 " + BAS[G.f][0] + " = <b>1 " + BAS[G.f + 1][0] + "</b>" : "") + (K.konu === 3 ? " verdin" : "") : "";
     if (G.s < f.T) { mesaj(t || islem() + (G.ye.length > 1 || l.D !== b.payda ? " = <b>" + kesirYaz(G.s, l.D) + "</b>" : "")); return true; }
     G.b.forEach(function (q) { patlat(q.x, H - (q.y - G.cam), q.renk, 5); }); G.b = [];
     if (G.f + 1 < G.faz.length) { G.durum = "ara"; G.bek = 2.2; SES.bolge(G.f * 3); mesaj(K.konu === 3 ? (f.var_ + 10 * f.boz) + " − " + f.y + " = <b>" + (f.var_ + 10 * f.boz - f.y) + "</b> " + BAS[G.f][0] + " kaldı ✓" : t + " ✓"); return true; }
     SES.tam(); G.durum = "gecis"; G.bek = K.konu ? 3.4 : 2.6; G.camT = taban(G.i + 1);
     var y = G.hata === 0 ? 3 : G.hata < 3 ? 2 : 1, R = kay(); R.yildiz[G.i] = Math.max(R.yildiz[G.i] || 0, y); R.acik = Math.max(R.acik, Math.min(G.i + 1, LV.length - 1)); yaz();
-    mesaj((K.konu === 2 ? (f.soru ? f.soru + " = " : "Tam ") + "<b>" + f.T + "</b> lira" : K.konu === 4 ? G.car.a + " × " + G.car.b + " = <b>" + G.car.c + "</b>" : K.konu === 3 ? G.top.a + " − " + G.top.b + " = <b>" + (G.top.a - G.top.b) + "</b>" : K.konu ? G.top.a + " + " + G.top.b + " = <b>" + (G.top.a + G.top.b) + "</b>" : islem() + " = <b>1</b>") + " 🎉 " + "⭐".repeat(y)); for (var k = 0; k < 4; k++) patlat(W / 2 + (k - 1.5) * 90, 260, rs(RENK), 18);
+    mesaj((K.konu === 2 ? (f.soru ? f.soru + " = " : "Tam ") + "<b>" + f.T + "</b> lira" : K.konu === 5 ? G.bol.n + " ÷ " + G.bol.d + " = <b>" + G.bol.b + "</b>" + (G.bol.k ? ", kalan <b>" + G.bol.k + "</b>. Artanı Obur yedi! 😋" : "") : K.konu === 4 ? G.car.a + " × " + G.car.b + " = <b>" + G.car.c + "</b>" : K.konu === 3 ? G.top.a + " − " + G.top.b + " = <b>" + (G.top.a - G.top.b) + "</b>" : K.konu ? G.top.a + " + " + G.top.b + " = <b>" + (G.top.a + G.top.b) + "</b>" : islem() + " = <b>1</b>") + " 🎉 " + "⭐".repeat(y)); for (var k = 0; k < 4; k++) patlat(W / 2 + (k - 1.5) * 90, 260, rs(RENK), 18);
     return true;
   }
   function islem() { return G.ye.map(function (b) { return b.pay + "/" + b.payda; }).join(" + "); }
   function mesaj(h) { el("oy-islem").innerHTML = h; }
   function panel() {
     kok.querySelector('[data-is="ses"]').textContent = K.ses ? "🔊" : "🔇";
-    el("oy-ad").textContent = G ? (G.i + 1) + ". " + LV[G.i].ad + " · " + [LV[G.i].k, TP[G.i][2], PR[G.i][5], CP[G.i][2], CR[G.i][3]][K.konu] : "🐛 Obur'un Yolu";
+    el("oy-ad").textContent = G ? (G.i + 1) + ". " + LV[G.i].ad + " · " + [LV[G.i].k, TP[G.i][2], PR[G.i][5], CP[G.i][2], CR[G.i][3], BL[G.i][4]][K.konu] : "🐛 Obur'un Yolu";
     el("oy-yildiz").textContent = G ? (G.hata === 0 ? "⭐⭐⭐" : G.hata < 3 ? "⭐⭐" : "⭐") : "";
   }
   function patlat(x, y, r, n) { for (var i = 0; i < n; i++) { var a = Math.random() * TAU, v = 60 + Math.random() * 190; parca.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: r, o: 1, b: 2 + Math.random() * 4 }); } }
@@ -252,7 +264,7 @@
     G.durum = "bitti"; G.bek = 0.2; G.camT = taban(LV.length); SES.son(); if (window.KK_SAY) window.KK_SAY("olay/oyun/obur-yolu-bitti", "Obur'un Yolu bitti");
     var y = kay().yildiz.reduce(function (a, b) { return a + (b || 0); }, 0);
     mesaj("🎂 Obur büyük pastaya ulaştı! Toplam yıldız: <b>" + y + "/" + LV.length * 3 + "</b>");
-    setTimeout(function () { if (G && G.durum === "bitti") { perde.className = "oy-perde alt"; perdeAc('<div class="oy-kart"><b>🎂 Yolun sonu: Büyük Pasta!</b><span>' + LV.length + [" bölgede mideyi tam 1 yaptın. ⭐ ", " toplamayı çözdün. ⭐ ", " alışverişi bitirdin. ⭐ ", " çıkarmayı çözdün. ⭐ ", " çarpmayı çözdün. ⭐ "][K.konu] + y + "/" + LV.length * 3 + '</span><button type="button" data-is="yol">🗺 Bölgelere dön</button></div>'); } }, 3500);
+    setTimeout(function () { if (G && G.durum === "bitti") { perde.className = "oy-perde alt"; perdeAc('<div class="oy-kart"><b>🎂 Yolun sonu: Büyük Pasta!</b><span>' + LV.length + [" bölgede mideyi tam 1 yaptın. ⭐ ", " toplamayı çözdün. ⭐ ", " alışverişi bitirdin. ⭐ ", " çıkarmayı çözdün. ⭐ ", " çarpmayı çözdün. ⭐ ", " bölmeyi çözdün. ⭐ "][K.konu] + y + "/" + LV.length * 3 + '</span><button type="button" data-is="yol">🗺 Bölgelere dön</button></div>'); } }, 3500);
   }
 
   // ---- Çizim ----
@@ -300,7 +312,7 @@
     kart(b, x, y - 48);
   }
   function bocek(b) {
-    if (K.konu === 3) return civciv(b);
+    if (K.konu === 3 || K.konu === 5 && !faz().tek) return civciv(b);
     var x = b.x, y = H - (b.y - G.cam), i, k = Math.sin(t * 9 + b.w) * 3, sec = G.hedef && G.hedef.b === b;
     if (sec) { cx.strokeStyle = "rgba(255,255,255,.9)"; cx.lineWidth = 4; cx.setLineDash([9, 7]); cx.beginPath(); cx.arc(x, y - 14, 52, 0, TAU); cx.stroke(); cx.setLineDash([]); }
     oval(x, y + 29, 20, 5, "rgba(0,0,0,.18)"); cx.strokeStyle = "#2b2430"; cx.lineWidth = 2.6; cx.lineCap = "round"; cx.beginPath();
@@ -309,7 +321,7 @@
     daire(x, y - 6, 9, "#2b2430"); kart(b, x, y - 40);
   }
   function obur() {
-    var n = 5 + Math.round((K.konu === 3 ? 1 - ilerleme() : ilerleme()) * 5), ana = G.hasta ? "#9ccb6b" : "#f08bb0", koyu = G.hasta ? "#7fb04f" : "#d96a95", i;
+    var n = 5 + Math.round((K.konu === 3 || K.konu === 5 ? 1 - ilerleme() : ilerleme()) * 5), ana = G.hasta ? "#9ccb6b" : "#f08bb0", koyu = G.hasta ? "#7fb04f" : "#d96a95", i;
     var x = G.x + (G.hasta ? Math.sin(t * 40) * 3 : 0), y = G.y, son = [x, y], nok = [], ad = 17;
     for (i = 1; i < G.iz.length && nok.length < n; i++) { var p = [G.iz[i][0], G.iz[i][1] + G.cam]; if (Math.hypot(p[0] - son[0], p[1] - son[1]) >= ad) { nok.push(p); son = p; } }
     while (nok.length < n) { son = [son[0] + Math.sin(t * 3 + nok.length * 0.9) * 4, son[1] + ad]; nok.push(son); }
@@ -374,6 +386,19 @@
     for (i = 0; i < m.a; i++) { if (i < n && i % 2) kutu(10, ust + i * sa, 86, sa, 5, "rgba(255,255,255,.09)"); for (j = 0; j < m.b; j++) { var x = 53 + (j - (m.b - 1) / 2) * su, y = ust + (i + 0.5) * sa; if (i < n) elma(x, y, su * 0.46); else daire(x, y, su * 0.3, "rgba(255,255,255,.25)"); } }
     metin(n + " tane", 53, ust + m.a * sa + 16, 19, "#fff"); metin(m.b, 53, ust + m.a * sa + 38, 22, "#ffe9a0");
   }
+  function bolDizi() { // doyan her kuş bir satır; altta midede kalan
+    var m = G.bol, n = G.f ? m.b : G.s, sa = 32, su = Math.min(13, 62 / m.d), dip = H - 76, ust = dip - 9 * sa, i, j, son = G.f || n === m.b;
+    kutu(7, ust - 10, 92, 9 * sa + 80, 16, "rgba(15,18,35,.6)");
+    for (i = 0; i < n; i++) { var y = dip - (i + 0.5) * sa; kutu(10, y - sa / 2 + 1, 86, sa - 2, 6, "rgba(255,255,255,.14)"); daire(22, y, 8, "#ffd84d"); daire(19.5, y - 2, 1.4, "#1d1420"); daire(24.5, y - 2, 1.4, "#1d1420"); oval(22, y + 2, 2.6, 1.6, "#f08a24"); for (j = 0; j < m.d; j++) elma(64 + (j - (m.d - 1) / 2) * su, y, su * 0.46); }
+    kutu(11, dip + 6, 84, 56, 9, son && m.k ? "#ffe9a0" : "rgba(255,255,255,.12)");
+    if (!son) { metin(m.n - n * m.d, 53, dip + 27, 27, "#fff"); metin("elma", 53, dip + 50, 14, "#ffe9a0"); }
+    else if (m.k && G.durum !== "gecis" && G.durum !== "bitti") for (j = 0; j < m.k; j++) elma(53 + (j % 4 - (Math.min(4, m.k) - 1) / 2) * 18, dip + (m.k > 4 ? 22 : 34) + Math.floor(j / 4) * 23, 7.5); else if (!m.k) metin("bitti", 53, dip + 34, 18, "#fff");
+  }
+  function bolTahta() {
+    var m = G.bol, bitik = G.durum === "gecis" || G.durum === "bitti", b = bitik || G.f > 1 || G.f === 1 && G.durum === "ara", w = 186, x0 = W - w - 10; cx.save(); cx.shadowColor = "rgba(0,0,0,.3)"; cx.shadowBlur = 8; kutu(x0, 8, w, m.k ? 92 : 54, 12, "#fffdf5"); cx.restore();
+    metin(m.n + " ÷ " + m.d + " =", x0 + w / 2 - 22, 36, 27, "#1d2433"); metin(b ? m.b : "?", x0 + w - 28, 36, 29, b ? "#15803d" : "#e4572e");
+    if (m.k) { metin("kalan", x0 + w / 2 - 10, 76, 21, "#1d2433"); metin(bitik ? m.k : "?", x0 + w - 28, 76, 26, bitik ? "#15803d" : "#e4572e"); }
+  }
   function carpTahta() {
     var m = G.car, bitik = G.durum === "gecis" || G.durum === "bitti", w = 176, x0 = W - w - 10; cx.save(); cx.shadowColor = "rgba(0,0,0,.3)"; cx.shadowBlur = 8; kutu(x0, 8, w, 54, 12, "#fffdf5"); cx.restore();
     metin(m.a + " × " + m.b + " =", x0 + w / 2 - 24, 36, 27, "#1d2433"); metin(bitik ? m.c : "?", x0 + w - 32, 36, 29, bitik ? "#15803d" : "#e4572e");
@@ -384,7 +409,7 @@
       var b = y - 62 * (i + 1); kutu(x - k[0], b, k[0] * 2, 62, 12, k[1]); cx.fillStyle = "#fff"; for (var j = 0; j < 7; j++) { var q = x - k[0] + k[0] * 2 * (j + 0.5) / 7; oval(q, b + 6, k[0] / 7 + 1, 13, "#fff"); daire(q, b + 42, 5, RENK[(i + j) % 7]); }
     });
     for (var j = -1; j < 2; j++) { kutu(x + j * 34 - 5, y - 228, 10, 42, 4, RENK[j + 3]); oval(x + j * 34, y - 238 + Math.sin(t * 12 + j) * 2, 6, 11, "#ffb703"); }
-    metin(["1", "+", "₺", "−", "×"][K.konu], x, y - 92, 44, "#e4572e");
+    metin(["1", "+", "₺", "−", "×", "÷"][K.konu], x, y - 92, 44, "#e4572e");
   }
   function ciz() {
     var cam = G ? G.cam : 60 + Math.sin(t * 0.25) * 40, g = cx.createLinearGradient(0, H, 0, 0), i, k;
@@ -403,7 +428,7 @@
     });
     if (G.i === LV.length - 1) pasta(W / 2 + 20, H - (taban(LV.length) + 420 - cam));
     G.b.forEach(bocek); obur();
-    parca.forEach(function (p) { cx.globalAlpha = Math.max(0, p.o); daire(p.x, p.y, p.b, p.r); }); cx.globalAlpha = 1; if (K.konu === 2) { kese(); fis(); } else if (K.konu === 4) { dizi(); carpTahta(); } else if (K.konu) { mide(); tahta(); } else { cubuk(); pizza(W - 54, 54, 40, G.ye.map(function (b) { return b.w; }), LV[G.i].D); }
+    parca.forEach(function (p) { cx.globalAlpha = Math.max(0, p.o); daire(p.x, p.y, p.b, p.r); }); cx.globalAlpha = 1; if (K.konu === 2) { kese(); fis(); } else if (K.konu === 4) { dizi(); carpTahta(); } else if (K.konu === 5) { bolDizi(); bolTahta(); } else if (K.konu) { mide(); tahta(); } else { cubuk(); pizza(W - 54, 54, 40, G.ye.map(function (b) { return b.w; }), LV[G.i].D); }
   }
 
   // ---- Ekranlar ve tuşlar ----
@@ -411,7 +436,7 @@
   function yol() {
     G = null; basili = {}; panel(); mesaj("Konunu seç, Obur'la yukarı tırman!"); perde.className = "oy-perde";
     var R = kay();
-    perdeAc('<div class="oy-kart"><b>Obur ile matematik!</b><div class="oy-konu">' + SIRA.map(function (i) { var k = KONU[i], y = kay(i).yildiz.reduce(function (a, b) { return a + (b || 0); }, 0); return '<button type="button" data-konu="' + i + '" aria-pressed="' + (K.konu === i) + '"><i>' + k[0] + "</i>" + k[1] + "<small>⭐ " + y + "/" + LV.length * 3 + "</small></button>"; }).join("") + "</div><span>" + KONU[K.konu][2] + '</span><small>' + (K.konu === 3 ? 'Kuşa' : 'Böceğe') + ' dokun ya da ok tuşlarını kullan. Süre yok.</small><button type="button" class="ana" data-git="' + R.acik + '">▶ ' + (R.acik ? "Devam et" : "Başla") + '</button><div class="oy-bolge">' +
+    perdeAc('<div class="oy-kart"><b>Obur ile matematik!</b><div class="oy-konu">' + SIRA.map(function (i) { var k = KONU[i], y = kay(i).yildiz.reduce(function (a, b) { return a + (b || 0); }, 0); return '<button type="button" data-konu="' + i + '" aria-pressed="' + (K.konu === i) + '"><i>' + k[0] + "</i>" + k[1] + "<small>⭐ " + y + "/" + LV.length * 3 + "</small></button>"; }).join("") + "</div><span>" + KONU[K.konu][2] + '</span><small>' + (K.konu === 3 || K.konu === 5 ? 'Kuşa' : 'Böceğe') + ' dokun ya da ok tuşlarını kullan. Süre yok.</small><button type="button" class="ana" data-git="' + R.acik + '">▶ ' + (R.acik ? "Devam et" : "Başla") + '</button><div class="oy-bolge">' +
       LV.map(function (l, i) { return '<button type="button" data-git="' + i + '"' + (i > R.acik ? " disabled" : "") + ' style="background:' + l.z + '"><b>' + (i > R.acik ? "🔒" : i + 1) + "</b><small>" + l.ad + "</small><i>" + ("⭐".repeat(R.yildiz[i] || 0) || "·") + "</i></button>"; }).join("") + "</div></div>");
   }
   function tamEl() { return document.fullscreenElement || document.webkitFullscreenElement; }
