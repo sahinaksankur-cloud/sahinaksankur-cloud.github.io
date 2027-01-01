@@ -2,6 +2,7 @@
 #my { scroll-margin-top: 96px; }
 .my-sahne { --renk: #2b3a7a; --koyu: #1d2355; --yazi: #fff; }
 .my-dort button { flex: 1 1 56px; }
+.my-ikili button { flex: 1 1 40%; }
 .my-kisi { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto auto; gap: 8px; align-items: center; margin-bottom: 8px; }
 .my-kisi svg { display: block; width: 44px; height: auto; }
 .my-kisi input { font: inherit; font-size: 16px; min-width: 0; width: 100%; padding: 11px 10px; border: 2px solid var(--border); border-left: 10px solid var(--r); border-radius: 12px; background: var(--bg); color: var(--text); }
@@ -11,6 +12,11 @@
 .my-konular button svg { width: 74px; height: 56px; }
 .my-konular button[aria-pressed="true"] { opacity: 1; background: #fff3cf; color: #2b1c00; box-shadow: 0 0 0 3px #f2b41b; }
 .my-konular button[aria-pressed="true"] span::before { content: "✓ "; }
+.my-konular button small { font-size: .82rem; font-weight: 600; line-height: 1.25; }
+.my-kitap { font-size: 34px; line-height: 1; }
+.my-cevap { display: inline-block; background: #1c8a53; color: #fff; border-radius: 14px; padding: 8px 20px; font-size: 1.5rem; font-weight: 700; }
+.my-cevap.resim { background: #bff0d2; color: #1d1f24; }
+.my-cevap svg { display: block; width: 130px; height: auto; }
 .my-not { margin: 8px 0 0; color: var(--muted); font-size: 1rem; }
 .my-ad { display: inline-block; color: #fff; border-radius: 10px; padding: 0 10px; box-shadow: 0 0 0 2px #fff; overflow-wrap: anywhere; }
 .my-sahne .ky-sonuc h2 { line-height: 1.45; }
@@ -59,7 +65,7 @@
 #my.tam { position: fixed; inset: 0; z-index: 1000; margin: 0; padding: 10px; width: 100%; height: 100%; box-sizing: border-box; overflow: auto; background: #1d2355; }
 #my.tam .my-sahne { margin: 0 auto; }
 #my.tam .ky-ayar { margin: 0 auto; }
-#my.tam .my-yol { height: max(360px, calc(100dvh - 330px)); width: auto; max-width: 100%; }
+#my.tam .my-yol { height: max(360px, calc(100dvh - 475px)); width: auto; max-width: 100%; }
 @media (min-width: 900px) and (orientation: landscape) {
   #my.tam .my-tamb { position: fixed; top: 14px; right: 18px; margin: 0; z-index: 2; }
   #my.tam .my-sahne { max-width: none; min-height: calc(100dvh - 20px); box-sizing: border-box; }
@@ -80,6 +86,8 @@
   #my.tam .my-sahne .my-sik button { min-height: 92px; font-size: clamp(1.3rem, 2.1vw, 1.9rem); }
   #my.tam .my-sik.uzun button { min-height: 70px !important; }
   #my.tam .my-ipucu { grid-column: 2; grid-row: 5; font-size: 1.3rem; }
+  #my.tam .my-cevap { grid-column: 2; grid-row: 4; justify-self: center; align-self: center; font-size: 2rem; }
+  #my.tam .my-ornek { grid-template-rows: auto 1fr auto auto; gap: 8px; }
 }
 @media (min-width: 900px) and (max-height: 780px) and (orientation: landscape) {
   #my.tam .my-soru { padding: 8px 16px; gap: 8px; }

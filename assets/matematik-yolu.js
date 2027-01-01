@@ -1,10 +1,20 @@
 /* 🧮 Matematik Yolu (matematik-yolu.html): 3. sınıf, 1–4 kişi. Her soru 3 adım; ilk denemede bilinen adım 1 basamak, üçü de bilinirse +1. Zirve 20. basamak.
-   Konular MEB 3. sınıf programından: eldeli toplama, para, kesir (birim kesir, pay–payda), saat. Çizimler SVG, sesler Web Audio; dosya yok. */
+   Konular MEB 3. sınıf programından: eldeli toplama, çıkarma (onluk/yüzlük bozma), çarpma, para, kesir (birim kesir, pay–payda), saat.
+   Adım adım modu (zor: 3): BOLUM tablosundaki bölümler kolaydan zora; yeni bölüm çözümlü örnekle açılır. Çizimler SVG, sesler Web Audio; dosya yok. */
 (function () {
   "use strict";
   var kutu = document.getElementById("my"); if (!kutu) return;
   var ZIRVE = 20, ARA = 24, BOY = 590, UST = 78;   // UST: sarayın sığdığı ek gökyüzü
-  var KONU = [["toplama", "Eldeli toplama", "#1d5fbf"], ["para", "Para", "#15803d"], ["kesir", "Kesirler", "#c2410c"], ["saat", "Saatler", "#7a3fb5"]];
+  var KONU = [["toplama", "Eldeli toplama", "#1d5fbf"], ["para", "Para", "#15803d"], ["kesir", "Kesirler", "#c2410c"], ["saat", "Saatler", "#7a3fb5"], ["cikarma", "Çıkarma", "#b3261e"], ["carpma", "Çarpma", "#0f766e"]], KSIRA = [0, 4, 5, 1, 2, 3];
+  // Adım adım öğrenme: her konunun bölümleri. [ad, zor, tür, özel, anlatım]; uret(konu, zor, tür, özel). Bir bölüm 2 başarılı turda geçilir.
+  var BOLUM = [
+    [["İki basamaklı, eldeli", 0, 0, "", "Birlikler 10 ya da daha fazla olunca 10 tanesiyle 1 onluk yaparız. Bu onluk, onlukların yanına gider: elde 1."], ["Üç basamaklı, bir elde", 1, 0, "tek", "Yine birliklerden başlarız. Sıra birlikler, onluklar, yüzlükler."], ["İki kez elde", 1, 0, "cift", "10 birlik 1 onluk, 10 onluk da 1 yüzlük eder. Elde iki kez çıkabilir."], ["Toplama problemleri", 1, 0, "soz", "“Toplam”, “hepsi”, “ikisi birlikte” sözleri toplama yaptırır."]],
+    [["Parayı say", 0, 1, "", "Saymaya en büyük paradan başla. İki tane 50 kuruş, 1 lira eder."], ["Para üstü: 100 lira", 0, 0, "", "Para üstünü sayarak buluruz: önce en yakın onluğa, sonra 100 liraya tamamla."], ["İki eşya al", 0, 2, "", "Önce iki fiyatı topla, sonra verdiğin paradan para üstünü bul."], ["Para üstü: 200 lira", 1, 0, "", "Yol aynı: önce onluğa, sonra 200 liraya tamamla."], ["Büyük alışveriş", 1, 2, "", "Fiyatlar büyüdü ama adımlar aynı: topla, sonra para üstünü bul."]],
+    [["Yarım ve çeyrek", 0, 1, "", "Bütünü 2 eş parçaya ayırırsak her parça yarım, 4 eş parçaya ayırırsak çeyrek olur."], ["Bir parçanın kesri", 0, 0, "", "Alta bütünün kaç eş parça olduğu, üste seçilen 1 parça yazılır."], ["Pay ve payda", 1, 0, "", "Payda altta durur: bütün kaç eş parça? Pay üstte durur: kaç parça seçildi?"]],
+    [["Çeyrek saatleri oku", 0, 0, "", "Kısa kol akrep saati, uzun kol yelkovan dakikayı gösterir."], ["Saati kur", 0, 1, "", "Yelkovan her sayıda 5 dakika ilerler. Akrep de saatler arasında yavaşça yürür."], ["Dakika dakika oku", 1, 0, "", "12'den başla, her sayıda 5 dakika say."], ["Yolculuk", 0, 2, "", "60 dakika 1 saattir. Önce saati, sonra kalan dakikaları ekle."], ["Uzun yolculuk", 1, 2, "", "Dakikalar 60 olunca saat 1 artar, kalan dakikalar yazılır."]],
+    [["Bozmadan çıkar", 0, 0, "duz", "Birlikten birlik, onluktan onluk çıkarırız. Üstü çizilenler gitti, kalanları say."], ["Onluk boz", 0, 0, "", "Birlik yetmezse 1 onluğu bozarız: 1 onluk gider, yerine 10 birlik gelir."], ["Üç basamaklı, bir bozma", 1, 0, "tek", "Üç basamakta da birliklerden başlarız. Bozduğun onluğu sakın unutma!"], ["İki kez boz", 1, 0, "cift", "Onluk da yetmezse 1 yüzlüğü bozarız: yerine 10 onluk gelir."], ["Çıkarma problemleri", 1, 0, "soz", "“Kaç kaldı?”, “ne kadar fazla?” soruları çıkarma yaptırır."]],
+    [["Eşit gruplar", 0, 0, "", "Çarpma, eşit grupları kısa yoldan toplamaktır: 3 × 5 demek, 3 tane 5 demek."], ["3'ler ve 4'ler", 0, 1, "", "Her satırda aynı sayıda elma var. Satır satır say: 4, 8, 12…"], ["6, 7, 8 ve 9'lar", 1, 0, "", "Büyük çarpmayı ikiye böl: önce 5 satırı bul, sonra kalan satırları ekle."], ["Çarpma problemleri", 1, 2, "", "Her kutuda aynı sayıda varsa çarparız."], ["İki basamaklı sayıyla", 1, 1, "", "Sayıyı onluk ve birlik olarak ayır, ikisini de çarp, sonra topla."]]
+  ], GEC = 2;
   var BOLGE = ["Çiçek Bahçesi", "Mavi Göl", "Çam Ormanı", "Karlı Tepe", "Yıldız Zirvesi"];
   var RENK = ["#d62839", "#1769d1", "#12805c", "#7a3fb5", "#c2410c", "#c2257a"], RENK_AD = ["Kırmızı", "Mavi", "Yeşil", "Mor", "Turuncu", "Pembe"];
 
@@ -27,7 +37,8 @@
   }
 
   // ---- Ses ----
-  var A = Object.assign({ n: 2, bil: 0, ses: true, zor: 0, konu: [1, 1, 1, 1], kisi: [0, 1, 2, 3].map(function (i) { return { ad: "", renk: i, sekil: i }; }) }, oku("ayar", {}));
+  var A = Object.assign({ n: 2, bil: 0, ses: true, zor: 3, konu: [1, 1, 1, 1, 1, 1], sev: [0, 0, 0, 0, 0, 0], gor: [-1, -1, -1, -1, -1, -1], kisi: [0, 1, 2, 3].map(function (i) { return { ad: "", renk: i, sekil: i }; }) }, oku("ayar", {}));
+  if (A.konu.length < KONU.length) { A.konu = KONU.map(function (_, i) { return i < 4 ? A.konu[i] : 1; }); A.zor = 3; }   // eski kayıt: yeni konular açık, adım adım
   var ac = null, GAM = [0, 2, 4, 7, 9];
   function nota(f, bas, sure, tip, guc, f2) {
     var t = ac.currentTime + bas, o = ac.createOscillator(), g = ac.createGain();
@@ -196,9 +207,15 @@
 
   // ---- Sorular: {k: konu, b: başlık, v: çizim verisi, a: 3 adım, l: son cümle} ----
   function yz(n) { return n > 9 ? (n % 10) + " yaz, elde 1" : n + " yaz, elde yok"; }
-  function toplamaS(zor) {
+  var SOZ = {
+    t: [["Müzeye sabah {a}, öğleden sonra {b} kişi geldi. Toplam kaç kişi geldi?", "kişi"], ["Kütüphanede {a} masal, {b} bilim kitabı var. Hepsi kaç kitap?", "kitap"], ["Bahçeden {a} elma, {b} armut topladık. İkisi birlikte kaç meyve?", "meyve"]],
+    c: [["Kitap {a} sayfa. {b} sayfasını okudum. Kaç sayfa kaldı?", "sayfa"], ["Kumbaramda {a} lira vardı, {b} lirasını harcadım. Kaç liram kaldı?", "lira"], ["Okulda {a} kız, {b} erkek öğrenci var. Kızlar kaç kişi fazla?", "kişi"]],
+    x: [["{a} kutu var, her kutuda {b} kalem. Hepsi kaç kalem?", "kutu", "kalem"], ["{a} tabak var, her tabakta {b} kurabiye. Hepsi kaç kurabiye?", "tabak", "kurabiye"], ["{a} vazo var, her vazoda {b} çiçek. Hepsi kaç çiçek?", "vazo", "çiçek"]]
+  };
+  function soz(l, a, b) { var x = rast(l); return [x[0].replace("{a}", a).replace("{b}", b)].concat(x.slice(1)); }
+  function toplamaS(zor, tur, oz) {
     var a, b, r, o1, o2, t1, t2;
-    do { a = zor ? ara(105, 689) : ara(14, 79); b = zor ? ara(105, 689) : ara(14, 79); o1 = a % 10; o2 = b % 10; t1 = Math.floor(a / 10) % 10; t2 = Math.floor(b / 10) % 10; r = a + b; } while (o1 + o2 < 10 || r > (zor ? 999 : 99) || !o1 || !o2);
+    do { a = zor ? ara(105, 689) : ara(14, 79); b = zor ? ara(105, 689) : ara(14, 79); o1 = a % 10; o2 = b % 10; t1 = Math.floor(a / 10) % 10; t2 = Math.floor(b / 10) % 10; r = a + b; } while (o1 + o2 < 10 || r > (zor ? 999 : 99) || !o1 || !o2 || oz === "tek" && t1 + t2 + 1 > 9 || oz === "cift" && t1 + t2 + 1 < 10);
     var bir = o1 + o2, on = t1 + t2 + 1, eldesiz = zor ? (Math.floor(a / 100) + Math.floor(b / 100)) * 100 + (t1 + t2) % 10 * 10 + bir % 10 : (t1 + t2) * 10 + bir % 10, q;
     if (!zor) q = [
       adim("Önce birlikler: <b>" + o1 + " + " + o2 + "</b> kaç eder?", String(bir), [String(bir - 1), String(bir + 1), String(bir + 2)], "Büyük sayıdan başla, öbürünü üstüne say."),
@@ -208,7 +225,58 @@
       adim("Birlikler: <b>" + o1 + " + " + o2 + " = " + bir + "</b>. Ne yazarız?", yz(bir), [bir + " yaz, elde yok", "1 yaz, elde " + bir % 10, "2 yaz, elde 1", "0 yaz, elde 2"], "Bir haneye tek rakam yazılır. On tane birlik, bir onluk eder."),
       adim("Onluklar: " + t1 + " + " + t2 + ", bir de elde 1. Ne yazarız?", yz(on), [yz(on - 1), on > 9 ? on + " yaz, elde yok" : on + " yaz, elde 1", yz(on + 1)], "Birliklerden gelen eldeyi de ekle."),
       adim("Yüzlükler: " + Math.floor(a / 100) + " + " + Math.floor(b / 100) + (on > 9 ? ", bir de elde 1" : "") + ". <b>Sonuç kaç?</b>", String(r), [String(eldesiz), String(on > 9 ? r - 100 : r + 100), String(r - 10), String(r + 10)], on > 9 ? "Onluklardan gelen eldeyi unutma." : "Onluklardan elde gelmedi, yalnız yüzlükleri topla.")];
-    return { k: 0, b: a + " + " + b + " = ?", v: { a: a, b: b, zor: zor }, a: q, l: a + " + " + b + " = " + r };
+    var h = oz === "soz" && soz(SOZ.t, a, b); return { k: 0, b: h ? h[0] : a + " + " + b + " = ?", v: { a: a, b: b, zor: zor }, a: q, l: a + " + " + b + " = " + r + (h ? " " + h[1] : "") };
+  }
+  // Çıkarma: v.c basamaklardaki güncel sayı (bozulanlarla), v.z1 birlikte, v.z2 onlukta bozma var mı. Sıra [yüzlük, onluk, birlik]
+  function cikarmaS(zor, tur, oz) {
+    var a, b, A3, B3, z1, z2, r, duz = oz === "duz";
+    do { a = zor ? ara(211, 989) : ara(21, 98); b = zor ? ara(102, 879) : ara(11, 87); A3 = iki3(a); B3 = iki3(b); r = a - b; z1 = A3[2] < B3[2] ? 1 : 0; z2 = zor && A3[1] - z1 < B3[1] ? 1 : 0; }
+    while (r < (zor ? 100 : 10) || !A3[1] || !A3[2] || !B3[1] || !B3[2] || z1 === (duz ? 1 : 0) || oz === "tek" && z2 || oz === "cift" && !z2);
+    var c = [A3[0] - z2, A3[1] - z1 + 10 * z2, A3[2] + 10 * z1], f = [c[0] - B3[0], c[1] - B3[1], c[2] - B3[2]], q, h = oz === "soz" && soz(SOZ.c, a, b), ters = B3[2] - A3[2];
+    if (duz) q = [
+      adim("Önce birlikler: <b>" + A3[2] + " − " + B3[2] + "</b> kaç eder?", String(f[2]), [String(f[2] + 1), String(A3[2] + B3[2]), String(f[2] + 2)], A3[2] + " birlikten " + B3[2] + " tanesini çıkar, kalanı say."),
+      adim("Şimdi onluklar: <b>" + A3[1] + " onluk − " + B3[1] + " onluk</b>?", f[1] + " onluk", [f[1] + 1 + " onluk", f[1] + " birlik", A3[1] + B3[1] + " onluk"], "Onlukları da birlikler gibi çıkar."),
+      adim(f[1] + " onluk, " + f[2] + " birlik. <b>Sonuç kaç?</b>", String(r), [String(f[2] * 10 + f[1]), String(r + 10), String(r - 10), String(r + 1)], "Önce onluğu, sonra birliği yaz.")];
+    else if (!zor) q = [
+      adim("Birlikler: " + A3[2] + "'" + ayri(A3[2]) + " " + B3[2] + " çıkar mı? <b>Ne yaparız?</b>", "Çıkmaz, 1 onluk bozarız", ["Ters çevirip " + B3[2] + "'" + ayri(B3[2]) + " " + A3[2] + " çıkarırız", "Çıkmaz, 0 yazarız"], A3[2] + " birlik, " + B3[2] + " vermeye yetmez. Yandaki onluklardan yardım al."),
+      adim("1 onluk bozduk, " + c[2] + " birlik oldu. <b>" + c[2] + " − " + B3[2] + "</b> kaç?", String(f[2]), [String(f[2] + 1), String(ters === f[2] ? f[2] + 2 : ters), String(f[2] - 1)], c[2] + "'" + ayri(c[2]) + " geriye doğru " + B3[2] + " tane say."),
+      adim("1 onluk gitti, " + c[1] + " onluk kaldı. " + c[1] + " − " + B3[1] + " = " + f[1] + ". <b>Sonuç kaç?</b>", String(r), [String(r + 10), String((f[1] + 1) * 10 + ters), String(r - 10 > 0 ? r - 10 : r + 1)], "Onluklara " + f[1] + ", birliklere " + f[2] + " yaz.")];
+    else q = [
+      adim("Birlik yetmedi, 1 onluk bozduk: <b>" + c[2] + " − " + B3[2] + "</b> kaç?", String(f[2]), [String(f[2] + 1), String(ters === f[2] ? f[2] + 2 : ters), String(f[2] - 1)], c[2] + "'" + ayri(c[2]) + " geriye doğru " + B3[2] + " tane say."),
+      adim(z2 ? "Onluk kaldı " + (A3[1] - 1) + ", yetmedi. 1 yüzlük bozduk: <b>" + c[1] + " − " + B3[1] + "</b> kaç?" : "1 onluk gitti. Onluklar: <b>" + c[1] + " − " + B3[1] + "</b> kaç?", String(f[1]), [String(f[1] + 1), String(f[1] > 1 ? f[1] - 1 : f[1] + 3), String(f[1] + 2)], z2 ? "1 yüzlük, 10 onluk eder: " + (A3[1] - 1) + " + 10 = " + c[1] + "." : A3[1] + " onluktan 1'ini bozmuştuk, " + c[1] + " kaldı."),
+      adim("Yüzlükler: " + (z2 ? "1'i gitti, " : "") + c[0] + " − " + B3[0] + " = " + f[0] + ". <b>Sonuç kaç?</b>", String(r), [String(r + (z2 ? 100 : 10)), String(r + (z2 ? 110 : 100)), String(r + 1)], "Sırayla yaz: yüzlük " + f[0] + ", onluk " + f[1] + ", birlik " + f[2] + ".")];
+    return { k: 4, b: h ? h[0] : a + " − " + b + " = ?", v: { a: a, b: b, zor: zor, c: c, z1: z1, z2: z2 }, a: q, l: a + " − " + b + " = " + r + (h ? " " + h[1] : "") };
+  }
+  function ayri(n) { return { 1: "den", 2: "den", 3: "ten", 4: "ten", 5: "ten", 6: "dan", 7: "den", 8: "den", 9: "dan", 0: "dan" }[n % 10]; }   // 12'den, 13'ten, 16'dan
+  function ser(n) { return n + "'" + { 2: "şer", 3: "er", 4: "er", 5: "er", 6: "şar", 7: "şer", 8: "er", 9: "ar", 10: "ar" }[n]; }
+  function tekrar(a, b, ek) { var l = []; for (var i = 1; i <= a; i++) l.push(ek ? i * b : b); return l; }
+  // Çarpma: t 0 eşit gruplar, 1 beş satır + kalan, 2 problem, 3 iki basamaklı
+  function carpmaS(zor, tur) {
+    var t = zor ? [1, 3, 2][tur] : tur === 2 ? 2 : 0, a, b, c, q, h;
+    if (t === 3) {
+      do { a = ara(2, 4); b = ara(12, 39); c = a * b; } while (c > 99 || b % 10 < 2 || a * (b % 10) === 10);
+      var o = b % 10, n = b - o;
+      return { k: 5, b: a + " × " + b + " = ?", v: { t: 3, a: a, b: b }, l: a + " × " + b + " = " + c, a: [
+        adim("Önce birlikler: <b>" + a + " × " + o + "</b> kaç?", String(a * o), [String(a * o + a), String(a + o), String(a * o - 1), String(a * o + 1)], a + " satırın her birinde " + o + " tane 1 lira var."),
+        adim("Şimdi onluklar: <b>" + a + " × " + n + "</b> kaç?", String(a * n), [String(a * n / 10), String(a * n + 10), String(a * n - 10)], a + " × " + n / 10 + " onluk = " + a * n / 10 + " onluk."),
+        adim("İkisini topla: <b>" + a * n + " + " + a * o + "</b> kaç?", String(c), [String(c + 10), String(c > 20 ? c - 10 : c + 1), String(c + a)], "Önce birlikleri, sonra onlukları topla.")] };
+    }
+    if (t === 1) {
+      a = ara(6, 9); b = ara(6, 9); c = a * b; var k = a - 5;
+      return { k: 5, b: a + " × " + b + " = ?", v: { t: 1, a: a, b: b }, l: a + " × " + b + " = " + c, a: [
+        adim("Önce üstteki 5 satır: <b>5 × " + b + "</b> kaç?", String(5 * b), [String(5 * b + 5), String(5 * b - 5), String(5 + b)], "5'er say: 5, 10, 15… " + b + " kez."),
+        adim("Kalan " + k + " satır: <b>" + k + " × " + b + "</b> kaç?", String(k * b), [String(k * b + b), String(k * b + k === k * b + b ? k * b + 1 : k * b + k), String(k * b - 1)], k + " tane " + b + ": " + tekrar(k, b).join(" + ") + "."),
+        adim("<b>" + 5 * b + " + " + k * b + "</b> kaç? Hepsini bulduk!", String(c), [String(c + 10), String(c - b), String(c + b)], "İki parçayı topla: 5 satır ile " + k + " satır, " + a + " satır eder.")] };
+    }
+    do { a = t === 2 ? ara(3, zor ? 7 : 5) : ara(2, 6); b = t === 2 ? (zor ? ara(6, 9) : rast([2, 3, 4, 5, 10])) : tur === 1 ? ara(3, 4) : rast([2, 5, 10]); } while (a === b); c = a * b;
+    if (t === 2) { h = soz(SOZ.x, a, b); return { k: 5, b: h[0], v: { t: 2, a: a, b: b, s: h[1] }, l: a + " × " + b + " = " + c + " " + h[2], a: [
+      adim("Hangi işlemi yaparız?", a + " × " + b, [a + " + " + b, Math.max(a, b) + " − " + Math.min(a, b)], a + " " + h[1] + " var ve hepsinde aynı sayıda: " + a + " tane " + b + "."),
+      adim("<b>" + a + " × " + b + "</b> kaç eder?", c + " " + h[2], [c + b + " " + h[2], a + b + " " + h[2], c - b + " " + h[2], c + a + " " + h[2]], b + " " + b + " say: " + tekrar(a - 1, b, 1).join(", ") + ", …"),
+      adim("<b>1 " + h[1] + " daha</b> gelirse hepsi kaç olur?", c + b + " " + h[2], [c + 1 + " " + h[2], c + a + " " + h[2], c + 2 * b + " " + h[2]], "Yeni gelen 1 " + h[1] + " içinde de " + b + " " + h[2] + " var.")] }; }
+    return { k: 5, b: "Kaç elma var?", v: { t: 0, a: a, b: b }, l: a + " × " + b + " = " + c, a: [
+      adim("Elmalar <b>nasıl dizilmiş</b>?", a + " satır, " + ser(b) + " elma", [b + " satır, " + ser(a) + " elma", a + " satır, " + ser(b === 10 ? 9 : b + 1) + " elma"], "Önce satırları say, sonra bir satırdaki elmaları."),
+      adim(a + " tane " + b + ", hangi <b>toplama</b> ile bulunur?", tekrar(a, b).join(" + "), [a + " + " + b, tekrar(a + 1, b).join(" + ")], "Her satır için bir tane " + b + " yaz."),
+      adim("Kısaca <b>" + a + " × " + b + "</b>. Kaç eder?", String(c), [String(c + b), String(c - b === a + b ? c + 1 : c - b), String(a + b), String(c + 1)], b + " " + b + " say: " + tekrar(a - 1, b, 1).join(", ") + ", …")] };
   }
   function paraS(zor, tur) {
     if (tur === 0) {   // para üstünü sayarak ver
@@ -281,7 +349,7 @@
       adim("Önce 1 saat ekle: " + st(h, m) + " saatinden <b>1 saat sonra</b>?", st(h + 1, m), [st(h + 2, m), st(h, m + 10 > 59 ? m - 10 : m + 10)], "Yalnız saat 1 artar, dakika değişmez."),
       adim("Şimdi <b>" + kal + " dakika</b> daha ekle. " + GEZI[g][3], st(H, M), zor ? [(h + 1) + "." + bit, st(h + 1, M), st(H, M > 50 ? M - 5 : M + 5)] : [st(H + 1, M), st(H, M > 50 ? M - 10 : M + 10)], zor ? "Dakikalar 60 olunca saat 1 artar, kalan dakikalar yazılır." : "Saat aynı kalır, dakikaları topla.")] };
   }
-  function uret(konu, zor, tur) { return [toplamaS, paraS, kesirS, saatS][konu](zor, konu === 2 && zor ? 0 : tur); }
+  function uret(konu, zor, tur, oz) { return [toplamaS, paraS, kesirS, saatS, cikarmaS, carpmaS][konu](zor, konu === 2 && zor ? 0 : tur, oz); }
 
   // ---- Sahneler: s = çözülen adım sayısı (0–3) ----
   function sahne(q, s) {
@@ -309,6 +377,8 @@
       if (v.zor && s >= 3) t += T(xs[0], 176, 33, "#15803d", sonuc[0]);
       return svg(w, h, t, v.a + " artı " + v.b + " alt alta ve para olarak");
     }
+    if (q.k === 4) return cikarmaCiz(v, s);
+    if (q.k === 5) return carpmaCiz(v, s, q.b);
     if (q.k === 1) {
       var raf = K(0, 0, 360, 190, "#fff2d8", 14) + P("M0 14Q0 0 14 0H346Q360 0 360 14V20H0Z", "#c8453b") + [0, 2, 4, 6, 8].map(function (i) { return P("M" + i * 40 + " 16H" + (i * 40 + 40) + "Q" + (i * 40 + 40) + " 34 " + (i * 40 + 20) + " 34Q" + i * 40 + " 34 " + i * 40 + " 16Z", "#c8453b") + P("M" + (i * 40 + 40) + " 16H" + Math.min(360, i * 40 + 80) + "Q" + (i * 40 + 80) + " 34 " + (i * 40 + 60) + " 34Q" + (i * 40 + 40) + " 34 " + (i * 40 + 40) + " 16Z", i < 8 ? "#fff" : "none"); }).join("");
       if (v.t === 0) {
@@ -358,6 +428,48 @@
     t += saatCiz(su ? 196 : kara ? 252 : 180, su ? 54 : 64, su ? 44 : 46, now[0], now[1], 3) + (su || kara ? dijital(su ? 92 : 148, su ? 62 : 72, st(now[0], now[1])) : dijital(75, 82, st(now[0], now[1])));
     return svg(360, 200, t, GEZI[v.g][0] + ", saat " + st(now[0], now[1]));
   }
+  function cikarmaCiz(v, s) {
+    var hane = v.zor ? 3 : 2, cw = hane === 3 ? 78 : 116, a = iki3(v.a), b = iki3(v.b), son = iki3(v.a - v.b), t = "", i, j;
+    var boz1 = v.z1 && (v.zor || s >= 1), boz2 = v.z2 && s >= 1, git = v.zor || !v.z1 ? [s >= 3, s >= 2, s >= 1] : [0, s >= 3, s >= 2]; if (!v.zor && !v.z1) git = [0, s >= 2, s >= 1];
+    var n = [a[0] - (boz2 ? 1 : 0), a[1] - (boz1 ? 1 : 0) + (boz2 ? 10 : 0), a[2] + (boz1 ? 10 : 0)], yeni = [0, boz2 && s === 1 ? 10 : 0, boz1 && s === (v.zor ? 0 : 1) ? 10 : 0];
+    for (i = 3 - hane; i < 3; i++) {
+      var x0 = (i - 3 + hane) * (cw + 4) + 2, m = n[i], giden = git[i] ? b[i] : 0, cok = m > 10;
+      t += K(x0, 2, cw, 208, ["#dcedfa", "#fbe3df", "#eef1f5"][i], 12, C(["#2878c0", "#c8453b", "#8894a5"][i], 2.5)) + T(x0 + cw / 2, 21, 14, ["#1b5a94", "#9a2e26", "#4c5868"][i], ["Yüzlük", "Onluk", "Birlik"][i]);
+      for (j = 0; j < m; j++) {
+        var sut, gw, gh, o, px, py, c;
+        if (i === 2) { sut = hane === 3 ? 3 : 4; o = hane === 3 ? 0.8 : 0.93; gw = hane === 3 ? 24 : 27; gh = hane === 3 ? 29 : 34; c = maden(1, 0, 0, o); px = x0 + (cw - sut * gw) / 2; }
+        else { o = hane === 3 || cok ? 0.56 : 0.82; gw = 60 * o + 4; gh = cok ? 19.5 : hane === 3 ? 22 : 30; sut = 2; c = kagit(i ? 10 : 100, 0, 0, o); px = x0 + (cw - 2 * gw + 4) / 2; }
+        var g = j >= m - giden, W = i === 2 ? 28 * o : 60 * o, H2 = i === 2 ? 28 * o : 32 * o, pop = yeni[i] && j >= m - 10;
+        py = 30 + Math.floor(j / sut) * gh; px += (j % sut) * gw;
+        t += G("translate(" + px.toFixed(1) + " " + py.toFixed(1) + ")", '<g class="' + (pop ? "my-pop" : "") + '"' + (g ? ' opacity=".28"' : "") + ">" + c + (pop ? i === 2 ? D(14 * o, 14 * o, 14.5 * o, "none", C("#f2a100", 3)) : K(-1, -1, W + 2, H2 + 2, "none", 4, C("#f2a100", 2.5)) : "") + "</g>" + (g ? P("M2 2L" + (W - 2).toFixed(1) + " " + (H2 - 2).toFixed(1) + "M" + (W - 2).toFixed(1) + " 2L2 " + (H2 - 2).toFixed(1), "none", C("#c81e1e", 2.5)) : ""));
+      }
+    }
+    var x1 = 254, xs = v.zor ? [288, 314, 340] : [0, 300, 332];
+    t += K(x1, 2, 104, 208, "#fffdf6", 12, C("#c9b98a", 2.5)) + P("M264 56H348M264 100H348M264 184H348", "none", C("#dbe6f2", 1.5)) + T(v.zor ? 266 : 270, 127, v.zor ? 24 : 28, KY, "−") + P("M262 140H350", "none", C(KY, 3.5));
+    for (i = 3 - hane; i < 3; i++) {
+      var d = n[i] !== a[i]; t += T(xs[i], 88, 33, d ? "#8f9bb0" : "#1d5fbf", a[i]) + T(xs[i], 128, 33, "#c2410c", b[i]);
+      if (d) t += P("M" + (xs[i] - 10) + " 89L" + (xs[i] + 10) + " 65", "none", C("#c81e1e", 3)) + T(xs[i], 48, n[i] > 9 ? 20 : 23, "#c81e1e", n[i]);
+      if (git[i] || s >= 3) t += T(xs[i], 176, 33, "#15803d", son[i]);
+    }
+    return svg(360, 212, t, v.a + " eksi " + v.b + " alt alta ve para olarak");
+  }
+  function elma(x, y, r) { return D(x - r * 0.28, y, r * 0.76, "#e0392f") + D(x + r * 0.28, y, r * 0.76, "#e0392f") + P("M" + x + " " + (y - r * 0.6) + "q1-" + r * 0.4 + " " + r * 0.3 + "-" + r * 0.6, "none", C("#6b4423", r * 0.18)) + E(x + r * 0.55, y - r * 0.95, r * 0.4, r * 0.2, "#3f9a45") + E(x - r * 0.5, y - r * 0.25, r * 0.16, r * 0.26, "#fff", 'opacity=".7"'); }
+  function carpmaCiz(v, s, ad) {
+    var a = v.a, b = v.b, t = K(0, 0, 360, 204, v.t === 3 ? "#fff2d8" : "#eaf6df", 14), i, j, sa = v.t === 2 && s >= 2 ? a + 1 : a, bh = Math.min(40, 188 / sa), y0 = 102 - bh * sa / 2, KU = ["#f6c177", "#f2a7bd", "#9fc9ef", "#b9dc8f"], nesne = { kutu: 0, tabak: 1, vazo: 2 }[v.s];
+    function kart(ust, alt2, renk) { return K(250, 48, 102, 108, "#fffdf6", 14, C("#c9b98a", 2.5)) + T(301, 88, 25, KY, ust) + P("M264 102H338", "none", C("#dbe6f2", 2.5)) + T(301, 140, 32, renk, alt2); }
+    for (i = 0; i < sa; i++) {
+      var y = y0 + i * bh, f = v.t === 1 ? (i < 5 ? "#fff3c4" : "#d9ecff") : v.t === 2 ? KU[i % 4] : i % 2 ? "#fff" : "#f7fbf1", ek = i >= a;
+      t += K(34, y + 1.5, 178, bh - 3, f, 7, C(v.t === 2 ? "#8a6a3c" : ek ? "#15803d" : "#cfdcbf", ek ? 3 : 1.5));
+      t += T(18, y + bh / 2 + 5, 14, ek ? "#15803d" : "#4c5868", ek ? "+1" : i + 1 + ".");
+      if (v.t === 3) { var o = b % 10, on = (b - o) / 10, k = Math.min(0.95, (bh - 7) / 32), x = 40; for (j = 0; j < on; j++) { t += G("translate(" + x + " " + (y + (bh - 32 * k) / 2) + ")", "<g" + (s === 1 ? "" : "") + ">" + kagit(10, 0, 0, Math.min(k, 0.6)) + "</g>"); x += 60 * Math.min(k, 0.6) + 3; } var mk = Math.min(k, (206 - x) / o / 28.5); for (j = 0; j < o; j++) t += maden(1, x + j * 28.5 * mk, y + (bh - 28 * mk) / 2, mk); }
+      else { var ar = Math.min(18.5, 168 / b), rr = Math.min(ar * 0.44, bh * 0.3); for (j = 0; j < b; j++) { var ex = 123 + (j - (b - 1) / 2) * ar, ey = y + bh / 2 + 1; t += v.t === 2 && nesne === 0 ? G("translate(" + ex + " " + ey + ")", K(-rr * 0.45, -rr * 1.1, rr * 0.9, rr * 1.7, ["#e0392f", "#1769d1", "#15803d", "#7a3fb5"][j % 4], 1) + P("M" + -rr * 0.45 + " " + -rr * 1.1 + "L0 " + -rr * 1.8 + "L" + rr * 0.45 + " " + -rr * 1.1 + "Z", "#f3dfb4", C(KY, 0.8))) : v.t === 2 && nesne === 1 ? D(ex, ey, rr, "#c98a45", C("#7a4a1c", 1.2)) + D(ex - rr * 0.3, ey - rr * 0.3, rr * 0.18, "#4a2410") + D(ex + rr * 0.35, ey, rr * 0.18, "#4a2410") + D(ex - rr * 0.1, ey + rr * 0.45, rr * 0.18, "#4a2410") : v.t === 2 ? [0, 72, 144, 216, 288].map(function (u) { u *= Math.PI / 180; return D((ex + rr * 0.55 * Math.sin(u)).toFixed(1), (ey - rr * 0.55 * Math.cos(u)).toFixed(1), (rr * 0.45).toFixed(1), ["#f76c8f", "#a56be0", "#fff"][j % 3]); }).join("") + D(ex, ey, rr * 0.35, "#ffd54a") : elma(ex, ey, rr); } }
+      var top = v.t === 0 ? s >= 2 && (i < a - 1 || s >= 3) : v.t === 2 && s >= 1 && (i < a - 1 || s >= 2) && (!ek || s >= 3); if (top) t += T(230, y + bh / 2 + 5, 15, "#1d5fbf", b * (i + 1));
+    }
+    if (v.t === 1) { t += P("M30 " + (y0 + 5 * bh) + "H216", "none", C("#c2410c", 3) + ' stroke-dasharray="7 6"'); t += T(232, y0 + 2.5 * bh + 5, 17, "#8a5a00", s >= 1 ? 5 * b : "?") + T(232, y0 + (5 + (a - 5) / 2) * bh + 6, 17, "#1d5fbf", s >= 2 ? (a - 5) * b : "?"); }
+    if (v.t === 3) t += K(250, 10, 102, 30, "#fff", 9, C("#c8453b", 2)) + T(301, 31, 15, "#9a2e26", "Onluk: " + (s >= 2 ? a * (b - b % 10) : "?")) + K(250, 164, 102, 30, "#fff", 9, C("#6d7886", 2)) + T(301, 185, 15, "#4c5868", "Birlik: " + (s >= 1 ? a * (b % 10) : "?"));
+    var bil = v.t === 2 ? s >= 2 : s >= 3, yaz2 = v.t === 0 ? s >= 2 : v.t === 2 ? s >= 1 : true, ek2 = v.t === 2 && s >= 3 ? 1 : 0;
+    return svg(360, 204, t + kart(yaz2 ? a + ek2 + " × " + b : "? × ?", bil ? (a + ek2) * b : "?", bil ? "#15803d" : "#c2410c"), ad);
+  }
   function iki3(n) { return [Math.floor(n / 100), Math.floor(n / 10) % 10, n % 10]; }
   function toplam(l) { return l.reduce(function (a, b) { return a + b; }, 0); }
   function sik(o) {
@@ -369,30 +481,43 @@
   }
 
   // ---- Oyun ----
-  var O = null, bekle = 0, bitirSor = false, tam = false;
+  var O = null, bekle = 0, bitirSor = false, bastanSor = false, tam = false;
   function basla() {
     O = { kisi: A.kisi.slice(0, A.n).map(function (p, i) { return { ad: (p.ad || "").trim() || (A.n === 1 ? HAYVAN[p.sekil][0] : (i + 1) + ". oyuncu"), renk: p.renk, sekil: p.sekil, adim: 0, ilk: 0, top: 0 }; }), kim: ara(0, A.n - 1), tur: 1, sira: 0, deste: [], zor: A.zor, konu: A.konu.slice(), q: null, durum: "sira", son: null };
     if (A.n === 1 && A.bil) { var k = O.kisi[0]; O.kisi.push({ ad: "Bilgisayar", bil: A.bil, renk: k.renk === 1 ? 4 : 1, sekil: (k.sekil + 1) % HAYVAN.length, adim: 0, ilk: 0, top: 0 }); }
-    turKonu(); say(A.n === 1 && A.bil ? "bilgisayar" : A.n + "-kisi");
+    O.durum = turKonu() ? "ornek" : "sira"; say(A.n === 1 && A.bil ? "bilgisayar" : A.n + "-kisi");
   }
   function turKonu() {   // herkes turda aynı konudan, aynı türden soru çözer: yarış adil olur
-    if (!O.deste.length) O.deste = karistir([0, 1, 2, 3].filter(function (k) { return O.konu[k]; }));
-    O.tk = O.deste.pop(); O.say = O.say || [0, 0, 0, 0]; O.tt = (O.say[O.tk]++ + O.tk) % (O.tk === 2 ? 2 : 3); O.tz = O.zor === 2 ? O.say[O.tk] % 2 === 0 ? 1 : 0 : O.zor;
+    var l = KSIRA.filter(function (k) { return O.konu[k]; }); O.say = O.say || []; O.iyi = 0;
+    if (O.zor === 3) {   // adım adım: en geride kalan konu önce; bir konuda bölüm geçilince ya da 3 tur sonra öbür konuya
+      if (O.tk === undefined || O.gecti || ++O.kt > 3) { O.tk = konuSec(l, O.tk); O.kt = 1; } O.gecti = 0;
+      O.bo = bolum(O.tk); if (A.gor[O.tk] < O.bo) { ornekAc(); return true; } return false;
+    }
+    if (!O.deste.length) O.deste = karistir(l);
+    O.tk = O.deste.pop(); O.say[O.tk] = O.say[O.tk] || 0; O.tt = (O.say[O.tk]++ + O.tk) % (O.tk === 2 ? 2 : 3); O.tz = O.zor === 2 ? O.say[O.tk] % 2 === 0 ? 1 : 0 : O.zor; return false;
   }
+  function konuSec(l, eski) { var j = l.indexOf(eski), en = -1, m = 9; for (var i = 1; i <= l.length; i++) { var k = l[(j + i + l.length) % l.length], u = Math.min(1, (bolumBitti(k) ? 1 : bolum(k) / BOLUM[k].length)) + (k === eski ? 0.001 : 0); if (u < m - 1e-9) { m = u; en = k; } } return en; }
+  function bolum(k) { return Math.min(Math.floor(A.sev[k] / GEC), BOLUM[k].length - 1); }
+  function bolumBitti(k) { return A.sev[k] >= BOLUM[k].length * GEC; }
+  function soruUret() { if (O.zor !== 3) return uret(O.tk, O.tz, O.tt); var l = BOLUM[O.tk], b = l[bolumBitti(O.tk) ? ara(0, l.length - 1) : O.bo]; O.tz = b[1]; return uret(O.tk, b[1], b[2], b[3]); }
+  function ornekAc() { var b = BOLUM[O.tk][O.bo]; O.q = uret(O.tk, b[1], b[2], b[3]); O.ad = 0; O.durum = "ornek"; }
+  function ornekBitti() { A.gor[O.tk] = Math.max(A.gor[O.tk], O.bo); yaz("ayar", A); O.q = null; O.durum = "sira"; if (O.kisi.length === 1) soruAc(); }
+  // Tur sonu: oyuncuların en az yarısı 3 adımın 2'sini ilk denemede bildiyse bölümde bir yıldız
+  function turSonu() { if (O.zor !== 3) return; var n = O.kisi.filter(function (p) { return !p.bil; }).length, e = bolum(O.tk), d = bolumBitti(O.tk); if (O.iyi * 2 >= n && !d) { A.sev[O.tk]++; yaz("ayar", A); if (bolum(O.tk) > e || bolumBitti(O.tk)) O.gecti = 1; } else if (d) O.gecti = 1; }
   function bolge(b) { return b > 16 ? 4 : b > 12 ? 3 : b > 7 ? 2 : b > 3 ? 1 : 0; }
   var VARIS = ["", "Mavi Göl'e vardın! ⛵", "Çam Ormanı'na girdin! 🌲", "Karlı Tepe'ye çıktın! ☃️", "Yıldızlara ulaştın! 🌠"], SURPRIZ = ["🦋", "🐟 🐬 🐠 💧", "🦋 🐿️ 🍄 🦉", "❄️ ⛄ ❄️ 🐧", "⭐ 🌟 🌠 ✨"];
   function kala(p) { var n = ZIRVE - p.adim; return n > 0 && n < 6 ? '<p class="my-az">🏰 Saraya yalnız ' + n + " basamak kaldı!</p>" : ""; }
-  function soruAc() { O.q = uret(O.tk, O.tz, O.tt); O.ad = 0; O.kacan = 0; O.yan = []; O.ok = null; O.durum = "soru"; cal(O.kisi[O.kim].adim > 14 ? "kalp" : "tik"); }
+  function soruAc() { O.q = soruUret(); O.ad = 0; O.kacan = 0; O.yan = []; O.ok = null; O.durum = "soru"; cal(O.kisi[O.kim].adim > 14 ? "kalp" : "tik"); }
   function cevap(x) {
     var q = O.q.a[O.ad]; if (bekle || O.yan.indexOf(x) >= 0) return;
     if (x !== q.d) { O.yan.push(x); cal("yanlis"); return ciz(); }
     var p = O.kisi[O.kim], ilk = !O.yan.length; p.top++; if (ilk) { p.ilk++; O.kacan++; }
-    O.ok = x; cal("dogru", Math.min(ZIRVE, p.adim + O.kacan)); if (O.q.k === 0 && O.ad < 2 && (O.tz || O.ad === 1)) setTimeout(function () { cal("bozdur"); }, 350);
+    O.ok = x; cal("dogru", Math.min(ZIRVE, p.adim + O.kacan)); if (O.q.k === 0 && O.ad < 2 && (O.tz || O.ad === 1) || O.q.k === 4 && O.ad === 0 && (O.q.v.zor ? O.q.v.z2 : O.q.v.z1)) setTimeout(function () { cal("bozdur"); }, 350);
     bekle = 1; O.ad++; ciz(); var benim = O;
     setTimeout(function () {
       bekle = 0; if (O !== benim) return; O.ok = null; O.yan = [];
       if (O.ad < 3) return ciz();
-      var n = O.kacan === 3 ? 4 : O.kacan, eski = p.adim; p.adim = Math.min(ZIRVE, eski + n); O.son = { n: p.adim - eski, tam: O.kacan === 3, eski: eski, l: O.q.l, b: bolge(p.adim) > bolge(eski) ? bolge(p.adim) : 0 }; O.durum = "sonuc"; O.q = null;
+      var n = O.kacan === 3 ? 4 : O.kacan, eski = p.adim; p.adim = Math.min(ZIRVE, eski + n); if (O.kacan > 1) O.iyi = (O.iyi || 0) + 1; O.son = { n: p.adim - eski, tam: O.kacan === 3, eski: eski, l: O.q.l, b: bolge(p.adim) > bolge(eski) ? bolge(p.adim) : 0 }; O.durum = "sonuc"; O.q = null;
       ciz(); basaDon(); yurut(O.kim, eski, p.adim);
     }, O.ad === 3 ? 1700 : 1300);
   }
@@ -402,14 +527,14 @@
     clearTimeout(robotZ); if (!O || O.durum !== "sira" || !O.kisi[O.kim].bil) return; var benim = O;
     robotZ = setTimeout(function () {
       if (O !== benim || O.durum !== "sira") return;
-      var p = O.kisi[O.kim], q = uret(O.tk, O.tz, O.tt), n = 0, eski = p.adim; for (var i = 0; i < 3; i++) if (Math.random() < [0, 0.45, 0.68, 0.9][p.bil]) n++;
+      var p = O.kisi[O.kim], q = soruUret(), n = 0, eski = p.adim; for (var i = 0; i < 3; i++) if (Math.random() < [0, 0.45, 0.68, 0.9][p.bil]) n++;
       p.top += 3; p.ilk += n; p.adim = Math.min(ZIRVE, eski + (n === 3 ? 4 : n)); O.son = { n: p.adim - eski, tam: n === 3, eski: eski, l: q.l, b: 0 }; O.durum = "sonuc";
       ciz(); yurut(O.kim, eski, p.adim);
     }, 1700);
   }
   function siradaki() {
     O.sira++; O.kim = (O.kim + 1) % O.kisi.length; O.durum = "sira"; O.son = null;
-    if (O.sira >= O.kisi.length) { O.sira = 0; O.tur++; if (O.kisi.some(function (p) { return p.adim >= ZIRVE; })) { O.durum = "bitti"; if (O.kisi.some(function (p) { return p.adim >= ZIRVE && !p.bil; })) { cal("zirve"); setTimeout(function () { senlik(12); }, 60); } return; } turKonu(); }
+    if (O.sira >= O.kisi.length) { O.sira = 0; O.tur++; turSonu(); if (O.kisi.some(function (p) { return p.adim >= ZIRVE; })) { O.durum = "bitti"; if (O.kisi.some(function (p) { return p.adim >= ZIRVE && !p.bil; })) { cal("zirve"); setTimeout(function () { senlik(12); }, 60); } return; } if (turKonu()) return; }
     if (O.kisi.length === 1) soruAc();
   }
   function yurut(i, a, b) {
@@ -450,15 +575,15 @@
   // ---- Ekranlar ----
   function dugme(is, yazi, sinif, ek) { return '<button type="button" class="' + (sinif || "") + '" data-is="' + is + '"' + (ek || "") + ">" + yazi + "</button>"; }
   function kim(p) { return '<b class="my-ad" style="background:' + RENK[p.renk] + '">' + esc(p.ad) + "</b>"; }
-  function simge(k) { return [svg(64, 48, maden(1, 2, 12, 1) + maden(1, 12, 4, 1) + P("M40 17h10M45 12v10", "none", C("#1d5fbf", 4)) + maden(1, 30, 22, 0.8) + maden(1, 42, 22, 0.8)), svg(64, 48, kagit(20, 2, 3, 0.8) + kagit(50, 12, 18, 0.8)), svg(64, 48, kesirCiz(0, 1, 5, 32, 24, 19)), svg(64, 48, saatCiz(32, 24, 21, 10, 10, 3))][k]; }
+  function simge(k) { return [svg(64, 48, maden(1, 2, 12, 1) + maden(1, 12, 4, 1) + P("M40 17h10M45 12v10", "none", C("#1d5fbf", 4)) + maden(1, 30, 22, 0.8) + maden(1, 42, 22, 0.8)), svg(64, 48, kagit(20, 2, 3, 0.8) + kagit(50, 12, 18, 0.8)), svg(64, 48, kesirCiz(0, 1, 5, 32, 24, 19)), svg(64, 48, saatCiz(32, 24, 21, 10, 10, 3)), svg(64, 48, maden(1, 2, 2, 0.9) + maden(1, 2, 24, 0.9) + maden(1, 30, 2, 0.9) + G("translate(30 24)", maden(1, 0, 0, 0.9), 'opacity=".3"') + P("M33 27L52 46M52 27L33 46", "none", C("#c81e1e", 3.5))), svg(64, 48, [0, 1, 2, 3, 4, 5, 6, 7].map(function (i) { return elma(11 + (i % 4) * 14, 15 + Math.floor(i / 4) * 20, 6.5); }).join(""))][k]; }
   function ayar() {
     var s = "", kayit = oku("oyun", null);
     for (var i = 0; i < A.n; i++) { var p = A.kisi[i]; s += '<div class="my-kisi" style="--r:' + RENK[p.renk] + '"><span>' + piyonSvg(p) + '</span><input id="my-ad' + i + '" maxlength="12" autocomplete="off" aria-label="' + (i + 1) + '. oyuncunun adı" placeholder="' + (i + 1) + '. oyuncu" value="' + esc(p.ad) + '">' + dugme("renk", "Renk", "", ' data-i="' + i + '" aria-label="' + (i + 1) + ". oyuncunun rengi, şu an " + RENK_AD[p.renk] + '"') + dugme("sekil", "Hayvan", "", ' data-i="' + i + '" aria-label="' + (i + 1) + ". oyuncunun hayvanı, şu an " + HAYVAN[p.sekil][0] + '"') + "</div>"; }
     return '<div class="ky-ayar">' + (kayit ? dugme("surdur", "Yarım kalan oyuna devam et", "ky-basla") : "") +
       '<div><h2>Kaç kişi oynuyor?</h2><div class="ky-sec my-dort">' + [1, 2, 3, 4].map(function (n) { return dugme("n", n, "", ' data-n="' + n + '" aria-pressed="' + (A.n === n) + '"'); }).join("") + "</div>" + (A.n === 1 ? '<div class="ky-sec my-dort">' + ["Tek başına", "🤖 Kolay", "🤖 Orta", "🤖 Zor"].map(function (z, i) { return dugme("bil", z, "", ' data-n="' + i + '" aria-pressed="' + (A.bil === i) + '"'); }).join("") + '</div><p class="my-not">' + (A.bil ? "Bilgisayarla sırayla soru çözer, saraya yarışırsın." : "İstersen bilgisayarla da yarışabilirsin.") + "</p>" : "") + "</div>" +
       "<div><h2>Adını yaz, piyonunu seç</h2>" + s + "</div>" +
-      '<div><h2>Hangi konular sorulsun?</h2><div class="my-konular">' + KONU.map(function (k, i) { return dugme("konu", simge(i) + "<span>" + k[1] + "</span>", "", ' data-n="' + i + '" aria-pressed="' + !!A.konu[i] + '"'); }).join("") + "</div></div>" +
-      '<div><h2>Sorular nasıl olsun?</h2><div class="ky-sec">' + ["Kolay", "Zor", "Karışık"].map(function (z, i) { return dugme("zor", z, "", ' data-n="' + i + '" aria-pressed="' + (A.zor === i) + '"'); }).join("") + "</div><p class=\"my-not\">" + ["İki basamaklı toplama, birim kesirler, çeyrek saatler.", "Üç basamaklı toplama, pay ve payda, 5'er dakikalı saatler.", "Bir kolay, bir zor."][A.zor] + "</p></div>" +
+      '<div><h2>Hangi konular sorulsun?</h2><div class="my-konular">' + KSIRA.map(function (i) { var k = KONU[i]; return dugme("konu", simge(i) + "<span>" + k[1] + "</span>" + (A.zor === 3 ? "<small>" + (bolumBitti(i) ? "🏅 Hepsi bitti" : bolum(i) + 1 + "/" + BOLUM[i].length + " " + BOLUM[i][bolum(i)][0]) + "</small>" : ""), "", ' data-n="' + i + '" aria-pressed="' + !!A.konu[i] + '"'); }).join("") + "</div></div>" +
+      '<div><h2>Nasıl oynayalım?</h2><div class="ky-sec my-ikili">' + [3, 0, 1, 2].map(function (i) { var z = ["Kolay", "Zor", "Karışık", "📖 Adım adım"][i]; return dugme("zor", z, "", ' data-n="' + i + '" aria-pressed="' + (A.zor === i) + '"'); }).join("") + "</div><p class=\"my-not\">" + ["İki basamaklı toplama ve çıkarma, küçük çarpmalar, birim kesirler, çeyrek saatler.", "Üç basamaklı toplama ve çıkarma, büyük çarpmalar, pay ve payda, 5'er dakikalı saatler.", "Bir kolay, bir zor.", "Her konu kolaydan zora ilerler. Yeni bölümde önce bir örnek birlikte çözülür, kaldığın yer saklanır."][A.zor] + "</p>" + (A.zor === 3 && A.sev.some(Boolean) ? dugme("bastan", bastanSor ? "Emin misin? Bölümler 1'den başlasın" : "Bölümleri baştan başlat", "ky-az") : "") + "</div>" +
       dugme("basla", "Yola çık!", "ky-basla") + '<p class="my-not">Her soru 3 adım. İlk denemede bildiğin her adım 1 basamak, üçünü de bilirsen 1 basamak daha çıkarsın.</p></div>';
   }
   function alt() { return '<div class="ky-iki">' + dugme("ses", A.ses ? "Sesi kapat" : "Sesi aç", "ky-az") + dugme("bitir", bitirSor ? "Emin misin? Bitir" : "Oyunu bitir", "ky-az") + "</div>"; }
@@ -469,11 +594,18 @@
       '<p class="my-adim" aria-live="polite"><span>' + (bekle && O.ad === 3 ? "🎉 " + esc(q.l) : a.s) + '</span></p><div class="my-sik' + (res ? " resim" : uzun ? " uzun" : "") + '">' + a.o.map(function (o, x) { var y = O.yan.indexOf(x) >= 0 && !(bekle && O.ok === x); return dugme("cevap", sik(o), bekle && O.ok === x ? "dogru" : y ? "yanlis" : "", ' data-n="' + x + '"' + (y || bekle ? " disabled" : "")); }).join("") + "</div>" +
       '<p class="my-ipucu" aria-live="polite">' + (yan ? "💡 " + esc(a.i) : bekle ? (O.yan.length ? "Şimdi oldu!" : "Doğru! Bir basamak kazandın.") : "") + "</p></div>" + alt() + "</div>";
   }
+  function bolumAd() { return O.zor !== 3 ? "" : bolumBitti(O.tk) ? "Tekrar: bütün bölümler" : "Bölüm " + (O.bo + 1) + "/" + BOLUM[O.tk].length + ": " + BOLUM[O.tk][O.bo][0]; }
+  function ornek() {   // 📖 yeni bölüm: bir örnek adım adım birlikte çözülür
+    var q = O.q, b = BOLUM[O.tk][O.bo], a = O.ad ? q.a[O.ad - 1] : null, c = a && a.o[a.d];
+    return '<div class="ky-sahne my-sahne my-soru my-ornek" style="--renk:' + KONU[q.k][2] + '"><div class="my-ust"><span class="my-kitap">📖</span><span><b>' + KONU[O.tk][1] + "</b><small>" + bolumAd() + '</small></span></div><div class="my-kart"><h2>' + q.b + "</h2>" + sahne(q, O.ad) +
+      '<p class="my-adim" aria-live="polite"><span>' + (a ? a.s : b[4]) + "</span></p>" + (a ? '<div class="my-cevap' + (typeof c === "object" ? " resim" : "") + '">' + sik(c) + '</div><p class="my-ipucu">💡 ' + esc(a.i) + (O.ad === 3 ? " <b>" + esc(q.l) + "</b>" : "") + "</p>" : "") + "</div>" + dugme("ileri", O.ad === 3 ? "Anladım, soruya geç!" : O.ad ? "Sonraki adım" : "Birlikte çözelim", "ky-basla") + (O.ad < 3 ? dugme("atla", "Örneği geç", "ky-az") : dugme("yeniornek", "Bir örnek daha", "ky-az")) + "</div>";
+  }
   function oyun() {
+    if (O.durum === "ornek") return ornek();
     var p = O.kisi[O.kim], u, s = O.son;
     if (O.durum === "soru") return soru();
     if (O.durum === "sira" && p.bil) u = "<h2>🤖 " + kim(p) + " çözüyor…</h2><p>" + KONU[O.tk][1] + " sorusunu düşünüyor.</p></div>";
-    else if (O.durum === "sira") u = "<h2>Sıra: " + kim(p) + "</h2><p>" + KONU[O.tk][1] + " sorusu geliyor.</p>" + kala(p) + "</div>" + dugme("soru", "Soruyu aç", "ky-basla");
+    else if (O.durum === "sira") u = "<h2>Sıra: " + kim(p) + "</h2><p>" + KONU[O.tk][1] + " sorusu geliyor." + (O.zor === 3 ? "<br>" + bolumAd() : "") + "</p>" + kala(p) + "</div>" + dugme("soru", "Soruyu aç", "ky-basla") + (O.zor === 3 ? dugme("ornek", "📖 Önce örneğe bak", "ky-az") : "");
     else { var son = O.kisi[(O.kim + 1) % O.kisi.length], sonT = O.sira === O.kisi.length - 1 && O.kisi.some(function (x) { return x.adim >= ZIRVE; }); u = "<h2>" + (p.bil ? (p.adim >= ZIRVE ? "Bilgisayar saraya ulaştı! 🏰" : s.tam ? "🤖 Hepsini bildi!" : s.n ? "🤖 Bilgisayar çıkıyor" : "🤖 Bu sefer bilemedi") : p.adim >= ZIRVE ? "Saraya ulaştın! 🏰" : s.b ? VARIS[s.b] : s.tam ? "Hepsi doğru! 🌟" : s.n ? "Güzel, çıkıyorsun! 👏" : "Bir dahaki sefere! 💪") + "</h2><p>" + kim(p) + " " + (s.n ? s.n + " basamak çıktı" : "yerinde kaldı") + ". " + esc(s.l) + ".</p>" + kala(p) + "</div>" + dugme("devam", sonT ? "Sonucu gör" : O.kisi.length > 1 ? "Sıradaki: " + esc(son.ad) : "Sonraki soru", "ky-basla"); }
     return '<div class="ky-sahne my-sahne"><div class="ky-sonuc" aria-live="polite">' + u + yol(O.durum === "sira" ? O.kim : -1) + alt() + "</div>";
   }
@@ -501,7 +633,8 @@
   var IS = {
     n: function (b) { A.n = +b.dataset.n; }, bil: function (b) { A.bil = +b.dataset.n; }, renk: function (b) { degis(+b.dataset.i, "renk", RENK.length); }, sekil: function (b) { degis(+b.dataset.i, "sekil", HAYVAN.length); },
     konu: function (b) { var i = +b.dataset.n; A.konu[i] = A.konu[i] ? 0 : 1; if (!A.konu.some(Boolean)) A.konu[i] = 1; }, zor: function (b) { A.zor = +b.dataset.n; },
-    basla: function () { basla(); if (O.kisi.length === 1) { O.kim = 0; } cal("dogru", 5); }, surdur: function () { O = oku("oyun", null); }, ayar: function () { O = null; },
+    basla: function () { basla(); if (O.kisi.length === 1) { O.kim = 0; } cal("dogru", 5); }, surdur: function () { O = oku("oyun", null); if (O && O.zor === 3 && O.bo === undefined) O.bo = bolum(O.tk); },
+    ileri: function () { if (O.ad < 3) { O.ad++; cal("dogru", O.ad * 2); } else ornekBitti(); }, atla: ornekBitti, yeniornek: ornekAc, ornek: ornekAc, bastan: function () { if (bastanSor) { A.sev = [0, 0, 0, 0, 0, 0]; A.gor = [-1, -1, -1, -1, -1, -1]; } bastanSor = !bastanSor; }, ayar: function () { O = null; },
     soru: soruAc, devam: siradaki, ses: function () { A.ses = !A.ses; }, bitir: function () { if (bitirSor) { O.durum = "bitti"; bitirSor = false; } else bitirSor = true; }
   };
   kutu.addEventListener("click", function (e) {
@@ -509,12 +642,12 @@
     if (is === "tam") return tamDegis();
     if (is === "cevap") return cevap(+b.dataset.n);
     if (bekle && is !== "ses") return;
-    if (is !== "bitir") bitirSor = false;
+    if (is !== "bitir") bitirSor = false; if (is !== "bastan") bastanSor = false;
     IS[is](b); yaz("ayar", A); if (/^(n|bil|renk|sekil|konu|zor)$/.test(is)) cal("tik"); ciz();
-    if (/^(basla|surdur|soru|devam|ayar)$/.test(is) || (is === "bitir" && O.durum === "bitti")) basaDon();
+    if (/^(basla|surdur|soru|devam|ayar|atla|ornek|yeniornek|ileri)$/.test(is) || (is === "bitir" && O.durum === "bitti")) basaDon();
     else { var y = kutu.querySelector('[data-is="' + is + '"]' + (b.dataset.i ? '[data-i="' + b.dataset.i + '"]' : b.dataset.n ? '[data-n="' + b.dataset.n + '"]' : "")); if (y) y.focus({ preventScroll: true }); }
   });
   kutu.addEventListener("input", function (e) { var m = /^my-ad(\d)$/.exec(e.target.id); if (m) { A.kisi[+m[1]].ad = e.target.value; yaz("ayar", A); } });
-  window.KK_MY = { uret: uret, sahne: sahne, sik: sik };
+  window.KK_MY = { BOLUM: BOLUM, A: A, O: function () { return O; }, uret: uret, sahne: sahne, sik: sik };
   ciz();
 })();
