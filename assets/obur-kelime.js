@@ -117,7 +117,7 @@
   function gorev() {
     var f = faz();
     if (f.tur === "resim") return "Bu resmin <b>İngilizcesi</b> ne? Doğru kelimeyi ye!";
-    if (f.tur === "ses") return sesVar() ? "👂 <b>Dinle</b>, doğru resmi ye! Yeniden duymak için 🔊 kartına dokun." : "Sesin kapalı. Kelimeyi oku, doğru <b>resmi</b> ye!";
+    if (f.tur === "ses") return sesVar() ? "👂 <b>Dinle ve oku</b>, doğru resmi ye! Yeniden duymak için 🔊 kartına dokun." : "Sesin kapalı. Kelimeyi oku, doğru <b>resmi</b> ye!";
     if (f.tur === "harf") return "<b>" + KEL[f.w].t + "</b>: harfleri sırayla ye, kelimeyi yaz!";
     return "Kelimeleri <b>sırayla</b> ye, cümleyi kur. Bir kelime fazla, onu yeme!";
   }
@@ -135,7 +135,7 @@
       G.hata++; f.yan++; G.hasta = 1.1; b.kac = 1.6; SES.fazla(); panel();
       if (!f.sonra && f.w) { f.sonra = 1; zorla(f.w, 2); if (f.tur !== "harf") { var y = resimS(f.w, f.grup, f.tur, f.hep, f.z); y.sonra = 1; G.faz.splice(Math.min(G.f + 3, G.faz.length), 0, y); } }
       if (f.tur === "resim") { mesaj("🤢 <b>" + b.yazi + "</b>, " + k.t + " demek. " + (f.yan > 1 ? "Aradığın kelime <b>" + f.w[0] + "</b> ile başlıyor." : "Resme bir daha bak!")); oku(b.yazi); }
-      else if (f.tur === "ses") { mesaj("🤢 O resim <b>" + b.yazi + "</b> (" + k.t + "). " + (f.yan > 1 ? "Aradığın: <b>" + KEL[f.w].t + "</b>" : "Bir daha dinle!")); oku(f.w, 1); }
+      else if (f.tur === "ses") { mesaj("🤢 O resim <b>" + b.yazi + "</b> (" + k.t + "). " + (f.yan > 1 ? "Aradığın: <b>" + KEL[f.w].t + "</b>" : "Bir daha dinle, yazısına bak!")); oku(f.w, 1); }
       else if (f.tur === "harf") { mesaj("🤢 Sıradaki harf <b>" + b.yazi + "</b> değil. " + (f.yan > 1 ? "Sıradaki: <b>" + f.dizi[G.s] + "</b>" : "Kelimeyi dinle!")); oku(f.w, 1); }
       else mesaj("🤢 Sıra <b>" + b.yazi + "</b> kelimesinde değil. " + (f.yan > 1 ? "Sıradaki: <b>" + f.dizi[G.s] + "</b>" : b.yazi === f.c[2] && f.c[3] ? f.c[3] : "Cümlenin Türkçesine bak!"));
       return false;
@@ -235,7 +235,7 @@
       for (i = 0; i < f.dizi.length; i++) kutu(W / 2 + (i - f.dizi.length / 2) * 26 + 3, 130, 20, 10, 5, tamam || i < G.s ? "#15803d" : "#dfe4ee"); return;
     }
     var k = KEL[f.w], rx = x0 + 78, yx = x0 + 150 + (w - 160) / 2, yg = w - 170;
-    if (f.tur === "ses" && !tamam) { hoparlor(rx, 84, 50 + Math.sin(t * 5) * 2); if (!sesVar() || f.yan > 1) sigdir(f.w, yx, 74, 36, "#1d2433", yg); else metin("?", yx, 74, 54, "#e4572e"); metin(sesVar() ? "Dokun, dinle" : "Doğru resmi ye", yx, 128, 17, "#5d6577"); return; }
+    if (f.tur === "ses" && !tamam) { hoparlor(rx, 84, 50 + Math.sin(t * 5) * 2); sigdir(f.w, yx, 74, 38, "#1d2433", yg); metin(sesVar() ? "Dokun, dinle" : "Doğru resmi ye", yx, 128, 17, "#5d6577"); return; }
     kutu(x0 + 10, 18, 136, 132, 12, "#fff"); resimCiz(f.w, rx, 84, 124, 120);
     if (f.tur === "harf") {
       var n = f.dizi.length, g = Math.min(34, yg / n); for (i = 0; i < n; i++) { var x = yx + (i - (n - 1) / 2) * g; kutu(x - g / 2 + 2, 86, g - 4, 4, 2, i === G.s && !tamam ? "#e4572e" : "#9aa3b5"); if (i < G.s || tamam) metin(f.dizi[i], x, 66, Math.min(34, g * 1.15), tamam ? "#15803d" : "#1d2433"); }
