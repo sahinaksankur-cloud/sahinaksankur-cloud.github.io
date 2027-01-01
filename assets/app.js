@@ -1271,6 +1271,7 @@
     var IPUCLARI = [
       { m: 'Yeni: <a href="madenler.html">⛏️ Kuzey\'in Madenleri</a>: madenleri al, ürettir, 💎 elmas topla. Bilgisayara ya da arkadaşlarına karşı strateji oyunu!', sakla: "madenler" },
       { m: 'Yeni: <a href="anlat.html">🤐 Anlat Anlatabilirsen</a>: kelimeyi takımına anlat, yasak kelimeleri sakın söyleme! 2–4 takım, 4 seviye.', sakla: "anlat" },
+      { m: 'Yeni: <a href="obur-yolu.html">🌈 Obur\'un Yolu</a>: kesir böceklerini ye, mideyi tam 1 yap, gökkuşağından geçip yukarı tırman!', sakla: "obur-yolu" },
       { m: 'Yeni: <a href="matematik-yolu.html">🧮 Matematik Yolu</a>: 3. sınıflar için! Eldeli toplama, para, kesir, saat; adımları bil, piyonun zirveye tırmansın. 1–4 kişi.', sakla: "matematik-yolu" },
       { m: 'Yeni: <a href="evet.html">🙊 Evet Deme Hayır De</a>: tuzak sorulara evet ve hayır demeden cevap ver, piyonun tahta yürüsün! Ailece 2–4 kişi.', sakla: "evet" },
       { m: 'Yeni: <a href="aile.html">🏠 Aile Oyunları</a> bir arada: çocuklarla, büyüklerle aynı masada oynayın.', sakla: "aile" },
@@ -1283,7 +1284,7 @@
       { m: 'Yeni: <a href="konusma.html#diyalog">💬 Conversation</a>: günlük konuşmalarda rolünü seç, karşılıklı konuş; doğru telaffuz ettiğin kelimeler yeşil yanar.', sakla: "konusma" },
       { m: 'Yeni: <a href="konusma.html#yol">📖 Reading Aloud · Sesli Okuma</a>: her gün bir metni sesli oku; bütün cümleler %100 doğru olunca sonraki seviye açılır. Masallar ya da matematik İngilizcesi, 50 seviye.', sakla: "konusma" },
       { m: 'Yeni: <a href="konusma.html#kendin">🗣 Speaking · Konuşma</a>: Türkçe cümleyi gör, İngilizcesini kendin kurup söyle. Her seviye bir kalıp; 50 seviye, 500 cümle.', sakla: "konusma" },
-      { m: 'Yeni: <a href="bulmaca.html">🧩 Bulmacalar</a> sayfasında 14 oyun var: 🔢 Sudoku ve 🐧 Kuzey\'in Sudokusu (işlemli, kafesli), kafesler, tuğla-havuz-yol, yüzde, terazi, mutlak değer, fonksiyon makinesi. Her gün bir 📅 Günün Bulmacası!', sakla: "bulmaca" },
+      { m: 'Yeni: <a href="bulmaca.html">🧩 Bulmacalar</a> sayfasında 15 oyun var: 🔢 Sudoku ve 🐧 Kuzey\'in Sudokusu (işlemli, kafesli), kafesler, tuğla-havuz-yol, yüzde, terazi, mutlak değer, fonksiyon makinesi. Her gün bir 📅 Günün Bulmacası!', sakla: "bulmaca" },
       { m: 'Yeni: <a href="obur.html">🐛 Obur</a>: yeraltında kaz, üstünde sayı yazan böcekleri ye. Midesi tam 1 olunca doyar ve büyür; beş katta beş boss!', sakla: "obur" },
       { m: 'Yeni: <a href="kule.html">🧱 Kesir Kulesi</a>: düşen blokların boyu üstündeki sayı kadar. Satırı tam doldur, toplam 1 olunca satır patlasın!', sakla: "kule" },
       { m: 'Yeni: <a href="masa.html">🎲 Masa Oyunları</a>: Mangala, Satranç, Amiral Battı, Tuğla Yolu, Go, Reversi… 12 oyun, bilgisayara karşı ya da arkadaşınla!', sakla: "masa" },

@@ -118,6 +118,13 @@
       return t + sekil("M16 50l2.6 5.600l6 .7l-4.5 4.100l1.2 6l-5.3 -3l-5.3 3l1.2 -6l-4.5 -4.100l6 -.7Z", "#ffd54a", "stroke='#c98f00' stroke-width='.8'");
     },
     // ---- Matematik ----
+    oburyolu: function () {
+      var t = zemin("#8fd06b") + sekil("M0 0H120V34H0Z", "#e58fb4");
+      ["#e4572e", "#f3a712", "#ffe14d", "#4caf50", "#2f7ed8"].forEach(function (c, i) { var r = 46 - i * 5; t += cizgi("M" + (66 - r) + " 52A" + r + " " + r + " 0 0 1 " + (66 + r) + " 52", c, 5); });
+      t += sekil("M6 10H18V82H6Z", "#fff") + sekil("M6 58H18V82H6Z", "#2f7ed8") + sekil("M6 36H18V57H6Z", "#f3a712");
+      t += top(62, 86, 9, "#d96a95") + top(64, 76, 11, "#f08bb0") + top(66, 62, 15, "#f08bb0");
+      return t + top(61, 58, 4.4, "#fff") + top(72, 58, 4.4, "#fff") + top(62, 57, 2.2, "#1d1420") + top(73, 57, 2.2, "#1d1420") + cizgi("M61 67Q66 72 72 67", "#7a1f3d", 2);
+    },
     matyolu: function () {
       var t = zemin("#8ccdf0") + sekil("M0 90V58Q30 44 62 56T120 50V90Z", "#8fd06b") + sekil("M52 62L88 12L120 58V66Z", "#5b6fb5") + sekil("M88 12L76 29L84 26L90 31L97 25Z", "#fff");
       t += cizgi("M18 84C60 84 78 74 54 66S60 48 78 42S84 28 88 16", "#8a6a3c", 11) + cizgi("M18 84C60 84 78 74 54 66S60 48 78 42S84 28 88 16", "#f3dfb4", 8);

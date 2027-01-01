@@ -1,0 +1,24 @@
+.oy { padding: 12px; max-width: 620px; margin: 0 auto; box-sizing: border-box; }
+.oy-ust { display: flex; align-items: center; gap: 6px 10px; flex-wrap: wrap; }
+.oy-btns { margin-left: auto; display: flex; gap: 6px; }
+.oy-btns button { font: inherit; padding: 5px 9px; border: 1px solid var(--border); border-radius: 10px; background: none; color: var(--text); cursor: pointer; }
+.oy-islem { min-height: 2.9em; display: block; margin: 8px 2px; font-size: 1.02rem; line-height: 1.42; }
+.oy-alan { position: relative; height: clamp(430px, 70vh, 640px); border-radius: 14px; overflow: hidden; }
+.oy-alan canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: pointer; }
+.oy-perde { position: absolute; inset: 0; display: flex; padding: 10px; overflow-y: auto; background: rgba(20, 12, 30, .35); }
+.oy-perde[hidden] { display: none; }
+.oy-perde.alt { background: none; align-items: flex-end; }
+.oy-perde.alt .oy-kart { margin: auto auto 0; }
+.oy-kart { margin: auto; width: min(460px, 100%); box-sizing: border-box; display: flex; flex-direction: column; gap: 9px; padding: 16px; border-radius: 18px; text-align: center; background: var(--surface); color: var(--text); box-shadow: 0 8px 28px rgba(0, 0, 0, .35); }
+.oy-kart > b { font-size: 1.3rem; }
+.oy-kart > small { color: var(--muted); }
+.oy-kart > button { font: 700 1.1rem var(--font, inherit); padding: 11px; border: 0; border-radius: 12px; background: #e0559a; color: #fff; cursor: pointer; }
+.oy-bolge { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.oy-bolge button { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 2px; min-height: 76px; padding: 6px 2px; border: 0; border-radius: 11px; color: #fff; font: inherit; cursor: pointer; text-shadow: 0 1px 3px rgba(0, 0, 0, .75); }
+.oy-bolge button[disabled] { opacity: .45; cursor: default; }
+.oy-bolge small { font-size: .68rem; line-height: 1.15; font-weight: 700; }
+.oy-bolge i { font-style: normal; font-size: .6rem; }
+#oy.tam { position: fixed; inset: 0; z-index: 1000; width: 100%; max-width: none; height: 100vh; height: 100dvh; margin: 0; padding: 10px 12px; border: 0; border-radius: 0; background: var(--bg); display: flex; flex-direction: column; }
+#oy.tam .oy-alan { flex: 1 1 0; height: auto; min-height: 0; }
+@media (min-width: 900px) { #oy.tam .oy-ust { font-size: 1.15rem; } #oy.tam .oy-islem { min-height: 1.5em; font-size: 1.35rem; text-align: center; } #oy.tam .oy-kart { width: 620px; font-size: 1.1rem; } }
+@media (max-height: 480px) { #oy.tam .oy-islem { min-height: 1.3em; margin: 3px; font-size: .82rem; } #oy.tam { padding: 5px 8px; } }
