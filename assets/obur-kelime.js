@@ -3,7 +3,7 @@
   "use strict";
   var kok = document.getElementById("oy"); if (!kok) return;
   var KAYIT = "kk-obur-kelime-1", H = 720, LH = 900, ARA = 620, KAPI = LH + 680, TAU = Math.PI * 2;
-  var UNITE = [{"ad": "Animal Bodies", "tr": "Hayvanların vücudu"}, {"ad": "How Animals Live", "tr": "Hayvanlar nasıl yaşar"}, {"ad": "Things Change", "tr": "Katı, sıvı, gaz: her şey değişir"}];
+  var UNITE = [{"ad": "Animal Bodies", "tr": "Hayvanların vücudu"}, {"ad": "How Animals Live", "tr": "Hayvanlar nasıl yaşar"}, {"ad": "Things Change", "tr": "Katı, sıvı, gaz: her şey değişir"}, {"ad": "In the Kitchen", "tr": "Mutfakta: yiyecekler, karışımlar"}];
   var LV = [
     { ad: "Toprak Altı", k: "1/10'ler", D: 10, p: "1/10 1/10 2/10 2/10 3/10", z: "#8a5a3a", s: "🪨🥔🥕" },
     { ad: "Çimenlik", k: "1/5'ler", D: 5, p: "1/5 1/5 2/5 3/5", z: "#6dbb4f", s: "🌱🍀🌼" },
@@ -88,7 +88,7 @@
     var d = w.split(""), ek = karis("abcdefghiklmnoprstuwy".split("").filter(function (c) { return d.indexOf(c) < 0; })).slice(0, 2);
     return { tur: "harf", w: w, dizi: d, h: d.concat(ek).map(function (c) { return { yazi: c }; }), yan: 0 };
   }
-  function cumleS(c) { var d = c[0].replace(".", "").split(" "); return { tur: "cumle", c: c, dizi: d, h: d.concat([c[2]]).map(function (x) { return { yazi: x }; }), yan: 0 }; }
+  function cumleS(c) { var d = c[0].replace(/[.?]$/, "").split(" "); return { tur: "cumle", c: c, dizi: d, h: d.concat([c[2]]).map(function (x) { return { yazi: x }; }), yan: 0 }; }
   function sorular(i) {
     var b = BOLGE[i], l = [], z, og = ogrenilen(i), once, hepsi = VERI.map(function (k) { return k.e; });
     if (b.tur === "resim") l = karis(b.w).map(function (w) { return resimS(w, b.w, "resim", og); });
@@ -230,7 +230,7 @@
     var f = faz(), w = Math.min(W - 16, 440), x0 = (W - w) / 2, tamam = G.durum !== "oyun", i; if (G.durum === "bitti" || G.durum === "kart") return;
     golge(x0, 8, w, 152, 16, "#fffdf5");
     if (f.tur === "cumle") {
-      sigdir(f.c[1], W / 2, 34, 21, "#5d6577", w - 24); var l = f.dizi.slice(0, tamam ? f.dizi.length : G.s).concat(tamam ? [] : ["?"]), s = l.join(" ") + (tamam ? "." : "");
+      sigdir(f.c[1], W / 2, 34, 21, "#5d6577", w - 24); var l = f.dizi.slice(0, tamam ? f.dizi.length : G.s).concat(tamam ? [] : ["__"]), s = l.join(" ") + (tamam || f.c[0].slice(-1) === "?" ? f.c[0].slice(-1) : "");
       cx.fillStyle = "#dfe4ee"; cx.fillRect(x0 + 16, 112, w - 32, 3); sigdir(s, W / 2, 88, 31, tamam ? "#15803d" : "#1d2433", w - 30);
       for (i = 0; i < f.dizi.length; i++) kutu(W / 2 + (i - f.dizi.length / 2) * 26 + 3, 130, 20, 10, 5, tamam || i < G.s ? "#15803d" : "#dfe4ee"); return;
     }
