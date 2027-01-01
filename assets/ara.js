@@ -48,7 +48,7 @@
     ["🏔️", "Oyun", "Matematik Yolu: Lise", "oyun lise mutlak değer mutlak değerli denklem eşitsizlik uzaklık sayı doğrusu dağ zirve", "lise-yolu.html"],
     ["👑", "Oyun", "Word Path", "oyun ingilizce kelime yolu ezberleme vocabulary english kids çocuk ilkokul has have them they always never was were çoğul eksik harf cümle tamamlama aile saray", "word-path.html"],
     ["🐛", "Oyun", "Obur ile İngilizce", "oyun ingilizce kelime ezberleme vocabulary english kids çocuk ilkokul hayvanlar animals vücut always never sıklık was were katı sıvı gaz solid liquid dinleme okunuş cümle kurma they them has have", "obur-kelime.html"],
-    ["🐧", "Oyun", "Küçük Kuzey: Sayı Adası", "oyun penguen koşma zıplama platform eldeli toplama çıkarma onluk bozma çarpma bölme kalan dört işlem ritmik sayma saat okuma para üstü kesir problem kule adası ilkokul 3. sınıf çocuk", "kucuk-kuzey.html"],
+    ["🐧", "Oyun", "Küçük Kuzey: Sayı Adası", "oyun penguen koşma zıplama platform eldeli toplama çıkarma onluk bozma çarpma bölme kalan dört işlem ritmik sayma saat okuma para üstü kesir problem kule adası yıldız adası üç basamaklı sayılar ilkokul 3. sınıf çocuk", "kucuk-kuzey.html"],
     ["🌈", "Oyun", "Obur'un Yolu", "oyun kesir kesirlerle toplama pizza eldeli toplama çıkarma onluk bozma çarpma çarpım tablosu bölme kalanlı bölme eşit paylaştırma onluk birlik para lira para üstü alışveriş ilkokul 3. sınıf ortaokul çocuk", "obur-yolu.html"],
     ["🐛", "Oyun", "Obur", "oyun kesir", "obur.html"],
     ["🐧", "Oyun", "Kuzey'in Macerası", "oyun penguen platform", "penguen.html"],

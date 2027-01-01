@@ -115,6 +115,7 @@
   ];
 
   // ==== 2. ada: Kule Adası (saat, para, kesir, problem). Hata hakkı yok: ilk yanlışta görev yeni sayılarla baştan. ====
+  var EK = {}; // Yıldız Adası'nın ekleri (kucuk-kuzey-3.js doldurur)
   function st(m) { m = (m % 720 + 720) % 720; return (Math.floor(m / 60) || 12) + "." + ("0" + m % 60).slice(-2); }
   function saatSvg(m) {
     var s = '<svg class="kz-saat" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#fff" stroke="#7a4b2a" stroke-width="5"/>', i, a;
@@ -292,7 +293,7 @@
   // Kutuda iki yanlış: kapı açılmaz; çözüm gösterilir, aynı türden yeni soru baştan başlar (01.01.2027, kullanıcı)
   function yeniSoru(g) {
     var eski = { baslik: g.baslik, adimlar: g.adimlar }, y, n = 0;
-    do { y = GOREV[L.b](L.z)[g.no]; } while (y.baslik + y.adimlar.map(cevapli) === eski.baslik + eski.adimlar.map(cevapli) && n++ < 20);
+    do { y = GOREV[L.b](L.z)[g.no]; } while (String(y.adimlar.map(cevapli)) === String(eski.adimlar.map(cevapli)) && n++ < 20);
     g.baslik = y.baslik; g.adimlar = y.adimlar; g.ad = 0; g.yanlis = 0; g.kutular.forEach(function (q) { q.yan = false; });
     O.mod = "kart"; O.oy.vx = 0; TUS.sol = TUS.sag = TUS.zipla = false; UI.bar(); UI.tekrar(eski, g);
   }
@@ -393,7 +394,7 @@
       c.fillStyle = "#f08a24"; c.beginPath(); c.moveTo(-4, 0); c.lineTo(4, 0); c.lineTo(0, 3 + ag); c.closePath(); c.fill(); if (e.al) yazi(c, "♥", 0, -20, 15, "#e2486b", "#fff"); else if (g.birim > 1) yazi(c, "10", 0, -21, 15, "#1d2433", "#fff"); c.restore(); return; }
     if (g.tur === "fok") { c.save(); c.translate(x, e.y); elips(c, 0, 13, 21, 5, "#dfeeff"); elips(c, -3, 3, 17, 11, "#8fa3c4"); c.beginPath(); c.moveTo(-17, 5); c.lineTo(-27, -4); c.lineTo(-25, 8); c.closePath(); c.fillStyle = "#7d92b6"; c.fill(); elips(c, 9, -6, 10, 10, "#9fb2d1"); elips(c, 14, -3, 6, 5, "#c5d3ea"); elips(c, 7, -9, 1.8, 2.3, "#1d2433"); elips(c, 15, -9, 1.8, 2.3, "#1d2433"); elips(c, 14, -5, 2.4, 1.7, "#1d2433"); if (e.al) yazi(c, "♥", 6, -25, 15, "#ff6f8d", "#fff"); else { kare(c, -7, -35, 30, 18, 9); c.fillStyle = "#fff"; c.fill(); balik(c, 2, -26, 0.6); yazi(c, String(g.birim), 15, -25.5, 13, "#1d2433"); } c.restore(); return; }
     if (e.al) return;
-    if (g.resim) { esyaKule(c, g, x, y); return; }
+    if (g.resim) { (g.tur === "yildiz" ? EK.esya : esyaKule)(c, g, x, y); return; }
     if (g.tur === "kar") { elips(c, x, y, 12, 12, "#9fc4de"); elips(c, x - 1, y - 1, 11, 11, "#fff"); elips(c, x + 3, y + 4, 5, 4, "rgba(150,190,220,.35)"); return; }
     if (g.tur === "top10") { elips(c, x, y, 17, 17, "#8fb8d6"); elips(c, x - 1, y - 1, 16, 16, "#fff"); yazi(c, "10", x, y, 16, "#2f6f9f"); return; }
     kare(c, x - 18, y - 16, 36, 32, 8); c.fillStyle = "#efe6ff"; c.fill(); c.strokeStyle = "#8a63d2"; c.lineWidth = 2.5; c.stroke(); // kristal kutusu
@@ -402,7 +403,7 @@
   }
   function balik(c, x, y, k) { c.save(); c.translate(x, y); c.scale(k, k); elips(c, 0, 0, 10, 6, "#5aa9e0"); c.fillStyle = "#3f8cc4"; c.beginPath(); c.moveTo(-8, 0); c.lineTo(-16, -6); c.lineTo(-16, 6); c.closePath(); c.fill(); elips(c, 5, -1, 1.4, 1.6, "#12202e"); c.restore(); }
   function dekor(c, b, x, y, n) { // zemin süsleri
-    if (b > 3) { dekorKule(c, b, x, y, n); return; }
+    if (b > 3) { (b > 7 ? EK.dekor : dekorKule)(c, b, x, y, n); return; }
     if (b === 0) { if (n % 2) { c.fillStyle = "#f2a7a0"; c.beginPath(); c.arc(x, y, 7, Math.PI, 0); c.fill(); c.strokeStyle = "#d9827a"; c.lineWidth = 1.2; [-3, 0, 3].forEach(function (d) { c.beginPath(); c.moveTo(x, y); c.lineTo(x + d * 1.5, y - 6); c.stroke(); }); } else { c.fillStyle = "#c98b55"; c.fillRect(x - 2, y - 26, 4, 26); kare(c, x - 15, y - 34, 30, 12, 4); c.fillStyle = "#e7b27c"; c.fill(); } }
     else if (b === 1) { c.fillStyle = "#7a5233"; c.fillRect(x - 3, y - 10, 6, 10); [0, 1, 2].forEach(function (i) { c.fillStyle = ["#2f7d53", "#379160", "#42a56f"][i]; c.beginPath(); c.moveTo(x - 20 + i * 4, y - 8 - i * 14); c.lineTo(x, y - 34 - i * 13); c.lineTo(x + 20 - i * 4, y - 8 - i * 14); c.closePath(); c.fill(); c.fillStyle = "#fff"; c.beginPath(); c.moveTo(x - 6, y - 26 - i * 13); c.lineTo(x, y - 34 - i * 13); c.lineTo(x + 6, y - 26 - i * 13); c.closePath(); c.fill(); }); }
     else if (b === 2) [[-9, 16, "#b28cf0"], [0, 28, "#d9b8ff"], [9, 19, "#8cb4f5"]].forEach(function (q) { c.fillStyle = q[2]; c.beginPath(); c.moveTo(x + q[0] - 6, y); c.lineTo(x + q[0] - 3, y - q[1]); c.lineTo(x + q[0] + 2, y - q[1] - 5); c.lineTo(x + q[0] + 6, y); c.closePath(); c.fill(); });
@@ -416,7 +417,7 @@
     O.camX += (hedef - O.camX) * (Math.abs(hedef - O.camX) > gw ? 1 : 0.14); var x0 = O.camX, yk = gh - SATIR * T;
     c.setTransform(DPR, 0, 0, DPR, 0, 0); var gr = c.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, B.gok[0]); gr.addColorStop(1, B.gok[1]); c.fillStyle = gr; c.fillRect(0, 0, W, H);
     c.scale(SC, SC);
-    if (B.gece) { for (i = 0; i < 40; i++) { c.globalAlpha = 0.4 + 0.5 * Math.abs(Math.sin(z + i)); elips(c, (i * 97.3) % gw, (i * 53.7) % (gh * 0.55), 1.3, 1.3, "#fff"); } c.globalAlpha = 1; for (i = 0; i < 3; i++) { c.strokeStyle = ["rgba(90,240,180,.28)", "rgba(120,200,255,.22)", "rgba(200,130,255,.2)"][i]; c.lineWidth = 26; c.beginPath(); for (hx = -20; hx <= gw + 20; hx += 20) c.lineTo(hx, 62 + i * 24 + Math.sin(hx / 70 + z * 0.5 + i) * 16); c.stroke(); } }
+    if (B.gece) { for (i = 0; i < 40; i++) { c.globalAlpha = 0.4 + 0.5 * Math.abs(Math.sin(z + i)); elips(c, (i * 97.3) % gw, (i * 53.7) % (gh * 0.55), 1.3, 1.3, "#fff"); } c.globalAlpha = 1; for (i = 0; i < 3; i++) { c.strokeStyle = ["rgba(90,240,180,.28)", "rgba(120,200,255,.22)", "rgba(200,130,255,.2)"][i]; c.lineWidth = 26; c.beginPath(); for (hx = -20; hx <= gw + 20; hx += 20) c.lineTo(hx, 62 + i * 24 + Math.sin(hx / 70 + z * 0.5 + i) * 16); c.stroke(); } if (L.b > 7) EK.gok(c, L.b, gw, z); }
     else { elips(c, gw - 62, 52, 24, 24, L.b === 2 ? "#ffe3b0" : "#fff3b8"); for (i = 0; i < 4; i++) { hx = ((i * 190 - x0 * 0.12 + z * 5) % (gw + 200) + gw + 200) % (gw + 200) - 100; elips(c, hx, 50 + i % 2 * 42, 30, 11, "rgba(255,255,255,.75)"); elips(c, hx + 8, 41 + i % 2 * 42, 16, 11, "rgba(255,255,255,.75)"); } }
     [0, 1].forEach(function (k) { c.fillStyle = B.dag[k]; c.beginPath(); c.moveTo(0, gh); var of = x0 * (0.2 + k * 0.18); for (hx = 0; hx <= gw + 16; hx += 16) { var u = (hx + of) / (k ? 88 : 150); c.lineTo(hx, yk + (k ? 285 : 245) - Math.abs(Math.sin(u)) * (k ? 52 : 100) - Math.sin(u * 2.3) * 12); } c.lineTo(gw, gh); c.fill(); });
     c.fillStyle = B.su; c.fillRect(0, yk + 11.3 * T, gw, gh); c.fillStyle = "rgba(255,255,255,.3)"; for (i = 0; i < gw / 40 + 1; i++) c.fillRect((i * 40 - x0 % 40), yk + 11.45 * T + Math.sin(z * 2 + i) * 2, 18, 2);
@@ -470,7 +471,7 @@
   // ==== Kule Adası çizimleri: kum saati, para, pizza dilimi, süsler, harita, araçlar, fener sahnesi ====
   function esyaKule(c, g, x, y) {
     if (g.tur === "dakika") { kare(c, x - 13, y - 18, 26, 5, 2); c.fillStyle = "#8a5a2b"; c.fill(); kare(c, x - 13, y + 13, 26, 5, 2); c.fill(); c.fillStyle = "#e6f6ff"; c.beginPath(); c.moveTo(x - 10, y - 13); c.lineTo(x + 10, y - 13); c.lineTo(x + 2, y); c.lineTo(x + 10, y + 13); c.lineTo(x - 10, y + 13); c.lineTo(x - 2, y); c.closePath(); c.fill(); c.fillStyle = "#f2b544"; c.beginPath(); c.moveTo(x - 9, y + 13); c.lineTo(x + 9, y + 13); c.lineTo(x, y + 4); c.closePath(); c.fill(); yazi(c, "+" + g.birim, x, y - 29, 17, "#1d2433", "#fff"); return; }
-    if (g.tur === "para") { var r = { 5: "#c98a4b", 10: "#d8655f", 20: "#4d9f6b" }[g.birim]; kare(c, x - 20, y - 13, 40, 26, 5); c.fillStyle = r; c.fill(); c.strokeStyle = "#fff"; c.lineWidth = 2; c.stroke(); elips(c, x, y, 13, 10.5, "#fff8e6"); yazi(c, String(g.birim), x, y + 1, 15, "#33230a"); return; }
+    if (g.tur === "para") { var r = { 5: "#c98a4b", 10: "#d8655f", 20: "#4d9f6b", 50: "#d98a2b" }[g.birim]; kare(c, x - 20, y - 13, 40, 26, 5); c.fillStyle = r; c.fill(); c.strokeStyle = "#fff"; c.lineWidth = 2; c.stroke(); elips(c, x, y, 13, 10.5, "#fff8e6"); yazi(c, String(g.birim), x, y + 1, 15, "#33230a"); return; }
     var q = +g.baslik.split("/")[1].split(" ")[0], a = Math.PI / q; c.save(); c.translate(x, y + 14); c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, 32, -Math.PI / 2 - a, -Math.PI / 2 + a); c.closePath(); c.fillStyle = "#f28a3c"; c.fill(); c.strokeStyle = "#8a4b1f"; c.lineWidth = 3.5; c.lineJoin = "round"; c.stroke(); elips(c, 0, -19, 3.4, 3.4, "#c0392b"); c.restore(); yazi(c, "1/" + q, x, y - 29, 15, "#1d2433", "#fff");
   }
   function disli(c, x, y, r, a, f) { c.save(); c.translate(x, y); c.rotate(a); c.fillStyle = f; for (var i = 0; i < 8; i++) { c.rotate(Math.PI / 4); c.fillRect(-r * 0.2, -r * 1.25, r * 0.4, r * 0.5); } elips(c, 0, 0, r, r, f); elips(c, 0, 0, r * 0.4, r * 0.4, "#332a5c"); c.restore(); }
@@ -488,7 +489,7 @@
   }
   function manzaraKule(n) {
     var s = '<rect y="520" width="360" height="90" fill="#4a7fb8"/>' + [[16, 594], [110, 602], [240, 596], [318, 578]].map(function (p) { return '<path d="M' + p[0] + " " + p[1] + 'q8-5 16 0t16 0" stroke="#fff" stroke-width="2" fill="none" opacity=".6"/>'; }).join("");
-    s += '<g opacity=".5" class="kz-sis">' + P("M272 150Q302 190 338 150Z", "#6a5a9c") + EL(305, 150, 36, 8, "#8f80c4") + P("M297 144V126a9 9 0 0 1 18 0V144Z", "#b7aae0") + EL(290, 163, 34, 8, "#e9dcf7") + EL(322, 156, 26, 7, "#e9dcf7") + '<text x="306" y="114" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">?</text></g>';
+    s += '<g opacity=".5" class="kz-sis">' + P("M272 150Q302 190 338 150Z", "#6a5a9c") + EL(305, 150, 36, 8, "#8f80c4") + P("M297 144V126a9 9 0 0 1 18 0V144Z", "#b7aae0") + EL(290, 163, 34, 8, "#e9dcf7") + EL(322, 156, 26, 7, "#e9dcf7") + '<text x="306" y="114" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">' + (K.gecti > 1 ? "★" : "?") + '</text></g>';
     s += P("M42 372L128 214Q134 190 146 184H194Q208 190 214 214L282 372Z", "#7565a8") + P("M128 214Q134 190 146 184H194Q208 190 214 214L219 226Q170 244 122 226Z", "#d9cff5") + dis(232, 322, 17, "#e8b04b") + dis(208, 350, 11, "#b9a3ea", 1) + dis(62, 352, 13, "#b9a3ea", 1) + dis(104, 250, 8, "#e8b04b");
     s += P("M78 384V430Q210 470 324 430V392Z", "#9c5a6e") + EL(201, 386, 124, 30, "#fff0f6") + P("M77 388Q201 448 325 388V402q-9 16-18 4-10 18-22 6-12 18-26 6-12 16-26 4-14 16-28 2-14 14-28-2-14 12-26-6-12 8-24-8-14 4-27-16Z", "#ffb3cf") + [[104, 372], [176, 366], [252, 366], [300, 374]].map(function (p) { return EL(p[0], p[1], 6, 6, "#d8263c") + '<path d="M' + p[0] + " " + (p[1] - 5) + 'q2-8 8-10" stroke="#4d8a3c" stroke-width="2" fill="none"/>'; }).join("");
     s += P("M26 478V500Q160 552 276 508V468Z", "#7a5638") + EL(150, 474, 126, 30, "#ffe9b8") + tente(108, 462, "#e2486b", 0.9) + tente(186, 460, "#2f9f8f", 0.9) + tente(252, 480, "#f0a020", 0.8) + tente(108, 506, "#5b8fd0", 0.8) + tente(184, 508, "#e2486b", 0.75);
@@ -519,10 +520,13 @@
     return s + '<path d="M-10 590q20-10 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0V620H-10Z" fill="#1d4079"/><g data-s="kuzey">' + svgKuzey() + '</g><g id="kzf"></g></svg>';
   }
   function arada(t, a, b) { var u = Math.max(0, Math.min(1, (t - a) / (b - a))); return u * u * (3 - 2 * u); }
+  function yerBul(A, t, zip) { // zıplayarak giden yol: [saniye, x, y] listesi
+    var i, p = A[0], r = A[0]; for (i = 1; i < A.length; i++) if (t >= A[i - 1][0]) { p = A[i - 1]; r = A[i]; }
+    var u = Math.max(0, Math.min(1, (t - p[0]) / (r[0] - p[0] || 1))); return [p[1] + (r[1] - p[1]) * u, p[2] + (r[2] - p[2]) * u - (p[1] === r[1] ? 0 : Math.sin(u * Math.PI) * zip)];
+  }
   function sahneKare(t) { // t saniyedeki görüntü
     function q(a) { return kok.querySelector('[data-s="' + a + '"]'); }
-    var i, p = ADIM[0], r = ADIM[0]; for (i = 1; i < ADIM.length; i++) if (t >= ADIM[i - 1][0]) { p = ADIM[i - 1]; r = ADIM[i]; }
-    var u = Math.max(0, Math.min(1, (t - p[0]) / (r[0] - p[0] || 1))), x = p[1] + (r[1] - p[1]) * u, y = p[2] + (r[2] - p[2]) * u - (p[1] === r[1] ? 0 : Math.sin(u * Math.PI) * (t < 9 ? 46 : t < 9.9 ? 60 : 17)), k = 1.25 - 0.5 * arada(t, 10, 13.2);
+    var yr = yerBul(ADIM, t, t < 9 ? 46 : t < 9.9 ? 60 : 17), x = yr[0], y = yr[1], k = 1.25 - 0.5 * arada(t, 10, 13.2);
     q("kuzey").setAttribute("transform", "translate(" + x.toFixed(1) + " " + y.toFixed(1) + ") scale(" + k.toFixed(2) + ")");
     var yan = t >= 4.4; q("cam").setAttribute("fill", yan ? "#ffe27a" : "#8894b4"); q("lamba").setAttribute("opacity", arada(t, 4.3, 4.9)); q("kuz").style.opacity = arada(t, 4.6, 7); q("kuz").style.animation = "none";
     q("huzme").setAttribute("opacity", arada(t, 4.4, 4.9) * 0.85); q("huzme").setAttribute("transform", "translate(80 231) rotate(" + (-165 + 207 * arada(t, 4.6, 7)).toFixed(1) + ")");
@@ -530,32 +534,43 @@
     kok.querySelectorAll("[data-b]").forEach(function (g, i) { g.setAttribute("transform", "translate(" + ((i % 2 ? 1 : -1) * 130 * sis + Math.sin(t + i) * 4).toFixed(1) + " " + (-20 * sis).toFixed(1) + ")"); g.setAttribute("opacity", 1 - sis); });
     kok.querySelectorAll("[data-t]").forEach(function (g, i) { var v = arada(t, 7.9 + i * 0.2, 8.4 + i * 0.2); g.setAttribute("opacity", v); g.setAttribute("transform", "translate(0 " + (22 * (1 - v)).toFixed(1) + ")"); });
   }
-  function sahne() {
+  var ADAD = ["Sayı Adası", "Kule Adası", "Yıldız Adası"], ADAS = ["🏝️", "🕰️", "🔭"];
+  // Yıldız Adası ayrı dosyada (kucuk-kuzey-3.js): gerekince yüklenir
+  var SRC = (document.currentScript || {}).src || "", yuk = null;
+  function yukle(ok) {
+    function kur() { if (BOLGE.length < 9) window.KK_KZ3({ EK: EK, BOLGE: BOLGE, GOREV: GOREV, rnd: rnd, rs: rs, karis: karis, SER: SER, topla: topla, kutu: kutu, buz: buz, adim: adim, adimS: adimS, islem: islem, ekle: ekle, st: st, saatSvg: saatSvg, pizzaSvg: pizzaSvg, elips: elips, kare: kare, yazi: yazi, yildizYol: yildizYol, P: P, EL: EL, svgKuzey: svgKuzey, kuleSvg: kuleSvg, arada: arada, yerBul: yerBul }); if (ok) ok(); }
+    if (BOLGE.length > 8 || window.KK_KZ3) { kur(); return; }
+    if (!yuk) yuk = new Promise(function (t, r) { var e = document.createElement("script"); e.src = SRC.replace("kucuk-kuzey.js", "kucuk-kuzey-3.js"); e.onload = t; e.onerror = function () { yuk = null; e.remove(); r(); }; document.head.appendChild(e); });
+    yuk.then(kur, function () { var s = kq(".kz-soz"); if (ok && s) s.textContent = "Yıldız Adası yüklenemedi. İnternetine bakıp yeniden dene."; });
+  }
+  function sahne(a) { // a: açılan ada (1 fener, 2 yıldız merdiveni)
+    if (a === 2 && BOLGE.length < 9) { var ny = yurur; yukle(function () { if (ny === yurur) sahne(2); }); return; }
     O = null; L = null; tuval = null; cancelAnimationFrame(raf); var no = ++yurur;
-    kok.innerHTML = ust('<b class="kz-bas">🔦 Kuzey Feneri</b>') + '<div class="kz-hk"><div class="kz-sh">' + haritaSvg(12, 0) + '</div><div class="kz-yan"><p class="kz-soz" role="status">Kuzey fenere çıkıyor…</p><button type="button" class="kz-ince" data-is="karsi">Geç →</button></div></div>';
-    var kap = kq(".kz-sh"), svg = kap.querySelector("svg"), soz = kq(".kz-soz"), t0 = performance.now(), iki = false, son = -1, no2 = -1;
-    if (AZ) { kap.innerHTML = sahneSvg(); sahneKare(14.2); soz.innerHTML = "<b>Fener yandı, yeni bir ada göründü: Kule Adası!</b>"; kq("[data-is=karsi]").className = "kz-buyuk"; kq("[data-is=karsi]").textContent = "Kule Adası'na geç →"; return; }
-    var SOZ = [[0, "Hop, hop, yukarı!"], [4.4, "Işık yandı! Bakalım denizde ne var?"], [6.8, "Aa, sisin içinden bir ada çıkıyor!"], [8.2, "Denizden taşlar yükseliyor: yeni yol açıldı!"], [10, "Haydi karşıya!"]];
+    var S = a === 2 ? EK.sahne : { svg: sahneSvg, kare: sahneKare, adim: ADIM, son: 14.2, ses: function (i) { if (i !== 7) return i > 8 ? ["buz", i - 8] : ["adim", i]; },
+      soz: [[0, "Hop, hop, yukarı!"], [4.4, "Işık yandı! Bakalım denizde ne var?", "fener"], [6.8, "Aa, sisin içinden bir ada çıkıyor!", "hop"], [8.2, "Denizden taşlar yükseliyor: yeni yol açıldı!", "buz"], [10, "Haydi karşıya!"]] }, hx = a === 2 ? 170 : 190, hy = 150, btn = '<button type="button" class="' + (AZ ? "kz-buyuk" : "kz-ince") + '" data-is="karsi" data-ada="' + a + '">' + (AZ ? ADAD[a] + "'na geç →" : "Geç →") + "</button>";
+    kok.innerHTML = ust('<b class="kz-bas">' + (a === 2 ? "🕰️ Saat Kulesi" : "🔦 Kuzey Feneri") + "</b>") + '<div class="kz-hk"><div class="kz-sh">' + haritaSvg(12, a - 1) + '</div><div class="kz-yan"><p class="kz-soz" role="status">' + (a === 2 ? "Saat kulesi çalmaya başlıyor…" : "Kuzey fenere çıkıyor…") + "</p>" + btn + "</div></div>";
+    var kap = kq(".kz-sh"), svg = kap.querySelector("svg"), soz = kq(".kz-soz"), t0 = performance.now(), iki = false, son = 0, no2 = -1;
+    if (AZ) { kap.innerHTML = S.svg(); S.kare(S.son); soz.innerHTML = "<b>Yeni bir ada göründü: " + ADAD[a] + "!</b>"; return; }
     requestAnimationFrame(function kr(n) {
       if (no !== yurur || !kap.isConnected) return; var t = (n - t0) / 1000, i;
-      if (t < 2.6) { var e = arada(t, 0.2, 2.5), w = 360 - 285 * e, h = w * 610 / 360; svg.setAttribute("viewBox", (190 * e - (w / 2 - 180) * 1 - 180 * e).toFixed(1) + " " + (150 * e + 305 * (1 - e) - h / 2).toFixed(1) + " " + w.toFixed(1) + " " + h.toFixed(1)); kap.style.opacity = 1 - arada(t, 2.1, 2.6); requestAnimationFrame(kr); return; }
-      if (!iki) { iki = true; kap.innerHTML = sahneSvg(); } t -= 2.6; kap.style.opacity = t < 1 ? arada(t, 0, 0.4) : 1 - arada(t, 13.7, 14.2); sahneKare(Math.min(t, 14.2));
-      for (i = 0; i < ADIM.length; i++) if (t >= ADIM[i][0] && i > son) { son = i; if (i && i !== 7 && i < ADIM.length - 1) cal(i > 8 ? "buz" : "adim", i > 8 ? i - 8 : i); }
-      for (i = 0; i < SOZ.length; i++) if (t >= SOZ[i][0] && i > no2) { no2 = i; soz.textContent = SOZ[i][1]; if (i === 1) cal("fener"); if (i === 2) cal("hop"); if (i === 3) TAS.forEach(function (p, j) { setTimeout(function () { if (no === yurur) cal("buz", j); }, j * 200); }); }
-      if (t < 14.3) requestAnimationFrame(kr); else karsi();
+      if (t < 2.6) { var e = arada(t, 0.2, 2.5), w = 360 - 285 * e, h = w * 610 / 360; svg.setAttribute("viewBox", (180 + (hx - 180) * e - w / 2).toFixed(1) + " " + (305 + (hy - 305) * e - h / 2).toFixed(1) + " " + w.toFixed(1) + " " + h.toFixed(1)); kap.style.opacity = 1 - arada(t, 2.1, 2.6); requestAnimationFrame(kr); return; }
+      if (!iki) { iki = true; kap.innerHTML = S.svg(); } t -= 2.6; kap.style.opacity = t < 1 ? arada(t, 0, 0.4) : 1 - arada(t, S.son - 0.5, S.son); S.kare(Math.min(t, S.son));
+      for (i = 1; i < S.adim.length - 1; i++) if (t >= S.adim[i][0] && i > son) { son = i; var c = S.ses(i); if (c) cal(c[0], c[1]); }
+      for (i = 0; i < S.soz.length; i++) if (t >= S.soz[i][0] && i > no2) { no2 = i; soz.textContent = S.soz[i][1]; if (S.soz[i][2]) cal(S.soz[i][2]); }
+      if (t < S.son + 0.1) requestAnimationFrame(kr); else karsi(a);
     });
   }
-  function karsi() { K.gecti = 1; K.ada = 1; K.kon = 0; yaz(); harita(); var s = kq(".kz-soz"); s.innerHTML = "<b>Kule Adası'na hoş geldin!</b> Burada hata hakkı yok: yanılırsan o görev yeni sayılarla baştan başlar."; cal("bitis"); }
+  function karsi(a) { K.gecti = Math.max(K.gecti || 0, a); K.ada = a; K.kon = 0; yaz(); harita(); var s = kq(".kz-soz"); s.innerHTML = "<b>" + ADAD[a] + "'na hoş geldin!</b> " + (a === 2 ? "Sayılar büyüdü, sorular karıştı. Hata hakkı yine yok!" : "Burada hata hakkı yok: yanılırsan o görev yeni sayılarla baştan başlar."); cal("bitis"); }
 
   // ---- Ada haritası (SVG): 12 durak, tepede Kuzey Feneri ----
-  var DURAK = [[64, 548], [142, 560], [226, 548], [292, 484], [214, 474], [134, 462], [72, 396], [150, 392], [226, 378], [272, 312], [204, 284], [158, 236], [190, 178]], ADA = 0, DUR2 = DURAK.map(function (p) { return [360 - p[0], p[1]]; });
-  function dur(i) { return (ADA ? DUR2 : DURAK)[i]; }
+  var DURAK = [[64, 548], [142, 560], [226, 548], [292, 484], [214, 474], [134, 462], [72, 396], [150, 392], [226, 378], [272, 312], [204, 284], [158, 236], [190, 178]], ADA = 0, DUR3 = [[60, 562], [132, 574], [206, 562], [300, 494], [232, 480], [160, 490], [64, 406], [134, 396], [204, 406], [296, 332], [240, 284], [196, 238], [134, 182]], DUR2 = DURAK.map(function (p) { return [360 - p[0], p[1]]; });
+  function dur(i) { return [DURAK, DUR2, DUR3][ADA][i]; }
   var ARAC = { 2: "Teleferik", 5: "Balon", 8: "Dev kartal" };
   function P(d, f, e) { return '<path d="' + d + '" fill="' + f + '"' + (e || "") + "/>"; }
   function EL(x, y, a, b, f, e) { return '<ellipse cx="' + x + '" cy="' + y + '" rx="' + a + '" ry="' + b + '" fill="' + f + '"' + (e || "") + "/>"; }
   function svgKuzey() { return '<g class="kz-k">' + EL(0, 1, 11, 3, "rgba(0,0,0,.22)") + P("M-7-14Q-17-12-18-3", "none", ' stroke="#e2383f" stroke-width="5" stroke-linecap="round"') + EL(-5, -1, 5, 2.6, "#f6a02c") + EL(5, -1, 5, 2.6, "#f6a02c") + EL(0, -10, 11, 11, "#3b4a68") + EL(2, -8.5, 7.5, 8.5, "#fff") + EL(0, -22, 9.5, 9, "#3b4a68") + EL(2.5, -21, 6.8, 6.5, "#fff") + P("M-8-14Q1-10 9-14", "none", ' stroke="#e2383f" stroke-width="5" stroke-linecap="round"') + EL(0.5, -23, 1.6, 2, "#1d2433") + EL(6, -23, 1.6, 2, "#1d2433") + P("M2-21L10-19 2-17.5Z", "#f6a02c") + "</g>"; }
   function svgArac(i) {
-    if (ADA) return aracKule(i);
+    if (ADA) return ADA > 1 ? EK.arac(i) : aracKule(i);
     if (i === 2) return '<g><path d="M0-62V-40" stroke="#555" stroke-width="2.5"/><rect x="-20" y="-42" width="40" height="44" rx="9" fill="#e8563f"/><rect x="-15" y="-36" width="30" height="20" rx="4" fill="#dff3ff"/></g>';
     if (i === 5) return "<g>" + P("M0-104C-34-104-38-66-12-44H12C38-66 34-104 0-104Z", "#8a63d2") + P("M0-104C-13-104-13-66-5-44H5C13-66 13-104 0-104Z", "#ffd23f") + '<path d="M-11-44-9-14M11-44 9-14" stroke="#7a5233" stroke-width="1.5"/></g><rect x="-13" y="-14" width="26" height="15" rx="4" fill="#b5783f"/>';
     return '<g transform="translate(0 4)">' + P("M-6 0Q-44-34-62-12-36-10-10 10Z", "#8a6a4c", ' class="kz-kanat"') + P("M6 0Q44-34 62-12 36-10 10 10Z", "#8a6a4c", ' class="kz-kanat"') + EL(0, 4, 22, 9, "#a8845f") + EL(23, -2, 8, 7, "#fff") + P("M29-4 39 0 29 3Z", "#f6a02c") + EL(25, -4, 1.4, 1.6, "#222") + "</g>";
@@ -565,12 +580,12 @@
   function yildiz(b, z) { return K.y[b + "-" + z] || 0; }
   function bolgeTam(b) { return yildiz(b, 0) && yildiz(b, 1) && yildiz(b, 2); }
   function fener(a) { return [0, 1, 2, 3].filter(function (b) { return bolgeTam(b + 4 * a); }).length; }
-  function adaAcik() { return K.gecti || fener(0) === 4; }
+  function adaAcik(a) { return !a || (K.gecti || 0) >= a || fener(a - 1) === 4; }
   function haritaSvg(konum, ada) {
     ADA = ada;
-    var s = '<svg class="kz-harita" viewBox="0 0 360 610" role="img" aria-label="' + (ada ? "Kule" : "Sayı") + ' Adası haritası"><defs><linearGradient id="kzg" x1="0" y1="0" x2="0" y2="1">' + (ada ? ["#241a4d", "#8a4f92", "#f49a7e", "#ffdba6"] : ["#141f4a", "#5b6cb4", "#f3b9a8", "#fde3b6"]).map(function (r, k) { return '<stop offset="' + [0, 0.38, 0.68, 0.86][k] + '" stop-color="' + r + '"/>'; }).join("") + '</linearGradient><radialGradient id="kzi"><stop offset="0" stop-color="#fff6b8" stop-opacity=".95"/><stop offset="1" stop-color="#ffd95a" stop-opacity="0"/></radialGradient></defs><rect width="360" height="610" fill="url(#kzg)"/>', i, n = fener(ada);
+    var s = '<svg class="kz-harita" viewBox="0 0 360 610" role="img" aria-label="' + ADAD[ada] + ' haritası"><defs><linearGradient id="kzg" x1="0" y1="0" x2="0" y2="1">' + (ada === 2 ? ["#070b26", "#1f2460", "#4a3a8c", "#8a5aa0"] : ada ? ["#241a4d", "#8a4f92", "#f49a7e", "#ffdba6"] : ["#141f4a", "#5b6cb4", "#f3b9a8", "#fde3b6"]).map(function (r, k) { return '<stop offset="' + [0, 0.38, 0.68, 0.86][k] + '" stop-color="' + r + '"/>'; }).join("") + '</linearGradient><radialGradient id="kzi"><stop offset="0" stop-color="#fff6b8" stop-opacity=".95"/><stop offset="1" stop-color="#ffd95a" stop-opacity="0"/></radialGradient></defs><rect width="360" height="610" fill="url(#kzg)"/>', i, n = fener(ada);
     for (i = 0; i < 34; i++) s += '<circle cx="' + (i * 83 % 356) + '" cy="' + (i * 47 % 190) + '" r="' + (0.8 + i % 3 * 0.4) + '" fill="#fff" opacity="' + (0.4 + i % 4 * 0.15) + '"/>';
-    if (ada) s += manzaraKule(n); else {
+    if (ada) s += (ada > 1 ? EK.manzara : manzaraKule)(n); else {
     s += '<g class="kz-isik' + (n === 4 ? " yandi" : "") + '">' + ["#5af0b4", "#78c8ff", "#c882ff"].map(function (r, k) { return '<path d="M-20 ' + (74 + k * 22) + "Q60 " + (20 + k * 24) + " 150 " + (66 + k * 20) + "T380 " + (40 + k * 24) + '" stroke="' + r + '" stroke-width="20" fill="none" opacity=".34"/>'; }).join("") + "</g>";
     s += '<rect y="520" width="360" height="90" fill="#3f9fd0"/>' + [[20, 592], [120, 600], [250, 594], [320, 575]].map(function (p) { return '<path d="M' + p[0] + " " + p[1] + 'q8-5 16 0t16 0" stroke="#fff" stroke-width="2" fill="none" opacity=".6"/>'; }).join("");
     // dağ, göl, orman, kumsal (arkadan öne)
@@ -608,14 +623,16 @@
   function tamYazi() { return tam ? "✕ Çık" : "⛶<span> Tam ekran</span>"; }
   function ust(orta) { return '<div class="kz-ust">' + orta + '<button type="button" class="kz-dg" data-is="ses" aria-label="Ses">' + (K.ses ? "🔊" : "🔇") + '</button><button type="button" class="kz-dg" data-is="tam" aria-label="Tam ekran">' + tamYazi() + "</button></div>"; }
   function harita(git) { // git: [eski, yeni] yolculuk
-    O = null; L = null; tuval = null; cancelAnimationFrame(raf); yurur++; var ada = K.ada && adaAcik() ? 1 : 0;
+    O = null; L = null; tuval = null; cancelAnimationFrame(raf); yurur++; var ada = adaAcik(K.ada) ? K.ada || 0 : 0;
+    if (ada === 2 && BOLGE.length < 9) { var ny = yurur; if (!kq(".kz-soz")) kok.innerHTML = ust("") + '<p class="kz-soz" role="status">Yıldız Adası geliyor…</p><button type="button" class="kz-gecis" data-is="ada" data-ada="0">← 🏝️ Sayı Adası</button>'; yukle(function () { if (ny === yurur) harita(git); }); return; }
+    if (ada && fener(1) > 1) yukle();
     var kon = git ? git[0] : K.kon === undefined ? 0 : K.kon, t = 0, i; for (i = 0; i < 12; i++) t += yildiz(Math.floor(i / 3) + 4 * ada, i % 3);
-    kok.innerHTML = ust('<b class="kz-bas">' + (ada ? "🕰️ Kule Adası" : "🏝️ Sayı Adası") + '</b><span class="kz-top">★ ' + t + " / 36</span>") + '<div class="kz-hk">' + haritaSvg(kon, ada) + '<div class="kz-yan"><p class="kz-soz" role="status">' + (t ? "Kaldığın yerden devam et ya da bir durağa dokun!" : ada ? "Saat kulesini çalıştıralım! Burada hata hakkı yok: yanılan, yeni sayılarla baştan." : "Fenere çıkalım! Bir bölge seç, istediğinden başla.") + '</p><div class="kz-blg">' + BOLGE.slice(4 * ada, 4 * ada + 4).map(function (b, i) { i += 4 * ada; var y = yildiz(i, 0) + yildiz(i, 1) + yildiz(i, 2), z = !yildiz(i, 0) ? 0 : !yildiz(i, 1) ? 1 : !yildiz(i, 2) ? 2 : 0; return '<button type="button" data-durak="' + (i * 3 + z) + '" style="--r:' + b.renk + '"><i>' + b.isaret + "</i><span><b>" + b.islem + "</b><small>" + b.ad + " · ★ " + y + "/9</small></span></button>"; }).reverse().join("") + '</div><button type="button" class="kz-gecis" data-is="' + (ada ? "don" : adaAcik() ? K.gecti ? "karsi2" : "sahne" : "kilit") + '">' + (ada ? "← 🏝️ Sayı Adası" : adaAcik() ? "🕰️ Kule Adası'na geç →" : "🔒 Yeni ada: önce dört bölgeyi bitir") + "</button></div></div>";
+    kok.innerHTML = ust('<b class="kz-bas">' + ADAS[ada] + " " + ADAD[ada] + '</b><span class="kz-top">★ ' + t + " / 36</span>") + '<div class="kz-hk">' + haritaSvg(kon, ada) + '<div class="kz-yan"><p class="kz-soz" role="status">' + (t ? "Kaldığın yerden devam et ya da bir durağa dokun!" : ada === 2 ? "Gözlemevini açalım! Hata hakkı yok: yanılan, yeni sayılarla baştan." : ada ? "Saat kulesini çalıştıralım! Burada hata hakkı yok: yanılan, yeni sayılarla baştan." : "Fenere çıkalım! Bir bölge seç, istediğinden başla.") + '</p><div class="kz-blg">' + BOLGE.slice(4 * ada, 4 * ada + 4).map(function (b, i) { i += 4 * ada; var y = yildiz(i, 0) + yildiz(i, 1) + yildiz(i, 2), z = !yildiz(i, 0) ? 0 : !yildiz(i, 1) ? 1 : !yildiz(i, 2) ? 2 : 0; return '<button type="button" data-durak="' + (i * 3 + z) + '" style="--r:' + b.renk + '"><i>' + b.isaret + "</i><span><b>" + b.islem + "</b><small>" + b.ad + " · ★ " + y + "/9</small></span></button>"; }).reverse().join("") + '</div>' + (ada < 2 ? '<button type="button" class="kz-gecis' + (adaAcik(ada + 1) ? " acik" : "") + '" data-is="' + (!adaAcik(ada + 1) ? "kilit" : (K.gecti || 0) > ada ? "ada" : "sahne") + '" data-ada="' + (ada + 1) + '">' + (adaAcik(ada + 1) ? ADAS[ada + 1] + " " + ADAD[ada + 1] + "'na geç →" : "🔒 Yeni ada: önce dört bölgeyi bitir") + "</button>" : "") + (ada ? '<button type="button" class="kz-gecis" data-is="ada" data-ada="' + (ada - 1) + '">← ' + ADAS[ada - 1] + " " + ADAD[ada - 1] + "</button>" : "") + "</div></div>";
     if (git) setTimeout(function () {
-      var soz = kq(".kz-soz"); if (!soz) return; if (ARAC[git[0]] && git[1] === git[0] + 1) soz.textContent = (ada ? { 2: "Tramvay geldi, pazara gidiyoruz!", 5: "Uçan kurabiyeye bin, Pasta Tepesi'ne!", 8: "Dişli asansör bizi yukarı çıkarıyor!" } : { 2: "Teleferik geldi, ormana çıkıyoruz!", 5: "Balona bin, göle uçuyoruz!", 8: "Dev kartal bizi zirveye taşıyor!" })[git[0]];
+      var soz = kq(".kz-soz"); if (!soz) return; if (ARAC[git[0]] && git[1] === git[0] + 1) soz.textContent = (ada === 2 ? { 2: "Kuyruklu yıldıza tutun, Halkalı Gezegen'e!", 5: "Roket kalkıyor, Ay Bahçesi'ne!", 8: "Ay kayığı bizi gözlemevi yoluna götürüyor!" } : ada ? { 2: "Tramvay geldi, pazara gidiyoruz!", 5: "Uçan kurabiyeye bin, Pasta Tepesi'ne!", 8: "Dişli asansör bizi yukarı çıkarıyor!" } : { 2: "Teleferik geldi, ormana çıkıyoruz!", 5: "Balona bin, göle uçuyoruz!", 8: "Dev kartal bizi zirveye taşıyor!" })[git[0]];
       yuru(git[0], git[1], function () {
         K.kon = git[1]; yaz();
-        if (git[1] === 12) { var n = fener(ada), nr = yurur; if (ada) { if (n === 4) { soz.innerHTML = "<b>Saat kulesi çalıştı!</b> Dan dan dan! Bütün ada seni alkışlıyor! 🎉"; cal("can"); fisek(12); } else { soz.textContent = "Kulenin " + n + " ışığı yandı. Öbür bölgeler de bitince saat çalışacak!"; cal("bitis"); } } else if (n === 4) { if (!K.gecti) setTimeout(function () { if (nr === yurur && soz.isConnected) sahne(); }, 4200); soz.innerHTML = "<b>Kuzey Feneri yandı!</b> Bütün adayı sen aydınlattın! 🎉"; cal("fener"); fisek(12); } else { soz.textContent = "Fenerin " + n + " ışığı yandı. Öbür bölgeleri de bitirince fener parlayacak!"; cal("bitis"); } }
+        if (git[1] === 12) { var n = fener(ada), nr = yurur; if (ada === 2) { if (n === 4) { soz.innerHTML = "<b>Gözlemevi açıldı!</b> Gökte yeni bir takımyıldız var: Küçük Kuzey! 🎉"; cal("fener"); fisek(16); } else { soz.textContent = "Gözlemevinin " + n + " ışığı yandı. Öbür bölgeler de bitince kubbe açılacak!"; cal("bitis"); } } else if (ada) { if (n === 4) { soz.innerHTML = "<b>Saat kulesi çalıştı!</b> Dan dan dan! Bütün ada seni alkışlıyor! 🎉"; cal("can"); fisek(12); yukle(); if ((K.gecti || 0) < 2) setTimeout(function () { if (nr === yurur && soz.isConnected) sahne(2); }, 5200); } else { soz.textContent = "Kulenin " + n + " ışığı yandı. Öbür bölgeler de bitince saat çalışacak!"; cal("bitis"); } } else if (n === 4) { if (!K.gecti) setTimeout(function () { if (nr === yurur && soz.isConnected) sahne(1); }, 4200); soz.innerHTML = "<b>Kuzey Feneri yandı!</b> Bütün adayı sen aydınlattın! 🎉"; cal("fener"); fisek(12); } else { soz.textContent = "Fenerin " + n + " ışığı yandı. Öbür bölgeleri de bitirince fener parlayacak!"; cal("bitis"); } }
         else if (git[1] % 3 === 0) { soz.textContent = BOLGE[git[1] / 3 + 4 * ada].ad + "! Burada " + BOLGE[git[1] / 3 + 4 * ada].islem.toLocaleLowerCase("tr") + " var."; cal("bitis"); } else soz.textContent = "Yeni durak açıldı, hadi devam!";
         if (git[1] < 12) { var y = kq(".kz-yan"), d = document.createElement("button"); d.type = "button"; d.className = "kz-buyuk"; d.setAttribute("data-durak", git[1] + 12 * ada); d.textContent = "Devam et →"; y.insertBefore(d, kq(".kz-blg")); }
       });
@@ -641,12 +658,12 @@
   UI.kart = function (g) { cal("dogru"); perde("<small>Görev " + (g.no + 1) + " / " + L.gorev.length + '</small><strong class="' + (g.baslik.length > 16 ? "uzun" : "") + '">' + g.baslik + "</strong><p>" + g.anlat + "</p>" + '<button type="button" class="kz-buyuk" data-is="hazir">Hazırım!</button>'); };
   UI.tekrar = function (e, g) { kq(".kz-bilgi").className = "kz-bilgi"; perde('<small>' + (L.sert ? "Bu sefer olmadı" : "İki yanlış oldu") + ', birlikte bakalım</small><strong class="uzun">' + e.baslik + '</strong><ul class="kz-coz">' + e.adimlar.map(function (a) { return "<li>" + (a.res || "") + cevapli(a) + "</li>"; }).join("") + '</ul><p>' + (g.adimlar[0].res ? "Şimdi yeni soru geliyor." : "Şimdi yeni soru: <b>" + g.baslik + "</b>") + '</p><button type="button" class="kz-buyuk" data-is="hazir">Yeniden deneyeceğim!</button>'); };
   UI.bitti = function () {
-    var h = hataSay(), y = h === 0 ? 3 : h < 3 ? 2 : 1, a = L.b + "-" + L.z, i = L.b * 3 + L.z; if (y > (K.y[a] || 0)) K.y[a] = y; K.ada = L.b > 3 ? 1 : 0; K.kon = i % 12; yaz(); cal("bitis");
+    var h = hataSay(), y = h === 0 ? 3 : h < 3 ? 2 : 1, a = L.b + "-" + L.z, i = L.b * 3 + L.z; if (y > (K.y[a] || 0)) K.y[a] = y; K.ada = Math.floor(L.b / 4); K.kon = i % 12; yaz(); cal("bitis");
     if (window.KK_SAY) window.KK_SAY("olay/kucuk-kuzey/bitti-" + (i + 1), "Küçük Kuzey");
     perde('<small>' + BOLGE[L.b].islem + " · Bölüm " + (L.z + 1) + '</small><strong class="kz-y3">' + "★★★".slice(0, y) + "<s>" + "★★★".slice(y) + "</s></strong><p>" + ["", "Başardın! Bir daha oynarsan yıldızın artar.", "Çok iyi! Az kaldı, üç yıldız yakın.", "Hepsini ilk seferde bildin! 🎉"][y] + "<br>Topladığın yıldız: " + O.yildiz + '</p><button type="button" class="kz-buyuk" data-is="yol">Haritada ilerle →</button><button type="button" class="kz-ince" data-is="tekrar">Bir daha oyna</button>');
   };
   function oyna(i) {
-    yurur++; basla(Math.floor(i / 3), i % 3); K.ada = i > 11 ? 1 : 0; K.kon = i % 12; yaz();
+    yurur++; basla(Math.floor(i / 3), i % 3); K.ada = Math.floor(i / 12); K.kon = i % 12; yaz();
     kok.innerHTML = ust('<button type="button" class="kz-dg" data-is="harita">🏝️ Harita</button><b class="kz-bas">' + BOLGE[L.b].islem + " · " + (L.z + 1) + "</b>") + '<div class="kz-gorev" role="status"></div><div class="kz-alan"><canvas aria-label="Küçük Kuzey oyun alanı"></canvas><div class="kz-bilgi" role="status"></div><button type="button" class="kz-pd sol" data-pd="sol" aria-label="Sola yürü">◀</button><button type="button" class="kz-pd sag" data-pd="sag" aria-label="Sağa yürü">▶</button><button type="button" class="kz-pd zip" data-pd="zipla">⬆<small>Zıpla</small></button><div class="kz-perde" hidden></div></div>';
     tuval = kq("canvas"); cx = tuval.getContext("2d"); boyutla(); UI.bar(); if (window.KK_SAY) window.KK_SAY("olay/kucuk-kuzey/basla-" + (i + 1), "Küçük Kuzey");
     if (!tam) kok.scrollIntoView({ block: "start" }); sonZ = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(dongu);
@@ -676,8 +693,8 @@
     if (!b) return; var is = b.getAttribute("data-is");
     if (is === "ses") { K.ses = !K.ses; yaz(); b.textContent = K.ses ? "🔊" : "🔇"; cal("yildiz"); b.blur(); } else if (is === "tam") { tamDegis(); b.blur(); } else if (is === "harita") harita();
     else if (is === "hazir") { kq(".kz-perde").hidden = true; birakHepsi(); O.mod = "oyun"; if (document.activeElement) document.activeElement.blur(); UI.bar(); } else if (is === "tekrar") oyna(L.b * 3 + L.z); else if (is === "yol") { i = (L.b * 3 + L.z) % 12; harita([i, i + 1]); }
-    else if (is === "sahne") sahne(); else if (is === "karsi") karsi(); else if (is === "karsi2" || is === "don") { K.ada = is === "don" ? 0 : 1; K.kon = is === "don" ? 12 : 0; yaz(); harita(); } else if (is === "kilit") { cal("tok"); kq(".kz-soz").textContent = "Dört bölgeyi bitir, feneri yak: ışık yeni adayı bulacak!"; }
+    else if (is === "sahne") sahne(+b.getAttribute("data-ada")); else if (is === "karsi") karsi(+b.getAttribute("data-ada")); else if (is === "ada") { i = +b.getAttribute("data-ada"); K.kon = i < K.ada ? 12 : 0; K.ada = i; yaz(); harita(); } else if (is === "kilit") { cal("tok"); kq(".kz-soz").textContent = K.ada ? "Dört bölgeyi bitir, saat kulesi çalınca yeni yol açılacak!" : "Dört bölgeyi bitir, feneri yak: ışık yeni adayı bulacak!"; }
   });
   window.KK_KZ = { G: function () { return { O: O, L: L, K: K }; }, oyna: oyna, harita: harita, simdi: simdi, TUS: TUS, guncelle: guncelle, hataSay: hataSay, kati: kati, ciz: ciz, sahne: sahne, sahneKare: sahneKare };
-  if (location.hash === "#kule") sahne(); else harita(); // #kule: veli yeni adayı hemen görebilsin
+  if (location.hash === "#kule") sahne(1); else if (location.hash === "#yildiz") sahne(2); else harita(); // veli yeni adaları hemen görebilsin
 })();
