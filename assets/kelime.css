@@ -122,6 +122,7 @@
 .ky-sure .bk-son { background: #fff; color: #b3202f; border-radius: 10px; padding: 4px 8px; text-align: center; }
 /* 🥧 Dilim Dilim (dilim.html): düzen .ky sınıflarından */
 .dd-aciklama { margin: 0 0 10px; color: var(--muted); font-size: 1rem; }
+.ky-sec [data-sec="n"] { flex-basis: 56px; }
 .dd-takim { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; margin-bottom: 8px; }
 .dd-takim input { font: inherit; font-size: 16px; min-width: 0; padding: 10px 12px; border: 2px solid var(--border); border-left: 12px solid var(--renk); border-radius: 12px; background: var(--bg); color: var(--text); }
 .dd-takim .ky-sec { flex-wrap: nowrap; gap: 4px; }

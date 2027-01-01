@@ -27,7 +27,7 @@
   }
 
   // ---- Ses ----
-  var A = Object.assign({ n: 2, ses: true, zor: 0, konu: [1, 1, 1, 1], kisi: [0, 1, 2, 3].map(function (i) { return { ad: "", renk: i, sekil: i }; }) }, oku("ayar", {}));
+  var A = Object.assign({ n: 2, bil: 0, ses: true, zor: 0, konu: [1, 1, 1, 1], kisi: [0, 1, 2, 3].map(function (i) { return { ad: "", renk: i, sekil: i }; }) }, oku("ayar", {}));
   var ac = null, GAM = [0, 2, 4, 7, 9];
   function nota(f, bas, sure, tip, guc, f2) {
     var t = ac.currentTime + bas, o = ac.createOscillator(), g = ac.createGain();
@@ -372,7 +372,8 @@
   var O = null, bekle = 0, bitirSor = false, tam = false;
   function basla() {
     O = { kisi: A.kisi.slice(0, A.n).map(function (p, i) { return { ad: (p.ad || "").trim() || (A.n === 1 ? HAYVAN[p.sekil][0] : (i + 1) + ". oyuncu"), renk: p.renk, sekil: p.sekil, adim: 0, ilk: 0, top: 0 }; }), kim: ara(0, A.n - 1), tur: 1, sira: 0, deste: [], zor: A.zor, konu: A.konu.slice(), q: null, durum: "sira", son: null };
-    turKonu(); say(A.n + "-kisi");
+    if (A.n === 1 && A.bil) { var k = O.kisi[0]; O.kisi.push({ ad: "Bilgisayar", bil: A.bil, renk: k.renk === 1 ? 4 : 1, sekil: (k.sekil + 1) % HAYVAN.length, adim: 0, ilk: 0, top: 0 }); }
+    turKonu(); say(A.n === 1 && A.bil ? "bilgisayar" : A.n + "-kisi");
   }
   function turKonu() {   // herkes turda aynı konudan, aynı türden soru çözer: yarış adil olur
     if (!O.deste.length) O.deste = karistir([0, 1, 2, 3].filter(function (k) { return O.konu[k]; }));
@@ -395,14 +396,25 @@
       ciz(); basaDon(); yurut(O.kim, eski, p.adim);
     }, O.ad === 3 ? 1700 : 1300);
   }
+  // 🤖 Bilgisayar: sorusunu kendi çözer, her adımı seviyesine göre bilir ya da bilemez
+  var robotZ = 0;
+  function robot() {
+    clearTimeout(robotZ); if (!O || O.durum !== "sira" || !O.kisi[O.kim].bil) return; var benim = O;
+    robotZ = setTimeout(function () {
+      if (O !== benim || O.durum !== "sira") return;
+      var p = O.kisi[O.kim], q = uret(O.tk, O.tz, O.tt), n = 0, eski = p.adim; for (var i = 0; i < 3; i++) if (Math.random() < [0, 0.45, 0.68, 0.9][p.bil]) n++;
+      p.top += 3; p.ilk += n; p.adim = Math.min(ZIRVE, eski + (n === 3 ? 4 : n)); O.son = { n: p.adim - eski, tam: n === 3, eski: eski, l: q.l, b: 0 }; O.durum = "sonuc";
+      ciz(); yurut(O.kim, eski, p.adim);
+    }, 1700);
+  }
   function siradaki() {
     O.sira++; O.kim = (O.kim + 1) % O.kisi.length; O.durum = "sira"; O.son = null;
-    if (O.sira >= O.kisi.length) { O.sira = 0; O.tur++; if (O.kisi.some(function (p) { return p.adim >= ZIRVE; })) { O.durum = "bitti"; cal("zirve"); setTimeout(function () { senlik(12); }, 60); return; } turKonu(); }
+    if (O.sira >= O.kisi.length) { O.sira = 0; O.tur++; if (O.kisi.some(function (p) { return p.adim >= ZIRVE; })) { O.durum = "bitti"; if (O.kisi.some(function (p) { return p.adim >= ZIRVE && !p.bil; })) { cal("zirve"); setTimeout(function () { senlik(12); }, 60); } return; } turKonu(); }
     if (O.kisi.length === 1) soruAc();
   }
   function yurut(i, a, b) {
     var h = hiz(a), son = O.son; if (b > a) cal("yuru", a, b - a);
-    setTimeout(function () { if (!O || O.son !== son) return; if (b >= ZIRVE) { cal("zirve"); senlik(6); } else if (son.b) { cal("bolge", son.b); surpriz(i, b, son.b); } }, (b - a) * h + 120);
+    setTimeout(function () { if (!O || O.son !== son) return; if (b >= ZIRVE) { if (!O.kisi[i].bil) { cal("zirve"); senlik(6); } } else if (son.b) { cal("bolge", son.b); surpriz(i, b, son.b); } }, (b - a) * h + 120);
     var g = kutu.querySelector('[data-p="' + i + '"]'); if (!g || !g.animate || yavas || b <= a) return;
     var k = [], n = (b - a) * 8; for (var j = 0; j <= n; j++) { var u = a + j / 8, c = Math.floor(u), f = u - c, p = yer(i, c), q = yer(i, Math.min(b, c + 1)); k.push({ transform: "translate(" + (p.x + (q.x - p.x) * f) + "px," + (p.y + (q.y - p.y) * f - 15 * Math.sin(Math.PI * f)) + "px)" }); }
     g.animate(k, { duration: (b - a) * h, easing: "linear" });
@@ -443,7 +455,7 @@
     var s = "", kayit = oku("oyun", null);
     for (var i = 0; i < A.n; i++) { var p = A.kisi[i]; s += '<div class="my-kisi" style="--r:' + RENK[p.renk] + '"><span>' + piyonSvg(p) + '</span><input id="my-ad' + i + '" maxlength="12" autocomplete="off" aria-label="' + (i + 1) + '. oyuncunun adı" placeholder="' + (i + 1) + '. oyuncu" value="' + esc(p.ad) + '">' + dugme("renk", "Renk", "", ' data-i="' + i + '" aria-label="' + (i + 1) + ". oyuncunun rengi, şu an " + RENK_AD[p.renk] + '"') + dugme("sekil", "Hayvan", "", ' data-i="' + i + '" aria-label="' + (i + 1) + ". oyuncunun hayvanı, şu an " + HAYVAN[p.sekil][0] + '"') + "</div>"; }
     return '<div class="ky-ayar">' + (kayit ? dugme("surdur", "Yarım kalan oyuna devam et", "ky-basla") : "") +
-      '<div><h2>Kaç kişi oynuyor?</h2><div class="ky-sec my-dort">' + [1, 2, 3, 4].map(function (n) { return dugme("n", n, "", ' data-n="' + n + '" aria-pressed="' + (A.n === n) + '"'); }).join("") + "</div></div>" +
+      '<div><h2>Kaç kişi oynuyor?</h2><div class="ky-sec my-dort">' + [1, 2, 3, 4].map(function (n) { return dugme("n", n, "", ' data-n="' + n + '" aria-pressed="' + (A.n === n) + '"'); }).join("") + "</div>" + (A.n === 1 ? '<div class="ky-sec my-dort">' + ["Tek başına", "🤖 Kolay", "🤖 Orta", "🤖 Zor"].map(function (z, i) { return dugme("bil", z, "", ' data-n="' + i + '" aria-pressed="' + (A.bil === i) + '"'); }).join("") + '</div><p class="my-not">' + (A.bil ? "Bilgisayarla sırayla soru çözer, saraya yarışırsın." : "İstersen bilgisayarla da yarışabilirsin.") + "</p>" : "") + "</div>" +
       "<div><h2>Adını yaz, piyonunu seç</h2>" + s + "</div>" +
       '<div><h2>Hangi konular sorulsun?</h2><div class="my-konular">' + KONU.map(function (k, i) { return dugme("konu", simge(i) + "<span>" + k[1] + "</span>", "", ' data-n="' + i + '" aria-pressed="' + !!A.konu[i] + '"'); }).join("") + "</div></div>" +
       '<div><h2>Sorular nasıl olsun?</h2><div class="ky-sec">' + ["Kolay", "Zor", "Karışık"].map(function (z, i) { return dugme("zor", z, "", ' data-n="' + i + '" aria-pressed="' + (A.zor === i) + '"'); }).join("") + "</div><p class=\"my-not\">" + ["İki basamaklı toplama, birim kesirler, çeyrek saatler.", "Üç basamaklı toplama, pay ve payda, 5'er dakikalı saatler.", "Bir kolay, bir zor."][A.zor] + "</p></div>" +
@@ -460,15 +472,16 @@
   function oyun() {
     var p = O.kisi[O.kim], u, s = O.son;
     if (O.durum === "soru") return soru();
-    if (O.durum === "sira") u = "<h2>Sıra: " + kim(p) + "</h2><p>" + KONU[O.tk][1] + " sorusu geliyor.</p>" + kala(p) + "</div>" + dugme("soru", "Soruyu aç", "ky-basla");
-    else { var son = O.kisi[(O.kim + 1) % O.kisi.length], sonT = O.sira === O.kisi.length - 1 && O.kisi.some(function (x) { return x.adim >= ZIRVE; }); u = "<h2>" + (p.adim >= ZIRVE ? "Saraya ulaştın! 🏰" : s.b ? VARIS[s.b] : s.tam ? "Hepsi doğru! 🌟" : s.n ? "Güzel, çıkıyorsun! 👏" : "Bir dahaki sefere! 💪") + "</h2><p>" + kim(p) + " " + (s.n ? s.n + " basamak çıktı" : "yerinde kaldı") + ". " + esc(s.l) + ".</p>" + kala(p) + "</div>" + dugme("devam", sonT ? "Sonucu gör" : O.kisi.length > 1 ? "Sıradaki: " + esc(son.ad) : "Sonraki soru", "ky-basla"); }
+    if (O.durum === "sira" && p.bil) u = "<h2>🤖 " + kim(p) + " çözüyor…</h2><p>" + KONU[O.tk][1] + " sorusunu düşünüyor.</p></div>";
+    else if (O.durum === "sira") u = "<h2>Sıra: " + kim(p) + "</h2><p>" + KONU[O.tk][1] + " sorusu geliyor.</p>" + kala(p) + "</div>" + dugme("soru", "Soruyu aç", "ky-basla");
+    else { var son = O.kisi[(O.kim + 1) % O.kisi.length], sonT = O.sira === O.kisi.length - 1 && O.kisi.some(function (x) { return x.adim >= ZIRVE; }); u = "<h2>" + (p.bil ? (p.adim >= ZIRVE ? "Bilgisayar saraya ulaştı! 🏰" : s.tam ? "🤖 Hepsini bildi!" : s.n ? "🤖 Bilgisayar çıkıyor" : "🤖 Bu sefer bilemedi") : p.adim >= ZIRVE ? "Saraya ulaştın! 🏰" : s.b ? VARIS[s.b] : s.tam ? "Hepsi doğru! 🌟" : s.n ? "Güzel, çıkıyorsun! 👏" : "Bir dahaki sefere! 💪") + "</h2><p>" + kim(p) + " " + (s.n ? s.n + " basamak çıktı" : "yerinde kaldı") + ". " + esc(s.l) + ".</p>" + kala(p) + "</div>" + dugme("devam", sonT ? "Sonucu gör" : O.kisi.length > 1 ? "Sıradaki: " + esc(son.ad) : "Sonraki soru", "ky-basla"); }
     return '<div class="ky-sahne my-sahne"><div class="ky-sonuc" aria-live="polite">' + u + yol(O.durum === "sira" ? O.kim : -1) + alt() + "</div>";
   }
   function bitti() {
     var en = Math.max.apply(0, O.kisi.map(function (p) { return p.adim; })), b = O.kisi.filter(function (p) { return p.adim === en; }), z = en >= ZIRVE;
     return '<div class="ky-sahne my-sahne"><div class="ky-sonuc" aria-live="polite"><h2>' + (!z ? "Oyun yarıda bitti" : "🏆 " + b.map(kim).join(" ve ") + (b.length > 1 ? " birlikte zirvede!" : " zirvede!")) + "</h2></div>" + yol(-1) + '<div class="ky-liste">' + O.kisi.slice().sort(function (a, c) { return c.adim - a.adim; }).map(function (p) { return "<div><b>" + esc(p.ad) + "</b><span>" + p.adim + ". basamak · " + p.top + " adımın " + p.ilk + " tanesi ilk denemede</span></div>"; }).join("") + "</div>" + dugme("basla", "Bir daha oyna", "ky-basla") + dugme("ayar", "Oyuncuları ve konuları değiştir", "ky-az") + "</div>";
   }
-  function ciz() { kutu.innerHTML = '<div class="my-tamb">' + dugme("tam", tam ? "✕ Tam ekrandan çık" : "⛶ Tam ekran") + "</div>" + (!O ? ayar() : O.durum === "bitti" ? bitti() : oyun()); if (O && !bekle) yaz("oyun", O.durum === "bitti" ? null : O); }
+  function ciz() { kutu.innerHTML = '<div class="my-tamb">' + dugme("tam", tam ? "✕ Tam ekrandan çık" : "⛶ Tam ekran") + "</div>" + (!O ? ayar() : O.durum === "bitti" ? bitti() : oyun()); if (O && !bekle) yaz("oyun", O.durum === "bitti" ? null : O); robot(); }
   function basaDon() { if (tam) kutu.scrollTop = 0; else kutu.scrollIntoView(); }
   function degis(i, k, n) { var v = A.kisi[i][k], dolu = A.kisi.filter(function (_, j) { return j !== i; }).map(function (p) { return p[k]; }); do { v = (v + 1) % n; } while (dolu.indexOf(v) >= 0); A.kisi[i][k] = v; }
   // ⛶ Tam ekran: kutu bütün ekranı kaplar; tarayıcı gerçek tam ekranı vermezse (iPhone) sayfayı örter. Esc ya da aynı düğmeyle çıkılır.
@@ -486,7 +499,7 @@
   ["fullscreenchange", "webkitfullscreenchange"].forEach(function (t) { document.addEventListener(t, function () { if (!tamEl() && tam) tamYap(false); }); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && tam && !tamEl() && !document.querySelector("dialog[open]")) tamYap(false); });
   var IS = {
-    n: function (b) { A.n = +b.dataset.n; }, renk: function (b) { degis(+b.dataset.i, "renk", RENK.length); }, sekil: function (b) { degis(+b.dataset.i, "sekil", HAYVAN.length); },
+    n: function (b) { A.n = +b.dataset.n; }, bil: function (b) { A.bil = +b.dataset.n; }, renk: function (b) { degis(+b.dataset.i, "renk", RENK.length); }, sekil: function (b) { degis(+b.dataset.i, "sekil", HAYVAN.length); },
     konu: function (b) { var i = +b.dataset.n; A.konu[i] = A.konu[i] ? 0 : 1; if (!A.konu.some(Boolean)) A.konu[i] = 1; }, zor: function (b) { A.zor = +b.dataset.n; },
     basla: function () { basla(); if (O.kisi.length === 1) { O.kim = 0; } cal("dogru", 5); }, surdur: function () { O = oku("oyun", null); }, ayar: function () { O = null; },
     soru: soruAc, devam: siradaki, ses: function () { A.ses = !A.ses; }, bitir: function () { if (bitirSor) { O.durum = "bitti"; bitirSor = false; } else bitirSor = true; }
@@ -497,7 +510,7 @@
     if (is === "cevap") return cevap(+b.dataset.n);
     if (bekle && is !== "ses") return;
     if (is !== "bitir") bitirSor = false;
-    IS[is](b); yaz("ayar", A); if (/^(n|renk|sekil|konu|zor)$/.test(is)) cal("tik"); ciz();
+    IS[is](b); yaz("ayar", A); if (/^(n|bil|renk|sekil|konu|zor)$/.test(is)) cal("tik"); ciz();
     if (/^(basla|surdur|soru|devam|ayar)$/.test(is) || (is === "bitir" && O.durum === "bitti")) basaDon();
     else { var y = kutu.querySelector('[data-is="' + is + '"]' + (b.dataset.i ? '[data-i="' + b.dataset.i + '"]' : b.dataset.n ? '[data-n="' + b.dataset.n + '"]' : "")); if (y) y.focus({ preventScroll: true }); }
   });

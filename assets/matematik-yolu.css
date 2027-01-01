@@ -91,3 +91,4 @@
   #my.tam .my-ipucu { min-height: 2.8em; font-size: 1.15rem; margin-top: 8px; }
   #my.tam .my-soru .ky-iki button { padding: 4px; min-height: 36px; }
 }
+.ky-sec + .ky-sec { margin-top: 8px; }

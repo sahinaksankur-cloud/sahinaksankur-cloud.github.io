@@ -1276,7 +1276,7 @@
       { m: 'Yeni: <a href="evet.html">🙊 Evet Deme Hayır De</a>: tuzak sorulara evet ve hayır demeden cevap ver, piyonun tahta yürüsün! Ailece 2–4 kişi.', sakla: "evet" },
       { m: 'Yeni: <a href="aile.html">🏠 Aile Oyunları</a> bir arada: çocuklarla, büyüklerle aynı masada oynayın.', sakla: "aile" },
       { m: 'Yeni: <a href="bil.html">🎙 Bil Bakalım</a>: sunucu tanımı okur, sen kelimeyi bil, harf açtır ya da pas de! 1–4 yarışmacı.', sakla: "bil" },
-      { m: 'Yeni: <a href="dilim.html">🥧 Dilim Dilim</a>: zar at, soruyu bil, altı dilimi topla! 2–4 kişi ya da ekip.', sakla: "dilim" },
+      { m: 'Yeni: <a href="dilim.html">🥧 Dilim Dilim</a>: zar at, soruyu bil, altı dilimi topla! 2–4 kişi, ekip ya da bilgisayara karşı.', sakla: "dilim" },
       { m: 'Yeni: <a href="bambam.html">💣 Bam Bam</a>: kelimeni söyle, sıranı sav, bomba sende patlamasın! Ailece 2–10 kişi.', sakla: "bambam" },
       { m: 'Yeni: <a href="kelime.html">🗣 Kelime Yarışması</a>: biri tanımı okur, öbürü kelimeyi bulur. Aileyle, arkadaşlarla oyna!', sakla: "kelime" },
       { m: 'Yeni: <a href="kivilcim.html">🔥 Kıvılcım</a>: kahramanını seç, kartlarını oyna, ayakta kal. Bilgisayara ya da arkadaşlarına karşı kart savaşı!', sakla: "kivilcim" },
