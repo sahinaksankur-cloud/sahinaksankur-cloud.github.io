@@ -1271,6 +1271,7 @@
     var IPUCLARI = [
       { m: 'Yeni: <a href="madenler.html">⛏️ Kuzey\'in Madenleri</a>: madenleri al, ürettir, 💎 elmas topla. Bilgisayara ya da arkadaşlarına karşı strateji oyunu!', sakla: "madenler" },
       { m: 'Yeni: <a href="anlat.html">🤐 Anlat Anlatabilirsen</a>: kelimeyi takımına anlat, yasak kelimeleri sakın söyleme! 2–4 takım, 4 seviye.', sakla: "anlat" },
+      { m: 'Yeni: <a href="word-path.html">👑 Word Path</a>: İngilizce kelimeleri bil, piyonun saraya tırmansın! 1–4 kişi.', sakla: "word-path" },
       { m: 'Yeni: <a href="obur-kelime.html">🐛 Obur ile İngilizce</a>: kelimeleri gör, dinle, yaz, cümlede kullan!', sakla: "obur-kelime" },
       { m: 'Yeni: <a href="obur-yolu.html">🌈 Obur\'un Yolu</a>: kesirleri, toplamayı, çıkarmayı, çarpmayı, bölmeyi ve parayı Obur\'la öğren, gökkuşağından geçip yukarı tırman!', sakla: "obur-yolu" },
       { m: 'Yeni: <a href="matematik-yolu.html">🧮 Matematik Yolu</a>: 3. sınıflar için! Toplama, çıkarma, çarpma, bölme, para, kesir, saat; adımları bil, piyonun zirveye tırmansın. 1–4 kişi.', sakla: "matematik-yolu" },

@@ -1,0 +1,31 @@
+/* 👑 Word Path: matematik-yolu.css üstüne kelime sahneleri */
+.wp-sahne { display: flex; align-items: center; justify-content: center; gap: 14px; min-height: 148px; }
+.wp-res { width: 44%; max-width: 190px; height: 136px; object-fit: contain; flex: none; }
+.wp-yan { min-width: 0; display: grid; justify-items: center; gap: 8px; }
+.wp-yan p { margin: 0; }
+.wp-kel { font-size: clamp(1.5rem, 7.4vw, 2.3rem); font-weight: 700; line-height: 1.15; }
+.wp-cum { font-size: clamp(1.25rem, 5.6vw, 1.75rem); font-weight: 700; line-height: 1.5; }
+.wp-tr { color: #545b6b; font-size: 1.05rem; line-height: 1.35; } .wp-tr b { color: #1d1f24; }
+.wp-kel.ok, .wp-cum .ok { color: #157343; }
+.wp-bos { display: inline-block; min-width: 1.5em; padding: 0 6px; text-decoration: none; text-align: center; color: #b3202f; border-bottom: 3px solid currentColor; line-height: 1.15; }
+.wp-bos.ok { color: #157343; }
+.my-sahne .wp-ses { width: 54px; height: 54px; min-height: 0; padding: 0; border: 0; border-radius: 50%; background: #2f7ed8; font-size: 1.6rem; line-height: 1; cursor: pointer; flex: none; }
+.wp-sahne > .wp-ses { width: 92px; height: 92px; font-size: 2.7rem; }
+.wp-sikr { display: block; width: 100%; height: 92px; object-fit: contain; }
+.my-sahne .my-sik.resim button { padding: 6px 4px; background: #fff; }
+.my-cevap .wp-sikr { width: 130px; }
+.wp-not { margin: 0 0 10px; font-size: 1.05rem; line-height: 1.4; }
+.wp-izgara { display: grid; grid-template-columns: repeat(auto-fill, minmax(94px, 1fr)); gap: 8px; }
+.my-sahne .wp-izgara button { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 7px 3px; border: 2px solid #cdd6e6; border-radius: 12px; background: #fff; color: #1d1f24; min-height: 0; font-weight: 400; }
+.wp-izgara img { width: 100%; height: 62px; object-fit: contain; }
+.wp-izgara b { font-size: 1.05rem; } .wp-izgara .uzun { font-size: .88rem; } .wp-izgara small { font-size: .78rem; color: #666d7c; } .wp-izgara span { font-size: .85rem; line-height: 1.2; text-align: center; }
+@media (min-width: 900px) and (orientation: landscape) {
+  #my.tam .wp-sahne { grid-column: 1; grid-row: 2 / -1; flex-direction: column; gap: 14px; }
+  #my.tam .wp-res { width: auto; max-width: 90%; height: min(33vh, 340px); }
+  #my.tam .wp-kel { font-size: 3.6rem; } #my.tam .wp-cum { font-size: 2.5rem; } #my.tam .wp-tr { font-size: 1.5rem; }
+  #my.tam .wp-sikr { height: 130px; }
+  #my.tam .my-kart:has(.wp-izgara) { display: block; }
+  #my.tam .wp-izgara { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); } #my.tam .wp-izgara img { height: min(15vh, 150px); }
+  #my.tam .wp-izgara b { font-size: 1.4rem; } #my.tam .wp-izgara span { font-size: 1.1rem; } #my.tam .wp-izgara small { font-size: .95rem; } #my.tam .wp-not { font-size: 1.3rem; }
+}
+@media (min-width: 900px) and (max-height: 860px) and (orientation: landscape) { #my.tam .wp-res { height: 27vh; } #my.tam .wp-cum { font-size: 2.2rem; } }

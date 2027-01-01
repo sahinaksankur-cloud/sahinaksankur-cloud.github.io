@@ -118,6 +118,12 @@
       return t + sekil("M16 50l2.6 5.600l6 .7l-4.5 4.100l1.2 6l-5.3 -3l-5.3 3l1.2 -6l-4.5 -4.100l6 -.7Z", "#ffd54a", "stroke='#c98f00' stroke-width='.8'");
     },
     // ---- Matematik ----
+    wordpath: function () {
+      var t = zemin("#27306e") + top(98, 16, 8, "#fdf3c8") + top(14, 14, 1.6, "#ffe9a0") + top(32, 24, 1.4, "#ffe9a0") + top(78, 10, 1.6, "#ffe9a0") + sekil("M0 90V66Q34 54 62 62T120 56V90Z", "#8fd06b");
+      t += sekil("M36 62V32H44V38H54V24H66V38H76V32H84V62Z", "#fbeed3", "stroke='#4a2f6b' stroke-width='2'") + sekil("M33 32L40 16L47 32ZM51 24L60 6L69 24ZM73 32L80 16L87 32Z", "#d6407f", "stroke='#4a2f6b' stroke-width='1.5'") + sekil("M54 62V52A6 6 0 0 1 66 52V62Z", "#8a4b22");
+      [["A", 20, 72], ["B", 50, 76], ["C", 82, 70]].forEach(function (h) { t += top(h[1], h[2], 11, "#ffd54a", "stroke='#b9811b' stroke-width='2'") + '<text x="' + h[1] + '" y="' + (h[2] + 5) + '" font-size="14" font-weight="800" fill="#4a2f00" text-anchor="middle" font-family="sans-serif">' + h[0] + "</text>"; });
+      return t;
+    },
     oburkelime: function () {
       var t = zemin("#8ccdf0") + sekil("M0 62H120V90H0Z", "#6fc061");
       [["A", 26, "#e4572e"], ["B", 60, "#2f7ed8"], ["C", 94, "#8e44ad"]].forEach(function (h) { t += top(h[1], 42, 8, h[2]) + sekil("M" + (h[1] - 12) + " 8h24v24h-24Z", "#fff") + '<text x="' + h[1] + '" y="27" font-size="19" font-weight="800" fill="#1d2433" text-anchor="middle" font-family="sans-serif">' + h[0] + "</text>"; });
