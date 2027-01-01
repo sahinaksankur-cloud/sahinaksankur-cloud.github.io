@@ -47,3 +47,9 @@
 @media (max-width: 480px) { .kz:not(.tam) [data-is=tam] span { display: none; } }
 @media (max-height: 430px) { .kz-kart { padding: 7px 14px; } .kz-kart strong { font-size: 1.6rem; margin: 2px 0; } .kz-kart strong.uzun { font-size: 1.1rem; } .kz-kart p { margin: 2px 0 7px; font-size: .95rem; } .kz-buyuk { min-height: 42px; padding: 6px 20px; } .kz-ince { margin-top: 7px; } .kz.tam .kz-gorev { min-height: 46px; margin-bottom: 5px; } }
 .kz-coz { list-style: none; margin: 6px 0; padding: 8px; border-radius: 12px; background: #e2f7ea; color: #14532d; font-weight: 700; line-height: 1.45; }
+.kz-saat { width: 58px; height: 58px; flex: none; } .kz-coz .kz-saat { display: block; margin: 0 auto 4px; width: 84px; height: 84px; }
+.kz-res > .kz-bp { padding: 4px 12px; border-radius: 9px; background: #2f8f5b; color: #fff; font-size: 1.1rem; } .kz-gorev .kz-oyku { font-size: .92rem; line-height: 1.3; max-width: 62ch; }
+.kz-gecis { font: 700 1rem var(--font); min-height: 46px; padding: 8px 14px; border: 2px dashed var(--border); border-radius: 14px; background: var(--surface-2); color: var(--text); cursor: pointer; } .kz-gecis[data-is=sahne], .kz-gecis[data-is=karsi2] { border: 2px solid #c8642b; }
+.kz-don { animation: kz-don 14s linear infinite; } .kz-don.ters { animation-direction: reverse; } @keyframes kz-don { to { transform: rotate(360deg); } } .kz-yel { transform-origin: 0 -43px; animation: kz-don 6s linear infinite; } .kz-sis { animation: kz-sal 5s ease-in-out infinite; }
+.kz-harita { overflow: hidden; } @media (max-height: 430px) { .kz-coz { padding: 4px 8px; line-height: 1.3; } .kz-coz .kz-saat { display: inline-block; vertical-align: middle; width: 52px; height: 52px; margin: 0 8px 0 0; } }
+@media (max-height: 430px) { .kz-perde { position: fixed; z-index: 1000; } }
