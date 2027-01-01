@@ -1619,7 +1619,7 @@ body[data-kitle="dil"] .kitle-kart[aria-pressed="false"] { opacity: 0.8; }
 .mo-kutu strong { display: block; padding: 10px 6px 12px; font-size: 1.15rem; }
 .mo-kutu small { display: block; margin-top: -8px; padding: 0 8px 12px; color: var(--muted); line-height: 1.35; }
 /* Geniş renkli şerit = bölüm, kare kutu = oyun (28.12.2026 kullanıcı). --b: bölüm zemini, --c: oyun kutusunun çerçevesi */
-.bolum-aile { --b: #1d7a5f; --c: #2f9d7c; } .bolum-matematik { --b: #5b3aa6; --c: #8566d6; } .bolum-kutu { --b: #8a4f1f; --c: #b8743a; } .bolum-masa { --b: #2b467f; --c: #4f72b8; } .bolum-diger { --b: #a92a66; --c: #d6559a; }
+.bolum-aile { --b: #1d7a5f; --c: #2f9d7c; } .bolum-kucuk { --b: #b8440f; --c: #ea7a3c; } .bolum-matematik { --b: #5b3aa6; --c: #8566d6; } .bolum-kutu { --b: #8a4f1f; --c: #b8743a; } .bolum-masa { --b: #2b467f; --c: #4f72b8; } .bolum-diger { --b: #a92a66; --c: #d6559a; }
 .bolum-liste { display: grid; gap: 12px; max-width: 640px; margin: 0 auto 26px; }
 .bolum-serit { display: grid; grid-template-columns: 38% 1fr; align-items: center; min-height: 112px; overflow: hidden; border-radius: 18px; background: var(--b); color: #fff; text-decoration: none; box-shadow: 0 5px 16px rgba(0,0,0,.16); transition: transform .15s, filter .15s; }
 .bolum-serit:hover, .bolum-serit:focus-visible { text-decoration: none; transform: translateY(-2px); filter: brightness(1.07); }

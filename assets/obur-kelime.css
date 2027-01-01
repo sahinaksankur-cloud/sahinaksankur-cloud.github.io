@@ -3,4 +3,7 @@
 .ok-izgara button { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 6px 3px; border: 2px solid var(--border); border-radius: 12px; background: #fff; color: #1d2433; font: inherit; cursor: pointer; }
 .ok-izgara img { width: 100%; height: 58px; object-fit: contain; }
 .ok-izgara b { font-size: 1rem; } .ok-izgara b.uzun { font-size: .84rem; } .ok-izgara small { font-size: .72rem; color: #7a8294; } .ok-izgara span { font-size: .78rem; }
+.ok-unite { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.ok-unite button { padding: 6px 14px; border: 2px solid var(--border); border-radius: 999px; background: none; color: inherit; font: inherit; font-weight: 700; cursor: pointer; }
+.ok-unite button[aria-pressed="true"] { background: #2f7ed8; border-color: #2f7ed8; color: #fff; }
 .ok-tablo { border-collapse: collapse; margin: 0 auto; font-size: 1.02rem; } .ok-tablo td { border: 1px solid var(--border); padding: 6px 11px; } .ok-tablo em { font-style: normal; font-weight: 800; color: #e0559a; }

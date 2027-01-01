@@ -247,8 +247,8 @@
       (y ? " · ⭐ " + y : "") + (r ? " · " + SEVIYE_AD[aktif.sv] + " rekorun " + sureYazi(r) : "") : "";
   }
 
-  // Gruplar (28.12.2026 kullanıcı: girişte beş renkli şerit; şeride dokununca o grubun oyunları): #matematik, #kutu, #diger; Aile = aile.html, Masa = masa.html
-  var BOLUM = ["matematik", "kutu", "diger"];
+  // Gruplar (28.12.2026 kullanıcı: girişte renkli şeritler; şeride dokununca o grubun oyunları): #kucuk (01.01.2027, ilkokul), #matematik, #kutu, #diger; Aile = aile.html, Masa = masa.html
+  var BOLUM = ["kucuk", "matematik", "kutu", "diger"];
   function bolumAc(g) { BOLUM.forEach(function (b) { $("grup-" + b).hidden = b !== g; }); }
 
   function kapat(g) {
