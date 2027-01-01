@@ -665,7 +665,7 @@
     clearTimeout(robotZ); if (!O || O.durum !== "sira" || !O.kisi[O.kim].bil) return; var benim = O;
     robotZ = setTimeout(function () {
       if (O !== benim || O.durum !== "sira") return;
-      var p = O.kisi[O.kim], q = soruUret(), n = 0, eski = p.adim; N = q.a.length; for (var i = 0; i < N; i++) if (Math.random() < [0, 0.45, 0.68, 0.9][p.bil]) n++;
+      var p = O.kisi[O.kim], q = soruUret(), n = 0, eski = p.adim; var N = q.a.length; for (var i = 0; i < N; i++) if (Math.random() < [0, 0.45, 0.68, 0.9][p.bil]) n++;
       p.top += N; p.ilk += n; p.adim = Math.min(ZIRVE, eski + cikis(N, n)); O.son = { n: p.adim - eski, tam: n === N, eski: eski, l: q.l, b: 0, bo: boink(p) }; O.durum = "sonuc";
       ciz(); yurut(O.kim, eski, p.adim);
     }, 1700);

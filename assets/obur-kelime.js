@@ -80,24 +80,26 @@
   function ogrenilen(i) { return [].concat.apply([], BOLGE.slice(0, i + 1).map(function (b) { return b.ogren ? b.w : []; })); } // yalnız öğretilen kelime sorulur
   function karis(l) { l = l.slice(); for (var i = l.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = l[i]; l[i] = l[j]; l[j] = x; } return l; }
   function benzer(a, b, z) { return (z || BENZER).some(function (g) { return g.indexOf(a) >= 0 && g.indexOf(b) >= 0; }); }
-  function resimS(w, grup, tur, hep, z) { // tur "resim": resmi gör, kelimeyi ye; "ses": duy, resmi ye
-    var l = [w]; karis(grup).concat(karis(hep || grup)).forEach(function (x) { if (l.length < 5 && l.indexOf(x) < 0 && !l.some(function (y) { return benzer(x, y, z); })) l.push(x); });
+  // Yeni kelimeler dörder dörder, kısalar önce: [ilk parça, ikinci parça]
+  function parca4(b) { var l = b.w.slice().sort(function (x, y) { return x.length - y.length; }); return l.length > 5 ? [l.slice(0, 4), l.slice(4)] : [l]; }
+  function resimS(w, grup, tur, hep, z, n) { // tur "resim": resmi gör, kelimeyi ye; "ses": duy, resmi ye; n: seçenek sayısı
+    var l = [w]; karis(grup).concat(karis(hep || grup)).forEach(function (x) { if (l.length < (n || 4) && l.indexOf(x) < 0 && !l.some(function (y) { return benzer(x, y, z); })) l.push(x); });
     return { tur: tur, w: w, grup: grup, hep: hep, z: z, dizi: [w], h: l.map(function (x) { return tur === "ses" ? { yazi: x, resim: 1 } : { yazi: x }; }), yan: 0 };
   }
-  function harfS(w) {
-    var d = w.split(""), ek = karis("abcdefghiklmnoprstuwy".split("").filter(function (c) { return d.indexOf(c) < 0; })).slice(0, 2);
-    return { tur: "harf", w: w, dizi: d, h: d.concat(ek).map(function (c) { return { yazi: c }; }), yan: 0 };
+  function harfS(w, on) { // on: ilk harf hazır
+    var d = w.split(""), ek = karis("abcdefghiklmnoprstuwy".split("").filter(function (c) { return d.indexOf(c) < 0; })).slice(0, on ? 1 : 2);
+    return { tur: "harf", w: w, on: on, dizi: d, h: d.slice(on).concat(ek).map(function (c) { return { yazi: c }; }), yan: 0 };
   }
-  function cumleS(c) { var d = c[0].replace(/[.?]$/, "").split(" "); return { tur: "cumle", c: c, dizi: d, h: d.concat([c[2]]).map(function (x) { return { yazi: x }; }), yan: 0 }; }
+  function cumleS(c, yalin) { var d = c[0].replace(/[.?]$/, "").split(" "); return { tur: "cumle", c: c, dizi: d, fazla: !yalin, h: d.concat(yalin ? [] : [c[2]]).map(function (x) { return { yazi: x }; }), yan: 0 }; }
   function sorular(i) {
     var b = BOLGE[i], l = [], z, og = ogrenilen(i), once, hepsi = VERI.map(function (k) { return k.e; });
-    if (b.tur === "resim") l = karis(b.w).map(function (w) { return resimS(w, b.w, "resim", og); });
-    else if (b.tur === "ses") l = karis(b.w.concat(karis(ogrenilen(i - 1)).slice(0, Math.max(0, 8 - b.w.length)))).map(function (w) { return resimS(w, b.w.indexOf(w) < 0 ? og : b.w, "ses", og); });
-    else if (b.tur === "harf") l = karis(b.w).slice(0, b.n).map(harfS);
-    else if (b.tur === "cumle") l = karis(b.c).slice(0, 4).map(cumleS);
+    if (b.tur === "resim") parca4(b).forEach(function (p, j, h) { var bil = (i ? ogrenilen(i - 1) : []).concat(h[0], j ? p : []); karis(p).forEach(function (w, m) { var q = resimS(w, p, "resim", bil, null, j ? 4 : 3); if (j && !m) q.kart = p; l.push(q); }); });
+    else if (b.tur === "ses") l = karis(b.w.concat(karis(ogrenilen(i - 1)).slice(0, Math.max(0, 8 - b.w.length)))).map(function (w) { return resimS(w, b.w.indexOf(w) < 0 ? og : b.w, "ses", og, null, i < 4 ? 3 : 4); });
+    else if (b.tur === "harf") l = karis(b.w).slice(0, 4).sort(function (x, y) { return x.length - y.length; }).map(function (w) { return harfS(w, i < 6 ? 1 : 0); });
+    else if (b.tur === "cumle") l = karis(b.c).slice(0, 4).sort(function (x, y) { return x[0].split(" ").length - y[0].split(" ").length; }).map(function (c, j) { return cumleS(c, j < 2); });
     else { // karışık: önce en çok yanılınan kelimeler
       z = karis(hepsi).sort(function (a, c) { return (K.zor[c] || 0) - (K.zor[a] || 0); });
-      l = [resimS(z[0], hepsi, "resim"), resimS(z[1], hepsi, "ses"), resimS(z[2], hepsi, "resim"), resimS(z[3], hepsi, "ses"), harfS(rs(BOLGE[6].w)), cumleS(rs(BOLGE[7].c)), resimS(z[4], hepsi, "resim"), resimS(z[5], hepsi, "ses"), cumleS(rs(BOLGE[8].c))];
+      l = [resimS(z[0], hepsi, "resim"), resimS(z[1], hepsi, "ses"), resimS(z[2], hepsi, "resim"), resimS(z[3], hepsi, "ses"), harfS(rs(BOLGE[6].w), 1), cumleS(rs(BOLGE[7].c)), resimS(z[4], hepsi, "resim"), cumleS(rs(BOLGE[8].c))];
       if ((once = DEPO[K.un - 1])) { var ok = once.k.map(function (k) { return k.e; }).filter(function (w) { return hepsi.indexOf(w) < 0; }), iki = karis(ok).sort(function (a, c) { return (K.zor[c] || 0) - (K.zor[a] || 0); }); l.splice(3, 0, resimS(iki[0], ok, "resim", ok, once.z)); l.splice(7, 0, resimS(iki[1], ok, "ses", ok, once.z)); }
     }
     return l;
@@ -110,16 +112,16 @@
   function ilerleme() { return (G.f + G.s / faz().dizi.length) / G.faz.length; }
   function dogru(b) { return b.yazi === faz().dizi[G.s]; }
   function basla(i) {
-    G = { i: i, f: 0, s: 0, b: [], hata: 0, x: W / 2, y: 600, iz: [], cam: taban(i), camT: taban(i), hedef: null, hasta: 0, hareket: 0, durum: "oyun", bek: 0, yon: 1, dal: 0, koru: 0.7, faz: sorular(i) };
+    G = { i: i, f: 0, s: 0, b: [], hata: 0, x: W / 2, y: 600, iz: [], cam: taban(i), camT: taban(i), hedef: null, hasta: 0, hareket: 0, durum: "oyun", bek: 0, yon: 1, dal: 0, koru: 0.7, faz: sorular(i) }; G.s = faz().on || 0;
     perde.hidden = true; dagit(); panel(); mesaj(gorev()); if (faz().tur === "ses" || faz().tur === "harf") sesle(); else oku("Let's go!");
   }
   function sesle() { var f = faz(); if (f.tur === "ses" || f.tur === "harf") oku(f.w); }
   function gorev() {
     var f = faz();
-    if (f.tur === "resim") return "Bu resmin <b>İngilizcesi</b> ne? Doğru kelimeyi ye!";
-    if (f.tur === "ses") return sesVar() ? "👂 <b>Dinle ve oku</b>, doğru resmi ye! Yeniden duymak için 🔊 kartına dokun." : "Sesin kapalı. Kelimeyi oku, doğru <b>resmi</b> ye!";
-    if (f.tur === "harf") return "<b>" + KEL[f.w].t + "</b>: harfleri sırayla ye, kelimeyi yaz!";
-    return "Kelimeleri <b>sırayla</b> ye, cümleyi kur. Bir kelime fazla, onu yeme!";
+    if (f.tur === "resim") return "Bu ne? <b>Kelimesini</b> ye!";
+    if (f.tur === "ses") return sesVar() ? "👂 Dinle, oku. <b>Resmini</b> ye!" : "Oku. <b>Resmini</b> ye!";
+    if (f.tur === "harf") return "<b>" + KEL[f.w].t + "</b>: sıradaki <b>harfi</b> ye!";
+    return "Cümleyi kur: sıradaki <b>kelimeyi</b> ye!" + (f.fazla ? " Biri fazla." : "");
   }
   function olc(b) { cx.font = "700 24px Inter, system-ui, sans-serif"; b.g = b.resim ? 88 : Math.max(44, (cx.measureText(b.yazi).width || b.yazi.length * 13) + 24); b.h = b.resim ? 82 : 42; }
   function dagit() { // böcekler ekrana ızgara gibi dağılır, üst üste gelmez
@@ -133,7 +135,7 @@
     var f = faz(), io = ilerleme(), k = KEL[b.yazi]; G.hedef = null;
     if (!dogru(b)) {
       G.hata++; f.yan++; G.hasta = 1.1; b.kac = 1.6; SES.fazla(); panel();
-      if (!f.sonra && f.w) { f.sonra = 1; zorla(f.w, 2); if (f.tur !== "harf") { var y = resimS(f.w, f.grup, f.tur, f.hep, f.z); y.sonra = 1; G.faz.splice(Math.min(G.f + 3, G.faz.length), 0, y); } }
+      if (!f.sonra && f.w) { f.sonra = 1; zorla(f.w, 2); if (f.tur !== "harf") { var y = resimS(f.w, f.grup, f.tur, f.hep, f.z, 3); y.sonra = 1; G.faz.splice(Math.min(G.f + 3, G.faz.length), 0, y); } }
       if (f.tur === "resim") { mesaj("🤢 <b>" + b.yazi + "</b>, " + k.t + " demek. " + (f.yan > 1 ? "Aradığın kelime <b>" + f.w[0] + "</b> ile başlıyor." : "Resme bir daha bak!")); oku(b.yazi); }
       else if (f.tur === "ses") { mesaj("🤢 O resim <b>" + b.yazi + "</b> (" + k.t + "). " + (f.yan > 1 ? "Aradığın: <b>" + KEL[f.w].t + "</b>" : "Bir daha dinle, yazısına bak!")); oku(f.w, 1); }
       else if (f.tur === "harf") { mesaj("🤢 Sıradaki harf <b>" + b.yazi + "</b> değil. " + (f.yan > 1 ? "Sıradaki: <b>" + f.dizi[G.s] + "</b>" : "Kelimeyi dinle!")); oku(f.w, 1); }
@@ -148,15 +150,16 @@
     oku(f.w || f.c[0]); mesaj("✓ " + (f.w ? "<b>" + f.w + "</b>: " + KEL[f.w].t : "<b>" + f.c[0] + "</b> " + f.c[1]));
     if (G.f + 1 < G.faz.length) { G.durum = "ara"; G.bek = f.tur === "cumle" ? 2.8 : 1.7; panel(); return true; }
     SES.tam(); G.durum = "gecis"; G.bek = 3.4; G.camT = taban(G.i + 1);
-    var y3 = G.hata === 0 ? 3 : G.hata < 4 ? 2 : 1; Y.yildiz[G.i] = Math.max(Y.yildiz[G.i] || 0, y3); Y.acik = Math.max(Y.acik, Math.min(G.i + 1, LV.length - 1)); yaz(); panel();
+    var y3 = 3; Y.yildiz[G.i] = Math.max(Y.yildiz[G.i] || 0, y3); Y.acik = Math.max(Y.acik, Math.min(G.i + 1, LV.length - 1)); yaz(); panel();
     el("oy-islem").innerHTML += " 🎉 " + "⭐".repeat(y3); for (var j = 0; j < 4; j++) patlat(W / 2 + (j - 1.5) * 90, 320, rs(RENK), 18);
     return true;
   }
+  function devam() { perde.hidden = true; G.durum = "oyun"; dagit(); panel(); mesaj(gorev()); sesle(); }
   function mesaj(h) { el("oy-islem").innerHTML = h; }
   function panel() {
     kok.querySelector('[data-is="ses"]').textContent = K.ses ? "🔊" : "🔇";
     el("oy-ad").textContent = G ? (G.i + 1) + ". " + LV[G.i].ad + " · " + BOLGE[G.i].ad : "🐛 Obur ile İngilizce";
-    el("oy-yildiz").textContent = G ? Math.min(G.f + 1, G.faz.length) + "/" + G.faz.length + " " + (G.hata === 0 ? "⭐⭐⭐" : G.hata < 4 ? "⭐⭐" : "⭐") : "";
+    el("oy-yildiz").textContent = G ? Math.min(G.f + 1, G.faz.length) + "/" + G.faz.length : "";
   }
 
   var basili = {}, YON = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0], w: [0, -1], s: [0, 1], a: [-1, 0], d: [1, 0] };
@@ -178,7 +181,7 @@
     var u = Math.hypot(dx, dy);
     if (u) { G.x = sik(G.x + dx / u * hiz * dt, 34, W - 34); G.y = sik(G.y + dy / u * hiz * dt, 215, H - 45); if (Math.abs(dx) > 4) G.yon = dx > 0 ? 1 : -1; G.hareket = 0.12; } else G.hareket = Math.max(0, G.hareket - dt);
     G.iz.unshift([G.x, G.y - G.cam]); G.iz.length = Math.min(G.iz.length, 90);
-    if (G.durum === "ara") { G.bek -= dt; if (G.bek <= 0) { G.f++; G.s = 0; G.durum = "oyun"; dagit(); panel(); mesaj(gorev()); sesle(); } return; }
+    if (G.durum === "ara") { G.bek -= dt; if (G.bek <= 0) { G.f++; G.s = faz().on || 0; if (faz().kart) { G.durum = "kart"; panel(); yeniKart(faz().kart); } else devam(); } return; }
     if (G.durum === "gecis") { G.bek -= dt; if (G.bek <= 0) { if (G.i + 1 < LV.length) { G.durum = "kart"; ogren(G.i + 1); } else bitti(); } return; }
     if (G.durum === "bitti") { G.bek -= dt; if (G.bek <= 0) { G.bek = 0.6; patlat(110 + Math.random() * (W - 150), 200 + Math.random() * 260, rs(RENK), 30); if (G.dal++ < 9) SES.patla(); } return; }
     if (G.durum !== "oyun") return;
@@ -220,6 +223,7 @@
   function bocek(b) {
     var x = b.x, y = b.y, i, k = Math.sin(t * 9 + b.w) * 3; cx.save(); if (b.dog) { var o = 1 - b.dog * 3; cx.translate(x, y); cx.scale(o, o); cx.translate(-x, -y); }
     if (G.hedef && G.hedef.b === b) { cx.strokeStyle = "rgba(255,255,255,.95)"; cx.lineWidth = 4; cx.setLineDash([9, 7]); cx.beginPath(); cx.arc(x, y + 10, 34, 0, TAU); cx.stroke(); cx.setLineDash([]); }
+    if (G.durum === "oyun" && faz().yan > 1 && dogru(b)) { daire(x, y + 6, 44 + Math.sin(t * 6) * 4, "rgba(255,225,77,.55)"); } // ikinci yanlışta doğrusu parlar
     oval(x, y + 29, 20, 5, "rgba(0,0,0,.18)"); cx.strokeStyle = "#2b2430"; cx.lineWidth = 2.6; cx.lineCap = "round"; cx.beginPath();
     for (i = -1; i < 2; i++) { cx.moveTo(x - 13, y + 12 + i * 8); cx.lineTo(x - 25, y + 12 + i * 11 + k * (i || 1)); cx.moveTo(x + 13, y + 12 + i * 8); cx.lineTo(x + 25, y + 12 + i * 11 - k * (i || 1)); } cx.stroke();
     oval(x, y + 12, 17, 19, b.renk); oval(x - 6, y + 5, 5, 6, "rgba(255,255,255,.35)"); cx.lineWidth = 2; cx.beginPath(); cx.moveTo(x, y - 4); cx.lineTo(x, y + 30); cx.stroke(); daire(x, y - 6, 9, "#2b2430");
@@ -290,14 +294,16 @@
   function yol() {
     if (!BOLGE) { uniteAc(K.un); return; }
     G = null; basili = {}; panel(); mesaj("Bölgeni seç, Obur'la kelime kelime yukarı tırman!"); perde.className = "oy-perde";
-    perdeAc('<div class="oy-kart"><div class="ok-unite">' + UNITE.map(function (u, i) { return '<button type="button" data-unite="' + (i + 1) + '" aria-pressed="' + (i + 1 === K.un) + '">Unit ' + (i + 1) + "</button>"; }).join("") + '</div><b>Unit ' + K.un + ": " + UNITE[K.un - 1].ad + "</b><span>" + UNITE[K.un - 1].tr + " · " + VERI.length + " kelime · ⭐ " + topla() + "/" + LV.length * 3 + '</span><small>Böceğe dokun ya da ok tuşlarını kullan. Süre yok, geri düşmek yok.</small><button type="button" class="ana" data-git="' + Y.acik + '">▶ ' + (Y.acik ? "Devam et" : "Başla") + '</button><div class="oy-bolge">' +
+    perdeAc('<div class="oy-kart"><div class="ok-unite">' + UNITE.map(function (u, i) { return '<button type="button" data-unite="' + (i + 1) + '" aria-pressed="' + (i + 1 === K.un) + '">Unit ' + (i + 1) + "</button>"; }).join("") + '</div><b>Unit ' + K.un + ": " + UNITE[K.un - 1].ad + "</b><span>" + UNITE[K.un - 1].tr + " · " + VERI.length + " kelime · ⭐ " + topla() + "/" + LV.length * 3 + '</span><small>Böceğe dokun, Obur yesin!</small><button type="button" class="ana" data-git="' + Y.acik + '">▶ ' + (Y.acik ? "Devam et" : "Başla") + '</button><div class="oy-bolge">' +
       LV.map(function (l, i) { return '<button type="button" data-git="' + i + '"' + (i > Y.acik ? " disabled" : "") + ' style="background:' + l.z + '"><b>' + (i > Y.acik ? "🔒" : i + 1) + "</b><small>" + BOLGE[i].ad + "</small><i>" + ("⭐".repeat(Y.yildiz[i] || 0) || "·") + "</i></button>"; }).join("") + "</div></div>");
   }
+  function kartlar(l) { return '<div class="ok-izgara">' + l.map(function (w) { var k = KEL[w]; return '<button type="button" data-oku="' + w + '"><img alt="" src="' + k.r + '"><b lang="en"' + (w.length > 8 ? ' class="uzun"' : "") + ">" + w + "</b><small>" + k.o + "</small><span>" + k.t + "</span></button>"; }).join("") + "</div>"; }
+  function yeniKart(l) { perde.className = "oy-perde"; mesaj("Yeni kelimeler geldi!"); perdeAc('<div class="oy-kart ok-genis"><b>👏 ' + l.length + " yeni kelime daha!</b><span>Dokun, dinle, söyle!</span>" + kartlar(l) + '<button type="button" class="ana" data-devam="1">▶ Hazırım</button></div>'); }
   function ogren(i) { // bölgeden önce: kelimeleri gör, dinle
     var b = BOLGE[i], h; perde.className = "oy-perde"; panel();
-    if (b.ogren) h = '<div class="ok-izgara">' + b.w.map(function (w) { var k = KEL[w]; return '<button type="button" data-oku="' + w + '"><img alt="" src="' + k.r + '"><b lang="en"' + (w.length > 8 ? ' class="uzun"' : "") + ">" + w + "</b><small>" + k.o + "</small><span>" + k.t + "</span></button>"; }).join("") + "</div>";
+    if (b.ogren) h = kartlar(parca4(b)[0]);
     else h = b.kart || "";
-    perdeAc('<div class="oy-kart ok-genis"><b>' + (i + 1) + ". " + LV[i].ad + ": " + b.ad + "</b><span>" + b.acik + "</span>" + h + '<button type="button" class="ana" data-basla="' + i + '">▶ Hazırım</button></div>');
+    perdeAc('<div class="oy-kart ok-genis"><b>' + (i + 1) + ". " + LV[i].ad + ": " + b.ad + "</b><span>" + (b.ogren ? "Dokun, dinle, söyle!" : b.tur === "harf" ? (i < 6 ? "İlk harf hazır. Kalanları ye!" : "Şimdi bütün harfler sende!") : b.acik) + "</span>" + h + '<button type="button" class="ana" data-basla="' + i + '">▶ Hazırım</button></div>');
   }
   function tamEl() { return document.fullscreenElement || document.webkitFullscreenElement; }
   function tamYap(a) { tam = a; kok.classList.toggle("tam", a); document.documentElement.style.overflow = a ? "hidden" : ""; kok.querySelector('[data-is="tam"]').textContent = a ? "✕ Çık" : "⛶ Tam ekran"; boyutla(); }
@@ -311,7 +317,7 @@
   kok.addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return; var is = b.getAttribute("data-is"); b.blur();
     if (b.hasAttribute("data-git")) { nota(440, 0, 0.1); ogren(+b.getAttribute("data-git")); }
-    else if (b.hasAttribute("data-basla")) basla(+b.getAttribute("data-basla")); else if (b.hasAttribute("data-oku")) oku(b.getAttribute("data-oku")); else if (b.hasAttribute("data-unite")) { nota(520, 0, 0.1); uniteAc(+b.getAttribute("data-unite")); }
+    else if (b.hasAttribute("data-basla")) basla(+b.getAttribute("data-basla")); else if (b.hasAttribute("data-devam")) devam(); else if (b.hasAttribute("data-oku")) oku(b.getAttribute("data-oku")); else if (b.hasAttribute("data-unite")) { nota(520, 0, 0.1); uniteAc(+b.getAttribute("data-unite")); }
     else if (is === "tam") tamDegis(); else if (is === "yol") yol(); else if (is === "ses") { K.ses = !K.ses; yaz(); panel(); if (!K.ses && window.speechSynthesis) speechSynthesis.cancel(); if (G && G.durum === "oyun") mesaj(gorev()); }
   });
   var tut = false;
@@ -336,5 +342,5 @@
   var son = 0;
   function dongu(n) { var dt = Math.min(0.05, (n - son) / 1000 || 0); son = n; adim(dt); ciz(); requestAnimationFrame(dongu); }
   boyutla(); yol(); requestAnimationFrame(dongu);
-  window.KK_OK = { K: K, G: function () { return G; }, W: function () { return W; }, basla: basla, adim: adim, ciz: ciz, yol: yol, ogren: ogren, dogru: dogru, faz: faz, unite: unite, KEL: function () { return KEL; }, BOLGE: function () { return BOLGE; }, ogrenilen: ogrenilen, benzer: benzer };
+  window.KK_OK = { K: K, G: function () { return G; }, W: function () { return W; }, basla: basla, adim: adim, ciz: ciz, yol: yol, ogren: ogren, dogru: dogru, faz: faz, unite: unite, KEL: function () { return KEL; }, BOLGE: function () { return BOLGE; }, ogrenilen: ogrenilen, benzer: benzer, devam: devam };
 })();
