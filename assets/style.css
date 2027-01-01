@@ -1928,6 +1928,35 @@ body[data-kitle="dil"] .kitle-kart[aria-pressed="false"] { opacity: 0.8; }
 .ob-oklar [data-yon="0,1"] { grid-column: 2; grid-row: 3; }
 @media (hover: hover) and (pointer: fine) and (min-width: 700px) { .ob-oklar { display: none; } }
 .ob-not { font-size: .8rem; color: var(--muted); margin: 10px 0 0; }
+/* Obur tam ekran: enine ekranda alan solda, bilgiler sağda; dikine ekranda alt alta */
+#ob.tam { position: fixed; inset: 0; z-index: 1000; max-width: none; width: 100%; height: 100vh; height: 100dvh; margin: 0; padding: 12px; box-sizing: border-box; border: 0; border-radius: 0; overflow: hidden; background: var(--bg); display: flex; flex-direction: column; }
+#ob.tam .ob-alan { flex: 1 1 0; min-height: 0; min-width: 0; align-items: center; }
+#ob.tam .ob-kart { max-width: 460px; max-height: 100%; overflow-y: auto; box-sizing: border-box; }
+#ob.tam .ob-not { display: none; }
+@media (orientation: landscape) and (min-width: 640px) {
+  #ob.tam { display: grid; grid-template-columns: minmax(0, 1fr) clamp(210px, 23vw, 340px); grid-template-rows: auto auto auto 1fr auto; column-gap: 16px; }
+  #ob.tam .ob-alan { grid-column: 1; grid-row: 1 / -1; }
+  #ob.tam .ob-ust { grid-column: 2; grid-row: 1; gap: 8px 14px; }
+  #ob.tam .ob-btns { order: -1; width: 100%; margin: 0; justify-content: flex-end; }
+  #ob.tam .ob-mide { grid-column: 2; grid-row: 2; }
+  #ob.tam .ob-mesaj { grid-column: 2; grid-row: 3; }
+  #ob.tam .ob-oklar { grid-column: 2; grid-row: 5; }
+}
+@media (orientation: landscape) and (min-width: 1000px) {
+  #ob.tam .ob-ust { font-size: 1.15rem; }
+  #ob.tam .ob-mide { padding: 14px; margin: 16px 0; }
+  #ob.tam .ob-mide-ust { font-size: 1.3rem; }
+  #ob.tam .ob-cubuk { height: 40px; }
+  #ob.tam .ob-cubuk span { font-size: 1rem; }
+  #ob.tam .ob-yenen, #ob.tam .ob-mesaj { font-size: 1.1rem; }
+  #ob.tam .ob-kart { max-width: 560px; font-size: 1.12rem; }
+}
+@media (orientation: landscape) and (max-height: 480px) {
+  #ob.tam { padding: 6px 10px; }
+  #ob.tam .ob-mide { margin: 4px 0; padding: 4px 8px; }
+  #ob.tam .ob-oklar { grid-template-rows: repeat(3, 38px); gap: 4px; margin-top: 0; }
+  #ob.tam .ob-mesaj { font-size: .78rem; margin: 0; }
+}
 .obur-serit { background: linear-gradient(120deg, #3b2412, #7a4a24 50%, #9b59b6); }
 .obur-serit .macera-serit-ok { color: #3b2412; }
 

@@ -110,10 +110,10 @@
         y.style.fontSize = (12 + Math.random() * 20) + "px"; y.style.animationDelay = (Math.random() * 0.7) + "s";
         y.style.setProperty("--dx", (Math.random() * 100 - 50) + "px"); kat.appendChild(y);
       }
-      document.body.appendChild(kat); setTimeout(function () { kat.remove(); }, 2200);
+      (tam ? kok : document.body).appendChild(kat); setTimeout(function () { kat.remove(); }, 2200);
     }
     var yazi = document.createElement("div"); yazi.className = "karsila-yazi"; yazi.setAttribute("role", "status"); yazi.textContent = metin;
-    document.body.appendChild(yazi);
+    (tam ? kok : document.body).appendChild(yazi);
     setTimeout(function () { yazi.classList.add("gorun"); }, AZ_HAREKET ? 0 : 300);
     setTimeout(function () { yazi.classList.remove("gorun"); }, 3300);
     setTimeout(function () { yazi.remove(); }, 3900);
@@ -124,7 +124,7 @@
   // ---- Ekran ----
   kok.innerHTML =
     '<div class="ob-ust"><span id="ob-can"></span><span id="ob-kat"></span><span id="ob-doy"></span><span id="ob-puan"></span>' +
-    '<span class="ob-btns"><button type="button" class="ob-ikon" data-dur aria-label="Duraklat">⏸</button><button type="button" class="ob-ikon" data-ses aria-label="Sesi aç/kapat"></button></span></div>' +
+    '<span class="ob-btns"><button type="button" class="ob-ikon" data-tam>⛶ Tam ekran</button><button type="button" class="ob-ikon" data-dur aria-label="Duraklat">⏸</button><button type="button" class="ob-ikon" data-ses aria-label="Sesi aç/kapat"></button></span></div>' +
     '<div class="ob-mide" id="ob-mide"><div class="ob-mide-ust"><span id="ob-hedef"></span></div><div class="ob-cubuk" id="ob-cubuk"></div><div class="ob-yenen" id="ob-yenen"></div></div>' +
     '<div class="ob-alan" id="ob-alan"><canvas id="ob-tuval" aria-label="Oyun alanı"></canvas><div class="ob-perde" id="ob-perde"></div></div>' +
     '<div class="ob-mesaj" id="ob-mesaj" aria-live="polite"></div>' +
@@ -135,10 +135,10 @@
     'Toprağı kazarken yavaşlar, tünelde hızlıdır; gri taşlardan geçemez. Midesi <b>tam</b> hedef olunca doyar; fazla yerse midesi bulanır, bir can gider. Köstebeğe ve bossa değme!</p>';
 
   var tuval = document.getElementById("ob-tuval"), cx = tuval.getContext("2d"), perde = document.getElementById("ob-perde"), alan = document.getElementById("ob-alan");
-  var S = 30;
+  var S = 30, tam = false;
   function boyutla() {
-    var w = Math.min(alan.clientWidth || 360, 560);
-    S = Math.floor(w / COLS); var dpr = window.devicePixelRatio || 1;
+    var w = alan.clientWidth || 360;
+    S = Math.max(12, Math.floor(tam ? Math.min(w / COLS, alan.clientHeight / ROWS) : Math.min(w, 560) / COLS)); var dpr = window.devicePixelRatio || 1;
     tuval.style.width = S * COLS + "px"; tuval.style.height = S * ROWS + "px";
     tuval.width = S * COLS * dpr; tuval.height = S * ROWS * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ciz();
@@ -613,6 +613,21 @@
     if (basili.length) { var d = basili[basili.length - 1].d; G.o.dx = d[0]; G.o.dy = d[1]; } else { G.o.dx = 0; G.o.dy = 0; }
   }
 
+  // ---- Tam ekran: gerçek tam ekran yoksa (iPhone) oyun sayfayı kaplar ----
+  function tamEl() { return document.fullscreenElement || document.webkitFullscreenElement; }
+  function tamYap(a) {
+    tam = a; kok.classList.toggle("tam", a); document.documentElement.style.overflow = a ? "hidden" : "";
+    kok.querySelector("[data-tam]").textContent = a ? "✕ Çık" : "⛶ Tam ekran";
+    duraklat(true); boyutla();
+  }
+  function tamDegis() {
+    var f, s;
+    if (tam) { if (tamEl()) { f = document.exitFullscreen || document.webkitExitFullscreen; s = f.call(document); } tamYap(false); }
+    else { tamYap(true); f = kok.requestFullscreen || kok.webkitRequestFullscreen; if (f) try { s = f.call(kok); } catch (e) {} }
+    if (s && s.catch) s.catch(function () {});
+  }
+  ["fullscreenchange", "webkitfullscreenchange"].forEach(function (t) { document.addEventListener(t, function () { if (!tamEl() && tam) tamYap(false); }); });
+
   // ---- Olaylar ----
   kok.addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return;
@@ -621,6 +636,7 @@
     if (b.hasAttribute("data-harita")) { harita(); return; }
     if (b.hasAttribute("data-devam")) { duraklat(false); return; }
     if (b.hasAttribute("data-dur")) { duraklat(!(G && G.durum === "dur")); return; }
+    if (b.hasAttribute("data-tam")) { tamDegis(); b.blur(); return; }
     if (b.hasAttribute("data-ses")) { K.ses = !K.ses; yaz(); panelYaz(); return; }
   });
   kok.querySelectorAll("[data-yon]").forEach(function (b) {
@@ -632,6 +648,7 @@
   var TUS = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0], w: [0, -1], s: [0, 1], a: [-1, 0], d: [1, 0], W: [0, -1], S: [0, 1], A: [-1, 0], D: [1, 0] };
   document.addEventListener("keydown", function (e) {
     if (e.target.closest && e.target.closest("input, textarea, select")) return;
+    if (e.key === "Escape" && tam && !tamEl() && !document.querySelector("dialog[open]")) { e.preventDefault(); tamYap(false); return; }
     if (!G || G.durum === "bitti") return;
     if (e.key === "p" || e.key === "P" || e.key === "Escape") { e.preventDefault(); duraklat(G.durum !== "dur"); return; }
     var y = TUS[e.key]; if (!y || G.durum !== "oyun") return;
@@ -655,6 +672,7 @@
   document.addEventListener("visibilitychange", function () { if (document.hidden) duraklat(true); });
   window.addEventListener("kk-kart", function () { duraklat(true); });
   window.addEventListener("resize", boyutla);
+  if (window.ResizeObserver) new ResizeObserver(function () { if (tam) boyutla(); }).observe(alan);
 
   boyutla(); panelYaz(); harita();
   requestAnimationFrame(dongu);
