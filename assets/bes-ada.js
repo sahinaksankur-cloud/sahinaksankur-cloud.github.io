@@ -12,7 +12,7 @@
     var l = [o.d]; karis(y).concat([o.d + 1, o.d - 1, o.d + 2, o.d + 3]).forEach(function (x) { if (l.length < 3 && x >= 0 && l.indexOf(x) < 0) l.push(x); });
     o.s = karis(l); return o;
   }
-  var NAD = ["top", "kozalak", "deniz yıldızı", "portakal", "ay taşı"], N_ = NAD[0]; // adada toplanan nesne
+  var NAD = ["kartopu", "kozalak", "deniz yıldızı", "portakal", "ay taşı"], N_ = NAD[0]; // adada toplanan nesne
   function sTop(a, b) {
     var t = a + b, on = a < 10 && t > 10, say = dizi(a + 1, t).join(", ");
     return soru({ tur: "top", m: a + " + " + b + " kaç eder?", g: [a, b], d: t, coz: on ? a + " + " + (10 - a) + " = 10. Geriye " + (t - 10) + " kaldı: 10 + " + (t - 10) + " = " + t + "." : "Önce " + a + ", sonra say: " + say + ". " + a + " + " + b + " = " + t + ".",
@@ -37,6 +37,14 @@
   function gVer(a, b) { return { tip: "ver", a: a, b: b, sr: sCik(a, b), kart: b + " kuşa birer elma ver!" }; }
   function gKedi(a, b) { return { tip: "kedi", a: a, b: b, sr: sCik(a, b), kart: "Pıtpıt geldi! Bak, kaç tane kalacak?" }; }
   function gKule(n, k) { return { tip: "kule", n: n, k: k, sr: sKule(n, k), kart: n + " kule yap! Her kuleye " + k + " tane koy." }; }
+  // Taşıma: Kuzey yığından taşır, kirpi (ya da ada hayvanı) her getirdiğinden bir kule diker. l: her seferde kaç tane
+  function sTasi(l) {
+    var t = l.reduce(function (a, x) { return a + x; }, 0), n = l.length, k = l[0], es = l.every(function (x) { return x === k; }), ara = 0, say = l.map(function (x) { return ara += x; }).join(", ");
+    return soru({ tur: "kule", m: es ? n + " kule, her birinde " + k + ". Hepsi kaç?" : l.join(" + ") + " kaç eder?", g: l.slice(), d: t, coz: "Kule kule say: " + say + ".", ip: function (w) { return w === n ? "Bu kule sayısı. Topları say." : w < t ? "Eksik saydın. Kule kule say: " + l[0] + ", " + (l[0] + l[1]) + "…" : "Fazla saydın. Kule kule say: " + l[0] + ", " + (l[0] + l[1]) + "…"; },
+      kolay: function () { return sTasi(Math.random() < 0.5 ? [2, 2] : [2, 1]); } }, [t - 1, t + k, n]);
+  }
+  function kac(k) { return { 2: "İkişer", 3: "Üçer", 4: "Dörder", 5: "Beşer" }[k]; }
+  function gTasi(l, kim) { var t = l.reduce(function (a, x) { return a + x; }, 0), es = l.every(function (x) { return x === l[0]; }); return { tip: "tasi", l: l, i: 0, sirt: 0, kim: kim || "Kirpi", sr: sTasi(l), kart: es ? "Bana " + t + " " + N_ + " getir! " + kac(l[0]) + " taşı." : "Bana önce " + l[0] + ", sonra " + l.filter(function (x) { return x !== l[0]; })[0] + " " + N_ + " getir!" }; }
   function cift(x, y, tmin, tmax) { var a, b; do { a = rnd(x, 9); b = rnd(y, 9); } while (a + b < tmin || a + b > tmax); return [a, b]; }
   function T2(x, y, p, q) { var c = cift(x, y, p, q); return c; }
   // Her parça: [mekân, görev]; mekân: acik, tunel, ev
@@ -44,7 +52,7 @@
     { ad: "Kartopu Kıyısı", im: "☃️", plan: function () { var c = T2(2, 2, 4, 5), d = T2(2, 2, 6, 7); return [["acik", null], ["acik", gTopla(c[0], c[1])], ["acik", gTopla(d[0], Math.min(4, d[1]))]]; } },
     { ad: "Serçe Yolu", im: "🐦", plan: function () { var c = T2(3, 2, 7, 10), a = rnd(5, 7); return [["acik", gTopla(c[0], Math.min(5, c[1]))], ["tunel", gVer(a, rnd(2, 3))], ["acik", gTopla(rnd(5, 6), rnd(3, 4))]]; } },
     { ad: "Pıtpıt'ın Tüneli", im: "🕳️", plan: function () { var a = rnd(6, 8), b = rnd(8, 10); return [["tunel", gKedi(a, rnd(2, 3))], ["tunel", gVer(b, rnd(3, 4))], ["acik", gKedi(rnd(8, 10), rnd(4, 6))]]; } },
-    { ad: "Kirpinin Evi", im: "🦔", plan: function () { return [["acik", gKule(2, 2)], ["ev", gKule(3, 2)], ["ev", gKule(rnd(4, 5), 2)]]; } },
+    { ad: "Kirpinin Evi", im: "🦔", plan: function () { return [["acik", gKule(2, 2)], ["ev", gTasi([2, 3])], ["ev", gTasi([2, 2, 2])]]; } },
     { ad: "Kule Tepesi", im: "🏔️", plan: function () { return [["acik", gKule(3, 5)], ["tunel", gTopla(rnd(4, 6), rnd(3, 4))], ["acik", gKule(rnd(3, 5), 10)]]; } },
     { ad: "Büyük Yuva", im: "🪺", plan: function () { var b = rnd(3, 5); return [["tunel", gTopla(9, rnd(2, 4))], ["acik", gTopla(8, b)], ["ev", gTopla(7, rnd(4, 5))]]; } }
   ];
@@ -76,6 +84,7 @@
         if (g.tip === "kedi") { duz(12); g.px = (c0 + 3) * T; }
         if (g.tip === "kule") { g.taban = []; for (i = 0; i < g.n; i++) { var tek = i === 0 && g.k < 6, m = tek ? g.k : 1, j; for (j = 0; j < m; j++) { L.esya.push({ g: g, tip: tek ? "top" : "demet", k: tek ? 1 : g.k, kl: i, x: cols.length * T + 24, y: h * T - 14, al: false, i: j }); duz(tek ? 1 : 2); } duz(1); g.taban.push({ x: cols.length * T + 16, y: h * T, n: 0 }); duz(3); } g.sirt = 0; }
         if (g.tip === "paylas") { g.taban = []; duz(2); for (i = 0; i < g.n; i++) { g.taban.push({ x: cols.length * T + 16, y: h * T, n: 0 }); duz(4); } g.sirt = g.a; }
+        if (g.tip === "tasi") { var mk = Math.max.apply(0, g.l); for (i = 0; i < mk; i++) { L.esya.push({ g: g, tip: "top", k: 1, x: cols.length * T + 16, y: h * T - 14, al: i >= g.l[0], i: i }); duz(1); } duz(2); g.px = cols.length * T + 16; duz(2); g.taban = g.l.map(function (x, j) { return { x: g.px + 52 + j * 40, y: h * T, n: 0, k: x }; }); duz(Math.ceil((g.l.length * 40 + 30) / T)); }
         if (g.tip === "soru") { duz(5); g.px = (cols.length - 2) * T; }
         if (g.tip === "buz") { g.once = null; g.hh = h; g.taslar.forEach(function (q) { q.g = g; q.c = cols.length; q.r = h; q.basti = q.kirik = false; for (var j = 0; j < 2; j++) { kol(99)[h] = "i"; L.buz[cols.length - 1] = q; } }); g.son = cols.length * T; duz(3); } else {
         g.duvar = cols.length; g.hh = h; kol(h); for (i = 0; i < h; i++) cols[g.duvar][i] = "K"; duz(3); }
@@ -104,7 +113,7 @@
   }
   function eksik(g) { // görev bitti mi? bitmediyse ne eksik
     if (g.tip === "topla") return g.adet < g.b ? (g.bir ? g.b + " " + g.bir + " lazım, " + g.adet + " topladın." : g.b + " tane lazım, " + g.adet + " topladın.") + " Biraz daha!" : "";
-    if (g.tip === "soru") return "";
+    if (g.tip === "soru") return ""; if (g.tip === "tasi") return g.i < g.l.length ? g.kim + " daha bekliyor, geri dön!" : "";
     if (g.tip === "paylas") return g.sirt >= g.n ? "Elinde daha " + g.sirt + " tane var. Sepetlerin üstünde zıpla!" : "";
     if (g.tip === "ver") return g.adet < g.b ? "Bekleyen daha var! " + (g.b - g.adet) + " tane daha vereceksin." : "";
     if (g.tip === "kedi") return g.t < 1 ? "Dur, Pıtpıt daha oynuyor!" : "";
@@ -139,6 +148,7 @@
   }
   function guncelle(dt) {
     if (O && O.mod === "seyir") { O.t += dt; if (O.t > O.seyirS) O.mod = "oyun"; return; } // kuleler devrilirken izlenir
+    if (O && O.mod === "haber") { O.t += dt; O.hab += dt / (simdi().tip === "tasi" || simdi().tip === "soru" ? 0.5 : 1.5); if (O.hab >= 1) { O.mod = "kart"; UI.kart(simdi()); } return; } // kuş haberi getirir
     if (!O || O.mod !== "oyun") return;
     var n = Math.max(1, Math.ceil(dt * 120)), h = dt / n, oy = O.oy, s, g; O.t += dt; g = simdi();
     var kay = paten && !(g && g.goruldu), hiz = HIZ * (kay ? 1.3 : 1); // paten yalnız görev dışında kaydırır
@@ -153,7 +163,7 @@
         if (kati(c, r) && r < SATIR) { if (L.g[c][r] === "Y") { oy.vy = -840; oy.yerde = false; oy.yayda = true; oy.koyot = 0; UI.ses("yay"); } else if (L.g[c][r] === "i") buzaBas(); else if (c > 0 && c < L.w - 1 && L.g[c][r] === "#" && L.g[c - 1][r] === "#" && L.g[c + 1][r] === "#") O.cp = { x: c * T + 5, y: r * T - 30 }; } }
       if (oy.y > SATIR * T + 40) { oy.x = O.cp.x; oy.y = O.cp.y; oy.vx = oy.vy = 0; UI.ses("su"); }
       g = simdi();
-      if (g && !g.goruldu && oy.x > g.bas0 && oy.yerde) { g.goruldu = true; oy.vx = 0; O.mod = "kart"; tusSil(); UI.bar(); UI.kart(g); return; }
+      if (g && !g.goruldu && oy.x > g.bas0 && oy.yerde) { g.goruldu = true; oy.vx = 0; O.mod = "haber"; O.hab = 0; tusSil(); UI.bar(); UI.ses(g.tip === "tasi" || g.tip === "soru" ? "al" : "cik", 4); return; }
       if (g && g.tip === "buz" && oy.x > g.son && oy.yerde) { ac(g); g = simdi(); }
       if (g && g.duvar && oy.duvar === 1 && oy.x + oy.w >= g.duvar * T - 1) { kapiya(g); if (O.mod !== "oyun") return; }
       if (!g && oy.x > L.bitis) { O.mod = "bitti"; tusSil(); UI.bitti(); return; }
@@ -166,9 +176,14 @@
     L.esya.forEach(function (e) {
       if (e.g !== g || e.al || Math.abs(e.x - mx) > 20 || Math.abs(e.y - my) > 30) return;
       if (g.tip === "topla" && O.carp > 1) return; // geri dönen top hemen yeniden alınmasın
+      if (g.tip === "tasi") { if (g.i < g.l.length && g.sirt < g.l[g.i]) { e.al = true; g.sirt++; UI.ses("al", g.sirt); UI.parca(e.x, e.y, "#fff", 6); } return; }
       if (e.tip === "demet" && g.sirt) return; e.al = true; e.s = ++g.say_; var on = g.tip !== "kule" && g.a > 10 && e.k === 1, es = g.a + (g.tip === "ver" ? -1 : 1) * g.adet; g.adet += g.tip === "kule" ? 1 : e.k; if (g.tip === "kule") g.sirt += e.k;
       if (on && g.tip === "topla" && (es + 1) % 10 === 0) { UI.ses("hop"); UI.bilgi("Hop! 10 birlik 1 onluk oldu.", true); } else if (on && g.tip === "ver" && es % 10 === 0) { UI.ses("hop"); UI.bilgi("Birlik kalmadı: 1 onluk bozuldu, 10 birlik oldu.", true); } else UI.ses("al", g.say_); UI.parca(e.x, e.y, "#fff", 8); UI.bar();
     });
+    if (g.tip === "tasi" && g.sirt && g.sirt === g.l[g.i] && mx > g.px - 34) { // teslim: kule dikilir, yığın yenilenir
+      g.taban[g.i].n = g.sirt; g.taban[g.i].t = O.t; g.sirt = 0; g.i++; UI.ses("hop"); UI.parca(g.taban[g.i - 1].x, g.taban[g.i - 1].y - 40, "#ffd75e", 12);
+      L.esya.forEach(function (e) { if (e.g === g) e.al = g.i >= g.l.length || e.i >= g.l[g.i]; });
+    }
     if (g.tip === "kule" && g.sirt) g.taban.forEach(function (t, i) {
       if (!g.sirt || t.n >= g.k || Math.abs(t.x - mx) > 20 || (i && g.taban[i - 1].n < g.k)) return;
       t.n += g.sirt; g.sirt = 0; if (t.n >= g.k) { UI.ses("hop"); UI.parca(t.x, t.y - 40, "#ffd75e", 12); UI.bilgi(t.n * (i + 1) + "!", true); } else { UI.ses("tok"); UI.bilgi("Bu kulede " + t.n + " top var, " + g.k + " olmalı.", false); } UI.bar();
@@ -256,16 +271,16 @@
     { ad: "Orman Girişi", im: "🌲", plan: par([[A_, function () { return gSay(2, 2); }], [A_, function () { return gTop2(rnd(1, 2) * 10 + rnd(1, 5), 10 + rnd(1, 4)); }], [T_, function () { return gTopla(rnd(5, 7), rnd(4, 5)); }]]) },
     { ad: "Kozalak Patikası", im: "🌰", plan: par([[A_, esiz], [T_, function () { return gKedi(10, rnd(3, 6)); }], [A_, bozmasiz]]) },
     { ad: "Pıtpıt'ın Kulübesi", im: "🐈", plan: par([[A_, function () { return gPay(rnd(3, 4) * 2, 2); }], [E_, function () { return gPay(rs([6, 9, 12]), 3); }], [E_, function () { return gSoru(pTek(6), "Pıtpıt"); }]]) },
-    { ad: "Kule Ağaçları", im: "🌳", plan: par([[A_, function () { return gSay(5, 5); }], [A_, function () { return gKule(rnd(3, 5), 5); }], [T_, function () { return gKule(rnd(4, 6), 2); }]]) },
+    { ad: "Kule Ağaçları", im: "🌳", plan: par([[A_, function () { return gSay(5, 5); }], [A_, function () { return gKule(rnd(3, 5), 5); }], [T_, function () { return gTasi(rs([[2, 2, 2, 2], [3, 3, 3], [2, 2, 2, 2, 2]])); }]]) },
     { ad: "Baykuş Saati", im: "🦉", plan: par([[A_, function () { return gSoru(sSaat(rnd(1, 11), 0), "Kirpi"); }], [E_, function () { return gSoru(sSaat(rnd(1, 11), 30), "Kirpi"); }], [A_, function () { return gSay(10, 10); }]]) },
     { ad: "Büyük Meşe", im: "🍂", plan: par([[T_, esiz], [A_, function () { return gKule(rnd(3, 5), 10); }], [E_, function () { return gPay(rs([8, 10, 12]), 2); }]]) },
     // 3. DENİZ
     { ad: "Kabuk Plajı", im: "🐚", plan: par([[A_, eldeli], [A_, function () { return gSay(3, 3); }], [T_, eldeli]]) },
-    { ad: "Cam Tünel", im: "🐠", plan: par([[A_, function () { return gKule(rnd(3, 4), 3); }], [T_, function () { return gKule(rnd(4, 5), 3); }], [T_, eldeli]]) },
+    { ad: "Cam Tünel", im: "🐠", plan: par([[A_, function () { return gKule(rnd(3, 4), 3); }], [T_, function () { return gTasi([3, 3, 3, 3, 3], "Yengeç"); }], [T_, eldeli]]) },
     { ad: "Mercan Bahçesi", im: "🪸", plan: par([[A_, bozmasiz], [T_, bozmali], [A_, bozmali]]) },
     { ad: "Yengecin Evi", im: "🦀", plan: par([[A_, function () { return gSay(4, 4); }], [E_, function () { return gKule(rnd(3, 4), 4); }], [E_, function () { return gPay(rs([9, 12]), 3); }]]) },
     { ad: "Batık Gemi", im: "⚓", plan: par([[A_, function () { return paraG(rs([[10, 10, 5], [20, 5, 5], [20, 10, 5]]), [5, 10]); }], [T_, function () { return gSoru(sSaat(rnd(1, 11), rs([15, 45])), "Yengeç"); }], [A_, eldeli]]) },
-    { ad: "Fener Kayası", im: "🌊", plan: par([[T_, bozmali], [A_, function () { return gKule(5, rs([3, 4])); }], [A_, eldeli]]) },
+    { ad: "Fener Kayası", im: "🌊", plan: par([[T_, bozmali], [A_, function () { return gTasi([2, 2, 2, 3, 3, 3], "Yengeç"); }], [A_, eldeli]]) },
     // 4. ÇARŞI
     { ad: "Çarşı Kapısı", im: "🏮", plan: par([[A_, function () { return gSay(6, 6); }], [A_, function () { return gKule(rnd(3, 5), 6); }], [T_, function () { return paraG(rs([[20, 20, 5], [50, 10, 5], [20, 10, 10, 5]]), [5, 10]); }]]) },
     { ad: "Fırın", im: "🥐", plan: par([[A_, function () { return gSoru(sYarim(2), "Fırıncı"); }], [E_, function () { return gSoru(sYarim(4), "Fırıncı"); }], [E_, function () { return gSoru(sKesir(1, rs([3, 5, 6, 8])), "Fırıncı"); }]]) },
@@ -382,8 +397,10 @@
     if (g && g.tip === "kule" && g.sirt) { if (g.sirt >= g.k && g.k > 2 && (g.taban[0].n || g.k > 5)) demet(c, oy.x + 11, oy.y - 22, g.sirt); else for (i = 0; i < g.sirt; i++) top(c, oy.x + 11, oy.y - 20 - i * 15, 9); }
     if (g && g.tip === "paylas" && g.goruldu && g.sirt) { top(c, oy.x + 11, oy.y - 20, 9); yazi(c, String(g.sirt), oy.x + 11, oy.y - 40, 16, "#1d2433", "#fff"); }
     if (g && g.tip === "ver" && g.goruldu) { kare(c, oy.x - 5, oy.y - 42, 32, 21, 8, "#fff"); if (adaNo()) top(c, oy.x + 2, oy.y - 31, 5); else el(c, oy.x + 3, oy.y - 31, 5, 5, "#e0483f"); yazi(c, String(g.a - g.adet), oy.x + 17, oy.y - 31, 14, "#1d2433"); }
+    if (g && (O.mod === "haber" || O.mod === "kart")) haberCiz(c, g, z, x0, gw, -yk);
+    if (g && g.tip === "tasi") for (i = 0; i < g.sirt; i++) top(c, oy.x + 11, oy.y - 18 - i * 14, 9);
     if (g && !g.goruldu && g === L.gorev[0] && O.mod === "oyun") balon(c, ["Sağa koş! →"], oy.x + 11, oy.y - 4, Math.min(oy.y - 24, oy.y + 30 - 4.5 * T), x0, gw, -yk);
-    if (g && g.goruldu && O.mod === "oyun") { var bl = balonYaz(g), yuk = g.tip === "kule" ? (g.sirt && !(g.sirt >= g.k && g.k > 2) ? g.sirt * 15 : g.sirt ? 50 : 0) : g.tip === "paylas" || g.tip === "ver" ? 34 : 0; if (bl) balon(c, bl, oy.x + 11, oy.y - 4 - yuk, Math.min(oy.y - 24 - yuk, g.hh * T - (g.tip === "buz" ? 2.6 : 4.5) * T), x0, gw, -yk); }
+    if (g && g.goruldu && O.mod === "oyun") { var bl = balonYaz(g), yuk = g.tip === "tasi" ? g.sirt * 14 : g.tip === "kule" ? (g.sirt && !(g.sirt >= g.k && g.k > 2) ? g.sirt * 15 : g.sirt ? 50 : 0) : g.tip === "paylas" || g.tip === "ver" ? 34 : 0; if (bl) balon(c, bl, oy.x + 11, oy.y - 4 - yuk, Math.min(oy.y - 24 - yuk, g.hh * T - (g.tip === "buz" ? 2.6 : 4.5) * T), x0, gw, -yk); }
     O.parca = O.parca.filter(function (p) { p.t -= 0.016; p.x += p.vx * 0.016; p.y += p.vy * 0.016; p.vy += 8; if (p.t <= 0) return false; c.globalAlpha = Math.min(1, p.t * 2.500); el(c, p.x, p.y, p.r, p.r, p.f); c.globalAlpha = 1; return true; });
   }
   // Konuşma balonu: penguenle yürür, tek adım yazar. alt: balonun alt kenarı
@@ -404,8 +421,16 @@
     if (g.tip === "ver") return g.adet === g.b ? ["Kapıya git! →"] : [g.b + " tane ver!", g.adet + " / " + g.b];
     if (g.tip === "paylas") return [g.n + " sepete eşit paylaştır!", "Elinde " + g.sirt];
     if (g.tip === "kule") { t = g.taban.filter(function (q) { return q.n >= g.k; }).length; return [g.n + " kule yap!", "Her kulede " + g.k + " · " + t + " / " + g.n]; }
+    if (g.tip === "tasi") return g.i >= g.l.length ? ["Kapıya git! →"] : g.sirt === g.l[g.i] ? [(g.kim === "Kirpi" ? "Kirpiye" : "Yengece") + " götür! →"] : [(g.i ? "← " : "") + g.l[g.i] + (g.i ? " tane daha al!" : " tane al!"), g.sirt + " / " + g.l[g.i]];
     if (g.tip === "buz") { t = g.taslar.filter(function (q) { return q.ok; }).map(function (q) { return q.n; }); var i = g.once === null ? -1 : t.indexOf(g.once); return [(i < 0 ? "Başla: " + t[0] : t.slice(Math.max(0, i - 1), i + 1).join(", ") + (i < t.length - 1 ? ", ?" : " ✓"))]; }
     return null;
+  }
+  // Haber: kuş balonla gelir ya da yukarıdan paraşütlü mektup atar. t: 0–1
+  function haberCiz(c, g, z, x0, gw, ust) {
+    if (g.tip === "tasi" || g.tip === "soru") return; var t = Math.min(1, O.hab || 0), px = O.oy.x + 11, py = O.oy.y, k = 1 - Math.pow(1 - t, 2), x, y;
+    function mektup(x, y) { kare(c, x - 13, y - 9, 26, 18, 3, "#fff"); c.strokeStyle = "#8a5a32"; c.lineWidth = 2; c.stroke(); cizgi(c, "M" + (x - 12) + " " + (y - 8) + "l12 9 12-9", "#8a5a32", 1.8); el(c, x, y + 2, 3, 3, "#e2383f"); }
+    if (g.no % 2) { x = x0 + gw + 40 - (gw + 90) * t; serce(c, x, ust + 62 + Math.sin(z * 4) * 6, -1, true, z, 1.1); if (t > 0.35) { var u = Math.min(1, (t - 0.35) / 0.6), my = ust + 76 + (py - 22 - ust - 76) * u, mx = px + 34 * (1 - u) + Math.sin(u * 9) * 8; c.beginPath(); c.arc(mx, my - 24, 19, Math.PI, 0); c.fillStyle = "#ff8f6b"; c.fill(); cizgi(c, "M" + (mx - 18) + " " + (my - 24) + "L" + mx + " " + (my - 6) + "L" + (mx + 18) + " " + (my - 24), "#7c4a22", 1.5); mektup(mx, my); } else mektup(x - 4, ust + 74 + Math.sin(z * 4) * 6); }
+    else { x = x0 + gw + 50 + (px + 52 - x0 - gw - 50) * k; y = ust + 90 + (py - 20 - ust - 90) * k + Math.sin(z * 3) * 4; cizgi(c, "M" + (x - 2) + " " + (y - 20) + "Q" + (x + 5) + " " + (y - 40) + " " + x + " " + (y - 62), "#7c4a22", 1.6); el(c, x, y - 84, 19, 23, "#e8455a"); el(c, x - 6, y - 92, 5, 7, "rgba(255,255,255,.55)"); dolu(c, "M" + (x - 4) + " " + (y - 59) + "h8l-4-5z", "#e8455a"); serce(c, x, y, -1, true, z, 1.05); mektup(x - 20, y + 2); }
   }
   function gorevCiz(c, q, g, z, x0, gw) {
     var i, x, y = q.hh * T, akt = q === g && q.goruldu; if ((q.duvar * T || q.son) < x0 - 500 || q.bas0 > x0 + gw + 60) return;
@@ -414,6 +439,8 @@
       x = q.kx - 36; cizgi(c, "M" + (x - 42) + " " + (y - 3) + "H" + (x + 46) + "q10 0 10-10", "#8a4f2a", 4); kare(c, x - 44, y - 14, 88, 8, 4, "#c07a42"); var n = q.a + (q.acik ? q.b : q.adet); for (i = 0; i < Math.max(10, n); i++) { var X = x - 32 + (i % 5) * 16, Y = y - 22 - Math.floor(i / 5) * 16; if (i < n) { top(c, X, Y, 8); if (i < q.a) { c.beginPath(); c.arc(X, Y, 8, 0, 6.300); c.strokeStyle = "#3f8fd6"; c.lineWidth = 1.800; c.stroke(); } } else { c.beginPath(); c.arc(X, Y, 7, 0, 6.300); c.strokeStyle = "rgba(60,90,120,.3)"; c.lineWidth = 1.200; c.stroke(); } } }
     if (q.tip === "kule") q.taban.forEach(function (t, j) { var d = q.acik ? Math.max(0, O.t - q.acT - 0.8 - j * 0.45) : 0; if (!d) { var us = kule(c, t.x, t.y, q.k, t.n, z); if (t.n >= q.k) yazi(c, String(q.k * (j + 1)), t.x, us - 8, 17, "#1d4f7c", "#fff"); return; }
       if (d < 1.400) { for (i = 0; i < q.k; i++) { var vx = 50 + (i * 37) % 60, yy = Math.min(t.y - 8, t.y - 14 - i * (q.k > 5 ? 8 : 18) - 60 * d + 330 * d * d); c.globalAlpha = Math.max(0, 1 - d / 1.400); top(c, t.x + vx * d, yy, 9); } yazi(c, String(q.k * (j + 1)), t.x, t.y - 60 - d * 30, 24, "#e2674f", "#fff"); c.globalAlpha = 1; } });
+    if (q.tip === "tasi") { var sonT = q.i ? q.taban[q.i - 1] : null, dik = sonT && O.t - sonT.t < 0.7; q.taban.forEach(function (t, j) { if (!t.n) { kare(c, t.x - 17, y - 5, 34, 7, 3, "rgba(198,227,245,.75)"); return; } var p = Math.min(1, (O.t - t.t) / 0.5); kare(c, t.x - 17, y - 5, 34, 7, 3, "#c6e3f5"); for (i = 0; i < t.n; i++) if (p * t.n > i) top(c, t.x, y - 16 - i * 19, 11); if (p >= 1) yazi(c, String(t.n), t.x, y - 20 - t.n * 19, 17, "#1d4f7c", "#fff"); });
+      var hx = dik ? q.px + (sonT.x - 30 - q.px) * Math.sin(Math.min(1, (O.t - sonT.t) / 0.7) * 3.14) : q.px, hy = y - (dik ? Math.abs(Math.sin(z * 12)) * 8 : 0); if (q.kim === "Kirpi") kirpi(c, hx, hy, dik ? 1 : -1, z, 1.2); else hayvan(c, adaNo(), hx, hy, dik ? 1 : -1, dik, z, 1.1); }
     if (q.tip === "kedi" && !q.acik) { var git = q.goruldu ? Math.floor(q.t * (q.b + 0.300)) : 0, kes = q.goruldu ? q.t * (q.b + 0.300) - git : 0; for (i = 0; i < q.a; i++) { var ters = q.a - 1 - i, X2 = q.px + i * 24; if (ters < git) continue; if (ters === git && git < q.b && q.goruldu) X2 += kes * 220; c.globalAlpha = 1; top(c, X2, y - 11, 11); }
       if (q.goruldu && git < q.b && q.t < 1) kedi(c, q.px + (q.a - 1 - git) * 24 + kes * 220 - 26, y, 1, "kos", z); else if (!q.goruldu) kedi(c, q.px + q.a * 24 + 16, y, -1, "otur", z); else kedi(c, q.px + q.a * 24 + 20, y, -1, "uyu", z); }
   }
@@ -422,7 +449,7 @@
     var oy = O.oy, x = oy.x + 11, y = oy.y + oy.h, h = HAYVAN[L.b], iz = O.iz[Math.max(0, O.iz.length - 12)] || { x: x - 30, y: y, yon: 1 }, s = O.saka, t = s ? (O.t - s.t) / s.sure : 2;
     if (h === "serce" && !(s && t < 1 && s.ad === "konar")) { var hx = x - oy.yon * 34, hy = y - 44 + Math.sin(z * 3) * 5; O.sx = O.sx === undefined ? hx : O.sx + (hx - O.sx) * 0.060; O.sy = O.sy === undefined ? hy : O.sy + (hy - O.sy) * 0.080; serce(c, O.sx, O.sy, oy.yon, true, z, 0.800); }
     if (h === "yer") { var ix = O.iz.length > 11 ? iz.x : x - 34, yr2 = Math.abs(oy.vx) > 15; if (adaNo() === 4) { O.sx = O.sx === undefined ? x - 34 : O.sx + (x - oy.yon * 36 - O.sx) * 0.06; hayvan(c, 4, O.sx, y - 20, oy.yon, true, z, 0.8); } else if (!(s && t < 1 && s.kim)) hayvan(c, adaNo(), ix, iz.y, iz.yon, yr2, z, 0.85); }
-    if (h === "kirpi") L.sahne.forEach(function (q) { if (q.tip === "ev") { var X = (q.c0 + 6) * T; kirpi(c, X, L.g[q.c0 + 6].indexOf("#") * T, x < X ? -1 : 1, z, 1.200); if (Math.abs(x - X) < 110) { kare(c, X - 46, 5.700 * T, 92, 24, 10, "#fff"); yazi(c, "Hoş geldin!", X, 5.700 * T + 12.500, 13, "#3b2a1c"); } } });
+    if (h === "kirpi" && !L.gorev.some(function (q) { return q.tip === "tasi"; })) L.sahne.forEach(function (q) { if (q.tip === "ev") { var X = (q.c0 + 6) * T; kirpi(c, X, L.g[q.c0 + 6].indexOf("#") * T, x < X ? -1 : 1, z, 1.200); if (Math.abs(x - X) < 110) { kare(c, X - 46, 5.700 * T, 92, 24, 10, "#fff"); yazi(c, "Hoş geldin!", X, 5.700 * T + 12.500, 13, "#3b2a1c"); } } });
     if (!s || t >= 1) return; var zem = s.y;
     if (s.ad === "konar") { serce(c, x, oy.y - 8, oy.yon, t < 0.120 || t > 0.900, z, 0.900); if (t > 0.300 && t < 0.800) yazi(c, "♪", x + 20, oy.y - 34 - Math.sin(z * 6) * 4, 16, "#e2674f", "#fff"); }
     if (s.ad === "takla") { var tx = s.x - 30 + t * 130, ty = zem - Math.abs(Math.sin(t * 9.4)) * 40; c.save(); c.translate(tx, ty - 12); c.rotate(t * 18.8); hayvan(c, adaNo(), 0, 12, 1, true, z, 0.9); c.restore(); }
@@ -578,7 +605,7 @@
   function perde(h) { var p = kq(".ka-per"); p.innerHTML = h ? '<div class="ka-kart">' + h + "</div>" : ""; p.hidden = !h; if (h) { var d = p.querySelector("button.ana"); if (d) d.focus({ preventScroll: true }); kq(".ka-bilgi").hidden = true; } }
   function dinle(t) { return '<button class="ka-din" data-oku="' + t.replace(/"/g, "") + '" aria-label="Dinle">🔈</button>'; }
   function topSvg(q, grupla) { // soru resmi: toplamada iki renk, çıkarmada gidenler çizili, kulede kule kule
-    var o = "", x = 8, yk = 0, r = 8; if (q.tur === "kule") { var k = q.g[0], r2 = k > 5 ? 5 : 7; q.g.forEach(function (n, j) { for (var i = 0; i < n; i++) { var su = n > 5 ? 2 : 1; o += '<circle cx="' + (x + 8 + (su > 1 ? (i % 2) * 11 : 0)) + '" cy="' + (78 - Math.floor(i / su) * r2 * 2.05) + '" r="' + r2 + '" fill="#fff" stroke="#3f8fd6" stroke-width="1.800"/>'; } if (grupla) o += '<text x="' + (x + 12) + '" y="98" font-size="12" font-weight="800" text-anchor="middle" fill="currentColor">' + k * (j + 1) + "</text>"; x += 40; }); return '<svg class="ka-rs" viewBox="0 0 ' + x + ' 102" style="max-width:' + x * 1.5 + 'px">' + o + "</svg>"; }
+    var o = "", x = 8, yk = 0, r = 8; if (q.tur === "kule") { var ta = 0, k = q.g[0], r2 = k > 5 ? 5 : 7; q.g.forEach(function (n, j) { for (var i = 0; i < n; i++) { var su = n > 5 ? 2 : 1; o += '<circle cx="' + (x + 8 + (su > 1 ? (i % 2) * 11 : 0)) + '" cy="' + (78 - Math.floor(i / su) * r2 * 2.05) + '" r="' + r2 + '" fill="#fff" stroke="#3f8fd6" stroke-width="1.800"/>'; } if (grupla) o += '<text x="' + (x + 12) + '" y="98" font-size="12" font-weight="800" text-anchor="middle" fill="currentColor">' + (ta += n) + "</text>"; x += 40; }); return '<svg class="ka-rs" viewBox="0 0 ' + x + ' 102" style="max-width:' + x * 1.5 + 'px">' + o + "</svg>"; }
     var no = 0, say = 0; q.g.forEach(function (n, j) { for (var i = 0; i < n; i++, no++) { var X = 14 + (no % 10) * 22, Y = 16 + Math.floor(no / 10) * 24, git = q.x && i >= n - q.x; o += '<circle cx="' + X + '" cy="' + Y + '" r="9" fill="' + (git ? "#e3e8ec" : j ? "#ffd9a0" : "#fff") + '" stroke="' + (git ? "#a9b4bd" : j ? "#e0862a" : "#3f8fd6") + '" stroke-width="2"/>'; if (git) o += '<path d="M' + (X - 8) + " " + (Y + 8) + "L" + (X + 8) + " " + (Y - 8) + '" stroke="#d64545" stroke-width="2"/>'; else if (grupla) o += '<text x="' + X + '" y="' + (Y + 4) + '" font-size="10.500" font-weight="800" text-anchor="middle" fill="#1d2433">' + ++say + "</text>"; } });
     return '<svg class="ka-rs" viewBox="0 0 228 ' + (8 + Math.ceil(no / 10) * 24) + '">' + o + "</svg>";
   }
@@ -598,7 +625,7 @@
   UI.ses = cal; UI.bilgi = bilgi;
   UI.parca = function (x, y, f, n) { if (AZ) n = Math.min(n, 2); for (var i = 0; i < n; i++) O.parca.push({ x: x, y: y, vx: rnd(-90, 90), vy: rnd(-170, -30), t: 0.7, r: rnd(2, 4), f: f }); };
   UI.bar = function () { var e = kq(".ka-gor"), g = simdi(), m = BOLUM[O.b].ad; if (!e) return; if (g) m += " · " + (L.gorev.indexOf(g) + 1) + " / " + L.gorev.length; e.textContent = m; kq(".ka-yil").textContent = "⭐ " + O.yildiz; };
-  UI.kart = function (g) { if (g.tip === "kedi") cal("miyav"); perde("<h3>" + g.kart + dinle(g.kart) + '</h3><button class="ana" data-is="devam">Haydi!</button>'); };
+  UI.kart = function (g) { if (g.tip === "kedi") cal("miyav"); perde('<p class="ka-kim">' + (g.tip === "tasi" ? (g.kim === "Kirpi" ? "🦔 " : "🦀 ") + g.kim + " yardım istiyor:" : g.tip === "soru" ? "❓" : g.no % 2 ? "💌 Gökten mektup düştü:" : "🎈 Kuş haber getirdi:") + "</p><h3>" + g.kart + dinle(g.kart) + '</h3><button class="ana" data-is="devam">Haydi!</button>'); };
   UI.soru = function (g) { soruAc(g); };
   UI.saka = function (g) { var sl = SAKA[O.b] || (O.b % 7 === 3 ? ["takla", "fare", "basa"] : SAKA_[O.b % 2]), ad = sl[g.no % sl.length], oy = O.oy; if (g.tip === "kule") { bilgi(GUL[g.no % 2] + " Hepsi " + g.n * g.k + "!", true); for (var i = 0; i < g.n; i++) setTimeout(function (n) { cal("gum"); }, 800 + i * 450, i); } else bilgi(g.tip === "buz" ? "Sayı yolunu geçtin!" : / kaç eder\?$/.test(g.sr.m) ? "Doğru! " + g.sr.m.replace(" kaç eder?", " = " + g.sr.d) : "Doğru! Cevap: " + g.sr.d + (g.sr.para || g.sr.ustu ? " lira" : ""), true); if (!ad) return; O.saka = { ad: ad, kim: ad === "takla" || ad === "basa" || (HAYVAN[O.b] === "yer" && adaNo() === 1), t: O.t + (g.tip === "kule" ? 1.9 + g.n * 0.45 : 0.2), x: oy.x + 11, y: oy.y + oy.h, sure: ad === "sapka" ? 5 : ad === "konar" || ad === "basa" ? 3.5 : 2.8 }; cal(ad === "konar" ? "cik" : ad === "takla" || ad === "basa" ? "yay" : "miyav"); };
   UI.bitti = function () {

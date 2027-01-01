@@ -25,3 +25,5 @@
 @media (max-height:480px){.ka-kart{padding:8px 12px;max-width:560px}.ka-kart h3{font-size:1.05rem;margin-bottom:4px}.ka-rs{max-height:92px}.ka-sik{margin-top:4px}.ka-sik button{min-height:46px;font-size:1.3rem}}
 .ka-ada{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;text-align:center;line-height:1.2}.ka-ada b{font-size:1.15rem}.ka-ada small{display:block;font-weight:600;font-size:.85rem}.ka-ada button:disabled{opacity:.3}
 .ka-sik button.kucuk{font-size:1.2rem}.ka-on{color:#1f7a45;font-weight:800}img.ka-rs{height:auto;object-fit:contain}
+
+.ka-kim { margin: 0 0 4px; font-size: 1rem; font-weight: 700; color: var(--muted); }
