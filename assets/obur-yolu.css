@@ -27,3 +27,16 @@
 #oy.tam .oy-alan { flex: 1 1 0; height: auto; min-height: 0; }
 @media (min-width: 900px) { #oy.tam .oy-ust { font-size: 1.15rem; } #oy.tam .oy-islem { min-height: 1.5em; font-size: 1.35rem; text-align: center; } #oy.tam .oy-kart { width: 620px; font-size: 1.1rem; } }
 @media (max-height: 480px) { #oy.tam .oy-islem { min-height: 1.3em; margin: 3px; font-size: .82rem; } #oy.tam { padding: 5px 8px; } }
+.oy-satir { display: flex; align-items: center; gap: 8px; }
+.oy-satir > button { flex: none; width: 44px; height: 44px; font-size: 1.25rem; border: 1px solid var(--border); border-radius: 12px; background: none; cursor: pointer; }
+.oy-satir .oy-islem { flex: 1; }
+.oy-iki { display: flex; gap: 8px; }
+.oy-iki button { flex: 1; min-height: 44px; font: 700 .95rem/1.2 var(--font, inherit); padding: 8px 4px; border: 2px solid var(--border); border-radius: 12px; background: none; color: var(--text); cursor: pointer; }
+.oy-sec button[aria-pressed="true"] { border-color: #2e9d5b; background: #2e9d5b; color: #fff; }
+.oy-on { width: 240px; max-width: 100%; margin: 0 auto; border-radius: 14px; background: #8fd19a; }
+.oy-raf { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.oy-raf button { display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 52px; padding: 7px 4px; font: 700 .9rem/1.2 var(--font, inherit); border: 2px solid var(--border); border-radius: 12px; background: none; color: var(--text); cursor: pointer; }
+.oy-raf .yok { opacity: .55; }
+.oy-raf button[aria-pressed="true"] { border-color: #2e9d5b; }
+.oy-def { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; text-align: left; }
+.oy-def li { display: flex; flex-direction: column; padding: 7px 10px; border: 1px solid var(--border); border-radius: 10px; }
