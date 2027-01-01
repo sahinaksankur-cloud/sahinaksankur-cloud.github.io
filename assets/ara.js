@@ -39,6 +39,7 @@
     ["✖️", "Bulmaca", "Çarpım–Toplam", "çarpanlara ayırma ikinci derece", "bulmaca.html#carpim"],
     ["📏", "Bulmaca", "Mutlak Değer", "uzaklık", "bulmaca.html#uzaklik"],
     ["⚙️", "Bulmaca", "Fonksiyon Makinesi", "fonksiyon", "bulmaca.html#makine"],
+    ["🧮", "Oyun", "Matematik Yolu", "oyun 3. sınıf ilkokul eldeli toplama para üstü kesir saat okuma çocuk aile", "matematik-yolu.html"],
     ["🧱", "Oyun", "Kesir Kulesi", "oyun kesir yüzde ondalık köklü üslü", "kule.html"],
     ["🖐", "Oyun", "Eşini Kap", "kesir yüzde üslü köklü mutlak değer logaritma trigonometri refleks kart eş değer", "kap.html#matematik"],
     ["🎨", "Oyun", "Eşini Kap – Karışık", "aile oyunu şekil simetri geometri türkçe eş anlamlı deyim dikkat görsel algı", "kap.html#karisik"],

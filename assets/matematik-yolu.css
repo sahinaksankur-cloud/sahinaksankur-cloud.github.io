@@ -1,0 +1,49 @@
+/* 🧮 Matematik Yolu (matematik-yolu.html): düzen kelime.css'teki .ky sınıflarından */
+#my { scroll-margin-top: 96px; }
+.my-sahne { --renk: #2b3a7a; --koyu: #1d2355; --yazi: #fff; }
+.my-dort button { flex: 1 1 56px; }
+.my-kisi { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto auto; gap: 8px; align-items: center; margin-bottom: 8px; }
+.my-kisi svg { display: block; width: 44px; height: auto; }
+.my-kisi input { font: inherit; font-size: 16px; min-width: 0; width: 100%; padding: 11px 10px; border: 2px solid var(--border); border-left: 10px solid var(--r); border-radius: 12px; background: var(--bg); color: var(--text); }
+.my-kisi button { padding: 8px 9px; }
+.my-konular { display: grid; grid-template-columns: repeat(auto-fit, minmax(138px, 1fr)); gap: 8px; }
+.my-konular button { display: grid; justify-items: center; gap: 4px; padding: 10px 6px; opacity: .55; }
+.my-konular button svg { width: 74px; height: 56px; }
+.my-konular button[aria-pressed="true"] { opacity: 1; background: #fff3cf; color: #2b1c00; box-shadow: 0 0 0 3px #f2b41b; }
+.my-konular button[aria-pressed="true"] span::before { content: "✓ "; }
+.my-not { margin: 8px 0 0; color: var(--muted); font-size: 1rem; }
+.my-ad { display: inline-block; color: #fff; border-radius: 10px; padding: 0 10px; box-shadow: 0 0 0 2px #fff; overflow-wrap: anywhere; }
+.my-sahne .ky-sonuc h2 { line-height: 1.45; }
+.my-yol { display: block; width: 100%; max-width: 470px; height: auto; margin: 0 auto; border-radius: 18px; }
+.my-zipla { animation: my-zipla .6s infinite alternate ease-in-out; }
+@keyframes my-zipla { to { transform: translateY(-8px); } }
+.my-pop { animation: my-pop .7s .25s both cubic-bezier(.3, 1.7, .5, 1); transform-box: fill-box; transform-origin: center; }
+@keyframes my-pop { from { transform: translateX(90px) scale(.2); opacity: 0; } }
+.my-arac { transition: transform 1s ease-in-out; }
+.my-ust { display: flex; align-items: center; gap: 10px; }
+.my-ust small { display: block; font-weight: 600; font-size: .95rem; margin-top: 5px; }
+.my-kucuk svg { display: block; width: 38px; height: auto; }
+.my-serit { margin-left: auto; display: flex; gap: 5px; }
+.my-serit i { width: 22px; height: 22px; border-radius: 50%; background: rgba(0, 0, 0, .3); border: 2px solid #fff; display: grid; place-items: center; font-style: normal; font-size: 12px; line-height: 1; color: #fff; }
+.my-serit .d { background: #ffd54a; color: #5b3a00; }
+.my-kart { background: #fff; color: #1d1f24; border-radius: 18px; padding: 12px; text-align: center; }
+.my-kart h2 { margin: 0 0 10px; font-size: clamp(1.15rem, 5vw, 1.5rem); line-height: 1.25; }
+.my-kart > svg { display: block; width: 100%; max-width: 520px; height: auto; margin: 0 auto; }
+.my-adim { margin: 12px 0 10px; font-size: clamp(1.15rem, 5vw, 1.45rem); line-height: 1.35; font-weight: 600; min-height: 2.7em; display: grid; align-content: center; }
+.my-adim b { color: #b3202f; }
+.my-adim > .my-kesir { vertical-align: middle; }
+.my-sik { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.my-sik.uzun { grid-template-columns: 1fr; }
+.my-sahne .my-sik button { background: #eef3ff; color: #1d1f24; border: 3px solid #9db4e0; border-radius: 14px; min-height: 64px; padding: 6px; font-size: clamp(1.15rem, 5.2vw, 1.5rem); font-weight: 700; }
+.my-sik.uzun button { min-height: 54px !important; }
+.my-sik.resim svg { display: block; width: 100%; max-width: 170px; height: auto; margin: auto; }
+.my-sahne .my-sik .dogru { background: #1c8a53; border-color: #0f5f37; color: #fff; opacity: 1; }
+.my-sik.resim .dogru { background: #bff0d2 !important; }
+.my-sahne .my-sik .yanlis { background: #eceef2; border-color: #c6cad3; color: #767c89; text-decoration: line-through; opacity: .6; }
+.my-ipucu { margin: 10px 0 0; min-height: 3em; font-size: 1.05rem; line-height: 1.4; color: #5b3a00; font-weight: 600; }
+.my-kesir { display: inline-grid; justify-items: center; font-weight: 700; line-height: 1.1; margin: 0 4px; }
+.my-kesir i { font-style: normal; padding: 0 8px; }
+.my-kesir i:first-child { border-bottom: 3px solid currentColor; }
+@media (max-width: 600px) { .my-kisi { gap: 6px; } .my-kisi button { padding: 8px 7px; font-size: .95rem; } .my-kisi input { padding: 11px 6px; border-left-width: 8px; } .my-ust small { font-size: .9rem; } .my-serit { gap: 3px; } .my-serit i { width: 19px; height: 19px; } .my-sahne { padding: 10px; gap: 10px; } .my-kart { padding: 10px; } }
+@media (min-width: 800px) { .my-soru { max-width: 640px; } }
+@media (prefers-reduced-motion: reduce) { .my-zipla, .my-pop { animation: none; } .my-arac { transition: none; } }
