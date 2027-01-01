@@ -19,7 +19,7 @@
 .kz-blg i { flex: none; width: 36px; height: 36px; display: grid; place-content: center; border-radius: 50%; background: var(--r); color: #fff; font: 800 1.4rem var(--font); }
 .kz-blg b, .kz-blg small { display: block; } .kz-blg small { color: var(--muted); font-size: .78rem; line-height: 1.25; }
 .kz-buyuk { font: 800 1.15rem var(--font); min-height: 52px; padding: 10px 24px; border: 0; border-radius: 15px; background: #ffc940; color: #3d2a00; box-shadow: 0 4px 0 #c98c14; cursor: pointer; } .kz-buyuk:active { transform: translateY(3px); box-shadow: 0 1px 0 #c98c14; }
-.kz-gorev { min-height: 74px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; padding: 6px 10px; margin-bottom: 8px; border-radius: 14px; background: #fff; color: #1d2433; border: 3px solid var(--r); text-align: center; line-height: 1.25; }
+.kz-gorev { min-height: 46px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; padding: 6px 10px; margin-bottom: 8px; border-radius: 14px; background: #fff; color: #1d2433; border: 3px solid var(--r); text-align: center; line-height: 1.25; }
 .kz-gorev strong { font-size: 1.18rem; } .kz-gorev span { font-size: .95rem; }
 .kz-res { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 5px; } .kz-res em { color: #667; } .kz-res b { font-size: 1.1rem; }
 .kz-res > span:not(.kz-on) { display: inline-grid; place-content: center; font-weight: 800; }

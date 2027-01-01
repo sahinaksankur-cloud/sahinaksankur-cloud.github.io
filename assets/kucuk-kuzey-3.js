@@ -45,12 +45,12 @@ window.KK_KZ3 = function (A) {
     },
     function (z) { // çarpma ve bölme
       var n = rnd(4, 6), k = rs([[11, 12, 15], [25, 30, 35, 40], [12, 14, 16, 18]][z]), t, b, e, x, y, l;
-      t = z < 2 ? ytop(0, k, 1, n, 0, "Her yıldız " + k + " değerinde. " + n * k + " sayısının içinde kaç tane " + k + " var? O kadar topla!") : ytop((n + 2) * k, k, -1, n, 0, "Sandıkta " + (n + 2) * k + " yıldız tozu var. Her yıldız " + k + " toz götürür. Geriye " + 2 * k + " toz kalınca kapıya git!");
+      t = ytop(0, k, 1, n, 0, "Her yıldız " + k + " eder. Toplam " + n * k + " olunca kapıya git!");
       if (z === 0) { x = rs([6, 7, 8, 9]); y = rnd(5, 9); b = dizi(x * y + " sayısından başla, " + SER[x] + " say!", adimla(x * y, function (v) { return v + x; }), [1, 2], function (v) { return v + " + " + x; }); }
       else if (z === 1) { b = dizi("Her adımda 2 katını al!", adimla(rs([3, 5, 6, 7, 9, 11, 12, 15]), function (v) { return 2 * v; }), [2, 10], function (v) { return "2 × " + v; }); }
       else { x = rs([3, 5, 6, 7, 9, 15, 20, 25]); b = dizi("Her adımda yarısını al!", adimla(x, function (v) { return 2 * v; }).reverse(), [2, 10, 5], function (v) { return v + " ÷ 2"; }); }
       if (z === 0) { do { x = rnd(13, 48); } while (x % 10 < 2); y = rnd(3, 6); var o = Math.floor(x / 10) * 10, u = x % 10; e = kutu(x + " × " + y, [islem(o, "×", y, [o * y / 10, o * y + 10], "Onlukları " + y + " kez topla."), islem(u, "×", y, [u * y + y, u + y], "Şimdi birlikler."), islem(o * y, "+", u * y, [o * y + u, x * y + 10, x * y - 10], "İki parçayı topla.")]); }
-      else if (z === 1) { x = rs([3, 4, 5, 6]); y = rnd(12, Math.min(19, Math.floor(99 / x))); var d = y - 10; e = kutu(x * y + " ÷ " + x, [islem(10 * x, "÷", x, [x, 1], "10 tane " + x + " eder.", x * y + " = " + 10 * x + " + " + d * x + ".  "), islem(d * x, "÷", x, [d + 1, d - 1, x], x + " × ? = " + d * x), islem(10, "+", d, [10 * d, y + 10, d], "İki parçayı topla.")]); }
+      else if (z === 1) { x = rs([3, 4, 5, 6]); y = rnd(12, Math.min(19, Math.floor(99 / x))); var d = y - 10; e = kutu(x * y + " ÷ " + x, [islem(10 * x, "÷", x, [x, 1], "10 tane " + x + " eder."), islem(d * x, "÷", x, [d + 1, d - 1, x], x + " × ? = " + d * x), islem(10, "+", d, [10 * d, y + 10, d], "İki parçayı topla.")]); }
       else { x = rnd(112, 245); y = rs([2, 3, 4]); var g = x % 100; e = kutu(x + " × " + y, [islem(x - g, "×", y, [(x - g) * y / 10, (x - g) * y + 100], "Yüzlükler."), islem(g, "×", y, [g * y + 10, g * y - 10, g + y], "Kalan " + g + "."), islem((x - g) * y, "+", g * y, [x * y + 10, x * y - 10, x * y - 100], "İki parçayı topla.")]); }
       l = [t, b, e];
       if (z === 1) { x = rnd(4, 8); y = rnd(12, 24); l.push(kutu("Gezegenin " + x + " halkası var, her halkada " + y + " taş dönüyor. Kaç taş var?", [islem(x, "×", y, [x * y - y, x * y + 10, x + y], x + " tane " + y + ".")])); }
@@ -84,7 +84,7 @@ window.KK_KZ3 = function (A) {
   );
 
   // ==== Yıldız Adası çizimleri: yıldız, süsler, gökyüzü, harita, araçlar, yıldız merdiveni sahnesi ====
-  EK.esya = function (c, g, x, y) { yildizYol(c, x, y, 24); c.lineJoin = "round"; c.fillStyle = g.yon < 0 ? "#9fd8ff" : "#ffd23f"; c.strokeStyle = g.yon < 0 ? "#2f7fb5" : "#d98a12"; c.lineWidth = 4; c.stroke(); c.fill(); yazi(c, String(g.birim), x, y + 2, 15, "#2a1c00", "rgba(255,255,255,.75)"); };
+  EK.esya = function (c, g, x, y) { yildizYol(c, x, y, 24); c.lineJoin = "round"; c.fillStyle = g.yon < 0 ? "#9fd8ff" : "#ffd23f"; c.strokeStyle = g.yon < 0 ? "#2f7fb5" : "#d98a12"; c.lineWidth = 4; c.stroke(); c.fill(); yazi(c, (g.yon < 0 ? "−" : "+") + g.birim, x, y + 2, 14, "#2a1c00", "rgba(255,255,255,.75)"); };
   EK.dekor = function (c, b, x, y, n) {
     if (b === 8) { [[-10, 15, "#8fd0ff"], [0, 27, "#e2f4ff"], [10, 18, "#6fb0f0"]].forEach(function (q) { c.fillStyle = q[2]; c.beginPath(); c.moveTo(x + q[0] - 6, y); c.lineTo(x + q[0], y - q[1]); c.lineTo(x + q[0] + 6, y); c.closePath(); c.fill(); }); yildizYol(c, x, y - 36, 7); c.fillStyle = "#ffe27a"; c.fill(); }
     else if (b === 9) { c.fillStyle = "#6b4a2e"; c.fillRect(x - 2, y - 22, 4, 22); elips(c, x, y - 32, 12, 12, n % 2 ? "#e8b04b" : "#d86f6f"); c.strokeStyle = "#ffe9c0"; c.lineWidth = 3.5; c.beginPath(); c.ellipse(x, y - 32, 20, 5, -0.3, -0.35, 3.5); c.stroke(); }
