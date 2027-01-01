@@ -1,0 +1,27 @@
+.ka{padding:10px;position:relative;overflow:hidden}
+.ka button{font:inherit;font-weight:800;border:2px solid #d6c7a4;background:#fffaf0;color:#3b2a1c;border-radius:12px;padding:8px 14px;min-height:44px;cursor:pointer;touch-action:manipulation}
+.ka button.ana{background:#ffcf3f;border-color:#d99a12}.ka button:focus-visible,.ka g:focus-visible{outline:3px solid #2f7fd6;outline-offset:2px}
+.ka-ust{display:flex;align-items:center;gap:8px;margin-bottom:8px;min-height:48px}.ka-ust button{padding:6px 11px}.ka-bos{flex:1}
+.ka-kav{display:inline-flex;align-items:center;gap:6px;font-size:1.25rem}.ka-yil{font-weight:800;white-space:nowrap}.ka-gor{font-size:1rem;line-height:1.2}
+.ka-sahne{position:relative;border-radius:14px;overflow:hidden;line-height:0}.ka-sahne canvas{display:block}
+.ka-evad{position:absolute;left:10px;top:10px;line-height:1.2;background:rgba(255,250,240,.92);color:#3b2a1c;font-weight:800;padding:6px 12px;border-radius:10px}
+.ka-alt{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:10px}.ka-alt button{flex:1 1 120px;max-width:240px}
+.ka-harita svg{display:block;width:100%;max-width:520px;margin:0 auto;border-radius:14px}.ka-dur{cursor:pointer}.ka-kilit{opacity:.75}.ka-ip{text-align:center;margin:6px 0 0;font-weight:700}
+.ka-pen{animation:kapen 1.1s ease-in-out infinite alternate;pointer-events:none}@keyframes kapen{to{transform:translateY(-6px)}}
+.ka-hedef{background:#fff3c9;color:#3b2a1c;border-radius:12px;padding:9px 12px;margin-bottom:8px;font-weight:600}
+.ka-raf{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:10px}.ka-raf button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 6px;line-height:1.2}
+.ka-raf img{width:84px;height:84px;background:#dff1fb;border-radius:12px}.ka-raf small{font-weight:600;font-size:.76rem;min-height:1.2em}.ka-raf span{font-size:1rem}.ka-raf .yeter{background:#ffe79a;border-color:#d99a12}.ka-raf .var{background:#dcf6e4;border-color:#58b27a}
+.ka-bilgi{position:absolute;left:50%;top:10px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);line-height:1.3;padding:8px 14px;border-radius:12px;font-weight:800;text-align:center;background:#fff;color:#1d2433;border:2px solid #58b27a}.ka-bilgi.dik{border-color:#e0862a;background:#fff5e6}.ka [hidden]{display:none!important}
+.ka-tus{position:absolute;left:8px;right:8px;bottom:8px;display:none;gap:8px;line-height:1}@media (pointer:coarse),(max-width:767px){.ka-tus{display:flex}}
+.ka .ka-tus button{width:62px;height:58px;padding:0;font-size:1.3rem;opacity:.86;user-select:none;-webkit-user-select:none;touch-action:none}.ka .ka-tus button[data-tus=zipla]{width:78px}.ka .ka-tus .bas{background:#ffcf3f;opacity:1}
+.ka-per{position:absolute;inset:0;background:rgba(20,40,60,.45);display:flex;padding:8px;overflow:auto;line-height:1.4}
+.ka-kart{margin:auto;background:#fffdf7;color:#1d2433;border-radius:16px;padding:14px;width:100%;max-width:440px;text-align:center}.ka-kart h3{margin:0 0 8px;font-size:1.2rem;line-height:1.35;color:#1d2433}.ka-kart p{margin:6px 0}
+.ka .ka-din{min-height:36px;padding:2px 9px;margin-left:8px;vertical-align:middle}.ka-rs{display:block;width:100%;max-width:330px;max-height:190px;margin:0 auto;color:#1d2433}
+.ka-ipu{min-height:0;font-weight:700;color:#8a4b00}.ka-ipu:empty{display:none}.ka-coz{font-size:1.06rem;font-weight:700}
+.ka-sik{display:flex;gap:10px;margin-top:8px}.ka-sik button{flex:1;font-size:1.5rem;min-height:56px;padding:4px}.ka-sik button:disabled{opacity:.35;text-decoration:line-through}
+.ka-kazan{display:flex;align-items:center;justify-content:center;gap:10px;font-size:1.5rem}
+.ka.tam{position:fixed;inset:0;z-index:9999;margin:0;border-radius:0;display:flex;flex-direction:column;background:var(--surface,#fff);overflow:auto}.ka.tam .ka-sahne,.ka.tam .ka-harita{flex:1;min-height:0}.ka.tam .ka-harita svg{height:100%;max-width:none}.ka-kilitli{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.ka-pen{animation:none}}
+@media (max-height:480px){.ka-kart{padding:8px 12px;max-width:560px}.ka-kart h3{font-size:1.05rem;margin-bottom:4px}.ka-rs{max-height:92px}.ka-sik{margin-top:4px}.ka-sik button{min-height:46px;font-size:1.3rem}}
+.ka-ada{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;text-align:center;line-height:1.2}.ka-ada b{font-size:1.15rem}.ka-ada small{display:block;font-weight:600;font-size:.85rem}.ka-ada button:disabled{opacity:.3}
+.ka-sik button.kucuk{font-size:1.2rem}.ka-on{color:#1f7a45;font-weight:800}img.ka-rs{height:auto;object-fit:contain}

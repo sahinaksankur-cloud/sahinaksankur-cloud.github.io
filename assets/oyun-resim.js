@@ -130,6 +130,12 @@
       t += top(36, 80, 8, "#d96a95") + top(46, 78, 10, "#f08bb0") + top(60, 69, 15, "#f08bb0");
       return t + top(55, 65, 4.4, "#fff") + top(66, 65, 4.4, "#fff") + top(56, 64, 2.2, "#1d1420") + top(67, 64, 2.2, "#1d1420") + cizgi("M55 74Q60 79 66 74", "#7a1f3d", 2);
     },
+    besada: function () {
+      var t = zemin("#8ed3f4") + top(104, 14, 8, "#fff0a8") + sekil("M0 64Q30 36 62 58T120 50V90H0Z", "#a8dca6") + kare(0, 72, 120, 18, "#a9754a") + kare(0, 69, 120, 6, "#6cc56f");
+      [[78, 2], [100, 3]].forEach(function (k) { for (var i = 0; i < k[1]; i++) t += top(k[0], 62 - i * 13, 7, "#fff", "stroke='#9fc4de' stroke-width='1.5'"); });
+      t += cizgi("M37 54Q26 56 23 66", "#e2383f", 6) + oval(42, 71, 6, 3, "#f6a02c") + oval(55, 71, 6, 3, "#f6a02c") + oval(48, 59, 14, 13, "#3b4a68") + oval(51, 61, 9.5, 10, "#fff") + oval(48, 43, 12.5, 11.5, "#3b4a68") + oval(52, 44, 9, 8.5, "#fff") + cizgi("M38 54Q49 59 60 53", "#e2383f", 6);
+      return t + top(49.5, 42, 2.2, "#1d2433") + top(57, 42, 2.2, "#1d2433") + sekil("M52 45L62 47.5L52 50Z", "#f6a02c") + cizgi("M47 32Q45 26 50 26", "#3b4a68", 2.4);
+    },
     kucukkuzey: function () {
       var t = zemin("#7fc8ee") + sekil("M0 62Q30 34 62 56T120 48V90H0Z", "#b9dcf0") + top(103, 15, 8, "#fff3b8");
       t += kare(88, 24, 9, 30, "#fff") + kare(88, 33, 9, 7, "#e2383f") + kare(87, 16, 11, 9, "#ffe27a") + sekil("M85 17L92.500 8L100 17Z", "#e2383f") + sekil("M74 66Q84 50 92 51T112 66Z", "#f3f8ff");
