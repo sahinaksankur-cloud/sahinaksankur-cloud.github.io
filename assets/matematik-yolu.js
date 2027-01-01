@@ -3,7 +3,7 @@
 (function () {
   "use strict";
   var kutu = document.getElementById("my"); if (!kutu) return;
-  var ZIRVE = 20, ARA = 24, BOY = 590;
+  var ZIRVE = 20, ARA = 24, BOY = 590, UST = 78;   // UST: sarayın sığdığı ek gökyüzü
   var KONU = [["toplama", "Eldeli toplama", "#1d5fbf"], ["para", "Para", "#15803d"], ["kesir", "Kesirler", "#c2410c"], ["saat", "Saatler", "#7a3fb5"]];
   var BOLGE = ["Çiçek Bahçesi", "Mavi Göl", "Çam Ormanı", "Karlı Tepe", "Yıldız Zirvesi"];
   var RENK = ["#d62839", "#1769d1", "#12805c", "#7a3fb5", "#c2410c", "#c2257a"], RENK_AD = ["Kırmızı", "Mavi", "Yeşil", "Mor", "Turuncu", "Pembe"];
@@ -81,9 +81,25 @@
   function cam(x, y, b, f, kar) { return K(x - b * 0.06, y - b * 0.2, b * 0.12, b * 0.2, "#6b4423") + [0, 1, 2].map(function (i) { var w = b * (0.4 - i * 0.09), t = y - b * (0.16 + i * 0.25); return P("M" + (x - w) + " " + t + "Q" + x + " " + (t + 5) + " " + (x + w) + " " + t + "L" + x + " " + (t - b * 0.36) + "Z", f) + (kar ? P("M" + (x - w * 0.45) + " " + (t - b * 0.2) + "L" + x + " " + (t - b * 0.36) + "L" + (x + w * 0.45) + " " + (t - b * 0.2) + "Q" + x + " " + (t - b * 0.13) + " " + (x - w * 0.45) + " " + (t - b * 0.2) + "Z", "#fff") : ""); }).join(""); }
   function cicek(x, y, f) { return P("M" + x + " " + y + "v12", "none", C("#3f7d36", 2)) + [0, 72, 144, 216, 288].map(function (a) { a = a * Math.PI / 180; return D((x + 4.2 * Math.sin(a)).toFixed(1), (y - 4.2 * Math.cos(a)).toFixed(1), 3.3, f); }).join("") + D(x, y, 2.6, "#ffd54a"); }
   function yildiz(x, y, r, f) { var d = ""; for (var i = 0; i < 10; i++) { var a = i * Math.PI / 5, q = i % 2 ? r * 0.45 : r; d += (i ? "L" : "M") + (x + q * Math.sin(a)).toFixed(1) + " " + (y - q * Math.cos(a)).toFixed(1); } return P(d + "Z", f); }
+  function saray(x, y) {   // taban ortası (0,0), yükseklik ~130
+    var A1 = C("#4a2f6b", 2), duvar = "#fbeed3", golge = "#e9d3ab", cati = "#d6407f", isik = "#ffd54a";
+    function kule(a, g, b, c) {   // gövde, mazgal, sivri çatı, pencere, flama
+      var u = -b, o = a + g / 2;
+      return K(a, u, g, b, duvar, 0, A1) + K(a + g * 0.66, u + 1, g * 0.34 - 1, b - 1, golge) + K(a - 3, u - 6, g + 6, 8, duvar, 2, A1) +
+        P("M" + (a - 5) + " " + (u - 6) + "Q" + (o - 2) + " " + (u - 16) + " " + o + " " + (u - 6 - c) + "Q" + (o + 2) + " " + (u - 16) + " " + (a + g + 5) + " " + (u - 6) + "Z", cati, A1) +
+        P("M" + o + " " + (u - 6 - c) + "v-11", "none", C("#4a2f6b", 1.8)) + P("M" + o + " " + (u - 17 - c) + "l13 3.5l-13 4Z", isik, C("#8a5a00", 1)) +
+        P("M" + (o - 3.5) + " " + (u + 19) + "v-7a3.5 3.5 0 0 1 7 0v7Z", isik, C("#8a5a00", 1.3));
+    }
+    var m = ""; for (var i = 0; i < 7; i++) m += K(-47 + i * 14.2, -48, 8.5, 8, duvar, 1, A1);
+    return G("translate(" + x + " " + y + ")", D(0, -60, 74, "#ffe9a0", 'opacity=".13"') + D(0, -60, 54, "#ffe9a0", 'opacity=".13"') +
+      kule(-40, 17, 66, 24) + kule(23, 17, 66, 24) + kule(-14, 28, 82, 34) + m + K(-50, -41, 100, 41, duvar, 0, A1) + K(-49, -8, 98, 7, golge) +
+      kule(-72, 24, 50, 27) + kule(48, 24, 50, 27) +
+      P("M-13 0V-17A13 13 0 0 1 13-17V0Z", "#8a4b22", A1) + P("M0 0V-30M-13-14H13", "none", C("#5b2f14", 1.5)) + D(-3, -8, 1.3, isik) + D(3, -8, 1.3, isik) +
+      P("M-34-14v-9a4 4 0 0 1 8 0v9ZM26-14v-9a4 4 0 0 1 8 0v9Z", isik, C("#8a5a00", 1.3)));
+  }
   var ZEMIN = (function () {
-    var t = K(0, 0, 360, BOY, "#1d2355"), y = function (s) { return BOY - s * 118; };
-    [[18, 24], [52, 66], [94, 20], [300, 30], [338, 74], [264, 58], [24, 104], [330, 16]].forEach(function (p, i) { t += yildiz(p[0], p[1], i % 3 ? 3 : 6, "#ffe9a0"); });
+    var t = K(0, -UST, 360, BOY + UST, "#1d2355"), y = function (s) { return BOY - s * 118; };
+    [[18, 24], [52, 66], [94, 20], [300, 30], [338, 74], [264, 58], [24, 104], [330, 16], [40, -40], [78, -14], [20, -8], [318, -44], [286, -14], [344, -20], [100, -58], [262, -62]].forEach(function (p, i) { t += yildiz(p[0], p[1], i % 3 ? 3 : 6, "#ffe9a0"); });
     t += D(312, 62, 19, "#fdf3c8") + D(304, 56, 16, "#1d2355");
     t += P("M0 150L50 92L92 132L180 46L262 124L312 86L360 138V260H0Z", "#4a5aa0") + P("M180 46L150 76L166 72L180 84L194 72L212 78ZM50 92L34 110L50 106L66 108ZM312 86L296 100L312 98L328 102Z", "#fff");
     t += P("M0 136Q60 112 130 134T270 128T360 136V300H0Z", "#dcebfa") + P("M0 176Q90 150 190 178T360 166V300H0Z", "#f4f9ff") + cam(30, 196, 46, "#3c7d76", 1) + cam(326, 190, 52, "#3c7d76", 1) + cam(66, 226, 38, "#3c7d76", 1);
@@ -95,7 +111,7 @@
     var d = ""; for (var b = 0; b <= ZIRVE * 6; b++) { var q = tas(Math.min(b / 6, ZIRVE - 0.001)); if (b === ZIRVE * 6) q = tas(ZIRVE); if (b > (ZIRVE - 1) * 6) { var u = (b - (ZIRVE - 1) * 6) / 6, s = tas(ZIRVE - 1), e = tas(ZIRVE); q = { x: s.x + (e.x - s.x) * u, y: s.y + (e.y - s.y) * u }; } d += (b ? "L" : "M") + q.x.toFixed(1) + " " + q.y.toFixed(1); }
     t += P(d, "none", C("#8a6a3c", 27)) + P(d, "none", C("#f3dfb4", 21));
     for (b = 0; b < ZIRVE; b++) { var m = tas(b); t += E(m.x, m.y, 12.5, 9, b % 4 ? "#fffaf0" : "#ffd54a", C("#b9975b", 1.8)) + T(m.x, m.y + 4, 11, "#5b4420", b || "•"); }
-    var z = tas(ZIRVE); t += E(z.x, z.y, 62, 15, "#ffd54a", C("#8a5a00", 2.5)) + P("M" + (z.x + 54) + " " + z.y + "V" + (z.y - 58), "none", C("#5b3a1a", 4)) + P("M" + (z.x + 56) + " " + (z.y - 58) + "Q" + (z.x + 72) + " " + (z.y - 64) + " " + (z.x + 88) + " " + (z.y - 56) + "V" + (z.y - 36) + "Q" + (z.x + 72) + " " + (z.y - 44) + " " + (z.x + 56) + " " + (z.y - 38) + "Z", "#d62839", C("#fff", 1.5)) + yildiz(z.x + 71, z.y - 49, 6, "#ffd54a") + T(z.x, z.y + 4.5, 12, "#5b3a00", "ZİRVE");
+    var z = tas(ZIRVE); t += saray(z.x, z.y - 4) + E(z.x, z.y + 1, 88, 16, "#ffd54a", C("#8a5a00", 2.5)) + T(z.x, z.y + 4.5, 12, "#5b3a00", "ZİRVE");
     BOLGE.forEach(function (a, i) { var yy = [574, 462, 344, 228, 112][i], sag = i % 2; if (i < 4) t += K(sag ? 246 : 8, yy - 13, 106, 19, "#2b2140", 9, 'opacity=".72"') + T(sag ? 299 : 61, yy + 1, 11.5, "#fff", a); });
     return t;
   })();
@@ -105,7 +121,7 @@
       var p = O.kisi[i], q = yer(i, p.adim);
       t += '<g class="my-p" data-p="' + i + '" transform="translate(' + q.x.toFixed(1) + " " + q.y.toFixed(1) + ')"><g class="' + (yaya === i ? "my-zipla" : "") + '">' + piyon(p) + "</g></g>";
     });
-    return '<svg class="my-yol" viewBox="0 0 360 ' + BOY + '" role="img" aria-label="' + esc(O.kisi.map(function (p) { return p.ad + " " + p.adim + ". basamakta"; }).join(", ")) + '">' + t + "</svg>";
+    return '<svg class="my-yol" viewBox="0 ' + -UST + " 360 " + (BOY + UST) + '" role="img" aria-label="' + esc(O.kisi.map(function (p) { return p.ad + " " + p.adim + ". basamakta"; }).join(", ")) + '">' + t + "</svg>";
   }
 
   // ---- Para ----
@@ -403,7 +419,7 @@
     var p = O.kisi[O.kim], u, s = O.son;
     if (O.durum === "soru") return soru();
     if (O.durum === "sira") u = "<h2>Sıra: " + kim(p) + "</h2><p>" + KONU[O.tk][1] + " sorusu geliyor.</p></div>" + dugme("soru", "Soruyu aç", "ky-basla");
-    else { var son = O.kisi[(O.kim + 1) % O.kisi.length], sonT = O.sira === O.kisi.length - 1 && O.kisi.some(function (x) { return x.adim >= ZIRVE; }); u = "<h2>" + (p.adim >= ZIRVE ? "Zirveye ulaştın! ⛰️" : s.tam ? "Hepsi doğru! 🌟" : s.n ? "Güzel, çıkıyorsun! 👏" : "Bir dahaki sefere! 💪") + "</h2><p>" + kim(p) + " " + (s.n ? s.n + " basamak çıktı" : "yerinde kaldı") + ". " + esc(s.l) + ".</p></div>" + dugme("devam", sonT ? "Sonucu gör" : O.kisi.length > 1 ? "Sıradaki: " + esc(son.ad) : "Sonraki soru", "ky-basla"); }
+    else { var son = O.kisi[(O.kim + 1) % O.kisi.length], sonT = O.sira === O.kisi.length - 1 && O.kisi.some(function (x) { return x.adim >= ZIRVE; }); u = "<h2>" + (p.adim >= ZIRVE ? "Saraya ulaştın! 🏰" : s.tam ? "Hepsi doğru! 🌟" : s.n ? "Güzel, çıkıyorsun! 👏" : "Bir dahaki sefere! 💪") + "</h2><p>" + kim(p) + " " + (s.n ? s.n + " basamak çıktı" : "yerinde kaldı") + ". " + esc(s.l) + ".</p></div>" + dugme("devam", sonT ? "Sonucu gör" : O.kisi.length > 1 ? "Sıradaki: " + esc(son.ad) : "Sonraki soru", "ky-basla"); }
     return '<div class="ky-sahne my-sahne"><div class="ky-sonuc" aria-live="polite">' + u + yol(O.durum === "sira" ? O.kim : -1) + alt() + "</div>";
   }
   function bitti() {
