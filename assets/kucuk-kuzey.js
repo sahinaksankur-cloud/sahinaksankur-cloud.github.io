@@ -120,7 +120,7 @@
     duz: function (k) { k.duz(4); },
     yildizli: function (k) { var c = k.w(); k.duz(5); for (var i = 1; i < 4; i++) k.yildiz(c + i, k.h - (i === 2 ? 3 : 2)); },
     cukur: function (k) { k.duz(3); var c = k.w(); k.kolon(99); k.kolon(99); k.yildiz(c + 0.5, k.h - 3); k.duz(3); },
-    basamak: function (k) { k.duz(3); k.h += k.h >= 10 ? -1 : k.h <= 8 ? 1 : rs([-1, 1]); k.duz(3); },
+    basamak: function (k) { k.duz(3); k.h += k.h > 8 ? -1 : 1; /* 9'dan aşağı inmez: telefonda düğmeler buzdaki sayıyı örtmesin */ k.duz(3); },
     raf: function (k) { var c = k.w(); k.duz(6); for (var i = 2; i < 5; i++) { k.cols[c + i][k.h - 3] = "="; k.yildiz(c + i, k.h - 4); } },
     yay: function (k) { var c = k.w(); k.duz(5); k.cols[c + 2][k.h] = "Y"; for (var i = 0; i < 3; i++) k.yildiz(c + 2, k.h - 4 - i); }
   };
@@ -191,7 +191,10 @@
       ac(g, v ? "Balıklar bitti, " + v + " tane arttı!" : "Bütün balıklar paylaşıldı!"); return;
     }
     if (f > 0) { g.hata++; UI.ses("tok"); UI.bilgi("Henüz olmadı: " + (g.yon > 0 ? "kızakta " + v + " var. " : "sepette " + v + " balık var. ") + (g.tur === "kristal" ? f + " kutu daha topla." : f * g.birim + " tane daha " + (g.yon > 0 ? "topla." : "dağıt.")), false); return; }
-    if (f < 0) { g.hata++; g.adet = g.hedef; ac(g, -f * g.birim + " fazla" + (g.yon > 0 ? " topladın, fazlasını bıraktın: " : " verdin, yavrular geri getirdi: ") + g.baslik + " = " + ist); return; }
+    if (f < 0) { // fazla: kapı açılmaz, baştan sayılır (01.01.2027, kullanıcı)
+      g.hata++; g.adet = 0; L.esya.forEach(function (e) { if (e.g === g) e.al = false; }); UI.ses("yanlis"); UI.bar();
+      UI.bilgi((g.tur === "kristal" ? -f + " kutu" : -f * g.birim + " tane") + " fazla" + (g.yon > 0 ? " topladın" : " verdin") + ". Kapı açılmadı, geri dön ve baştan say: " + g.baslik, false); return;
+    }
     ac(g, "Tam isabet! " + g.baslik + " = " + ist);
   }
   function cevapli(a) { return a.s.indexOf("= ?") > 0 ? a.s.replace("= ?", "= " + a.d) : a.s + " " + a.d; }
@@ -216,7 +219,11 @@
     var oy = O.oy, c = Math.floor((oy.x + oy.w / 2) / T), q = L.buz[c]; if (!q || Math.abs(oy.y + oy.h - q.r * T) > 2 || q.kirik) return;
     if (q.ok) { if (!q.basti) { q.basti = true; q.g.once = q.n; UI.ses("buz", q.c % 24); UI.bar(); } O.cp = { x: q.c * T + 20, y: q.r * T - 30 }; return; }
     q.kirik = true; q.g.hata++; L.g[q.c][q.r] = L.g[q.c + 1][q.r] = " "; UI.ses("catla"); UI.parca(q.c * T + 32, q.r * T + 8, "#e8f6ff", 14);
-    UI.bilgi("Çat! " + q.g.ipucu(q.g.once, q.n), false);
+    var g = q.g, ip = g.ipucu(g.once, q.n); g.yanlis = (g.yanlis || 0) + 1;
+    if (g.yanlis < 2) { UI.bilgi("Çat! " + ip, false); return; }
+    g.yanlis = 0; g.once = null; // ikinci yanlış: buzlar yenilenir, yolun başına dönülür
+    g.buzlar.forEach(function (b) { b.basti = b.kirik = false; L.g[b.c][b.r] = L.g[b.c + 1][b.r] = "i"; });
+    O.cp = { x: g.buzlar[0].c * T - 44, y: q.r * T - 30 }; oy.x = O.cp.x; oy.y = O.cp.y; oy.vx = oy.vy = 0; UI.bar(); UI.bilgi("İki yanlış oldu, yolun başına döndün. " + ip, false);
   }
   function guncelle(dt) {
     if (!O || O.mod !== "oyun") return;
