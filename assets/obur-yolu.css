@@ -13,8 +13,10 @@
 .oy-kart > b { font-size: 1.3rem; }
 .oy-kart > small { color: var(--muted); }
 .oy-kart > button { font: 700 1.1rem var(--font, inherit); padding: 11px; border: 0; border-radius: 12px; background: #e0559a; color: #fff; cursor: pointer; }
-.oy-konu { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.oy-konu button { font: 700 .88rem/1.25 var(--font, inherit); padding: 8px 2px; border: 2px solid var(--border); border-radius: 12px; background: none; color: var(--text); cursor: pointer; }
+.oy-konu { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.oy-konu button { flex: 0 0 calc((100% - 16px) / 3); display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 2px; font: 700 .86rem/1.2 var(--font, inherit); padding: 8px 2px; border: 2px solid var(--border); border-radius: 14px; background: none; color: var(--text); cursor: pointer; box-sizing: border-box; }
+.oy-konu i { font-style: normal; font-size: 1.9rem; line-height: 1.15; }
+.oy-konu small { font-size: .68rem; font-weight: 600; opacity: .8; }
 .oy-konu button[aria-pressed="true"] { border-color: #e0559a; background: #e0559a; color: #fff; }
 .oy-bolge { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
 .oy-bolge button { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 2px; min-height: 76px; padding: 6px 2px; border: 0; border-radius: 11px; color: #fff; font: inherit; cursor: pointer; text-shadow: 0 1px 3px rgba(0, 0, 0, .75); }
