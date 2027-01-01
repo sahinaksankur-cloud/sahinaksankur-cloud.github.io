@@ -47,3 +47,47 @@
 @media (max-width: 600px) { .my-kisi { gap: 6px; } .my-kisi button { padding: 8px 7px; font-size: .95rem; } .my-kisi input { padding: 11px 6px; border-left-width: 8px; } .my-ust small { font-size: .9rem; } .my-serit { gap: 3px; } .my-serit i { width: 19px; height: 19px; } .my-sahne { padding: 10px; gap: 10px; } .my-kart { padding: 10px; } }
 @media (min-width: 800px) { .my-soru { max-width: 640px; } }
 @media (prefers-reduced-motion: reduce) { .my-zipla, .my-pop { animation: none; } .my-arac { transition: none; } }
+.my-fisek { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1001; pointer-events: none; }
+.my-sahne .ky-sonuc .my-az { color: #ffd54a; font-weight: 700; font-size: 1.2rem; margin-top: 8px; animation: my-nabiz .8s infinite alternate ease-in-out; }
+.yakin .my-hale { animation: my-hale 1s infinite alternate ease-in-out; transform-box: fill-box; transform-origin: center; }
+@keyframes my-nabiz { to { transform: scale(1.06); } }
+@keyframes my-hale { from { opacity: .8; } to { opacity: 3; transform: scale(1.18); } }
+@media (prefers-reduced-motion: reduce) { .my-az, .yakin .my-hale { animation: none !important; } }
+/* ⛶ Tam ekran */
+.my-tamb { display: flex; justify-content: flex-end; max-width: 760px; margin: 0 auto 8px; }
+.my-tamb button { padding: 8px 14px; font-size: 1rem; }
+#my.tam { position: fixed; inset: 0; z-index: 1000; margin: 0; padding: 10px; width: 100%; height: 100%; box-sizing: border-box; overflow: auto; background: #1d2355; }
+#my.tam .my-sahne { margin: 0 auto; }
+#my.tam .ky-ayar { margin: 0 auto; }
+#my.tam .my-yol { height: max(360px, calc(100dvh - 330px)); width: auto; max-width: 100%; }
+@media (min-width: 900px) and (orientation: landscape) {
+  #my.tam .my-tamb { position: fixed; top: 14px; right: 18px; margin: 0; z-index: 2; }
+  #my.tam .my-sahne { max-width: none; min-height: calc(100dvh - 20px); box-sizing: border-box; }
+  #my.tam .my-sahne:not(.my-soru) { --yol: calc((100dvh - 44px) * .539); position: relative; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 22px; padding: 60px 30px 20px calc(var(--yol) + 42px); }
+  #my.tam .my-sahne:not(.my-soru) > * { width: min(560px, 100%); }
+  #my.tam .my-sahne .my-yol { position: absolute; top: 12px; left: 12px; width: var(--yol); height: calc(100dvh - 44px); max-width: none; }
+  #my.tam .ky-sonuc h2 { font-size: clamp(2rem, 3.4vw, 3rem); }
+  #my.tam .ky-sonuc p { font-size: 1.35rem; }
+  #my.tam .my-soru { display: grid; grid-template-rows: auto 1fr auto; padding: 14px 20px; }
+  #my.tam .my-ust { padding-right: 230px; }
+  #my.tam .my-serit i { width: 32px; height: 32px; font-size: 17px; }
+  #my.tam .my-kucuk svg { width: 50px; }
+  #my.tam .my-kart { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: auto 1fr auto auto 1fr; column-gap: 30px; padding: 20px 26px; }
+  #my.tam .my-kart h2 { grid-column: 1 / -1; font-size: clamp(1.5rem, 2.5vw, 2.2rem); }
+  #my.tam .my-kart > svg { grid-column: 1; grid-row: 2 / -1; align-self: center; max-width: none; max-height: calc(100dvh - 270px); }
+  #my.tam .my-adim { grid-column: 2; grid-row: 3; font-size: clamp(1.35rem, 2.1vw, 1.9rem); }
+  #my.tam .my-sik { grid-column: 2; grid-row: 4; }
+  #my.tam .my-sahne .my-sik button { min-height: 92px; font-size: clamp(1.3rem, 2.1vw, 1.9rem); }
+  #my.tam .my-sik.uzun button { min-height: 70px !important; }
+  #my.tam .my-ipucu { grid-column: 2; grid-row: 5; font-size: 1.3rem; }
+}
+@media (min-width: 900px) and (max-height: 780px) and (orientation: landscape) {
+  #my.tam .my-soru { padding: 8px 16px; gap: 8px; }
+  #my.tam .my-kart { padding: 12px 20px; }
+  #my.tam .my-kart > svg { max-height: calc(100dvh - 225px); }
+  #my.tam .my-adim { min-height: 0; margin: 6px 0 10px; }
+  #my.tam .my-sahne .my-sik button { min-height: 74px; }
+  #my.tam .my-sik.uzun button { min-height: 52px !important; padding: 4px; }
+  #my.tam .my-ipucu { min-height: 2.8em; font-size: 1.15rem; margin-top: 8px; }
+  #my.tam .my-soru .ky-iki button { padding: 4px; min-height: 36px; }
+}
