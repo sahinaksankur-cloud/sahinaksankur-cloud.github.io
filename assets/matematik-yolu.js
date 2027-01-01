@@ -202,8 +202,8 @@
     var bir = o1 + o2, on = t1 + t2 + 1, eldesiz = zor ? (Math.floor(a / 100) + Math.floor(b / 100)) * 100 + (t1 + t2) % 10 * 10 + bir % 10 : (t1 + t2) * 10 + bir % 10, q;
     if (!zor) q = [
       adim("Önce birlikler: <b>" + o1 + " + " + o2 + "</b> kaç eder?", String(bir), [String(bir - 1), String(bir + 1), String(bir + 2)], "Büyük sayıdan başla, öbürünü üstüne say."),
-      adim(bir + " tane 1 lira var. 10 tanesini bozdurursak ne olur?", "1 onluk, " + bir % 10 + " birlik", [bir % 10 + " onluk, 1 birlik", "1 onluk, " + bir + " birlik", "10 onluk, 1 birlik", "2 onluk, 1 birlik"], "On tane 1 lira verirsin, bir tane 10 lira alırsın. Kalan 1 liraları say."),
-      adim("Onluklar: " + t1 + " + " + t2 + ", bir de elde 1 var. <b>Sonuç kaç?</b>", String(r), [String(eldesiz), String((t1 + t2) + "" + bir), String(r + 10)], "Bozdurduğun 10 lirayı onluklara eklemeyi unutma.")];
+      adim(bir + " birlik var. 10 tanesiyle <b>1 onluk</b> yaparsak ne olur?", "1 onluk, " + bir % 10 + " birlik", [bir % 10 + " onluk, 1 birlik", "1 onluk, " + bir + " birlik", "10 onluk, 1 birlik", "2 onluk, 1 birlik"], "10 birlik, 1 onluk eder. Geriye kalan birlikleri say."),
+      adim("Onluklar: " + t1 + " + " + t2 + ", bir de elde 1 var. <b>Sonuç kaç?</b>", String(r), [String(eldesiz), String((t1 + t2) + "" + bir), String(r + 10)], "Birliklerden yaptığın 1 onluğu da eklemeyi unutma.")];
     else q = [
       adim("Birlikler: <b>" + o1 + " + " + o2 + " = " + bir + "</b>. Ne yazarız?", yz(bir), [bir + " yaz, elde yok", "1 yaz, elde " + bir % 10, "2 yaz, elde 1", "0 yaz, elde 2"], "Bir haneye tek rakam yazılır. On tane birlik, bir onluk eder."),
       adim("Onluklar: " + t1 + " + " + t2 + ", bir de elde 1. Ne yazarız?", yz(on), [yz(on - 1), on > 9 ? on + " yaz, elde yok" : on + " yaz, elde 1", yz(on + 1)], "Birliklerden gelen eldeyi de ekle."),
@@ -231,7 +231,7 @@
     do { a = zor ? ara(45, 129) : ara(15, 68); b = zor ? ara(45, 129) : ara(15, 68); h = a + b; r = V - h; } while (a % 10 + b % 10 < 10 || r < 4 || r > 48 || bozuk(r).length > 5);
     var e1 = ara(0, 5), e2 = (e1 + ara(1, 5)) % 6, top = Math.floor(a / 10) + Math.floor(b / 10);
     return { k: 1, b: "Bir " + ESYA[e1][0] + " ve bir " + ESYA[e2][0] + " aldık, " + V + " lira verdik.", v: { t: 2, e: [e1, e2], f: [a, b], v: V, r: r }, l: "Para üstü " + r + " lira", a: [
-      adim("İkisi birlikte <b>kaç lira</b>?", h + " lira", [(h - 10) + " lira", (h + 10) + " lira"], "Birlikleri topla, 10 olunca bozdur. Eldeyi unutma."),
+      adim("İkisi birlikte <b>kaç lira</b>?", h + " lira", [(h - 10) + " lira", (h + 10) + " lira"], "Önce birlikleri topla. 10 birlik 1 onluk eder, eldeyi unutma."),
       adim(V + " lira verdik. <b>Para üstü</b> kaç lira?", r + " lira", [(r + 10) + " lira", (r > 10 ? r - 10 : r + 1) + " lira"], h + " liradan başla, " + V + " lira olana kadar say."),
       adim("Para üstünü <b>hangi paralarla</b> veririz?", { p: bozuk(r) }, [{ p: bozuk(r + 10) }, { p: bozuk(r > 11 ? r - 5 : r + 1) }, { p: bozuk(r + 5) }], "Her şıktaki paraları topla, " + r + " lira olanı bul.")] };
   }
