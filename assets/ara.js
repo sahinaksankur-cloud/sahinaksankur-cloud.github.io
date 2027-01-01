@@ -50,7 +50,7 @@
     ["🐛", "Oyun", "Obur ile İngilizce", "oyun ingilizce kelime ezberleme vocabulary english kids çocuk ilkokul hayvanlar animals vücut always never sıklık was were katı sıvı gaz solid liquid dinleme okunuş cümle kurma they them has have", "obur-kelime.html"],
     ["🐴", "Oyun", "Küçük Kuzey: Kelime Adası", "oyun ingilizce kelime ezberleme vocabulary english kids penguen koşma zıplama platform harf avı hayvanlar animals mutfak yiyecekler food dinleme okunuş ilkokul 3. sınıf çocuk", "kucuk-kuzey.html#kelime"],
     ["🐦", "Oyun", "Küçük Kuzey: Beş Ada", "oyun penguen kedi pıtpıt koşma zıplama platform toplama çıkarma elde onluk bozma çarpma kule bölme paylaştırma kalan ritmik sayma saat para üstü kesir yarım çeyrek kuş orman deniz çarşı uzay adası ilkokul 1. sınıf 2. sınıf 3. sınıf çocuk", "bes-ada.html"],
-    ["🐧", "Oyun", "Küçük Kuzey: Usta Adaları (zor)", "oyun penguen koşma zıplama platform eldeli toplama çıkarma onluk bozma çarpma bölme kalan dört işlem ritmik sayma saat okuma para üstü kesir problem kule adası yıldız adası üç basamaklı sayılar ilkokul 3. sınıf çocuk", "kucuk-kuzey.html"],
+    ["🐧", "Oyun", "Küçük Kuzey: Usta Adaları", "oyun penguen koşma zıplama platform eldeli toplama çıkarma onluk bozma çarpma bölme kalan dört işlem ritmik sayma saat okuma para üstü kesir problem kule adası yıldız adası ilkokul 3. sınıf çocuk", "kucuk-kuzey.html"],
     ["🌈", "Oyun", "Obur'un Yolu", "oyun kesir kesirlerle toplama pizza eldeli toplama çıkarma onluk bozma çarpma çarpım tablosu bölme kalanlı bölme eşit paylaştırma onluk birlik para lira para üstü alışveriş ilkokul 3. sınıf ortaokul çocuk", "obur-yolu.html"],
     ["🐛", "Oyun", "Obur", "oyun kesir", "obur.html"],
     ["🐧", "Oyun", "Kuzey'in Macerası", "oyun penguen platform", "penguen.html"],

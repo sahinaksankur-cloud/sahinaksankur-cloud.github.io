@@ -42,7 +42,7 @@
   }
   function eldeli(a1, a2, b1, b2) { var x, y; do { x = rnd(a1, a2); y = rnd(b1, b2); } while (x % 10 + y % 10 < 11 || x % 10 === 0 || y % 10 === 0); return [x, y]; }
   function bozmali(a1, a2, b1, b2) { var x, y; do { x = rnd(a1, a2); y = rnd(b1, b2); } while (x % 10 >= y % 10 || x - y < 11); return [x, y]; }
-  var KAT = [[2, 5, 10], [3, 4], [6, 7, 8, 9]];
+  var KAT = [[2, 5, 10], [3, 4], [5, 6]]; // 01.01.2027: bütün sayılar küçültüldü (kullanıcı)
 
   var BOLGE = [
     { ad: "Kartopu Kumsalı", islem: "Toplama", isaret: "+", renk: "#2f7fb5", gok: ["#7fc8ee", "#e6f6ff"], dag: ["#b9dcf0", "#98c7e2"], yer: "#e9d3a0", ust: "#fff6dc", su: "#3f9fd0" },
@@ -54,60 +54,48 @@
     function (z) { // toplama
       var p, t;
       if (z === 0) { p = [rnd(6, 9), rnd(3, 6)]; while (p[0] + p[1] < 11) p = [rnd(6, 9), rnd(3, 6)]; }
-      else if (z === 1) { p = [rnd(1, 4) * 10 + rnd(6, 9), rnd(3, 6)]; while (p[0] % 10 + p[1] < 11) p[1]++; }
-      else { p = [rnd(6, 9), rnd(3, 6)]; while (p[0] + p[1] < 11) p[1]++; p = [p[0] * 10, p[1] * 10]; }
+      else if (z === 1) { p = [rnd(1, 2) * 10 + rnd(6, 9), rnd(3, 6)]; while (p[0] % 10 + p[1] < 11) p[1]++; }
+      else { p = [rnd(5, 8) * 10]; p[1] = 100 - p[0]; }
       var br = z === 2 ? 10 : 1;
       t = topla({ tur: z === 2 ? "top10" : "kar", bas: p[0], birim: br, yon: 1, hedef: p[1] / br, baslik: p[0] + " + " + p[1], anlat: z === 2 ? "Kızakta " + p[0] + " kartopu var. Her büyük topta 10 kartopu saklı. " + p[1] + " tane daha topla, sonra kapıya git!" : "Kızakta " + p[0] + " kartopu var. " + p[1] + " tane daha topla, sonra kapıya git!", son: z === 2 ? "10 onluk 1 yüzlük oldu!" : "10 birlik 1 onluk oldu!" });
-      var b = z === 2 ? say(rnd(1, 3) * 100 + rnd(1, 9) * 10, 100, 1, "100'er 100'er say!") : z ? say(rnd(2, 9) * 5, 5, 1, "5'er 5'er say!") : say(rnd(11, 39), 10, 1, "10'ar 10'ar say!");
-      var e = z === 2 ? eldeli(125, 480, 115, 390) : z ? eldeli(25, 68, 15, 59) : eldeli(14, 48, 13, 39), k;
-      if (z === 2) {
-        while (Math.floor(e[0] / 10) % 10 + Math.floor(e[1] / 10) % 10 > 8) e = eldeli(125, 480, 115, 390);
-        var o1 = Math.floor(e[0] / 10) % 10, o2 = Math.floor(e[1] / 10) % 10, s = e[0] + e[1];
-        k = kutu(e[0] + " + " + e[1], [adim("Önce birlikler: " + e[0] % 10 + " + " + e[1] % 10 + " = ?", e[0] % 10 + e[1] % 10, [e[0] % 10 + e[1] % 10 - 10], "Parmaklarınla üstüne say."),
-          adim("Onluklar: elde 1 + " + o1 + " + " + o2 + " = ?", 1 + o1 + o2, [o1 + o2, 2 + o1 + o2], "Birliklerden gelen 1 onluğu da ekle."),
-          adim(e[0] + " + " + e[1] + " = ?", s, [s - 10, s + 100, s + 10], "Yüzlük, onluk ve birlikleri yan yana yaz.")]);
-      } else k = kutu(e[0] + " + " + e[1], topAdim(e[0], e[1]));
+      var b = z === 2 ? say(rnd(11, 39), 10, 1, "10'ar 10'ar say!") : z ? say(rnd(1, 5) * 5, 5, 1, "5'er 5'er say!") : say(rnd(1, 3) * 10, 10, 1, "10'ar 10'ar say!");
+      var e = z === 2 ? eldeli(15, 48, 12, 29) : z ? eldeli(14, 28, 12, 19) : eldeli(12, 19, 3, 9), k = kutu(e[0] + " + " + e[1], topAdim(e[0], e[1]));
       var l = [t, b, k];
-      if (z) { var q = eldeli(z === 2 ? 115 : 16, z === 2 ? 390 : 58, 14, 38), m = rs([["Kuzey sabah ", " kartopu yaptı, akşam ", " tane daha yaptı. Kaç kartopu oldu?"], ["Kumsalda ", " beyaz, ", " mavi deniz kabuğu var. Hepsi kaç tane?"], ["Kuzey dün ", " adım, bugün ", " adım yürüdü. Toplam kaç adım?"]]), u = q[0] + q[1]; l.push(kutu(m[0] + q[0] + m[1] + q[1] + m[2], [adim(q[0] + " + " + q[1] + " = ?", u, [u - 10, u + 10, q[0] - q[1]], "Birliklerden gelen eldeyi unutma.")])); }
+      if (z) { var q = eldeli(12, z === 2 ? 38 : 28, 3, z === 2 ? 19 : 9), m = rs([["Kuzey sabah ", " kartopu yaptı, akşam ", " tane daha yaptı. Kaç kartopu oldu?"], ["Kumsalda ", " beyaz, ", " mavi deniz kabuğu var. Hepsi kaç tane?"], ["Kuzey dün ", " adım, bugün ", " adım yürüdü. Toplam kaç adım?"]]), u = q[0] + q[1]; l.push(kutu(m[0] + q[0] + m[1] + q[1] + m[2], [adim(q[0] + " + " + q[1] + " = ?", u, [u - 10, u + 10, q[0] - q[1]], "Birliklerden gelen eldeyi unutma.")])); }
       return l;
     },
     function (z) { // çıkarma
       var a, b, br = z === 2 ? 10 : 1, o;
-      o = z === 1 ? rnd(2, 5) * 10 : 10; a = o + rnd(1, 4); b = a % 10 + rnd(2, 4);
+      o = z === 1 ? rnd(2, 3) * 10 : 10; a = z === 2 ? 10 : o + rnd(1, 3); b = a % 10 + rnd(2, 4);
       a *= br; b *= br;
       var t = topla({ tur: "yavru", bas: a, birim: br, yon: -1, hedef: b / br, baslik: a + " − " + b, anlat: "Sepette " + a + " balık var. Yavrulara " + (z === 2 ? "10'ar balık vererek toplam " : "birer birer ") + b + " balık dağıt, sonra kapıya git!", son: z === 2 ? "1 yüzlük bozuldu, 10 onluk oldu!" : "1 onluk bozuldu, 10 birlik oldu!" });
-      var c = z === 2 ? say(rnd(6, 9) * 100 + rnd(1, 9) * 10, 100, -1, "Geriye 100'er say!") : z ? say(rnd(9, 18) * 5, 5, -1, "Geriye 5'er say!") : say(rnd(61, 98), 10, -1, "Geriye 10'ar say!");
-      var e = z === 2 ? bozmali(340, 890, 112, 290) : z ? bozmali(51, 95, 16, 49) : bozmali(31, 62, 13, 29), k;
-      if (z === 2) {
-        while (Math.floor(e[0] / 10) % 10 - 1 < Math.floor(e[1] / 10) % 10) e = bozmali(340, 890, 112, 290);
-        var o1 = Math.floor(e[0] / 10) % 10, o2 = Math.floor(e[1] / 10) % 10, s = e[0] - e[1];
-        k = kutu(e[0] + " − " + e[1], [cikAdim(e[0], e[1])[0], adim("1 onluk bozuldu, " + (o1 - 1) + " onluk kaldı: " + (o1 - 1) + " − " + o2 + " = ?", o1 - 1 - o2, [o1 - o2, o1 - o2 + 1], "Bozduğun onluk artık yok."), adim(e[0] + " − " + e[1] + " = ?", s, [s + 10, s + 100, s - 10], "Yüzlük, onluk ve birlikleri yan yana yaz.")]);
-      } else k = kutu(e[0] + " − " + e[1], cikAdim(e[0], e[1]));
+      var c = z === 2 ? say(rnd(51, 89), 10, -1, "Geriye 10'ar say!") : z ? say(rnd(5, 10) * 5, 5, -1, "Geriye 5'er say!") : say(rnd(5, 9) * 10, 10, -1, "Geriye 10'ar say!");
+      var e = z === 2 ? bozmali(41, 72, 13, 29) : z ? bozmali(31, 52, 12, 19) : bozmali(21, 35, 3, 9), k = kutu(e[0] + " − " + e[1], cikAdim(e[0], e[1]));
       var l = [t, c, k];
-      if (z) { var q = z === 2 ? bozmali(210, 480, 14, 48) : bozmali(41, 92, 14, 38), m = rs([["Ormanda ", " yavru vardı, ", " tanesi yuvasına gitti. Kaç yavru kaldı?"], ["Sepette ", " balık vardı, Kuzey ", " tanesini dağıttı. Kaç balık kaldı?"], ["Yol ", " metre. Kuzey ", " metre yürüdü. Kaç metre kaldı?"]]), u = q[0] - q[1]; l.push(kutu(m[0] + q[0] + m[1] + q[1] + m[2], [adim(q[0] + " − " + q[1] + " = ?", u, [u + 10, q[0] + q[1]], "Birlik yetmezse 1 onluk boz.")])); }
+      if (z) { var q = z === 2 ? bozmali(31, 52, 12, 19) : bozmali(21, 40, 3, 9), m = rs([["Ormanda ", " yavru vardı, ", " tanesi yuvasına gitti. Kaç yavru kaldı?"], ["Sepette ", " balık vardı, Kuzey ", " tanesini dağıttı. Kaç balık kaldı?"], ["Yol ", " metre. Kuzey ", " metre yürüdü. Kaç metre kaldı?"]]), u = q[0] - q[1]; l.push(kutu(m[0] + q[0] + m[1] + q[1] + m[2], [adim(q[0] + " − " + q[1] + " = ?", u, [u + 10, q[0] + q[1]], "Birlik yetmezse 1 onluk boz.")])); }
       return l;
     },
     function (z) { // çarpma: n × k = n tane k
-      var k = rs(KAT[z]), n = rnd(3, 6), v = n * k;
+      var k = rs(KAT[z]), n = rnd(2, z ? 5 : 4), v = n * k;
       var t = topla({ tur: "kristal", bas: 0, birim: k, yon: 1, hedef: n, baslik: n + " × " + k, anlat: n + " × " + k + " demek, " + n + " tane " + k + " demek. Her kutuda " + k + " kristal var: " + n + " kutu topla, sonra kapıya git!" });
       var k2 = rs(KAT[z].filter(function (x) { return x !== k; })), b = say(k2, k2, 1, SER[k2] + " " + SER[k2] + " say!"), e;
-      if (z < 2) { var a = rnd(3, 9), c = rs(KAT[z]), s = a * c; e = kutu(a + " × " + c, [adim((a - 1) + " × " + c + " = ?", s - c, [s, s - c - 1, a - 1 + c], (a - 1) + " tane " + c + ": " + SER[c] + " say."), adim("Bir tane daha " + c + " ekle: " + a + " × " + c + " = ?", s, [s - c, s + c, a + c], (s - c) + " + " + c + " kaç eder?")]); }
-      else { var f = rnd(6, 9), g = rnd(6, 9), h = f * g; e = kutu(f + " × " + g, [adim("Önce 5 tane " + g + ": 5 × " + g + " = ?", 5 * g, [5 * g - 5, 5 * g + 5], "5'er 5'er, " + g + " kez say."), adim("Kalan " + (f - 5) + " tane " + g + ": " + (f - 5) + " × " + g + " = ?", (f - 5) * g, [(f - 4) * g, f - 5 + g], g + " sayısını " + (f - 5) + " kez topla."), adim(5 * g + " + " + (f - 5) * g + " = ?  İşte " + f + " × " + g + "!", h, [h - g, h + g, h - 10], "İki parçayı topla.")]); }
+      if (z < 2) { var a = rnd(3, z ? 6 : 5), c = rs(KAT[z]), s = a * c; e = kutu(a + " × " + c, [adim((a - 1) + " × " + c + " = ?", s - c, [s, s - c - 1, a - 1 + c], (a - 1) + " tane " + c + ": " + SER[c] + " say."), adim("Bir tane daha " + c + " ekle: " + a + " × " + c + " = ?", s, [s - c, s + c, a + c], (s - c) + " + " + c + " kaç eder?")]); }
+      else { var f = rnd(6, 8), g = rs([3, 4, 5]), h = f * g; e = kutu(f + " × " + g, [adim("Önce 5 tane " + g + ": 5 × " + g + " = ?", 5 * g, [5 * g - 5, 5 * g + 5], "5'er 5'er, " + g + " kez say."), adim("Kalan " + (f - 5) + " tane " + g + ": " + (f - 5) + " × " + g + " = ?", (f - 5) * g, [(f - 4) * g, f - 5 + g], g + " sayısını " + (f - 5) + " kez topla."), adim(5 * g + " + " + (f - 5) * g + " = ?  İşte " + f + " × " + g + "!", h, [h - g, h + g, h - 10], "İki parçayı topla.")]); }
       var l = [t, b, e];
-      if (z) { var x = rnd(3, 8), y = rs(KAT[z]), m = rs([[" kızak var, her kızakta ", " yavru oturuyor. Kaç yavru var?"], [" kovanın her birinde ", " balık var. Hepsi kaç balık?"], [" çadırın her birinde ", " fener yanıyor. Kaç fener var?"]]); l.push(kutu(x + m[0] + y + m[1], [adim(x + " × " + y + " = ?", x * y, [x + y, x * y - y, x * y + y], x + " tane " + y + " topla.")])); }
+      if (z) { var x = rnd(2, 5), y = rs(KAT[z]), m = rs([[" kızak var, her kızakta ", " yavru oturuyor. Kaç yavru var?"], [" kovanın her birinde ", " balık var. Hepsi kaç balık?"], [" çadırın her birinde ", " fener yanıyor. Kaç fener var?"]]); l.push(kutu(x + m[0] + y + m[1], [adim(x + " × " + y + " = ?", x * y, [x + y, x * y - y, x * y + y], x + " tane " + y + " topla.")])); }
       return l;
     },
     function (z) { // bölme: her foka k balık
-      var k = rs(z ? [3, 4, 5, 6] : [2, 5, 3]), n = rnd(3, 6), kal = z === 2 ? rnd(1, k - 1) : 0, a = n * k + kal;
+      var k = rs(z ? [3, 4, 5] : [2, 5]), n = rnd(2, z ? 4 : 5), kal = z === 2 ? rnd(1, k - 1) : 0, a = n * k + kal;
       var t = topla({ tur: "fok", bas: a, birim: k, yon: -1, hedef: n, baslik: a + " ÷ " + k, anlat: "Kovada " + a + " balık var. Her fok " + k + " balık yer. Balık yetmeyene kadar fokları doyur, sonra kapıya git!" });
       var ad = [adim(a + " ÷ " + k + ": kaç fok doydu?", n, [k, n + 1, n - 1], "Doyan fokları say: " + k + " × ? = " + n * k)];
       if (kal) ad.push(adim("Kovada kaç balık arttı? Kalan kaç?", kal, [k, n, 0], n + " × " + k + " = " + n * k + ". " + a + " sayısına kaç kalıyor?"));
-      var e = kutu(a + " ÷ " + k, ad), d = rs(z === 2 ? [4, 6] : z ? [3, 4] : [2, 5, 10]), x = rnd(2, 4), dl = [], i;
+      var e = kutu(a + " ÷ " + k, ad), d = rs(z === 2 ? [3, 4] : z ? [2, 3] : [2, 5, 10]), x = rnd(1, 2), dl = [], i;
       for (i = 0; i < 5; i++) { dl.push(d * x); x += rnd(1, 2); }
       function y1(p) { return p + rnd(1, d - 1); }
       var b = buz(YE[d] + " kalansız bölünen sayılara bas!", dl, [y1, y1, y1], function (o, w) { return w + " ÷ " + d + " = " + Math.floor(w / d) + ", kalan " + w % d + ". Kalanlı, ince buz!"; });
       var l = [t, e, b];
-      if (z) { var u = rnd(4, 9), v = rs(z === 2 ? [6, 7, 8] : [3, 4, 5]), r = z === 2 ? rnd(1, v - 1) : 0, s = u * v + r, m = rs([[" balığı ", " fok eşit paylaşıyor. Her foka kaç balık düşer?"], [" yıldızı ", " çadıra eşit asıyoruz. Her çadıra kaç yıldız düşer?"]]);
+      if (z) { var u = rnd(3, 6), v = rs(z === 2 ? [3, 4, 5] : [2, 3, 4]), r = z === 2 ? rnd(1, v - 1) : 0, s = u * v + r, m = rs([[" balığı ", " fok eşit paylaşıyor. Her foka kaç balık düşer?"], [" yıldızı ", " çadıra eşit asıyoruz. Her çadıra kaç yıldız düşer?"]]);
         var w = [adim(s + " ÷ " + v + " = ?", u, [u + 1, u - 1, v], v + " × ? = " + u * v)]; if (r) w.push(adim("Peki kaç tane arttı?", r, [0, v, u], v + " × " + u + " = " + u * v + ". " + s + " sayısına kaç kalıyor?"));
         l.push(kutu(s + m[0] + v + m[1], w)); }
       return l;
@@ -142,59 +130,58 @@
   var MAL = ["Defter", "Top", "Kitap", "Şapka", "Oyuncak", "Boya kutusu", "Atkı"];
   GOREV.push(
     function (z) { // saat
-      var h = rnd(1, 10) * 60, n = rnd(3, 5), br = z === 1 ? 10 : 5, a = h + (z === 2 ? rs([45, 50]) : z ? rs([0, 10]) : rs([0, 15, 30])), b;
-      if (z === 2) n = rnd(4, 6); b = a + n * br;
+      var h = rnd(1, 10) * 60, n = rnd(2, 4), br = z === 1 ? 10 : 5, a = h + (z === 2 ? rs([45, 50]) : z ? rs([0, 10]) : rs([0, 30])), b; b = a + n * br;
       var t = topla({ tur: "dakika", bas: a, birim: br, yon: 1, hedef: n, yaz: st, resim: saatSvg, baslik: st(a) + " → " + st(b), anlat: "Saat " + st(a) + ". Vapurun kalkış saati " + st(b) + ". Her kum saati " + br + " dakika ilerletir. Tam vaktine getir, sonra kapıya git!" });
-      var ad = [30, 15, 20][z], h2 = rnd(1, 9) * 60, l = [], i; for (i = 1; i < 6; i++) l.push(st(h2 + i * ad));
+      var ad = [30, 15, 10][z], h2 = rnd(1, 9) * 60, l = [], i; for (i = 1; i < 6; i++) l.push(st(h2 + i * ad));
       function y(p, q) { return /\.00$/.test(q) ? p.split(".")[0] + ".60" : q.replace(/\d$/, "5") === q ? q.replace(/5$/, "0") : q.replace(/0$/, "5"); }
       var bz = buz(st(h2) + " saatinden başla, " + ad + " dakika ilerle!", l, [y, y, y], function (once) { var k = once === null ? 0 : l.indexOf(once) + 1; return st(h2 + k * ad) + " + " + ad + " dakika = " + st(h2 + (k + 1) * ad); });
-      var m = rnd(1, 11) * 60 + (z ? rnd(1, 11) * 5 : rs([0, 15, 30, 45])), e;
+      var m = rnd(1, 11) * 60 + (z ? rs([5, 10, 15, 20, 30]) : rs([0, 30])), e;
       if (z < 2) { var k = z ? rs([10, 15, 20]) : 30; if (m % 60 + k > 60) m -= 30; e = kutu("Saate bak!", [saatOku(m), ekle(m, k)]); }
-      else { var s = rs([70, 75, 80, 90, 100, 105, 110]), k0 = rnd(7, 10) * 60; e = kutu("Uçağın kalkış saati " + st(k0) + ". Yol " + s + " dakika. Uçak kaçta iner?", [adim(s + " dakika = 1 saat + kaç dakika?", s - 60, [s - 50, s - 70], "1 saat 60 dakikadır: " + s + " − 60."), adimS(st(k0) + " + 1 saat = ?", st(k0 + 60), [st(k0 + 120), st(k0 + 10), st(k0)], "Saat 1 artar, dakika değişmez."), ekle(k0 + 60, s - 60)]); }
+      else { var s = rs([70, 75, 80, 90]), k0 = rnd(7, 10) * 60; e = kutu("Uçağın kalkış saati " + st(k0) + ". Yol " + s + " dakika. Uçak kaçta iner?", [adim(s + " dakika = 1 saat + kaç dakika?", s - 60, [s - 50, s - 70], "1 saat 60 dakikadır: " + s + " − 60."), adimS(st(k0) + " + 1 saat = ?", st(k0 + 60), [st(k0 + 120), st(k0 + 10), st(k0)], "Saat 1 artar, dakika değişmez."), ekle(k0 + 60, s - 60)]); }
       var r = [t, bz, e];
-      if (z) { var u = z === 2 ? rs([35, 40, 45, 50]) : rs([20, 25, 30]), g = rnd(1, 8) * 60 + (z === 2 ? 30 : rs([5, 15, 30])); r.push(kutu(rs(["Film ", "Maç ", "Masal saati ", "Kurabiyeler fırında "]) + u + " dakika sürüyor. Başlangıç saati " + st(g) + ". Kaçta biter?", [ekle(g, u)])); }
+      if (z) { var u = z === 2 ? rs([15, 20, 25]) : rs([10, 20, 30]), g = rnd(1, 8) * 60 + (z === 2 ? rs([10, 30]) : rs([0, 30])); r.push(kutu(rs(["Film ", "Maç ", "Masal saati ", "Kurabiyeler fırında "]) + u + " dakika sürüyor. Başlangıç saati " + st(g) + ". Kaçta biter?", [ekle(g, u)])); }
       return r;
     },
     function (z) { // para
-      var br = [5, 10, 20][z], n = rnd(3, 6), ver = z ? 200 : 100, a = ver - n * br, m = rs(MAL);
+      var br = [5, 10, 20][z], n = rnd(2, 4), ver = z ? 100 : 50, a = ver - n * br, m = rs(MAL);
       var t = topla({ tur: "para", bas: a, birim: br, yon: 1, hedef: n, yaz: function (v) { return v + " lira"; }, resim: function (v) { return '<span class="kz-bp">' + v + " ₺</span>"; }, baslik: a + " → " + ver + " lira", anlat: m + " " + a + " lira. Kasaya " + ver + " lira verdin. Para üstünü sayarak bul: her para " + br + " lira. " + ver + " olunca kapıya git!" });
-      var ad = [20, 50, 25][z], b = say(z === 1 ? 50 : rs([1, 2]) * ad, ad, 1, ad + (z === 2 ? "'er " : "'şer ") + ad + (z === 2 ? "'er" : "'şer") + " say!");
+      var ad = [5, 10, 20][z], ek = ["'er", "'ar", "'şer"][z], b = say((z === 2 ? 1 : rs([1, 2])) * ad, ad, 1, ad + ek + " " + ad + ek + " say!");
       var e, p, q, k, s;
-      if (z < 2) { do { p = rnd(3, z ? 20 : 11) * 5; q = rnd(3, z ? 15 : 9) * 5; } while (p + q >= ver || p === q || (p + q) % 10 === 0 && p % 10 === 0); s = p + q; k = karis(MAL); e = kutu(k[0] + " " + p + " lira, " + k[1].toLocaleLowerCase("tr") + " " + q + " lira. " + ver + " lira verdin. Para üstü kaç lira?", [islem(p, "+", q, [s - 10, s + 10], "Önce iki fiyatı topla."), islem(ver, "−", s, [ver - s + 10, ver - p, ver - s - 10], "Verdiğin paradan toplamı çıkar.")]); }
-      else { k = rnd(2, 5); p = rs([15, 25, 35]); s = k * p; e = kutu("Tanesi " + p + " lira olan kalemden " + k + " tane aldın, 200 lira verdin. Para üstü kaç lira?", [islem(k, "×", p, [s - p, s + p, k + p], k + " tane " + p + " topla."), islem(200, "−", s, [210 - s, 300 - s, 190 - s], "Önce onlukları, sonra birlikleri düşün.")]); }
+      if (z < 2) { do { p = rnd(1, z ? 5 : 4) * (z ? 10 : 5); q = rnd(1, z ? 8 : 4) * 5; } while (p + q >= ver || p === q); s = p + q; k = karis(MAL); e = kutu(k[0] + " " + p + " lira, " + k[1].toLocaleLowerCase("tr") + " " + q + " lira. " + ver + " lira verdin. Para üstü kaç lira?", [islem(p, "+", q, [s - 10, s + 10], "Önce iki fiyatı topla."), islem(ver, "−", s, [ver - s + 10, ver - p, ver - s - 10], "Verdiğin paradan toplamı çıkar.")]); }
+      else { k = rnd(2, 4); p = rs([10, 20]); s = k * p; e = kutu("Tanesi " + p + " lira olan kalemden " + k + " tane aldın, 100 lira verdin. Para üstü kaç lira?", [islem(k, "×", p, [s - p, s + p, k + p], k + " tane " + p + " topla."), islem(100, "−", s, [110 - s, 90 - s], "100 liraya kaç lira kalıyor?")]); }
       var r = [t, b, e];
-      if (z) { var x = rnd(3, 8), y = rs(z === 2 ? [15, 20, 25] : [10, 20, 30]); r.push(kutu("Kuzey kumbaraya her hafta " + y + " lira atıyor. " + x + " haftada kaç lira birikir?", [islem(x, "×", y, [x * y - y, x * y + y, x + y], x + " kez " + y + " topla.")])); }
+      if (z) { var x = rnd(2, 5), y = rs(z === 2 ? [10, 20] : [5, 10]); r.push(kutu("Kuzey kumbaraya her hafta " + y + " lira atıyor. " + x + " haftada kaç lira birikir?", [islem(x, "×", y, [x * y - y, x * y + y, x + y], x + " kez " + y + " topla.")])); }
       return r;
     },
     function (z) { // kesir
-      var q = rs(z ? [8, 10] : [6, 8]), h = z === 2 ? q : q - rnd(1, 2), n = rnd(z ? 4 : 3, Math.min(5, h - 1)), a = h - n;
+      var q = rs(z ? [6, 8] : [4, 6]), h = z === 2 ? q : q - rnd(0, 1), n = rnd(2, Math.min(4, h - 1)), a = h - n;
       function ky(v) { return v === q ? "1 bütün" : v + "/" + q; }
       var t = topla({ tur: "dilim", bas: a, birim: 1, yon: 1, hedef: n, yaz: ky, resim: function (v) { return pizzaSvg(v, q) + (v > q ? "+" + (v - q) + " dilim" : ""); }, baslik: a + "/" + q + " → " + ky(h), anlat: "Pizza " + q + " eş dilimli, tepside " + a + "/" + q + " kadarı var. Her dilim 1/" + q + ". Tepsiyi " + ky(h) + " yap, sonra kapıya git!" });
       var q2 = rs([6, 7, 8, 9]), s0 = rnd(1, q2 - 5 || 1), l = [], i; for (i = 0; i < 5; i++) l.push(s0 + i + "/" + q2);
       function y(p, w) { var pa = +w.split("/")[0]; return rs([pa + "/" + (q2 + 1), pa + "/" + (q2 - 1)]); }
       var b = buz("İlk buz " + l[0] + ", her adımda 1/" + q2 + " ekle!", l, [y, y, y], function (once) { return once === null ? "İlk buz " + l[0] + "." : once + " sonrası " + l[l.indexOf(once) + 1] + ". Dilimler aynı, payda hep " + q2 + "."; });
-      var pd = rs([3, 4, 5, 6, 8]), p = rnd(1, pd - 1), rs_ = pizzaSvg(p, pd), e, k, c; while (2 * p === pd) { p = rnd(1, pd - 1); rs_ = pizzaSvg(p, pd); }
+      var pd = rs([3, 4, 5, 6]), p = rnd(1, pd - 1), rs_ = pizzaSvg(p, pd), e, k, c; while (2 * p === pd) { p = rnd(1, pd - 1); rs_ = pizzaSvg(p, pd); }
       if (!z) e = kutu("Pizzaya bak!", [adim("Kaç eş dilim var?", pd, [p, pd - p], "Boyalı, boyasız hepsini say.")]), e.adimlar[0].res = rs_, e.adimlar.push(adimS("Boyalı kısım kaçta kaç?", p + "/" + pd, karis([pd + "/" + p, p + "/" + (pd - p)]).concat((pd - p) + "/" + pd, p + "/" + (pd + 1)), "Üste boyalı dilimler, alta bütün dilimler yazılır.", rs_));
-      else { k = rs(z === 2 ? [4, 5, 6] : [3, 4, 5]); c = rnd(2, z === 2 ? 9 : 6); var f = rnd(2, k - 1), bd = "Sepette " + k * c + " elma var. " + f + "/" + k + " kadarı kaç elma?";
+      else { k = rs([3, 4]); c = rnd(2, z === 2 ? 5 : 4); var f = rnd(2, k - 1), bd = "Sepette " + k * c + " elma var. " + f + "/" + k + " kadarı kaç elma?";
         e = kutu(bd, [islem(k * c, "÷", k, [c + 1, c - 1, k], k + " eşit parçaya böl.", "Önce 1/" + k + ": "), islem(f, "×", c, [f * c + c, f + c, c], "1/" + k + " kadarı " + c + " elma, ondan " + f + " tane al.", f + "/" + k + " kadarı: ")]);
-        if (z === 2) { var u = karis([2, 3, 4, 5, 6, 8, 10]).slice(0, 3), kc = Math.min.apply(null, u); e.adimlar.unshift(adimS("En büyük dilim hangisi?", "1/" + kc, u.map(function (x) { return "1/" + x; }), "Pizza az parçaya bölünürse dilim büyük olur.")); e.baslik = "Önce dilimler! Sonra: " + bd; } }
+        if (z === 2) { var u = karis([2, 3, 4, 6, 8]).slice(0, 3), kc = Math.min.apply(null, u); e.adimlar.unshift(adimS("En büyük dilim hangisi?", "1/" + kc, u.map(function (x) { return "1/" + x; }), "Pizza az parçaya bölünürse dilim büyük olur.")); e.baslik = "Önce dilimler! Sonra: " + bd; } }
       var r = [t, b, e];
-      if (z) { k = rs([3, 4, 5, 6, 8]); c = rnd(3, 9); r.push(kutu(k * c + rs([" misketin", " balonun", " kalemin"]) + " 1/" + k + " kadarı mavi. Kaç tanesi mavi?", [islem(k * c, "÷", k, [c + 1, k, c - 1], k + " × ? = " + k * c)])); }
+      if (z) { k = rs([2, 3, 4, 5]); c = rnd(2, 5); r.push(kutu(k * c + rs([" misketin", " balonun", " kalemin"]) + " 1/" + k + " kadarı mavi. Kaç tanesi mavi?", [islem(k * c, "÷", k, [c + 1, k, c - 1], k + " × ? = " + k * c)])); }
       return r;
     },
     function (z) { // problemler: iki işlem
-      var n = rnd(2, 5), k = rnd(3, 6), m = rnd(3, 6), t, a;
+      var n = rnd(2, 3), k = rnd(2, 5), m = rnd(2, 5), t, a;
       if (z === 0) t = { tur: "kar", yon: 1, bas: n * k, hedef: m, baslik: n + " × " + k + " + " + m, anlat: n + " kutuda " + SER[k] + " kartopu vardı, hepsi kızakta. Üstüne " + m + " tane daha topla!", son: "10 birlik 1 onluk oldu!" };
       else if (z === 1) { while (n * k < m + 4) n++; t = { tur: "yavru", yon: -1, bas: n * k, hedef: m, baslik: n + " × " + k + " − " + m, anlat: n + " sepette " + SER[k] + " balık vardı, hepsi sende. Yavrulara " + m + " balık dağıt!", son: "1 onluk bozuldu, 10 birlik oldu!" }; }
-      else { a = rnd(6, 9); t = { tur: "kar", yon: 1, bas: a, hedef: m, baslik: a * k + " ÷ " + k + " + " + m, anlat: a * k + " kartopunu " + k + " çocuk eşit paylaştı, seninkiler kızakta. Üstüne " + m + " tane daha topla!", son: "10 birlik 1 onluk oldu!" }; }
+      else { a = rnd(4, 7); k = rnd(2, 4); t = { tur: "kar", yon: 1, bas: a, hedef: m, baslik: a * k + " ÷ " + k + " + " + m, anlat: a * k + " kartopunu " + k + " çocuk eşit paylaştı, seninkiler kızakta. Üstüne " + m + " tane daha topla!", son: "10 birlik 1 onluk oldu!" }; }
       t.birim = 1; t = topla(t);
-      var ad = z === 2 ? rs([9, 11, 12]) : z ? rnd(5, 8) : rnd(3, 6), b0 = z === 1 ? rnd(52, 90) : rnd(4, 20), b = say(b0, ad, z === 1 ? -1 : 1, "Kural: her adımda " + ad + (z === 1 ? " çıkar!" : " ekle!"));
-      var S = [function () { var x = rnd(15, 48), y = rnd(14, 39), w = rnd(6, 14), s = x + y; return kutu("Otobüste " + x + " yolcu vardı. " + y + " kişi bindi, " + w + " kişi indi. Kaç yolcu oldu?", [islem(x, "+", y, [s - 10, s + 10], "Önce binenleri ekle."), islem(s, "−", w, [s - w + 10, s + w], "Sonra inenleri çıkar.")]); },
-        function () { var x = rnd(3, 7), y = rnd(3, 9), w = rnd(6, 19), s = x * y; return kutu(x + " tabakta " + SER[y] + " kurabiye var. Anne " + w + " tane daha getirdi. Kaç kurabiye oldu?", [islem(x, "×", y, [s - y, s + y, x + y], x + " tane " + y + " topla."), islem(s, "+", w, [s + w - 10, s + w + 10, s - w], "Yeni gelenleri ekle.")]); },
-        function () { var x = rnd(4, 9), y = rnd(5, 9), w = rnd(6, 17), s = x * y; return kutu(x + " kutuda " + SER[y] + " kalem var. " + w + " kalem dağıtıldı. Kaç kalem kaldı?", [islem(x, "×", y, [s - y, s + y, x + y], "Önce hepsini bul."), islem(s, "−", w, [s - w + 10, s + w], "Dağıtılanları çıkar.")]); },
-        function () { var y = rnd(3, 6), c = rnd(4, 9), s = y * c, x; do { x = rnd(5, s - 5); } while (x % 10 === 0); return kutu("Kuzey " + x + ", arkadaşı " + (s - x) + " deniz kabuğu topladı. Hepsini " + y + " kavanoza eşit koydular. Her kavanozda kaç kabuk var?", [islem(x, "+", s - x, [s + 10, s - 10], "Önce hepsi kaç kabuk?"), islem(s, "÷", y, [c + 1, c - 1, y], y + " × ? = " + s)]); },
-        function () { var x = rnd(3, 6), f = rs([5, 10, 15, 20]), y = rnd(2, x + 3); if (y === x) y++; return kutu(x + " defter " + x * f + " lira. Aynı defterden " + y + " tane kaç lira?", [islem(x * f, "÷", x, [f + 5, f - 5 || 1, x], "Önce 1 defterin fiyatını bul."), islem(y, "×", f, [y * f + f, y * f - f, y + f], y + " tane " + f + " lira.")]); },
-        function () { var x = rnd(3, 7), y = rnd(4, 9), u = rnd(2, 6), v = rnd(3, 9), s = x * y, w = u * v; return kutu(x + " masada " + SER[y] + ", " + u + " masada " + SER[v] + " çocuk oturuyor. Hepsi kaç çocuk?", [islem(x, "×", y, [s - y, s + y], "Önce ilk masalar."), islem(u, "×", v, [w - v, w + v], "Şimdi öbür masalar."), islem(s, "+", w, [s + w - 10, s + w + 10], "İki sonucu topla.")]); }];
+      var ad = z === 2 ? rs([5, 10]) : z ? rs([2, 5]) : rnd(2, 4), b0 = z === 1 ? rnd(25, 40) : rnd(4, 12), b = say(b0, ad, z === 1 ? -1 : 1, "Kural: her adımda " + ad + (z === 1 ? " çıkar!" : " ekle!"));
+      var S = [function () { var x = rnd(8, 19), y = rnd(3, 9), w = rnd(2, 6), s = x + y; return kutu("Otobüste " + x + " yolcu vardı. " + y + " kişi bindi, " + w + " kişi indi. Kaç yolcu oldu?", [islem(x, "+", y, [s - 10, s + 10], "Önce binenleri ekle."), islem(s, "−", w, [s - w + 10, s + w], "Sonra inenleri çıkar.")]); },
+        function () { var x = rnd(2, 5), y = rnd(2, 5), w = rnd(2, 9), s = x * y; return kutu(x + " tabakta " + SER[y] + " kurabiye var. Anne " + w + " tane daha getirdi. Kaç kurabiye oldu?", [islem(x, "×", y, [s - y, s + y, x + y], x + " tane " + y + " topla."), islem(s, "+", w, [s + w - 10, s + w + 10, s - w], "Yeni gelenleri ekle.")]); },
+        function () { var x = rnd(2, 5), y = rnd(3, 6), w = rnd(2, 5), s = x * y; return kutu(x + " kutuda " + SER[y] + " kalem var. " + w + " kalem dağıtıldı. Kaç kalem kaldı?", [islem(x, "×", y, [s - y, s + y, x + y], "Önce hepsini bul."), islem(s, "−", w, [s - w + 10, s + w], "Dağıtılanları çıkar.")]); },
+        function () { var y = rnd(3, 5), c = rnd(4, 6), s = y * c, x; do { x = rnd(3, s - 3); } while (x % 10 === 0); return kutu("Kuzey " + x + ", arkadaşı " + (s - x) + " deniz kabuğu topladı. Hepsini " + y + " kavanoza eşit koydular. Her kavanozda kaç kabuk var?", [islem(x, "+", s - x, [s + 10, s - 10], "Önce hepsi kaç kabuk?"), islem(s, "÷", y, [c + 1, c - 1, y], y + " × ? = " + s)]); },
+        function () { var x = rnd(2, 4), f = rs([5, 10]), y = rnd(2, x + 2); if (y === x) y++; return kutu(x + " defter " + x * f + " lira. Aynı defterden " + y + " tane kaç lira?", [islem(x * f, "÷", x, [f + 5, f - 5 || 1, x], "Önce 1 defterin fiyatını bul."), islem(y, "×", f, [y * f + f, y * f - f, y + f], y + " tane " + f + " lira.")]); },
+        function () { var x = rnd(2, 4), y = rnd(2, 5), u = rnd(2, 3), v = rnd(2, 5), s = x * y, w = u * v; return kutu(x + " masada " + SER[y] + ", " + u + " masada " + SER[v] + " çocuk oturuyor. Hepsi kaç çocuk?", [islem(x, "×", y, [s - y, s + y], "Önce ilk masalar."), islem(u, "×", v, [w - v, w + v], "Şimdi öbür masalar."), islem(s, "+", w, [s + w - 10, s + w + 10], "İki sonucu topla.")]); }];
       var r = [t, b, S[z * 2 + 1]()]; if (!z) r[2] = S[rnd(0, 1)](); else r.push(S[z * 2]()); return r;
     }
   );
