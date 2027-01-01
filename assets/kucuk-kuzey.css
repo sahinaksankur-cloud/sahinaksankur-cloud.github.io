@@ -57,3 +57,14 @@
 .kz-ust > .kz-bas { min-width: 0; white-space: normal; text-wrap: balance; flex: 1 1 0; line-height: 1.2; }
 .kz-ust > button { flex: none; }
 @media (max-width: 430px) { .kz-ust > .kz-bas { font-size: .92rem; } }
+/* Kelime Adası */
+.kz-gorev.kz-yatay { flex-direction: row; gap: 12px; } .kz-gorev.kz-yatay strong { font-size: 1.5rem; } .kz-kr { object-fit: contain; }
+.kz-gorev .kz-kr { width: 74px; height: 54px; } .kz-gorev.kz-yatay > span { color: #e2486b; font-size: 1.2rem; font-weight: 800; }
+.kz-de { flex: none; width: 46px; height: 46px; border: 0; border-radius: 50%; background: #e3f0ff; font-size: 1.35rem; line-height: 1; cursor: pointer; }
+.kz-hrf { display: flex; gap: 4px; } .kz-hrf i { min-width: 24px; font-style: normal; text-align: center; border-radius: 7px; background: #eef2f7; color: #8a96a6; } .kz-hrf i.d { background: #c9f0d6; color: #14532d; }
+.kz-kel { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 4px 0; } .kz-kel .kz-kr { width: 116px; height: 84px; } .kz-kel span { text-align: left; } .kz-kel b, .kz-kel small { display: block; }
+.kz-izg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin: 8px 0 12px; } .kz-izg button { min-width: 0; padding: 5px 3px; border: 2px solid #d5e3f2; border-radius: 12px; background: #f7fbff; color: #1d2433; font: inherit; line-height: 1.2; cursor: pointer; } .kz-izg button:active { background: #dcefff; }
+.kz-izg .kz-kr { display: block; width: 100%; height: 52px; } .kz-izg b, .kz-izg i, .kz-izg span { display: block; overflow-wrap: anywhere; } .kz-izg i { font-size: .74rem; color: #5b6675; } .kz-izg span { font-size: .8rem; }
+.kz-coz .kz-kr { width: 54px; height: 38px; vertical-align: middle; margin-right: 8px; }
+@media (max-height: 430px) { .kz-izg { grid-template-columns: repeat(6, 1fr); } .kz-kart:has(.kz-izg) { max-width: 720px; } .kz-kel .kz-kr { width: 84px; height: 56px; } .kz-gorev .kz-kr { height: 42px; } .kz-de { width: 38px; height: 38px; } }
+@media (max-width: 560px) { .kz-kart:has(.kz-izg) { padding: 8px 9px; } .kz-izg { gap: 5px; margin: 4px 0 8px; } .kz-izg button { padding: 3px 2px; } .kz-izg .kz-kr { height: 44px; } .kz-izg b { font-size: .95rem; line-height: 1.15; } .kz-izg i { font-size: .7rem; } .kz-izg span { font-size: .74rem; line-height: 1.15; } .kz-kart:has(.kz-izg) .kz-buyuk { min-height: 44px; padding: 6px 20px; } .kz-gorev.kz-yatay strong { font-size: 1.3rem; } .kz-gorev.kz-yatay { gap: 8px; } .kz-hrf { gap: 3px; } .kz-hrf i { min-width: 20px; } }

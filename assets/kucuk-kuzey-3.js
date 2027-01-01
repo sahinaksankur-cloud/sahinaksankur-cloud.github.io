@@ -1,6 +1,6 @@
 /* Küçük Kuzey – Yıldız Adası (taslak-kucuk-kuzey/1c, 3c); kucuk-kuzey.js gerekince yükler */
 window.KK_KZ3 = function (A) {
-  "use strict"; var EK = A.EK, BOLGE = A.BOLGE, GOREV = A.GOREV, rnd = A.rnd, rs = A.rs, karis = A.karis, SER = A.SER, topla = A.topla, kutu = A.kutu, buz = A.buz, adim = A.adim, adimS = A.adimS, islem = A.islem, ekle = A.ekle, st = A.st, saatSvg = A.saatSvg, pizzaSvg = A.pizzaSvg, elips = A.elips, kare = A.kare, yazi = A.yazi, yildizYol = A.yildizYol, P = A.P, EL = A.EL, svgKuzey = A.svgKuzey, kuleSvg = A.kuleSvg, arada = A.arada, yerBul = A.yerBul;
+  "use strict"; var EK = A.EK, BOLGE = [], GOREV = [], rnd = A.rnd, rs = A.rs, karis = A.karis, SER = A.SER, topla = A.topla, kutu = A.kutu, buz = A.buz, adim = A.adim, adimS = A.adimS, islem = A.islem, ekle = A.ekle, st = A.st, saatSvg = A.saatSvg, pizzaSvg = A.pizzaSvg, elips = A.elips, kare = A.kare, yazi = A.yazi, yildizYol = A.yildizYol, P = A.P, EL = A.EL, svgKuzey = A.svgKuzey, kuleSvg = A.kuleSvg, arada = A.arada, yerBul = A.yerBul;
 
   // ==== 3. ada: Yıldız Adası (büyük sayılar, çarpma-bölme, saat-para-kesir karışık, çok adımlı problemler). Hata hakkı yok. ====
   // Sınır (MEB 3. sınıf): sonuçlar 999'u geçmez; en çok üç basamaklı × tek basamaklı, iki basamaklı ÷ tek basamaklı.
@@ -148,4 +148,5 @@ window.KK_KZ3 = function (A) {
   }
   EK.sahne = { svg: sahne3Svg, kare: sahne3Kare, adim: AD3, son: 12.6, ses: function (i) { if (i > 1 && i < AD3.length - 1) return ["buz", i - 2]; },
     soz: [[0, "Dan dan dan! Kule çalıyor…", "can"], [2.6, "Yıldızlar kulenin sesine geldi!", "hop"], [5, "Bulutların arkasında bir ada var!", "fener"], [6.6, "Yıldız merdiveninden yukarı!"]] };
+  BOLGE.forEach(function (q, i) { A.BOLGE[8 + i] = q; A.GOREV[8 + i] = GOREV[i]; });
 };

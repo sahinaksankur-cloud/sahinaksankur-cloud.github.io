@@ -1274,7 +1274,7 @@
       { m: 'Yeni: <a href="lise-yolu.html">🏔️ Matematik Yolu: Lise</a>: mutlak değerin adımlarını bil, dağcın zirveye tırmansın! Bilgisayara karşı da oynanır.', sakla: "lise-yolu" },
       { m: 'Yeni: <a href="word-path.html">👑 Word Path</a>: İngilizce kelimeleri bil, piyonun saraya tırmansın! 1–4 kişi.', sakla: "word-path" },
       { m: 'Yeni: <a href="obur-kelime.html">🐛 Obur ile İngilizce</a>: kelimeleri gör, dinle, yaz, cümlede kullan!', sakla: "obur-kelime" },
-      { m: 'Yeni: <a href="kucuk-kuzey.html">🐧 Küçük Kuzey</a>: yıldız merdiveninden çık, gökteki Yıldız Adası\'nı keşfet!', sakla: "kucuk-kuzey" },
+      { m: 'Yeni: <a href="kucuk-kuzey.html">🐧 Küçük Kuzey</a>: <a href="kucuk-kuzey.html#kelime">Kelime Adası</a>\'nda koşarak İngilizce kelime öğren!', sakla: "kucuk-kuzey" },
       { m: 'Yeni: <a href="obur-yolu.html">🌈 Obur\'un Yolu</a>: kesirleri, toplamayı, çıkarmayı, çarpmayı, bölmeyi ve parayı Obur\'la öğren, gökkuşağından geçip yukarı tırman!', sakla: "obur-yolu" },
       { m: 'Yeni: <a href="matematik-yolu.html">🧮 Matematik Yolu</a>: 3. sınıflar için! Toplama, çıkarma, çarpma, bölme, para, kesir, saat; adımları bil, piyonun zirveye tırmansın. 1–4 kişi.', sakla: "matematik-yolu" },
       { m: 'Yeni: <a href="evet.html">🙊 Evet Deme Hayır De</a>: tuzak sorulara evet ve hayır demeden cevap ver, piyonun tahta yürüsün! Ailece 2–4 kişi.', sakla: "evet" },
