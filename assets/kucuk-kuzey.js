@@ -158,7 +158,7 @@
   // ---- Oyun ----
   var O = null, L = null, TUS = { sol: false, sag: false, zipla: false };
   // UI: ekran tarafı doldurur; denetim programı boş bırakır
-  var UI = { ses: function () {}, bilgi: function () {}, kart: function () {}, bar: function () {}, bitti: function () {}, parca: function () {} };
+  var UI = { ses: function () {}, bilgi: function () {}, kart: function () {}, tekrar: function () {}, bar: function () {}, bitti: function () {}, parca: function () {} };
   function basla(b, z) {
     L = bolumKur(b, z); TUS.sol = TUS.sag = TUS.zipla = false;
     O = { b: b, z: z, mod: "oyun", t: 0, yildiz: 0, cp: { x: L.bas.x, y: L.bas.y }, camX: 0, parca: [], carp: 0,
@@ -194,14 +194,22 @@
     if (f < 0) { g.hata++; g.adet = g.hedef; ac(g, -f * g.birim + " fazla" + (g.yon > 0 ? " topladın, fazlasını bıraktın: " : " verdin, yavrular geri getirdi: ") + g.baslik + " = " + ist); return; }
     ac(g, "Tam isabet! " + g.baslik + " = " + ist);
   }
+  function cevapli(a) { return a.s.indexOf("= ?") > 0 ? a.s.replace("= ?", "= " + a.d) : a.s + " " + a.d; }
+  // Kutuda iki yanlış: kapı açılmaz; çözüm gösterilir, aynı türden yeni soru baştan başlar (01.01.2027, kullanıcı)
+  function yeniSoru(g) {
+    var eski = { baslik: g.baslik, adimlar: g.adimlar }, y, n = 0;
+    do { y = GOREV[L.b](L.z)[g.no]; } while (y.baslik === eski.baslik && n++ < 20);
+    g.baslik = y.baslik; g.adimlar = y.adimlar; g.ad = 0; g.yanlis = 0; g.kutular.forEach(function (q) { q.yan = false; });
+    O.mod = "kart"; O.oy.vx = 0; TUS.sol = TUS.sag = TUS.zipla = false; UI.bar(); UI.tekrar(eski, g);
+  }
   function kafaVurdu(c, r) {
     var k = L.kutu[c + "," + r]; if (!k) { UI.ses("tok"); return; }
     k.zip = 0.16; var g = k.g; if (g !== simdi() || k.yan) { UI.ses("tok"); return; }
     var a = g.adimlar[g.ad];
-    if (k.k !== a.dk) { k.yan = true; g.hata++; UI.ses("yanlis"); UI.bilgi(a.ipucu, false); return; }
+    if (k.k !== a.dk) { k.yan = true; g.hata++; g.yanlis = (g.yanlis || 0) + 1; UI.ses("yanlis"); if (g.yanlis >= 2) { yeniSoru(g); return; } UI.bilgi(a.ipucu, false); return; }
     UI.ses("dogru"); UI.parca(k.c * T + T, k.r * T, "#ffd75e", 12); O.oy.mutlu = 0.8;
     g.kutular.forEach(function (q) { q.yan = false; });
-    var ok = a.s.indexOf("?") > 0 && a.s.indexOf("= ?") > 0 ? a.s.replace("= ?", "= " + a.d) : a.s + " " + a.d;
+    var ok = cevapli(a);
     if (g.ad < g.adimlar.length - 1) { g.ad++; UI.bilgi("Doğru! " + ok, true); UI.bar(); } else ac(g, "Doğru! " + ok);
   }
   function buzaBas() {
@@ -444,6 +452,7 @@
   };
   function perde(h) { var p = kq(".kz-perde"); p.innerHTML = '<div class="kz-kart" style="--r:' + BOLGE[L.b].renk + '">' + h + "</div>"; p.hidden = false; var b = p.querySelector(".kz-buyuk"); setTimeout(function () { b.focus({ preventScroll: true }); }, 250); }
   UI.kart = function (g) { cal("dogru"); perde("<small>Görev " + (g.no + 1) + " / " + L.gorev.length + '</small><strong class="' + (g.baslik.length > 16 ? "uzun" : "") + '">' + g.baslik + "</strong><p>" + g.anlat + "</p>" + '<button type="button" class="kz-buyuk" data-is="hazir">Hazırım!</button>'); };
+  UI.tekrar = function (e, g) { kq(".kz-bilgi").className = "kz-bilgi"; perde('<small>İki yanlış oldu, birlikte bakalım</small><strong class="uzun">' + e.baslik + '</strong><ul class="kz-coz">' + e.adimlar.map(function (a) { return "<li>" + cevapli(a) + "</li>"; }).join("") + '</ul><p>Şimdi yeni soru: <b>' + g.baslik + '</b></p><button type="button" class="kz-buyuk" data-is="hazir">Yeniden deneyeceğim!</button>'); };
   UI.bitti = function () {
     var h = hataSay(), y = h === 0 ? 3 : h < 3 ? 2 : 1, a = L.b + "-" + L.z, i = L.b * 3 + L.z; if (y > (K.y[a] || 0)) K.y[a] = y; K.kon = i; yaz(); cal("bitis");
     if (window.KK_SAY) window.KK_SAY("olay/kucuk-kuzey/bitti-" + (i + 1), "Küçük Kuzey");
