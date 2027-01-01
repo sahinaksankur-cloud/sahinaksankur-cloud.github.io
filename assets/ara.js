@@ -44,7 +44,7 @@
     ["🖐", "Oyun", "Eşini Kap", "kesir yüzde üslü köklü mutlak değer logaritma trigonometri refleks kart eş değer", "kap.html#matematik"],
     ["🎨", "Oyun", "Eşini Kap – Karışık", "aile oyunu şekil simetri geometri türkçe eş anlamlı deyim dikkat görsel algı", "kap.html#karisik"],
     ["🔤", "Oyun", "Eşini Kap – İngilizce", "ingilizce kelime oyunu eş anlamlı zıt anlamlı düzensiz fiiller irregular verbs vocabulary", "kap.html#ingilizce"],
-    ["🌈", "Oyun", "Obur'un Yolu", "oyun kesir kesirlerle toplama 1 tamamlama ilkokul ortaokul çocuk", "obur-yolu.html"],
+    ["🌈", "Oyun", "Obur'un Yolu", "oyun kesir kesirlerle toplama pizza eldeli toplama onluk birlik ilkokul 3. sınıf ortaokul çocuk", "obur-yolu.html"],
     ["🐛", "Oyun", "Obur", "oyun kesir", "obur.html"],
     ["🐧", "Oyun", "Kuzey'in Macerası", "oyun penguen platform", "penguen.html"],
     ["⛏️", "Oyun", "Kuzey'in Madenleri", "oyun strateji", "madenler.html"],

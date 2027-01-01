@@ -13,6 +13,9 @@
 .oy-kart > b { font-size: 1.3rem; }
 .oy-kart > small { color: var(--muted); }
 .oy-kart > button { font: 700 1.1rem var(--font, inherit); padding: 11px; border: 0; border-radius: 12px; background: #e0559a; color: #fff; cursor: pointer; }
+.oy-konu { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.oy-konu button { font: 700 1rem var(--font, inherit); padding: 10px 6px; border: 2px solid var(--border); border-radius: 12px; background: none; color: var(--text); cursor: pointer; }
+.oy-konu button[aria-pressed="true"] { border-color: #e0559a; background: #e0559a; color: #fff; }
 .oy-bolge { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
 .oy-bolge button { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 2px; min-height: 76px; padding: 6px 2px; border: 0; border-radius: 11px; color: #fff; font: inherit; cursor: pointer; text-shadow: 0 1px 3px rgba(0, 0, 0, .75); }
 .oy-bolge button[disabled] { opacity: .45; cursor: default; }
